@@ -1673,30 +1673,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marchwood Systems Ltd in deciding whether it should buy the £320,000 pick-and-place machine.",
-        "model_answer": "Point 1: [k] Saving about 280 boards plus 2,000 extra output adds roughly £25,080 contribution a month [app], which could repay the £320,000 within about 13 months [an].\n\nPoint 2: [k] The 25 workers may need retraining on the new machine [app], and the new client must actually place orders [an].\n\nConclusion: Marchwood should invest if the client contract is confirmed, because improved reliability and volume justify the £320,000. In this case, A pick-and-place machine costing £320,000 would cut failures to 2% and lift output to 9,000 boards.",
+        "question_text": "Explain why Marchwood Systems' 6% test failure rate is costly.",
+        "model_answer": "Quality failures waste the materials and labour already spent on each faulty unit [k]. Marchwood Systems makes 7,000 circuit boards a month and 6% fail final test [app]. About 420 boards are rejected monthly, wasting roughly £2,940 of variable cost at £7 a board [an].\n\nRepeated test failures also threaten delivery dates and customer confidence [k]. The board wants improved reliability in time for a new client [app]. Slow testing and faulty boards could delay that client's order, risking the relationship and future sales at £18 a board [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra contribution can recover the cost",
-            "Retraining and uncertain client orders are risks"
+            "Quality failures waste the materials and labour already spent on each faulty unit",
+            "Repeated test failures threaten delivery dates and customer confidence"
           ],
           "application_max_2": [
-            "£25,080 monthly contribution and £320,000 cost",
-            "25 workers and the new client"
+            "7,000 circuit boards a month with 6% failing final test",
+            "£7 variable cost and £18 selling price per board"
           ],
           "analysis_max_2": [
-            "Rapid repayment then adds profit",
-            "No orders would leave the machine idle"
+            "About 420 rejected boards monthly waste roughly £2,940 of variable cost",
+            "Faulty boards could delay a new client's order, risking future sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Marchwood Systems Ltd",
+            "7,000 boards",
             "6%",
-            "2%",
-            "9,000",
-            "£11",
-            "25 assembly workers",
-            "Marchwood Systems Ltd"
+            "420",
+            "£2,940",
+            "£7",
+            "£18",
+            "new client"
           ]
         }
       },
@@ -1920,30 +1922,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakridge Textiles Ltd in deciding whether it should expand output to 22,000 towels.",
-        "model_answer": "Point 1: [k] At 22,000 towels the £13 contribution gives £286,000 against £150,000 fixed costs [app], a larger profit than at 15,000 towels [an].\n\nPoint 2: [k] The rival already has lower unit costs [app], and the extra 7,000 towels must be sold or higher fixed costs go uncovered [an].\n\nConclusion: Oakridge should expand only if it can sell the extra 7,000 towels, because scale saves cost only with the volume to support it. In this case, She is considering expanding output to 22,000 towels, which would add £30,000 to fixed costs but reduce variable cost to £5 a towel.",
+        "question_text": "Explain how Oakridge Textiles Ltd's cost per towel is calculated from its annual costs.",
+        "model_answer": "Total cost combines fixed and variable costs for output produced [k]. Oakridge pays £120,000 fixed costs, £6 variable cost per towel and makes 15,000 towels [app]. Total costs are £210,000, giving a cost of £14 per towel [an].\n\nFixed cost per unit falls as output rises because the same fixed costs spread wider [k]. Oakridge's rival with a larger plant achieves lower unit costs for this reason [app]. Selling at £18 leaves £4 profit per towel, but lower output raises fixed cost per towel and squeezes that margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher volume and contribution raise profit",
-            "Competition and unsold output create risk"
+            "Total cost combines fixed costs with variable costs for the output produced",
+            "Fixed cost per unit falls as output rises because fixed costs spread wider"
           ],
           "application_max_2": [
-            "22,000 towels at £13 contribution",
-            "Rival with lower unit costs"
+            "£120,000 fixed costs, £6 variable cost per towel and 15,000 towels",
+            "Selling price of £18 and a rival with a larger plant"
           ],
           "analysis_max_2": [
-            "Profit rises above the 15,000-towel level",
-            "Failure to sell raises average cost"
+            "Total costs of £210,000 give £14 cost per towel",
+            "£4 profit per towel could be squeezed if lower output raises fixed cost per unit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£150,000",
-            "22,000",
+            "Oakridge Textiles Ltd",
+            "£120,000",
+            "£6",
             "15,000 towels",
-            "£5",
-            "£13",
-            "Oakridge Textiles Ltd"
+            "£210,000",
+            "£14",
+            "£18",
+            "£4"
           ]
         }
       },
@@ -2292,30 +2296,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rothbury Joinery Ltd in deciding whether it should add batch production.",
-        "model_answer": "Point 1: [k] With £500 contribution, only 180 standard staircases would cover the £90,000 fixed costs [app], and productivity could rise with repetition [an].\n\nPoint 2: [k] Custom staircases command loyalty and unique specifications [app], which batch work may not match [an].\n\nConclusion: Rothbury should add a standard batch line while keeping custom work, raising productivity without abandoning its bespoke reputation. In this case, A standard staircase sells for £1,100 with a variable cost of £600, and fixed costs are £90,000 a year.",
+        "question_text": "Explain why the standard staircase could add £500 contribution for Rothbury Joinery.",
+        "model_answer": "Contribution is selling price minus variable cost, showing what each sale leaves towards fixed costs [k]. Rothbury Joinery could sell a standard staircase for £1,100 with a £600 variable cost [app]. Each standard staircase would add £500 towards the £90,000 fixed costs [an].\n\nFixed costs must be covered before a business earns profit [k]. The workshop makes 180 bespoke staircases a year, each designed for one customer [app]. Standard staircases would provide extra contribution to cover fixed costs alongside custom work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch output can cover fixed costs and raise productivity",
-            "Custom work protects loyalty and uniqueness"
+            "Contribution is selling price minus variable cost, leaving a sum towards fixed costs",
+            "Fixed costs must be covered before a business earns profit"
           ],
           "application_max_2": [
-            "£500 contribution and £90,000 fixed costs",
-            "180 custom staircases with unique specifications"
+            "Standard staircase sells for £1,100 with £600 variable cost",
+            "£90,000 annual fixed costs and 180 bespoke staircases"
           ],
           "analysis_max_2": [
-            "Repetition lowers unit cost and profit",
-            "Lost bespoke appeal may reduce sales"
+            "Each standard staircase adds £500 towards fixed costs",
+            "Standard work provides extra contribution alongside custom work"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "180",
+            "Rothbury Joinery Ltd",
+            "£1,100",
             "£600",
             "£500",
             "£90,000",
-            "standard staircase",
-            "Rothbury Joinery Ltd"
+            "180",
+            "Northumberland"
           ]
         }
       },
@@ -2793,30 +2798,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Verwood Ceramics Ltd in deciding whether it should introduce quality circles.",
-        "model_answer": "Point 1: [k] Cutting 540 cracked plates saves £1,620 per batch [app], and each good plate earns £8 contribution towards profit [an].\n\nPoint 2: [k] Meetings take time and may slow the 9,000-plate firing schedule [app], reducing output in the short term [an].\n\nConclusion: Verwood should introduce them, because the hotel complaint and recurring kiln losses show worker ideas could pay for the time spent. In this case, It fires 9,000 plates a batch, but 6% crack in the kiln and are discarded, costing £3 each in materials.",
+        "question_text": "Explain two consequences for Verwood Ceramics Ltd of 6% of plates cracking in the kiln.",
+        "model_answer": "Cracked plates waste materials and output that could have been sold [k]. Verwood fires 9,000 plates a batch and 6% crack, wasting 540 plates costing £3 each in materials [app]. Each batch loses £1,620 of materials and 540 potential £12 sales [an].\n\nQuality failures damage a producer's reputation with business buyers [k]. Verwood's hotel chain customer has complained about chipped plates [app]. The complaint puts repeat hotel orders at risk and may deter other buyers who expect reliable quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer defects save materials and earn contribution",
-            "Meetings use time and may slow output"
+            "Cracked plates waste materials and output that could have been sold",
+            "Quality failures damage a producer's reputation with business buyers"
           ],
           "application_max_2": [
-            "£1,620 saved and £8 per plate",
-            "9,000-plate firing schedule"
+            "9,000 plates a batch, 6% cracking and £3 materials each",
+            "Hotel chain customer complained about chipped plates"
           ],
           "analysis_max_2": [
-            "Savings and extra good plates raise profit",
-            "Slower firing reduces short-term supply"
+            "Each batch loses £1,620 of materials and 540 potential £12 sales",
+            "The complaint puts repeat hotel orders at risk and may deter other buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "540",
+            "Verwood Ceramics Ltd",
+            "9,000 plates",
+            "6%",
+            "540 plates",
+            "£3",
             "£1,620",
             "£12",
-            "hotel chain",
-            "9,000",
-            "Verwood Ceramics Ltd"
+            "hotel chain"
           ]
         }
       },
@@ -3290,30 +3297,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bexhill Packaging Ltd in deciding whether it should buy the £55,000 baler.",
-        "model_answer": "Point 1: [k] Avoiding £560 monthly landfill charges saves £6,720 a year [app], and meeting the 25% rule protects the supermarket contract [an].\n\nPoint 2: [k] The £55,000 baler must be repaid [app], and space is needed to store bales at the Eastbourne site [an].\n\nConclusion: Bexhill should buy it, because keeping the contract plus disposal savings outweigh the £55,000 cost. In this case, It uses 80 tonnes of paper a month and sends 14 tonnes of offcuts to landfill at £40 a tonne.",
+        "question_text": "Explain two consequences for Bexhill Packaging Ltd of sending 14 tonnes of offcuts to landfill each month.",
+        "model_answer": "Landfill disposal is an operating cost that reduces profit [k]. Bexhill sends 14 tonnes of offcuts each month at £40 a tonne [app]. That costs £560 a month, or £6,720 a year, directly cutting the surplus from its boxes [an].\n\nWaste sent to landfill creates environmental damage and reputational risk [k]. Bexhill's supermarket client now demands 25% recycled content in packaging [app]. Continued offcuts to landfill could make the firm look wasteful to that buyer before the contract is renewed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Disposal savings and contract retention support investment",
-            "Repayment and storage space are drawbacks"
+            "Landfill disposal is an operating cost that reduces profit",
+            "Waste sent to landfill creates environmental damage and reputational risk"
           ],
           "application_max_2": [
-            "£6,720 annual saving from £560 a month",
-            "£55,000 baler and the 25% rule"
+            "14 tonnes of offcuts each month at £40 a tonne",
+            "Supermarket client requires 25% recycled content"
           ],
           "analysis_max_2": [
-            "Lower costs and secured orders raise profit",
-            "Space constraints could limit benefits"
+            "Disposal costs £560 a month or £6,720 a year, reducing surplus",
+            "Landfilled offcuts could make the firm look wasteful before contract renewal"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bexhill Packaging Ltd",
             "14 tonnes",
+            "£40 a tonne",
             "£560",
-            "25%",
-            "supermarket",
-            "80 tonnes",
-            "Bexhill Packaging Ltd"
+            "£6,720",
+            "25% recycled content",
+            "supermarket client"
           ]
         }
       },
@@ -4412,30 +4420,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Keswick Dairies Ltd in deciding whether it should move nearer the farms.",
-        "model_answer": "Point 1: [k] Cutting 40 kilometres could reduce the £48,000 collection bill [app], lowering the cost of cheese [an].\n\nPoint 2: [k] The £80,000 extra rent exceeds the saving [app], and London customers may be farther away [an].\n\nConclusion: Keswick should stay unless collection costs rise, because the £80,000 rent premium outweighs the current £48,000 saving. In this case, Its creamery is 60 kilometres from dairy farms and pays £48,000 a year to collect milk. In this case, A site nearer the farms would cut collection distance to 20 kilometres but add £80,000 a year in rent.",
+        "question_text": "Explain why Keswick Dairies Ltd must manage milk collection carefully.",
+        "model_answer": "Milk is perishable, so delays between milking and processing risk spoilage [k]. Keswick pays £48,000 a year to collect milk over 60 kilometres from farms [app]. Slow or unreliable collection could waste raw material and reduce the cheese available to sell [an].\n\nCollection is an operating cost that affects the margin on each cheese [k]. Keswick's creamery then transports cheese to London customers [app]. High collection costs raise unit costs, so efficiency in collection helps protect profit on its London sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower collection cost reduces cheese costs",
-            "Higher rent and market distance offset savings"
+            "Milk is perishable, so delays between milking and processing risk spoilage",
+            "Collection is an operating cost that affects the margin on each cheese"
           ],
           "application_max_2": [
-            "£48,000 collection against £80,000 rent",
-            "40 kilometres and London customers"
+            "£48,000 a year to collect milk over 60 kilometres from farms",
+            "Cheese transported from the creamery to London customers"
           ],
           "analysis_max_2": [
-            "Cheaper milk improves margins",
-            "Net cost rises with longer deliveries"
+            "Slow collection could waste raw material and reduce cheese available to sell",
+            "High collection costs raise unit costs and reduce profit on London sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "40 kilometres",
+            "Keswick Dairies Ltd",
             "£48,000",
-            "£80,000",
+            "60 kilometres",
             "London",
             "Cumbria",
-            "Keswick Dairies Ltd"
+            "milk collection",
+            "creamery"
           ]
         }
       },
@@ -4912,30 +4921,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oundle Metals Ltd in deciding whether it should buy the furnace.",
-        "model_answer": "Point 1: [k] At 17,000 parts the £21 contribution gives £357,000 against £180,000 fixed costs [app], a much larger profit than at 12,000 parts [an].\n\nPoint 2: [k] Break-even rises from 8,000 to about 8,571 parts [app], and all 17,000 parts must be sold [an].\n\nConclusion: Oundle should invest only with firm orders for the extra 5,000 parts, because higher fixed costs need reliable volume. In this case, A new furnace would add £36,000 to fixed costs but cut variable cost to £9 and allow 17,000 parts.",
+        "question_text": "Explain how Oundle Metals Ltd's fixed costs spread over 12,000 parts affect its unit cost.",
+        "model_answer": "Average fixed cost per unit is fixed costs divided by output [k]. Oundle's £144,000 fixed costs spread over 12,000 parts equal £12 per part [app]. Adding £12 variable cost gives a £24 unit cost, so a £30 price leaves £6 margin [an].\n\nSpreading fixed costs over more output lowers average fixed cost per unit [k]. Oundle currently makes 12,000 parts a year with £12 variable cost each [app]. Each extra part uses only £12 variable cost, so extra sales add strongly to profit while fixed costs stay £144,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher volume and contribution raise profit",
-            "Higher break-even and sales risk"
+            "Average fixed cost per unit is fixed costs divided by output",
+            "Spreading fixed costs over more output lowers average fixed cost per unit"
           ],
           "application_max_2": [
-            "17,000 parts at £21 contribution",
-            "Break-even rising from 8,000 to 8,571"
+            "£144,000 fixed costs spread over 12,000 parts",
+            "£12 variable cost per part and £30 selling price"
           ],
           "analysis_max_2": [
-            "Profit exceeds current 12,000-part level",
-            "Unsold parts leave fixed costs uncovered"
+            "£12 fixed cost plus £12 variable cost gives £24 unit cost and £6 margin",
+            "Extra parts cost only £12 each, adding strongly to profit while fixed costs stay £144,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£180,000",
-            "£9",
-            "£21",
-            "17,000 parts",
+            "Oundle Metals Ltd",
             "£144,000",
-            "Oundle Metals Ltd"
+            "12,000 parts",
+            "£12",
+            "£24",
+            "£30",
+            "£6"
           ]
         }
       },
@@ -6020,30 +6030,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bideford Chairs Ltd in deciding whether it should adopt cellular manufacturing.",
-        "model_answer": "Point 1: [k] Better fault detection can improve quality and protect revenue [app] improving quality on the £95 chairs at Bideford Chairs Ltd [an] could protect the £55 contribution earned per chair and reduce waste on the 7,000 chairs.\n\nPoint 2: [k] Cellular teams may be less efficient than a specialised line [app] output could fall below 7,000 chairs with 26 workers in Devon [an] raising unit costs and cutting total contribution if teams work more slowly.\n\nConclusion: Bideford Chairs Ltd should trial cells on one line, adopting them only if quality gains exceed any lost output a trial limits the risk before a full switch.",
+        "question_text": "Explain how Bideford Chairs could compare productivity under its two production methods.",
+        "model_answer": "Labour productivity measures output produced per worker over a given period [k]. Bideford Chairs makes 7,000 dining chairs a year with 26 workers [app]. Dividing 7,000 by 26 gives about 269 chairs per worker a year under flow production [an].\n\nTo compare fairly, the firm must measure output per worker in cellular teams over the same period [k]. In Bideford's cellular teams, each small group builds a complete chair [app]. If teams make more chairs per worker, unit labour cost falls, but the owner must also check quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cellular production can improve quality",
-            "Cellular teams may reduce output and efficiency"
+            "Labour productivity measures output produced per worker over a given period",
+            "To compare fairly, output per worker must be measured over the same period"
           ],
           "application_max_2": [
-            "Protecting the £55 contribution on £95 chairs",
-            "Output possibly below 7,000 chairs with 26 workers"
+            "7,000 dining chairs a year with 26 workers",
+            "In Bideford's cellular teams, each small group builds a complete chair"
           ],
           "analysis_max_2": [
-            "Higher quality protects contribution and reduces waste",
-            "Slower teams raise unit cost and cut contribution"
+            "Dividing 7,000 by 26 gives about 269 chairs per worker a year",
+            "Higher output per worker lowers unit labour cost, but quality must also be checked"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bideford Chairs Ltd",
             "7,000 chairs",
             "26 workers",
-            "£40",
-            "7,000",
-            "£95",
-            "Bideford Chairs Ltd"
+            "269",
+            "cellular manufacturing",
+            "Devon"
           ]
         }
       },
@@ -11349,30 +11359,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alcester Engineering Ltd in deciding whether it should buy the £185,000 CNC machine.",
-        "model_answer": "Point 1: [k] Fewer faults and higher output increase contribution [app], so saving about 200 failed brackets and reaching 4,800 would add roughly £18,000 a month at £18 each [an], repaying the £185,000 outlay in about ten months.\n\nPoint 2: [k] New equipment needs training and sufficient demand [app], so the 14 machinists at Alcester may need training and the 4,800 brackets must be sold [an] before the investment pays.\n\nConclusion: Alcester should invest if orders are secured, because accuracy and volume justify the £185,000 and the return would be quick.",
+        "question_text": "Explain why Alcester Engineering's 8% inspection failure rate cuts contribution.",
+        "model_answer": "Failed brackets earn no contribution because they cannot be sold to customers [k]. Alcester Engineering's 14 machinists make 4,000 brackets a month and 8% fail inspection [app]. Around 320 brackets a month earn nothing, losing £5,760 of contribution at £18 each [an].\n\nMachining time spent on rejected brackets could have produced saleable work [k]. Each bracket requires operator time on manual machines before inspection [app]. Repeated failures therefore reduce effective output per machinist and lower productivity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer failures and more output raise total contribution",
-            "New equipment requires training and sufficient demand"
+            "Failed products earn no contribution because they cannot be sold",
+            "Machining time spent on rejected products could have produced saleable work"
           ],
           "application_max_2": [
-            "Saving about 200 brackets plus 800 extra adds roughly £18,000 a month at Alcester",
-            "The 14 machinists may need training and 4,800 brackets must be sold"
+            "14 machinists making 4,000 brackets a month with 8% failing inspection",
+            "£18 contribution per bracket"
           ],
           "analysis_max_2": [
-            "Higher saleable output increases contribution and repays the cost",
-            "Without orders the extra output is unsold and training costs rise"
+            "About 320 rejected brackets a month lose £5,760 of contribution",
+            "Repeated failures reduce effective output per machinist and lower productivity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "3%",
-            "4,800 brackets",
-            "£18",
+            "Alcester Engineering Ltd",
             "14 machinists",
-            "Alcester Engineering Ltd"
+            "4,000 brackets",
+            "8%",
+            "320",
+            "£5,760",
+            "£18"
           ]
         }
       },
@@ -11982,30 +11993,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fakenham Foams Ltd in deciding whether it should adopt cellular manufacturing.",
-        "model_answer": "Point 1: [k] Teams spotting faults early can improve quality and protect price [app], so better fault detection could protect the £22 price and the £13 contribution on Fakenham's cushions [an], adding value from the same 12,000 output.\n\nPoint 2: [k] Cells may be less efficient than flow production [app], so output could fall below 12,000 cushions at Fakenham Foams Ltd if the 20 workers are less specialised [an], reducing contribution.\n\nConclusion: Fakenham should trial cells on one line, adopting them only if quality gains exceed lost output before changing the whole operation.",
+        "question_text": "Explain why Fakenham Foams' £13 contribution per cushion matters to the business.",
+        "model_answer": "Contribution per unit is selling price minus variable cost and counts towards fixed costs [k]. Fakenham Foams sells each cushion for £22 with a £9 variable cost [app]. Each sale leaves £13, and 12,000 cushions generate £156,000 to cover fixed costs [an].\n\nMaterials and labour are variable costs that rise with every cushion made [k]. The factory runs flow production with 20 workers making 12,000 cushions a year [app]. Faults wasting foam and staff time raise variable cost and reduce contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better fault detection can improve quality and protect price",
-            "Cells may reduce efficiency and output compared with flow production"
+            "Contribution per unit is selling price minus variable cost and counts towards fixed costs",
+            "Materials and labour are variable costs that rise with every unit made"
           ],
           "application_max_2": [
-            "Fakenham Foams Ltd earns £13 contribution on cushions sold at £22",
-            "Output may fall below 12,000 cushions with the 20 workers"
+            "£22 selling price and £9 variable cost per cushion",
+            "12,000 cushions a year made by 20 workers"
           ],
           "analysis_max_2": [
-            "Improved quality protects sales and contribution",
-            "Lost output reduces the total contribution earned"
+            "£13 per sale gives £156,000 total contribution",
+            "Faults wasting foam and staff time raise variable cost and reduce contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12,000 cushions",
-            "20 workers",
-            "£9",
-            "12,000",
+            "Fakenham Foams Ltd",
             "£22",
-            "Fakenham Foams Ltd"
+            "£9",
+            "£13",
+            "£156,000",
+            "12,000 cushions",
+            "20 workers"
           ]
         }
       },

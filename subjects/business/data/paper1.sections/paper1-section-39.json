@@ -6396,28 +6396,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Velvet Vinyl Records in deciding whether it should open its own record shop.",
-        "model_answer": "Point 1: A shop would capture the retail margin on 30,000 records [k], raising the £540,000 revenue and giving the private limited company direct contact with collectors in Berlin, Germany [app], so it could keep more of the final sale price [an].\n\nPoint 2: Retailing needs different skills from record pressing [k], and a shop in Berlin, Germany could upset the shops that currently sell the records [app], risking the £540,000 revenue if those relationships weaken [an].\n\nConclusion: Kai should open a small shop only after testing online sales, because a new channel adds margin without damaging the retail relationships behind current demand.",
+        "question_text": "Explain how Velvet Vinyl Records connects businesses in different economic sectors.",
+        "model_answer": "The secondary sector manufactures goods, while the tertiary sector sells services to final customers [k]. Velvet Vinyl presses 30,000 vinyl records a year at £18 each for £540,000 revenue [app]. Its pressing plant converts recycled PVC into records that shops and collectors buy [an].\n\nA supplier in an earlier sector provides the raw material that the secondary producer transforms [k]. Velvet Vinyl buys recycled PVC from a processing firm before pressing records in Berlin [app]. Any interruption to that supply would limit record output and reduce £540,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owning a shop captures the retail margin",
-            "Retailing needs new skills and can conflict with existing shops"
+            "The secondary sector manufactures goods while the tertiary sector sells services to customers",
+            "A supplier in an earlier sector provides raw material for secondary production"
           ],
           "application_max_2": [
-            "30,000 records and £540,000 revenue in Berlin, Germany",
-            "Existing shops that sell the records"
+            "30,000 vinyl records a year at £18 each for £540,000 revenue",
+            "Recycled PVC bought from a processing firm and records pressed in Berlin"
           ],
           "analysis_max_2": [
-            "Direct sales keep more of the final price",
-            "Conflict with shops could reduce revenue"
+            "Pressing converts recycled PVC into records bought by shops and collectors",
+            "An interruption to PVC supply would limit output and reduce revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Velvet Vinyl Records",
+            "30,000",
+            "£18",
             "£540,000",
-            "30,000 vinyl records",
-            "Berlin, Germany",
-            "recycled PVC"
+            "recycled PVC",
+            "processing firm",
+            "Berlin",
+            "Kai Weber"
           ]
         }
       },
@@ -7138,28 +7142,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marigold Massage Therapy in deciding whether it should open the third room.",
-        "model_answer": "Point 1: More capacity could lift revenue beyond £360,000 [k], raising revenue per therapist above £30,000 for the sole trader in Chiang Mai, Thailand [app], so profits from new clients would grow [an].\n\nPoint 2: The £80,000 cost in Chiang Mai, Thailand is high for one owner [k], and 12 therapists may already be stretched across two rooms [app], so a third room could lower service quality and lose customers [an].\n\nConclusion: Mali should open the third room once booking data shows steady demand, because the £80,000 pays off only if new clients fill the extra capacity.",
+        "question_text": "Explain how Marigold Massage Therapy's revenue is spread across rooms and therapists.",
+        "model_answer": "Revenue per treatment room shows the income earned by each room [k]. Marigold earns £360,000 from two treatment rooms [app]. Each room generates about £180,000, so keeping rooms booked underpins annual income [an].\n\nRevenue per therapist measures the average income each therapist brings in [k]. Marigold employs 12 therapists in Chiang Mai [app]. Each therapist accounts for about £30,000 of annual revenue, so booking levels directly affect income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity raises revenue and profit",
-            "High cost and stretched staff risk quality"
+            "Revenue per treatment room divides total income by the number of rooms available",
+            "Revenue per therapist divides total income by the number of therapists employed"
           ],
           "application_max_2": [
-            "£360,000 revenue and £30,000 per therapist in Chiang Mai, Thailand",
-            "£80,000 cost with 12 therapists across rooms"
+            "£360,000 revenue from two treatment rooms",
+            "12 therapists in Chiang Mai"
           ],
           "analysis_max_2": [
-            "New clients lift revenue per therapist",
-            "Overstretched staff could lose customers"
+            "Each room generates about £180,000, so keeping rooms booked underpins annual income",
+            "Each therapist accounts for about £30,000 of annual revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£80,000",
+            "Marigold Massage Therapy",
             "£360,000",
-            "Chiang Mai, Thailand",
-            "sole trader"
+            "two treatment rooms",
+            "12 therapists",
+            "£180,000",
+            "£30,000",
+            "Chiang Mai",
+            "£80,000"
           ]
         }
       },
@@ -8130,28 +8138,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Ceramics in deciding whether it should buy the £26,000 kiln.",
-        "model_answer": "Point 1: Lower firing costs and fewer breakages [k] would raise the £190,000 value added on 8,000 tiles in Delft, Netherlands [app], so more saleable tiles would support the £280,000 revenue [an].\n\nPoint 2: The £26,000 cost is significant for a sole trader [k], and a new kiln may take time to master in Delft, Netherlands [app], so early breakages could offset the expected savings [an].\n\nConclusion: Sanne should buy the kiln if breakage records show savings above £26,000 over a few years, because the benefit depends on actual reductions in waste.",
+        "question_text": "Explain how Cobalt Ceramics' revenue and bought-in material cost per tile are calculated.",
+        "model_answer": "Revenue equals the number of tiles sold multiplied by the selling price [k]. Cobalt Ceramics sells 8,000 hand-painted tiles a year at £35 each [app]. Total revenue is £280,000, which must cover clay, glazes, kiln and workshop costs [an].\n\nBought-in material cost per tile is found by splitting clay and glaze spending across output [k]. Cobalt spends £90,000 on clay and glaze for 8,000 tiles [app]. Materials cost about £11.25 per tile, leaving £23.75 per tile before kiln and workshop costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower firing costs and waste raise value added",
-            "The cost is high and a new kiln takes skill"
+            "Revenue equals the number of tiles sold multiplied by the selling price",
+            "Bought-in material cost per tile divides clay and glaze spending by output"
           ],
           "application_max_2": [
-            "£190,000 value added on 8,000 tiles in Delft, Netherlands",
-            "£26,000 kiln for the sole trader"
+            "8,000 hand-painted tiles a year at £35 each",
+            "£90,000 spent on clay and glaze for 8,000 tiles"
           ],
           "analysis_max_2": [
-            "More saleable tiles support revenue",
-            "Learning the kiln could cause early waste"
+            "Total revenue is £280,000, which must cover clay, glazes, kiln and workshop costs",
+            "Materials cost about £11.25 per tile, leaving £23.75 before kiln and workshop costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Cobalt Ceramics",
+            "8,000",
             "£35",
-            "Delft, Netherlands",
+            "£280,000",
             "£90,000",
-            "8,000 hand-painted tiles"
+            "£11.25",
+            "£23.75",
+            "Delft"
           ]
         }
       },
@@ -8623,28 +8635,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Birch Bark Books in deciding whether it should prioritise local authors over shareholder returns.",
-        "model_answer": "Point 1: Local authors could attract new readers in Tallinn, Estonia [k], raising the £480,000 revenue and eventually benefiting shareholders [app], so the 30,000-book list could grow [an].\n\nPoint 2: Higher royalties reduce the £48,000 profit [k], and shareholders may withdraw support if the 10% margin falls [app], threatening the company's ability to publish [an].\n\nConclusion: Kadri should publish a limited local series, because it supports authors and readers while protecting the profit that keeps the company able to publish at all.",
+        "question_text": "Explain how higher royalties to authors could reduce Birch Bark Books' profit margin.",
+        "model_answer": "Royalties are a variable cost that rises with each book sold [k]. Birch Bark publishes 30,000 books at £16 each, earning £480,000 revenue [app]. A £1 royalty rise adds £30,000 to costs across 30,000 books [an].\n\nProfit margin is profit divided by revenue, so higher costs reduce the percentage kept [k]. Birch Bark currently earns £48,000 profit, a 10% margin [app]. An extra £30,000 royalty cost would cut profit to £18,000 and the margin to 3.75% unless prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local authors can grow readership and revenue",
-            "Higher royalties cut profit and shareholder support"
+            "Royalties are a variable cost that rises with each book sold",
+            "Profit margin is profit divided by revenue so higher costs reduce the percentage kept"
           ],
           "application_max_2": [
-            "£480,000 revenue and 30,000 books in Tallinn, Estonia",
-            "£48,000 profit and a 10% margin"
+            "30,000 books at £16 each for £480,000 revenue",
+            "£48,000 profit, a 10% margin, with a £1 royalty rise"
           ],
           "analysis_max_2": [
-            "New readers raise revenue over time",
-            "Falling margin risks publisher support"
+            "A £1 royalty rise adds £30,000 to costs",
+            "Profit would fall to £18,000 and margin to 3.75% unless prices rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£48,000",
+            "Birch Bark Books",
+            "30,000",
             "£16",
-            "Tallinn, Estonia",
-            "30,000 books"
+            "£480,000",
+            "£48,000",
+            "10%",
+            "£30,000",
+            "£18,000",
+            "3.75%"
           ]
         }
       },
@@ -8871,28 +8888,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Opal Ophthalmic Optics in deciding whether it should make its own glass blanks.",
-        "model_answer": "Point 1: Making blanks would secure supply for 15,000 lenses [k], protecting the £900,000 revenue in Geneva, Switzerland and possibly lowering input costs [app], so production would be less dependent on suppliers [an].\n\nPoint 2: Glass making in Geneva, Switzerland is a different process [k], and the private limited company would need costly equipment and new skills [app], which could strain the £900,000-revenue business [an].\n\nConclusion: Marc should not make blanks yet but sign a supply contract instead, because control can be gained without entering an unfamiliar manufacturing process.",
+        "question_text": "Explain how Opal Ophthalmic Optics' £60 price affects its annual revenue.",
+        "model_answer": "Revenue is the quantity sold multiplied by the selling price [k]. Opal Ophthalmic grinds 15,000 prescription lenses a year at £60 each [app]. Total revenue equals £900,000, so a small fall in lenses sold cuts the funds covering grinding costs [an].\n\nA change in selling price directly changes revenue if sales volume remains unchanged [k]. A 10% cut would lower each of its 15,000 lenses to £54 [app]. Revenue would fall to £810,000, reducing the money available to cover grinding and supplier costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Making blanks secures supply and may cut costs",
-            "It needs costly equipment and new skills"
+            "Revenue is the quantity sold multiplied by the selling price",
+            "A change in selling price directly changes revenue if sales volume remains unchanged"
           ],
           "application_max_2": [
-            "15,000 lenses and £900,000 revenue in Geneva, Switzerland",
-            "Unfamiliar glass-making process for the company"
+            "15,000 prescription lenses a year at £60 each",
+            "A 10% price cut lowers each lens to £54"
           ],
           "analysis_max_2": [
-            "Less dependence on suppliers",
-            "High investment could strain the business"
+            "Total revenue equals £900,000, so a small fall in lenses sold cuts the funds covering grinding costs",
+            "Revenue would fall to £810,000, reducing money for grinding and supplier costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Opal Ophthalmic Optics",
+            "15,000",
+            "£60",
             "£900,000",
-            "15,000 prescription lenses",
-            "Geneva, Switzerland",
-            "opticians"
+            "£54",
+            "£810,000",
+            "Geneva",
+            "Marc Dubois"
           ]
         }
       },
@@ -9123,28 +9144,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Moonstone Music Schools in deciding whether it should add a third partner or form a company.",
-        "model_answer": "Point 1: A third partner brings £35,000 for instruments [k], raising capacity for the 400 students in Tangier, Morocco without a loan [app], so the £120,000 revenue could grow [an].\n\nPoint 2: Another partner shares the £120,000 revenue and slows decisions in Tangier, Morocco [k], while a company would add limited liability but more paperwork [app], so growth could bring less control [an].\n\nConclusion: They should add the third partner with a clear agreement, because the £35,000 helps growth and the partnership keeps decision-making simple for a small music school.",
+        "question_text": "Explain how Moonstone Music Schools' £120,000 revenue is generated from its students.",
+        "model_answer": "Tuition revenue equals the number of students multiplied by the annual fee [k]. Moonstone teaches 400 students a year at £300 each [app]. Total revenue is therefore £120,000 [an].\n\nAverage revenue per partner shows the income attributed to each musician [k]. Rachid Amrani and Salma Idrissi run the partnership together [app]. Each partner accounts for £60,000 of revenue and 200 students, so fee or enrolment changes affect both [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new partner brings capital without debt",
-            "Another partner shares revenue and slows decisions"
+            "Tuition revenue equals the number of students multiplied by the annual fee",
+            "Average revenue per partner divides total income between the two musicians"
           ],
           "application_max_2": [
-            "£35,000 for instruments and 400 students in Tangier, Morocco",
-            "Sharing £120,000 revenue and decisions"
+            "400 students a year at £300 each",
+            "Rachid Amrani and Salma Idrissi running a partnership in Tangier"
           ],
           "analysis_max_2": [
-            "More instruments raise capacity and revenue",
-            "Shared decisions may reduce control"
+            "Total revenue is £120,000",
+            "Each partner accounts for £60,000 of revenue and 200 students"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£35,000",
+            "Moonstone Music Schools",
+            "400 students",
+            "£300",
             "£120,000",
-            "Tangier, Morocco",
-            "unlimited liability"
+            "£60,000",
+            "Rachid Amrani",
+            "Salma Idrissi",
+            "Tangier"
           ]
         }
       },

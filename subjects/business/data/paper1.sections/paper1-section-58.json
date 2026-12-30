@@ -435,29 +435,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenford Ceramics Ltd in deciding whether it should take the subsidy rather than raise tile prices by 6%.",
-        "model_answer": "Point 1: [k] A subsidy offsets training costs and adds workers. [app] The £190,000 subsidy covers the £96,000 training bill and brings 30 workers, easing the skilled labour shortage in Stoke-on-Trent. [an] This helps sustain 180,000 tiles a month without passing the 8% wage rise to customers.\n\nPoint 2: [k] Training delays output, while a price rise recovers costs quickly. [app] At 140 hours per worker, training cuts short-run output just as energy rises 22%. [an] A 6% price rise would pass the 8% wage and 22% energy increases to customers sooner.",
+        "question_text": "Explain why Wrenford Ceramics Ltd's tile costs rise with 22% higher energy prices.",
+        "model_answer": "Energy for kilns is a variable cost, so dearer power raises cost per tile [k]. Wrenford Ceramics Ltd makes 180,000 tiles a month and energy prices have risen 22% [app]. Cost per tile increases on all 180,000 tiles [an].\n\nCost-push pressure means absorbing the rise or passing it on, and margin suffers [k]. The firm already pays 8% more to attract kiln operators at 3.9% unemployment [app]. Power and wage costs rise together while 120 employees produce the same output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A subsidy offsets training costs and adds workers",
-            "Training delays output while price rises recover costs faster"
+            "Energy for kilns is a variable cost, so dearer power raises the cost of each tile fired",
+            "Cost-push pressure forces a choice between absorbing the rise or passing it on"
           ],
           "application_max_2": [
-            "£190,000 subsidy covers £96,000 training for 30 workers",
-            "140 hours per worker and energy up 22% versus a 6% rise"
+            "180,000 tiles a month with energy prices up 22%",
+            "Wages up 8% with unemployment at 3.9%"
           ],
           "analysis_max_2": [
-            "Subsidy sustains 180,000 tiles without passing on 8% wages",
-            "Training delays output while a 6% rise recovers 8% and 22% costs"
+            "Cost per tile increases on all 180,000 monthly tiles",
+            "Power and wage costs rise while 120 employees produce the same output, squeezing margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3.9%",
+            "Wrenford Ceramics Ltd",
+            "180,000 tiles",
+            "22%",
+            "120 employees",
             "8%",
-            "£190,000",
-            "140 hours",
-            "Stoke-on-Trent"
+            "3.9%"
           ]
         }
       },
@@ -1069,29 +1070,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Drayton Footwear Ltd in deciding whether it should spend £680,000 on automation.",
-        "model_answer": "Point 1: [k] Automation lowers unit costs. [app] A 12% unit cost cut helps absorb the 11% leather rise and prepares the 420,000-pair firm for 8% lower tariffs under the Canada deal. [an] This protects competitiveness in Guadalajara if protection ends.\n\nPoint 2: [k] Automation is a large outlay. [app] The quota already removes 60,000 rival pairs, and £680,000 is costly for a firm relying on the protected Mexican market. [an] The investment may not pay off while quotas still shield sales.\n\nConclusion: Protection may not last, so lower costs are valuable. Drayton Footwear Ltd should automate if cheaper machines cut costs permanently.",
+        "question_text": "Explain why Drayton Footwear Ltd's costs rise with leather 11% dearer.",
+        "model_answer": "Leather is a variable cost, so an 11% rise lifts the cost of each pair [k]. Drayton Footwear Ltd makes 420,000 pairs a year for the Mexican market [app]. Contribution shrinks across all 420,000 pairs [an].\n\nCost inflation weakens a firm's ability to compete on price [k]. A free trade agreement with Canada will cut tariffs on competing footwear by 8% [app]. Dearer leather leaves less room to cut prices while the quota falls to 90,000 pairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers unit costs and boosts competitiveness",
-            "Automation is a large outlay with uncertain returns"
+            "Leather is a variable cost, so a price rise lifts the cost of each pair of shoes",
+            "Cost inflation weakens a firm's ability to compete on price"
           ],
           "application_max_2": [
-            "12% cost cut absorbs 11% leather rise and 8% tariff cut",
-            "Quota cut removes 60,000 rivals; £680,000 is costly"
+            "420,000 pairs a year for the Mexican market",
+            "Canadian agreement cuts rival tariffs 8% as quota falls from 150,000 to 90,000 pairs"
           ],
           "analysis_max_2": [
-            "Lower costs protect 420,000 pairs if protection ends",
-            "Investment may not pay off while quotas shield sales"
+            "Contribution shrinks across all 420,000 pairs",
+            "Dearer leather leaves less room to cut prices while import competition changes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "60,000",
-            "8%",
+            "Drayton Footwear Ltd",
             "11%",
-            "£680,000",
-            "Guadalajara"
+            "420,000 pairs",
+            "8%",
+            "150,000",
+            "90,000"
           ]
         }
       },

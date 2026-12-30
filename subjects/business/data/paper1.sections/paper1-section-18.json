@@ -3557,28 +3557,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mossgrove Mushrooms in deciding whether it should create 4 team leader roles at a total cost of £36,000.",
-        "model_answer": "Point 1: Team leader roles give pickers recognition and a route to promotion [k]. 26 of 88 staff left last year, a 29.5% turnover, and pickers are treated as interchangeable [app]. 4 leaders could build teams, improve careful harvesting and help fill 5 vacancies, saving replacement costs [an].\n\nPoint 2: A title alone does not raise pay or skill [k]. The £36,000 could instead raise pay for all 88 staff [app]. Untrained leaders may add a layer and leave other pickers resentful, doing little for 29.5% turnover [an].",
+        "question_text": "Explain how Mossgrove Mushrooms' turnover and absence affect production.",
+        "model_answer": "High turnover and absence reduce the number of experienced staff available to work [k]. Mossgrove has 88 staff, 26 left last year and absence averages seven days each [app]. Turnover is 29.5%, so remaining pickers must cover vacancies and repeated training [an].\n\nLoss of experienced pickers can reduce harvesting quality and speed [k]. Five posts remain vacant and pickers receive no recognition for careful harvesting [app]. Output may fall or mushrooms may be damaged as new staff learn [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Promotion and status can meet esteem needs and reduce turnover",
-            "Titles alone may not motivate without pay or training"
+            "High turnover and absence reduce the number of experienced staff available to work",
+            "Loss of experienced pickers can reduce harvesting quality and speed"
           ],
           "application_max_2": [
-            "26 leavers from 88 staff and 5 vacancies at Mossgrove Mushrooms",
-            "£36,000 for 4 team leader roles with pickers feeling interchangeable"
+            "88 staff, 26 left last year with seven days average absence",
+            "Five vacant posts and no recognition for careful harvesting"
           ],
           "analysis_max_2": [
-            "Team structure could improve harvesting care and retention",
-            "Untrained leaders and no pay rise could breed resentment"
+            "Turnover of 29.5% means remaining pickers cover vacancies and repeated training",
+            "Output may fall or mushrooms may be damaged as new staff learn"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Mossgrove Mushrooms",
-            "29.5%",
             "88 staff",
-            "5 posts"
+            "26 left",
+            "seven days",
+            "29.5%",
+            "five posts",
+            "£36,000",
+            "South Korea"
           ]
         }
       },
@@ -4182,28 +4186,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rookwood Restoration in deciding whether it should appoint an operations director at £78,000 a year.",
-        "model_answer": "Point 1: A director could coordinate the 3 project managers and standardise safety [k]. 45 craftspeople work on different sites with 3 vacancies and two clients have complained about delays [app]. Better planning could reduce delays and help the partners win more restoration contracts [an].\n\nPoint 2: £78,000 is a large salary for a partnership of 45 [k]. The 3 managers already supervise only 15 each and could meet weekly [app]. Extra management may not fix delays caused by 6 days' absence and 3 vacancies [an].",
+        "question_text": "Explain two consequences of Rookwood Restoration's 14% labour turnover.",
+        "model_answer": "Turnover removes skilled craftspeople who know how to restore historic buildings [k]. Rookwood employs 45 craftspeople with 14% turnover and three vacant posts [app]. Covering extra work with remaining staff can delay restoration projects [an].\n\nRecruitment and training replacements add cost and reduce site productivity [k]. Absence averages six days per employee and two clients have complained about delays [app]. Repeated gaps on site could further damage Rookwood's reputation for completing work on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A director can coordinate managers and standardise procedures",
-            "A weekly meeting can coordinate at far lower cost"
+            "Turnover removes skilled craftspeople who know how to restore historic buildings",
+            "Recruitment and training replacements add cost and reduce site productivity"
           ],
           "application_max_2": [
-            "45 craftspeople on separate sites with 3 vacancies and two delay complaints",
-            "3 project managers each supervising 15 at Rookwood Restoration"
+            "45 craftspeople with 14% turnover and three vacant posts",
+            "Absence averages six days per employee with two client complaints"
           ],
           "analysis_max_2": [
-            "Coordination could cut delays and free partners to win work",
-            "A high salary may not solve absence-related delays"
+            "Remaining staff cover extra work, which can delay restoration projects",
+            "Repeated gaps on site could further damage Rookwood's reputation for timely work"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Rookwood Restoration",
             "45 craftspeople",
-            "3 project managers",
-            "3 posts"
+            "14%",
+            "three posts",
+            "six days",
+            "£78,000",
+            "two clients",
+            "Croatia"
           ]
         }
       },

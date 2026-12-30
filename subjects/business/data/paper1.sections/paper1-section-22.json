@@ -1835,29 +1835,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowe & Finch Tailoring in deciding whether it should launch a ready-to-wear line at £240 or continue with bespoke work only.",
-        "model_answer": "Point 1: The £240 line brings in younger buyers and uses idle workshop time [k]. Bespoke work still earns £620 a suit from the 95 suits a month completed, so the new line adds revenue without replacing that income [app]. Standard sizes can be made between orders, improving use of the paid-for workshop [an].\n\nPoint 2: Ready-to-wear may confuse the premium bespoke image [k]. Rowe Bespoke's £480 price with free alterations for a year makes the middle market crowded, and a £240 suit may attract buyers who would have saved for £620 [app]. Stock also ties up cash [an].",
+        "question_text": "Explain why Marlowe & Finch Tailoring can charge £620 for a bespoke suit.",
+        "model_answer": "A premium price can be charged when a product offers craftsmanship and a strong brand image [k]. Marlowe & Finch Tailoring sells 95 bespoke suits a month at £620 each [app]. The £140 gap above Rowe Bespoke's £480 reflects the value of made-to-measure tailoring [an].\n\nBespoke production lets each suit fit one customer, supporting higher prices [k]. The partnership holds only 5% of the city's bespoke market, so it depends on a small group of buyers [app]. Losing customers to a rival with free alterations would cut income sharply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new line can add revenue and use spare capacity",
-            "A cheaper line can dilute a premium brand"
+            "A premium price can be charged when a product offers craftsmanship and strong brand image",
+            "Bespoke production lets each suit fit one customer, which supports higher prices"
           ],
           "application_max_2": [
-            "£240 line versus 95 suits at £620 and £58,900 monthly revenue",
-            "Rowe Bespoke at £480 with free alterations"
+            "95 bespoke suits a month at £620 each",
+            "Rival Rowe Bespoke charges £480 with free alterations; 5% market share"
           ],
           "analysis_max_2": [
-            "Idle time becomes productive without losing bespoke sales",
-            "Premium image and cash in stock are at risk"
+            "The £140 gap above £480 reflects the value placed on made-to-measure tailoring",
+            "Losing customers to a rival offering free alterations would cut income sharply"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Marlowe & Finch Tailoring",
-            "5%",
             "£620",
             "95 suits",
-            "Rowe Bespoke"
+            "£480",
+            "Rowe Bespoke",
+            "5%"
           ]
         }
       },
@@ -8925,29 +8926,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tregellick Surf School in deciding how Tregellick Surf School should investigate the 18% fall in bookings.",
-        "model_answer": "Point 1: Organisers understand why young people stop booking and can bring groups back [k]. Six detailed conversations may reveal barriers such as lesson times and open club bookings worth many of the 1,100 lessons a season at £38 [app]. This can address the 18% fall quickly [an].\n\nPoint 2: Six opinions cannot represent all past customers [k]. A random sample of 300 gives a reliable picture of the 18-24 group and can be analysed by age and spend [app]. Organisers may speak only for committed surfers, missing those who have left the sport [an].",
+        "question_text": "Explain why an 18% fall in youth bookings matters to Tregellick Surf School.",
+        "model_answer": "Revenue depends on lesson volume and price [k]. Tregellick teaches 1,100 lessons a season at £38 each [app]. Total seasonal revenue is £41,800, so each 1% of lessons lost costs £418 [an].\n\nYoung customers are important because demand changes can persist and spread by word of mouth [k]. Bookings from local 18-24 year olds fell sharply by 18% [app]. If the decline continues, fewer lessons sold will reduce seasonal revenue and future demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews give depth and access to groups",
-            "A large random sample gives reliable breadth"
+            "Revenue depends on lesson volume and price",
+            "Young customers are important because demand changes can persist and spread"
           ],
           "application_max_2": [
-            "Six organisers and 1,100 lessons a season at £38",
-            "300 past customers and an 18% fall in bookings"
+            "1,100 lessons a season at £38 each",
+            "Bookings from local 18-24 year olds fell by 18%"
           ],
           "analysis_max_2": [
-            "Interviews may open group bookings quickly",
-            "A small sample may not represent all customers"
+            "Seasonal revenue is £41,800 and each 1% of lessons lost costs £418",
+            "Continued decline reduces seasonal revenue and future demand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tregellick Surf School",
-            "18%",
-            "six detailed in-depth interviews",
             "1,100 lessons",
-            "£38"
+            "£38",
+            "£41,800",
+            "18%",
+            "18-24",
+            "300",
+            "Valdoria"
           ]
         }
       },
@@ -10145,29 +10149,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Netherby Motorhomes in deciding how Netherby Motorhomes should spend its £18,000 marketing budget.",
-        "model_answer": "Point 1: Overseas tourists book through agents and cancel less often [k]. The £18,000 can secure reliable rentals at £1,150 a week and fill the season early, improving cash flow across 210 motorhomes [app]. Agents reach customers the partners cannot contact directly [an].\n\nPoint 2: Domestic families book directly, so the partners keep the full rental and build a local reputation [k]. Campsite adverts and a family discount could reduce cancellations and create repeat summer bookings [app]. Agent commission reduces income per rental [an].",
+        "question_text": "Explain why domestic cancellations cause problems for Netherby Motorhomes.",
+        "model_answer": "Cancellations leave hire capacity unused, and a rental week cannot be stored and sold later [k]. Netherby Motorhomes finds domestic families book directly and often cancel [app]. Each cancelled week risks losing about £1,150, which may not be rebooked quickly [an].\n\nUncertain bookings make cash flow harder to forecast for a partnership [k]. The business rents 210 motorhomes a year and has £18,000 for marketing [app]. If cancellations leave vans idle in Farsund, partners may struggle to cover costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Agent bookings are reliable and early",
-            "Direct bookings keep the full rental"
+            "Cancellations leave hire capacity unused, and a rental week cannot be stored and sold later",
+            "Uncertain bookings make cash flow harder to forecast for a partnership"
           ],
           "application_max_2": [
-            "210 motorhomes at £1,150 a week and £18,000 budget",
-            "Domestic families often cancel; agents take commission"
+            "Domestic families book directly and often cancel",
+            "210 motorhomes rented a year at an average £1,150 a week; £18,000 marketing budget"
           ],
           "analysis_max_2": [
-            "Advance bookings improve cash flow",
-            "A family discount may cut cancellations"
+            "Each cancelled week risks losing about £1,150",
+            "Idle vans in Farsund may leave partners struggling to cover costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Netherby Motorhomes",
-            "overseas tourists",
+            "domestic families",
             "£1,150",
             "210 motorhomes",
-            "agents"
+            "£18,000",
+            "Farsund"
           ]
         }
       },
@@ -10634,29 +10639,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marden Vale Farm Park in deciding how Marden Vale Farm Park should spend its £20,000 to increase repeat visits.",
-        "model_answer": "Point 1: The pass builds repeat visits across the year [k]. Families buying at £48 return and spend on food and rides, smoothing demand beyond summer; advance sales of 1,400 passes raise £67,200 [app]. This improves cash flow for the same barn and staff [an].\n\nPoint 2: Birthday parties earn far more per booking at £145 [k]. Fewer staff hours are needed than for many individual visits, and parties are booked in advance for weekends [app]. They also appeal to a different group that may not buy a season pass [an].",
+        "question_text": "Explain why seasonality affects Marden Vale Farm Park's income.",
+        "model_answer": "Seasonal demand concentrates sales into a few months, creating uneven cash inflows [k]. Marden Vale Farm Park attracts 38,000 visitors a year at £11 each, mostly in summer [app]. Most of its £418,000 revenue arrives in summer, leaving quiet periods with underused barn and staff [an].\n\nCosts such as staff and maintenance continue when visitor numbers fall [k]. The park has £20,000 to encourage repeat visits outside the peak [app]. More repeat visits would bring income in quieter months, smoothing cash flow and covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Season passes build repeat custom",
-            "Parties earn more per booking"
+            "Seasonal demand concentrates sales into a few months, creating uneven cash inflows",
+            "Costs such as staff and maintenance continue when visitor numbers fall"
           ],
           "application_max_2": [
-            "£48 pass and 1,400 sales worth £67,200",
-            "£145 per party with 38,000 annual visitors"
+            "38,000 visitors a year at £11 each, mostly in summer",
+            "£20,000 available to encourage repeat visits"
           ],
           "analysis_max_2": [
-            "Advance sales smooth demand and cash flow",
-            "Parties need fewer staff hours but occur at weekends"
+            "Most of the £418,000 revenue arrives in summer, leaving quiet periods with underused resources",
+            "Repeat visits would bring income in quieter months, smoothing cash flow and covering costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Marden Vale Farm Park",
-            "£48",
+            "38,000 visitors",
             "£11",
-            "1,400",
-            "£67,200"
+            "£418,000",
+            "£20,000",
+            "summer"
           ]
         }
       },
@@ -11858,29 +11864,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tilford Tool Hire in deciding how Tilford Tool Hire should research a possible new branch.",
-        "model_answer": "Point 1: Trade accounts know what they need from a hire branch [k]. Surveying 350 of 2,200 accounts shows whether builders would switch and which tools to stock [app]. That evidence is specific to Tilford's customers and worth £2,100 before signing a lease for 3,900 hires a year [an].\n\nPoint 2: The council reports are free and cover the whole local market [k]. Population and building data show where demand is growing, not just what current customers think [app]. Saving £2,100 keeps cash for tools and fitting out the branch [an].",
+        "question_text": "Explain how Tilford Tool Hire's survey cost compares with its annual revenue.",
+        "model_answer": "Each hire completed adds to the firm's annual sales income [k]. Tilford completes 3,900 hires a year at £85 [app]. From 3,900 hires at £85, revenue reaches £331,500, so the £2,100 survey cost is easily compared with sales [an].\n\nComparing a research cost with revenue shows how many extra sales must cover it [k]. The survey costs £2,100 and would sample 350 of its 2,200 trade accounts [app]. At £85 per hire, the firm needs about 25 extra hires to cover the £2,100 cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A customer survey gives specific evidence",
-            "Council reports give free market-wide data"
+            "Revenue equals the number of hires multiplied by hire price",
+            "Comparing a research cost with revenue shows how many extra sales must cover it"
           ],
           "application_max_2": [
-            "350 of 2,200 accounts for £2,100",
-            "3,900 hires a year at £85 and free local reports"
+            "3,900 hires a year at £85",
+            "Survey costs £2,100 and samples 350 of 2,200 trade accounts"
           ],
           "analysis_max_2": [
-            "Survey results guide stock and reduce lease risk",
-            "Reports show growth areas but not intentions"
+            "Annual revenue is £331,500, so the £2,100 survey cost is easily compared with sales",
+            "At £85 per hire, about 25 extra hires are needed to cover £2,100"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tilford Tool Hire",
+            "3,900 hires",
+            "£85",
+            "£331,500",
             "£2,100",
-            "350 local trade accounts",
-            "council reports",
-            "3,900 hires"
+            "350",
+            "2,200",
+            "25 hires",
+            "Tavros"
           ]
         }
       },
@@ -12102,29 +12112,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brayford Climbing Gym in deciding how Brayford Climbing Gym should spend its £22,000 to attract new members.",
-        "model_answer": "Point 1: Students can climb during the day when the gym is quiet [k]. A discounted annual pass brings steady income and fills off-peak hours, and student groups spread the word cheaply [app]. The £22,000 raises use of existing walls [an].\n\nPoint 2: Corporate wellness packages sell many memberships through one employer [k]. A single company deal could add dozens of staff at £38 a month with little cost per member [app]. Employees may pay full price rather than receive a student discount [an].",
+        "question_text": "Explain how Brayford Climbing Gym's membership revenue compares with its marketing budget.",
+        "model_answer": "The gym earns its membership income from the monthly fees paid by members [k]. Brayford has 2,600 members paying £38 a month [app]. Monthly revenue is £98,800, or £1,185,600 over a year, so the £22,000 budget is a small share of sales [an].\n\nA marketing budget can be compared with revenue to judge the sales needed to cover it [k]. Brayford plans to spend £22,000 attracting new members [app]. At £38 a month, it needs about 49 extra members for a year to cover the £22,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Students fill quiet daytime hours",
-            "Employers can deliver many members at once"
+            "Membership revenue equals the number of members multiplied by the monthly fee",
+            "A marketing budget can be compared with revenue to judge the sales needed to cover it"
           ],
           "application_max_2": [
-            "2,600 members at £38 a month and £22,000 budget",
-            "Students versus local employers using the same walls"
+            "2,600 members paying £38 a month",
+            "£22,000 planned to attract new members"
           ],
           "analysis_max_2": [
-            "Student groups spread word of mouth",
-            "Corporate deals may avoid discounts"
+            "Monthly revenue is £98,800 or £1,185,600 a year",
+            "About 49 extra members for a year are needed to cover £22,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brayford Climbing Gym",
-            "students",
-            "£38",
             "2,600 members",
-            "£22,000"
+            "£38",
+            "£98,800",
+            "£1,185,600",
+            "£22,000",
+            "49 members",
+            "Wistria"
           ]
         }
       },

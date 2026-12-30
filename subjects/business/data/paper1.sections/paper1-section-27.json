@@ -1397,29 +1397,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Garthside Print in deciding whether it should move to the business park unit.",
-        "model_answer": "Point 1: The saving is worthwhile [k]. Rent falls from £52,000 to £25,000 and after £9,000 extra delivery the net gain is £18,000, about 26% of the £70,000 profit [app]. Extra space and a modern unit may win more packaging work and impress food producers during audits [an].\n\nPoint 2: The estimate is uncertain and staff may leave [k]. The £9,000 of delivery cost could rise with fuel and driver pay [app]. Moving a press disrupts production, and skilled workers unwilling to travel threaten the quality that food producers expect on 10,000 runs [an].",
+        "question_text": "Explain how Garthside Print's profit depends on selling 10,000 packaging runs a year.",
+        "model_answer": "Deducting fixed costs from total contribution gives profit [k]. Garthside sells 10,000 runs at £43 with variable cost of £18 and fixed costs of £180,000 [app]. The £25 contribution per run covers £180,000 fixed costs and leaves £70,000 profit [an].\n\nThe break-even point marks the sales needed before profit starts [k]. Garthside's £180,000 fixed costs need 7,200 runs at £25 contribution [app]. Its 10,000 runs give a 2,800-run margin of safety before losses appear [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "relocation can lower rent and overhead costs",
-            "moving can disrupt staff and production"
+            "Deducting fixed costs from total contribution gives profit",
+            "The break-even point marks the sales needed before profit starts"
           ],
           "application_max_2": [
-            "£18,000 net saving against £70,000 profit at Garthside",
-            "£9,000 delivery estimate and 10,000 packaging runs"
+            "10,000 runs at £43, variable cost £18 and fixed costs £180,000",
+            "£180,000 fixed costs divided by £25 contribution"
           ],
           "analysis_max_2": [
-            "extra space may win more food-producer work",
-            "losing skilled staff would harm quality and output"
+            "£25 contribution gives £250,000 total contribution and £70,000 profit",
+            "Break-even of 7,200 runs leaves a 2,800-run margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
-            "10,000",
-            "£9,000",
+            "Garthside Print",
+            "10,000 runs",
+            "£43",
+            "£18",
+            "£180,000",
             "£25",
-            "garthside"
+            "£70,000",
+            "7,200 runs"
           ]
         }
       },
@@ -2251,29 +2254,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhurst Cider in deciding whether it should adopt just-in-time deliveries.",
-        "model_answer": "Point 1: The expected gain is positive [k]. Saving £6,000 of rent against an expected £3,200 of lost stockout contribution leaves £2,800, and cash is released from bottles in the barn [app]. Less breakage also protects the £9.20 price with pubs [an].\n\nPoint 2: Stockouts could be worse than estimated [k]. If a supplier misses a delivery during the apple harvest, losing 1,500 cases would cost £6,000 of contribution and wipe out the saving [app]. Pubs may switch to a reliable rival, leaving the £72,000 of fixed costs spread over fewer cases [an].",
+        "question_text": "Explain why holding stock in a rented barn costs Oakhurst Cider money.",
+        "model_answer": "Holding stock ties up working capital and requires storage space and careful handling [k]. Oakhurst Cider pays £6,000 a year to rent a barn for bottles [app]. That equals the contribution from 1,500 cases at £4 each, so storage costs must be justified by sales [an].\n\nBuffer stock protects a producer from running out when demand varies [k]. Oakhurst produces 25,000 cases a year for pubs [app]. Enough stock avoids turning away pub orders, but too much ties up cash in unsold cider [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "JIT can save storage costs and release cash",
-            "stockouts can destroy the expected saving"
+            "Holding stock ties up working capital and requires storage space and careful handling",
+            "Buffer stock protects a producer from running out when demand varies"
           ],
           "application_max_2": [
-            "£6,000 rent saved and £3,200 stockout cost at Oakhurst",
-            "25,000 cases and £72,000 fixed costs"
+            "£6,000 a year to rent a barn for bottles",
+            "25,000 cases a year and £4 contribution per case"
           ],
           "analysis_max_2": [
-            "less breakage supports the £9.20 price",
-            "a 1,500-case stockout would erase the benefit"
+            "The storage cost equals contribution from 1,500 cases",
+            "Buffer stock avoids turning away orders, but too much ties up cash in unsold cider"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Oakhurst Cider",
             "£6,000",
+            "rented barn",
             "25,000 cases",
             "£4",
-            "£9.20",
-            "oakhurst"
+            "1,500 cases",
+            "£9.20"
           ]
         }
       },
@@ -3958,29 +3963,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ferncombe Wool in deciding whether it should spend £60,000 on the water recycling plant.",
-        "model_answer": "Point 1: The plant saves money and water [k]. £14,000 a year recovers £60,000 in about four and a third years and cuts 40% of the 9 million litres used in dyeing [app]. It protects the partnership against shortages and discharge rules while supporting environmental claims [an].\n\nPoint 2: The outlay is large relative to profit [k]. £60,000 is more than twice the £28,800 profit, and energy, filters and maintenance could reduce the £14,000 saving [app]. Water may stay cheap, and knitters may not pay more simply because yarn uses recycled water [an].",
+        "question_text": "Explain why Ferncombe Wool's dyeing water use matters to its stakeholders.",
+        "model_answer": "Water taken from local supplies is an external cost borne by the community [k]. Ferncombe's dyeing uses 9 million litres a year in Guatemala [app]. Local residents and pressure groups may object to such heavy use, damaging the partnership's reputation [an].\n\nWater is also an operating input whose scarcity can raise a firm's costs [k]. Ferncombe dyes yarn for 63,000 balls a year and makes £1.60 contribution on each £4 ball [app]. Future water charges or restrictions would add to its £72,000 fixed costs and squeeze that margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "recycling produces an annual cost saving",
-            "the outlay is large relative to profit"
+            "Water taken from local supplies is an external cost borne by the community",
+            "Water is an operating input whose scarcity can raise a firm's costs"
           ],
           "application_max_2": [
-            "£14,000 saving and 9 million litres at Ferncombe",
-            "£60,000 cost against £28,800 profit"
+            "9 million litres of water a year in Guatemala",
+            "63,000 balls a year with £4 price and £1.60 contribution"
           ],
           "analysis_max_2": [
-            "less water use reduces exposure to shortages and rules",
-            "energy and filters could erode the saving"
+            "Local residents and pressure groups may object, damaging reputation",
+            "Future water charges would add to £72,000 fixed costs and squeeze margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Ferncombe Wool",
             "9 million litres",
-            "£14,000",
-            "£1.60",
+            "Guatemala",
+            "63,000 balls",
             "£4",
-            "ferncombe"
+            "£1.60",
+            "£72,000"
           ]
         }
       },
@@ -4202,29 +4209,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mardenhill Beds in deciding whether it should buy the £34,000 stitching machine.",
-        "model_answer": "Point 1: Consistent seams should cut returns [k]. If returns fall from 60 to 10, the company saves 50 x £260 = £13,000 a year and recovers £34,000 in about two and a half years [app]. Better durability protects relations with furniture shops [an].\n\nPoint 2: The cause may not be stitching [k]. £34,000 is nearly half the £72,000 profit, and poor thread or fast sewing by staff may be to blame [app]. Servicing and training add cost, and at 2,000 mattresses the machine may be idle for much of the week [an].",
+        "question_text": "Explain how Mardenhill Beds' annual profit is calculated from 2,000 mattresses.",
+        "model_answer": "The bottom line is total contribution less fixed costs [k]. Mardenhill sells 2,000 mattresses at £380, with variable cost of £260 and fixed costs of £168,000 a year [app]. Each mattress contributes £120, so 2,000 sales cover £168,000 fixed costs and leave £72,000 profit [an].\n\nDividing fixed costs by contribution per mattress gives break-even quantity [k]. Mardenhill's £168,000 fixed costs require 1,400 mattresses at £120 contribution [app]. Its 2,000-unit output leaves a margin of safety of 600 mattresses before losses begin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "consistent machine stitching can reduce returns",
-            "the true cause of defects may lie elsewhere"
+            "The bottom line is total contribution less fixed costs",
+            "The break-even quantity comes from dividing fixed costs by contribution per mattress"
           ],
           "application_max_2": [
-            "£13,000 saving from 50 fewer returns at Mardenhill",
-            "£34,000 cost against £72,000 profit"
+            "2,000 mattresses at £380, variable cost £260 and fixed costs £168,000",
+            "£168,000 fixed costs divided by £120 contribution"
           ],
           "analysis_max_2": [
-            "better durability protects furniture-shop orders",
-            "low output could leave the machine underused"
+            "£120 contribution gives £240,000 total contribution and £72,000 profit",
+            "Break-even of 1,400 leaves a 600-mattress margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "60",
-            "£15,600",
+            "Mardenhill Beds",
+            "2,000 mattresses",
             "£380",
+            "£260",
             "£168,000",
-            "mardenhill"
+            "£120",
+            "£72,000",
+            "1,400"
           ]
         }
       },
@@ -4324,29 +4334,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pillbrook Chemicals in deciding whether it should choose the port site.",
-        "model_answer": "Point 1: Imports and exports are easier [k]. The port saves a net £6,000 a year and cuts road journeys for raw materials and the 8,400 tonnes of powder sent to retailers [app]. That reduces both cost and delivery risk [an].\n\nPoint 2: The saving is thin and staff may be scarce [k]. £6,000 is small against the £330,000 of fixed costs and could disappear if port charges rise [app]. Congestion and a lack of skilled chemical workers may cost more than an inland site near a technical college [an].",
+        "question_text": "Explain how Pillbrook Chemicals' annual profit is calculated from 8,400 tonnes.",
+        "model_answer": "Once fixed costs are subtracted from total contribution, the result is profit [k]. Pillbrook produces 8,400 tonnes sold at £125, with variable cost of £70 a tonne and fixed costs of £330,000 [app]. Each tonne contributes £55, so 8,400 tonnes cover £330,000 fixed costs and leave £132,000 profit [an].\n\nFixed costs divided by contribution per tonne set the break-even volume [k]. Pillbrook's £330,000 fixed costs require 6,000 tonnes at £55 contribution [app]. Output of 8,400 tonnes leaves a 2,400-tonne margin of safety before losses begin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a port site can reduce freight costs",
-            "the saving is small and skills may be scarce"
+            "Once fixed costs are subtracted from total contribution, the result is profit",
+            "Fixed costs divided by contribution per tonne set the break-even volume"
           ],
           "application_max_2": [
-            "£6,000 net gain at Pillbrook Chemicals",
-            "8,400 tonnes and £330,000 fixed costs"
+            "8,400 tonnes at £125, variable cost £70 and fixed costs £330,000",
+            "£330,000 fixed costs divided by £55 contribution"
           ],
           "analysis_max_2": [
-            "shorter journeys lower cost and delivery risk",
-            "staff shortages could outweigh the saving"
+            "£55 contribution gives £462,000 total contribution and £132,000 profit",
+            "Break-even of 6,000 leaves a 2,400-tonne margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£24,000",
-            "£18,000",
-            "£55",
+            "Pillbrook Chemicals",
+            "8,400 tonnes",
+            "£125",
+            "£70",
             "£330,000",
-            "pillbrook"
+            "£55",
+            "£132,000",
+            "6,000 tonnes"
           ]
         }
       },
@@ -6522,28 +6535,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quinnick Textiles in deciding whether it should spend £310,000 on the extra capacity.",
-        "model_answer": "Point 1: [k] Extra capacity spreads fixed costs and can raise profit [app] lifting output above 58,000 rolls spreads the £320,000 of fixed costs and bulk buying could cut the £9.00 cost at Quinnick Textiles [an] with a £17.00 price unchanged for two years, each extra roll adds contribution and profit could rise above £144,000.\n\nPoint 2: [k] Expansion needs finance and assumes demand will grow [app] £310,000 is about 2.2 times the £144,000 profit, so a loan and interest would be needed even if sales stay at 58,000 rolls in Veltria [an] if orders do not rise, the extra capacity would be idle while interest is paid, and average cost may not fall.",
+        "question_text": "Explain why Quinnick Textiles needs to sell 40,000 rolls a year to break even.",
+        "model_answer": "The sales volume that covers every fixed cost is called break-even output [k]. Quinnick has £320,000 fixed costs, a £17 selling price and £9 variable cost per roll [app]. Dividing £320,000 by the £8 contribution gives 40,000 rolls, the volume where the firm only covers costs [an].\n\nSelling above break-even protects a business against falling demand [k]. Quinnick produces 58,000 rolls, 18,000 above its break-even point [app]. That margin of safety allows sales to fall before a loss and supports its £144,000 annual profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and raises profit",
-            "Expansion needs finance and demand growth"
+            "The sales volume that covers every fixed cost is called break-even output",
+            "Selling above break-even protects a business against falling demand"
           ],
           "application_max_2": [
-            "£320,000 fixed costs over 58,000 rolls at £14.52",
-            "£310,000 is 2.2 times £144,000 profit"
+            "£320,000 fixed costs, £17 price and £9 variable cost per roll",
+            "58,000 rolls produced, 18,000 above break-even"
           ],
           "analysis_max_2": [
-            "£17.00 price gives contribution on extra rolls",
-            "Idle capacity and interest if orders stay flat"
+            "£8 contribution means 40,000 rolls break even",
+            "Margin of safety allows sales to fall before a loss and supports £144,000 profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Quinnick Textiles",
-            "expansion",
-            "58,000 units",
-            "58,000 units"
+            "£320,000",
+            "£17",
+            "£9",
+            "40,000 rolls",
+            "58,000 rolls",
+            "£144,000"
           ]
         }
       },
@@ -7621,28 +7637,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowby Marine in deciding whether it should spend £400,000 on new machinery.",
-        "model_answer": "Point 1: [k] Machinery raises output and contribution [app] extra fittings sold at £55.00 add £25.00 each, so output beyond 27,000 could lift profit above £175,000 at Yarrowby Marine [an] machines can run overnight and waste less of the £30.00 material, helping meet boatyard contracts in Veltria without a larger wage bill.\n\nPoint 2: [k] The investment is large and needs finance [app] £400,000 is about 2.3 times the £175,000 profit, needing a loan even if 27,000 fittings still sell [an] with a margin of safety of only 7,000 units, a fall in boatyard orders would leave the new machinery idle while interest is paid.",
+        "question_text": "Explain how Yarrowby Marine adds value to its stainless steel deck fittings.",
+        "model_answer": "Added value is the difference between the selling price of a product and the cost of the inputs used to make it [k]. Yarrowby Marine buys stainless steel and seals at £30 a unit and sells each fitting for £55 [app]. Converting materials into finished fittings adds £25 of value per unit to cover fixed costs and profit [an].\n\nHigher added value gives a manufacturer more contribution towards its £500,000 fixed costs [k]. Yarrowby produces 27,000 fittings a year [app]. That creates £675,000 of total contribution, leaving £175,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery raises output and contribution",
-            "Investment is large and needs finance"
+            "Added value is the difference between selling price and the cost of inputs used",
+            "Higher added value gives a manufacturer more contribution towards fixed costs"
           ],
           "application_max_2": [
-            "£25.00 contribution above 27,000 fittings at £55.00",
-            "£400,000 is 2.3 times £175,000 profit"
+            "Stainless steel and seals cost £30 a unit; selling price £55",
+            "27,000 fittings a year and £500,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Overnight running and less waste help boatyard contracts",
-            "Only 7,000 margin of safety if orders fall"
+            "Converting materials adds £25 of value per unit",
+            "Total contribution of £675,000 leaves £175,000 profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Yarrowby Marine",
-            "capital-intensive",
+            "£30",
+            "£55",
+            "£25",
+            "27,000 fittings",
             "£500,000",
-            "27,000 units"
+            "£675,000",
+            "£175,000"
           ]
         }
       },

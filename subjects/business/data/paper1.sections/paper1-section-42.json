@@ -307,29 +307,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amberley Vineyards in deciding whether it should promote a supervisor to run training rather than recruit externally.",
-        "model_answer": "Point 1: [k] Internal promotion brings knowledge of the business at low cost [app] A supervisor at Amberley Vineyards knows the vineyard and could deliver induction immediately to replace the 15 of 22 pickers who left [an] Quick induction would cut repeated training costs during the £1.8 million harvest.\n\nPoint 2: [k] Internal staff may lack training expertise [app] The supervisor at Amberley Vineyards has no training background and would spend less time overseeing the £1.8 million harvest [an] Poor training could repeat the loss of 15 of 22 pickers.",
+        "question_text": "Explain why high turnover among seasonal pickers threatens Amberley Vineyards' harvest.",
+        "model_answer": "Grape picking needs enough trained workers during the short harvest season [k]. Amberley employs 22 seasonal workers for a harvest worth £1,800,000 [app]. If pickers leave, grapes may be picked late or left on the vines [an].\n\nSeasonal workers need induction to pick grapes correctly and safely [k]. Fifteen of Amberley's 22 pickers left within a month and new recruits had no induction [app]. Inexperienced replacements could bruise fruit and reduce the value of the harvest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal promotion brings knowledge of the business at low cost",
-            "Internal staff may lack training expertise"
+            "Grape picking needs enough trained workers during the short harvest season",
+            "Seasonal workers need induction to pick grapes correctly and safely"
           ],
           "application_max_2": [
-            "A supervisor knows the vineyard and could induct the 15 of 22 replacement pickers at Amberley Vineyards",
-            "The supervisor has no training background and less time for the £1.8 million harvest"
+            "22 seasonal workers for a harvest worth £1,800,000",
+            "15 of 22 pickers left within a month with no induction"
           ],
           "analysis_max_2": [
-            "Quick induction would cut repeated training costs during harvest",
-            "Poor training could repeat the loss of 15 of 22 pickers"
+            "If pickers leave, grapes may be picked late or left on the vines",
+            "Inexperienced replacements could bruise fruit and reduce harvest value"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Amberley Vineyards",
-            "£1.8 million",
+            "22 seasonal workers",
+            "£1,800,000",
             "15 of the 22",
-            "induction",
-            "training"
+            "one month",
+            "Melbourne",
+            "Australia"
           ]
         }
       },
@@ -3052,29 +3054,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northgate Brewing in deciding whether it should choose job enrichment rather than profit sharing.",
-        "model_answer": "Point 1: [k] Job enrichment gives staff more responsibility and interesting tasks. [app] At Northgate Brewing it would tackle the lack of initiative among the 45 brewery workers that profit sharing does not address. [an] More involvement could improve brewing decisions and keep skilled staff engaged.\n\nPoint 2: [k] Profit sharing directly raises pay when the firm does well. [app] Four brewers left for rivals citing low pay, so sharing the £6.4 million output answers the stated cause at Northgate Brewing. [an] Better pay satisfaction should cut further losses and stabilise beer quality.",
+        "question_text": "Explain why losing four skilled brewers is costly for Northgate Brewing.",
+        "model_answer": "Skilled staff turnover removes experienced workers and creates recruitment costs [k]. Four skilled brewers left for rivals while 45 brewery workers produce £6.4 million of beer [app]. Existing staff cover the brewing work while replacements are found and trained, adding pressure [an].\n\nExperienced brewers carry knowledge that is hard to replace quickly [k]. Remaining workers show little initiative and 45 staff depend on specialist skills [app]. Quality or output may suffer, weakening the firm against rival brewers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job enrichment gives responsibility and interesting tasks",
-            "Profit sharing directly raises pay linked to performance"
+            "Skilled staff turnover removes experienced workers and creates recruitment costs",
+            "Experienced brewers carry knowledge that is hard to replace quickly"
           ],
           "application_max_2": [
-            "Enrichment tackling low initiative among 45 Northgate Brewing workers",
-            "Four leavers citing low pay against £6.4 million output"
+            "Four skilled brewers left for rivals with 45 brewery workers producing £6.4 million",
+            "Remaining staff show little initiative"
           ],
           "analysis_max_2": [
-            "More involvement improves decisions and engagement",
-            "Better pay satisfaction cuts losses and stabilises quality"
+            "Remaining staff must cover brewing work while replacements are found and trained",
+            "Quality or output may suffer, weakening the firm against rival brewers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Northgate Brewing",
+            "45 brewery workers",
             "£6.4 million",
-            "four have left",
-            "profit-sharing",
-            "job enrichment"
+            "four skilled brewers",
+            "rivals",
+            "Manchester",
+            "craft beer"
           ]
         }
       },
@@ -4653,29 +4657,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackencliffe Clinics in deciding whether it should pursue decentralisation.",
-        "model_answer": "Point 1: [k] Decentralisation lets local leaders respond fast to patients. [app] Brackencliffe Clinics could end the days-long waits behind three cancellations and protect £4.1 million of fees. [an] Same-day bookings improve satisfaction and reduce lost appointments.\n\nPoint 2: [k] Local decisions may vary in quality without central standards. [app] The 50 therapists across clinics could receive inconsistent guidance if every leader decides alone. [an] Inconsistency may harm care quality even if bookings speed up.\n\nConclusion: Decentralisation is the right choice if standards stay central. Brackencliffe Clinics should decentralise routine bookings to clinic leaders while keeping clinical standards central, gaining speed without losing consistency and protecting £4.1 million.",
+        "question_text": "Explain why slow booking approval damages Brackencliffe Clinics.",
+        "model_answer": "Delays in decision making interrupt the service customers receive [k]. Clinics wait days for central approval before bookings are confirmed [app]. Three patients cancelled, losing fees at a business earning £4.1 million from 50 therapists [an].\n\nSlow responses frustrate patients and reduce their confidence in the clinic [k]. Therapists in Bradford cannot confirm appointments while waiting for head office [app]. Patients may move to rival physiotherapy centres, reducing future fee income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Decentralisation enables fast local response",
-            "Local decisions may vary without central standards"
+            "Delays in decision making interrupt the service customers receive",
+            "Slow responses frustrate patients and reduce their confidence in the clinic"
           ],
           "application_max_2": [
-            "Ending waits behind three cancellations to protect £4.1 million",
-            "50 therapists facing inconsistent guidance across clinics"
+            "Clinics wait days for central approval before bookings are confirmed",
+            "Therapists in Bradford cannot confirm appointments while waiting for head office"
           ],
           "analysis_max_2": [
-            "Same-day bookings improve satisfaction",
-            "Inconsistency may harm care quality"
+            "Three patients cancelled, losing fees from a business earning £4.1 million",
+            "Patients may move to rival physiotherapy centres, reducing future fee income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brackencliffe Clinics",
+            "50 therapists",
             "£4.1 million",
-            "three patients cancelled",
-            "decentralisation",
-            "clinic leaders"
+            "three patients",
+            "Bradford",
+            "central approval",
+            "booking"
           ]
         }
       },
@@ -5514,29 +5520,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Briarwood Pharmacy in deciding whether it should offer a pay rise instead of career development.",
-        "model_answer": "Point 1: [k] A pay rise immediately rewards staff and can match competitors. [app] At Briarwood Pharmacy it may address one reason three qualified employees left. [an] Higher pay could quickly improve satisfaction and aid retention.\n\nPoint 2: [k] Career development creates a promotion path and long-term growth. [app] Limited job satisfaction at Briarwood Pharmacy stems from no visible progression for the 58 staff. [an] Progression plans offer reasons to stay that pay alone cannot.\n\nConclusion: Career development is the better choice because the problem is limited progression, not just pay. Briarwood Pharmacy should introduce development plans first, with a modest pay rise for critical roles to handle immediate retention risks and protect £6.0 million.",
+        "question_text": "Explain why lack of promotion opportunities causes dissatisfaction at Briarwood Pharmacy.",
+        "model_answer": "Career progression can motivate staff by offering future responsibility and pay [k]. Assistants see no promotion path and surveys show limited job satisfaction [app]. Staff may feel stuck and reduce their effort or leave [an].\n\nWhen dissatisfaction grows, skilled employees seek jobs elsewhere [k]. Three qualified staff already left and the company employs 58 pharmacy staff [app]. Recruitment and training costs rise while service in the chemists may suffer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay rise rewards staff and matches competitors",
-            "Career development creates progression and growth"
+            "Career progression can motivate staff by offering future responsibility and pay",
+            "When dissatisfaction grows, skilled employees seek jobs elsewhere"
           ],
           "application_max_2": [
-            "One reason three qualified staff left Briarwood Pharmacy",
-            "No progression for 58 staff limiting job satisfaction"
+            "Assistants see no promotion path with limited job satisfaction",
+            "Three qualified staff left from 58 pharmacy staff"
           ],
           "analysis_max_2": [
-            "Higher pay may quickly improve retention",
-            "Progression offers lasting reasons to stay"
+            "Staff may feel stuck and reduce their effort or leave",
+            "Recruitment and training costs rise while service in chemists may suffer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Briarwood Pharmacy",
+            "58 pharmacy staff",
             "£6.0 million",
             "three qualified staff",
-            "career development",
-            "pay rise"
+            "promotion path",
+            "Glasgow",
+            "Scotland"
           ]
         }
       },
@@ -7860,29 +7868,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redruth Engineers in deciding whether it should use a group chat instead of written handover sheets.",
-        "model_answer": "Point 1: [k] A group chat allows instant messages and quick questions across shifts [app] the 51 engineers at Redruth Engineers could raise urgent repair issues immediately [an] faster communication could speed responses to problems on mining equipment.\n\nPoint 2: [k] Informal chat messages can be missed and lack structured detail [app] the four repairs were redone because verbal handovers lost details, which a chat may also do [an] without a permanent record, £5.7 million of contracts remain at risk from repeated work.\n\nConclusion: The problem is lost detail, so a structured record is more important than speed Redruth Engineers should keep written handover sheets as the formal record and use the group chat for quick questions, protecting £5.7 million of contracts.",
+        "question_text": "Explain why verbal shift handovers cause reworked repairs at Redruth Engineers.",
+        "model_answer": "Oral messages are easily forgotten or misheard at shift changes [k]. Redruth hands over job sheets verbally and four repairs were redone [app]. Mechanics may repeat work already completed, wasting labour and parts [an].\n\nWithout a written record, the next shift cannot check what was agreed [k]. Redruth's 51 engineers repair mining equipment on contracts worth £5.7 million [app]. Mistakes on complex repairs can delay customers and reduce contract satisfaction [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A group chat enables instant communication and quick questions",
-            "Chat messages can be missed and lack structured detail"
+            "Oral messages are easily forgotten or misheard at shift changes",
+            "Without a written record the next shift cannot check what was agreed"
           ],
           "application_max_2": [
-            "The 51 engineers could raise urgent repair issues instantly",
-            "Four repairs were redone because verbal handovers lost details"
+            "Job sheets handed over verbally with four repairs redone",
+            "51 engineers on contracts worth £5.7 million"
           ],
           "analysis_max_2": [
-            "Faster messages could speed responses to equipment problems",
-            "Without a permanent record repeated work still threatens £5.7 million of contracts"
+            "Mechanics may repeat work already completed, wasting labour and parts",
+            "Mistakes on complex repairs can delay customers and reduce contract satisfaction"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Redruth Engineers",
+            "51 engineers",
             "£5.7 million",
-            "four repairs were redone",
-            "written handover sheets",
-            "group chat"
+            "four repairs",
+            "verbal",
+            "shift changes",
+            "Cornwall"
           ]
         }
       },
@@ -7985,29 +7995,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hazelmere Motors in deciding whether it should offer a performance-related bonus instead of empowerment.",
-        "model_answer": "Point 1: [k] A performance-related bonus rewards employees financially for their output [app] the 68 mechanics at Hazelmere Motors could be paid for completed car repairs [an] a direct financial incentive could quickly raise effort and help protect £8.2 million of revenue.\n\nPoint 2: [k] A bonus does not give staff control over how they work [app] the frustration came from no say in scheduling, cited by three departing mechanics [an] empowerment over job order tackles the root cause, whereas a bonus leaves the lack of control unchanged.",
+        "question_text": "Explain how Hazelmere Motors Ltd's revenue is spread across its mechanics.",
+        "model_answer": "Revenue per mechanic measures the sales generated by each employee [k]. Hazelmere earns £8.2 million from 68 mechanics [app]. Each mechanic accounts for about £120,588, so a vacancy directly threatens that income [an].\n\nLosing mechanics reduces the capacity to repair cars [k]. Three mechanics left last month while surveys showed frustration [app]. The remaining 65 must handle more work or customers face delays, risking future revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A performance-related bonus links pay to output",
-            "A bonus does not give employees control over their work"
+            "Revenue per mechanic measures the sales generated by each employee",
+            "Losing mechanics reduces the capacity to repair cars"
           ],
           "application_max_2": [
-            "The 68 mechanics could be rewarded for completed car repairs",
-            "Three departures were linked to no say in scheduling"
+            "£8.2 million revenue from 68 mechanics",
+            "Three mechanics left last month"
           ],
           "analysis_max_2": [
-            "A financial incentive could quickly raise effort and protect £8.2 million of revenue",
-            "Empowerment tackles the root cause that a bonus leaves unchanged"
+            "Each mechanic accounts for about £120,588, so a vacancy directly threatens that income",
+            "Remaining 65 must handle more work or customers face delays"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hazelmere Motors",
+            "68 mechanics",
             "£8.2 million",
-            "three left last month",
-            "empowerment",
-            "performance-related bonus"
+            "£120,588",
+            "three mechanics",
+            "65",
+            "Coventry"
           ]
         }
       },
@@ -10116,29 +10128,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oaktree Recycling in deciding whether it should keep its wide span of control to save costs.",
-        "model_answer": "Point 1: [k] A wide span keeps salary costs low by using fewer managers [app] one supervisor for the 59 workers at Oaktree Recycling reduces overheads on £4.9 million of sales [an] lower costs protect profitability if safety can still be managed.\n\nPoint 2: [k] A very wide span makes it hard to supervise staff and check safety properly [app] two safety checks were missed with one supervisor managing all 59 workers [an] missed checks risk accidents and disruption that could cost more than the supervisors' salaries.",
+        "question_text": "Explain why Oaktree Recycling's single supervisor creates safety risks.",
+        "model_answer": "A wide span of control limits how closely one manager can monitor workers [k]. One supervisor oversees all 59 staff processing waste paper [app]. Two safety checks were missed, increasing the chance of accidents or rule breaches [an].\n\nWorkers receive less guidance when one supervisor cannot reach everyone [k]. Oaktree has 59 employees and £4.9 million annual sales [app]. Staff may cut corners or fail to report hazards, creating further safety and quality problems [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A wide span keeps management salary costs low",
-            "A very wide span weakens supervision and safety checks"
+            "A wide span of control limits how closely one manager can monitor workers",
+            "Workers receive less guidance when one supervisor cannot reach everyone"
           ],
           "application_max_2": [
-            "One supervisor for 59 workers reduces overheads on £4.9 million of sales",
-            "Two safety checks were missed with one supervisor"
+            "One supervisor oversees all 59 staff processing waste paper",
+            "59 employees and £4.9 million annual sales"
           ],
           "analysis_max_2": [
-            "Lower costs protect profitability if safety is managed",
-            "Missed checks risk accidents costing more than supervisor salaries"
+            "Two safety checks were missed, increasing the chance of accidents or rule breaches",
+            "Staff may cut corners or fail to report hazards, creating safety and quality problems"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Oaktree Recycling",
+            "59 staff",
             "£4.9 million",
-            "all 59 staff",
-            "new supervisors",
-            "wide span"
+            "one supervisor",
+            "two safety checks",
+            "Bristol",
+            "waste paper"
           ]
         }
       },
@@ -10871,29 +10885,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zetland Oils in deciding whether it should use a team briefing instead of written specification sheets.",
-        "model_answer": "Point 1: [k] A team briefing allows workers to ask questions and resolve confusion immediately [app] the 46 workers at Zetland Oils could ask about formula changes and avoid the two mixing errors [an] instant clarification helps staff apply changes correctly on the production floor.\n\nPoint 2: [k] Spoken information can be forgotten and has no permanent record [app] verbal formula changes caused two incorrectly mixed batches [an] without written sheets, the exact formulas are not available for checking, risking £6.3 million of sales.\n\nConclusion: The errors came from relying on verbal changes, so a written record is essential Zetland Oils should use written sheets as the record and briefings to explain changes, combining channels for accurate communication.",
+        "question_text": "Explain why mixing two batches incorrectly costs Zetland Oils money.",
+        "model_answer": "Batch errors waste raw materials and production time [k]. Two batches were mixed incorrectly after a formula change was passed on verbally [app]. Ingredients and worker hours must be spent again to remake the lubricants [an].\n\nOff-specification batches may not be sold to industrial customers [k]. Zetland employs 46 workers and earns £6.3 million annual sales [app]. Scrapped output reduces revenue and may damage relationships with buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Briefings allow immediate questions and clarification",
-            "Spoken information can be forgotten with no permanent record"
+            "Batch errors waste raw materials and production time",
+            "Off-specification batches may not be sold to industrial customers"
           ],
           "application_max_2": [
-            "The 46 workers could ask about formula changes after two errors",
-            "Verbal changes caused two incorrectly mixed batches"
+            "Two batches mixed incorrectly after a verbal formula change",
+            "46 workers and £6.3 million annual sales"
           ],
           "analysis_max_2": [
-            "Instant clarification helps staff apply changes correctly",
-            "Without written sheets formulas cannot be checked, risking £6.3 million of sales"
+            "Ingredients and worker hours must be spent again to remake the lubricants",
+            "Scrapped output reduces revenue and may damage relationships with buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Zetland Oils",
+            "46 workers",
             "£6.3 million",
             "two batches",
-            "written specification sheets",
-            "team briefing"
+            "formula change",
+            "lubricants",
+            "Aberdeen"
           ]
         }
       },
@@ -11496,28 +11512,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Primrose Catering in deciding whether it should use a suggestion scheme instead of team working.",
-        "model_answer": "Point 1: [k] A suggestion scheme lets all staff propose ideas cheaply [app] the 53 caterers at Primrose Catering could submit menu ideas, addressing the lack of input [an] many ideas can be collected from all staff without disrupting events.\n\nPoint 2: [k] A suggestion box does not create daily cooperation [app] chefs have no say in menu planning and three left, showing a need for involvement [an] team working gives ongoing collaboration that isolated suggestions do not, which may matter more at events.\n\nConclusion: The issue is lack of involvement, which teamwork provides more fully Primrose Catering should introduce team working for menu planning and use a suggestion scheme for wider ideas, protecting £4.8 million of contracts.",
+        "question_text": "Explain why having no say in menu planning frustrates chefs at Primrose Catering.",
+        "model_answer": "Employees are motivated when they have some control over their work [k]. Chefs have no say in menu planning and surveys show frustration [app]. Feeling ignored lowers morale and may cause staff to leave [an].\n\nChefs often understand which dishes work well at events [k]. Three chefs left last month at a firm with 53 caterers and £4.8 million contracts [app]. Ignoring their knowledge may lead to poorer menus and lost customer contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A suggestion scheme collects ideas from all staff cheaply",
-            "A suggestion box does not create daily cooperation"
+            "Employees are motivated when they have some control over their work",
+            "Chefs often understand which dishes work well at events"
           ],
           "application_max_2": [
-            "The 53 caterers could submit menu ideas",
-            "Chefs have no say in menu planning and three left"
+            "Chefs have no say in menu planning with surveys showing frustration",
+            "Three chefs left last month from 53 caterers with £4.8 million contracts"
           ],
           "analysis_max_2": [
-            "Many ideas can be gathered without disrupting events",
-            "Teamwork gives ongoing collaboration suggestions lack"
+            "Feeling ignored lowers morale and may cause staff to leave",
+            "Ignoring their knowledge may lead to poorer menus and lost customer contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Primrose Catering",
+            "53 caterers",
             "£4.8 million",
-            "three left last month",
-            "team working",
+            "three chefs",
+            "menu planning",
+            "Brighton",
             "suggestion scheme"
           ]
         }

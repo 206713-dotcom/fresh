@@ -794,28 +794,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gallowmere Hotels Ltd in deciding whether it should borrow rather than delay the £25,000 roof repair.",
-        "model_answer": "Point 1: Borrowing would let the £25,000 roof repair proceed in October [k], protecting the three seaside hotels from water damage and the closure of rooms [app], so guest revenue from Cape Town is preserved [an].\n\nPoint 2: Interest would add to the £88,000 of outflows [k], and September already shows a £12,000 deficit with clients delaying payment [app], so borrowing would increase the cash burden [an].\n\nConclusion: The manager should borrow only if the roof damage is urgent. Otherwise the hotels should chase the clients and negotiate a later payment date for the repair.",
+        "question_text": "Explain how Gallowmere Hotels Ltd's September closing balance limits its October spending.",
+        "model_answer": "Closing balance equals the opening balance plus net cash flow for the month [k]. Gallowmere Hotels Ltd opens September with £31,000, receives £76,000 and pays out £88,000 [app]. Net cash flow of -£12,000 cuts the closing balance to £19,000 [an].\n\nCash left at a month end sets the funds available for the next month's payments [k]. A £25,000 roof repair is due in October for the three seaside hotels [app]. The £19,000 covers only part of that repair, leaving a £6,000 gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing allows urgent repairs to go ahead",
-            "Interest increases cash outflows"
+            "Closing balance equals the opening balance plus net cash flow for the month",
+            "Cash left at a month end sets the funds available for the next month's payments"
           ],
           "application_max_2": [
-            "£25,000 roof repair at the seaside hotels",
-            "£12,000 September deficit on £88,000 outflows"
+            "Opens September with £31,000, receives £76,000 and pays out £88,000",
+            "A £25,000 roof repair is due in October for three seaside hotels"
           ],
           "analysis_max_2": [
-            "Repairs prevent damage and lost room revenue",
-            "More debt raises the cash burden while inflows are late"
+            "Net cash flow of -£12,000 cuts the closing balance to £19,000",
+            "The £19,000 covers only part of the repair, leaving a £6,000 gap"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£76,000",
-            "£25,000",
-            "three corporate clients",
-            "opening balance"
+            "Gallowmere Hotels Ltd",
+            "£31,000 opening",
+            "£76,000 inflows",
+            "£88,000 outflows",
+            "£19,000 closing",
+            "£25,000 roof repair",
+            "three seaside hotels"
           ]
         }
       },
@@ -918,28 +921,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harbridge Cycles Ltd in deciding whether it should raise prices by 8%.",
-        "model_answer": "Point 1: A higher price would increase profit on each commuter bicycle [k], and with the £324,000 cost of sales unchanged the 12.2% margin would improve if sales held up [app], adding contribution from every machine sold [an].\n\nPoint 2: The rival bicycle at £420 is already cheaper [k], so an 8% rise could cut the volume of bicycles sold in Toronto [app], and lower sales may reduce total profit despite the higher margin [an].\n\nConclusion: The owner should test customer response with a small range before a full price rise. Prices should only be raised if demand for commuter bicycles proves stable.",
+        "question_text": "Explain why falling sales would hurt Harbridge Cycles Ltd's operating profit sharply.",
+        "model_answer": "Operating expenses such as rent stay fixed when sales fall [k]. Harbridge Cycles Ltd carries £150,000 of expenses against £216,000 gross profit [app]. A small drop in sales removes gross profit while costs remain, so profit falls faster [an].\n\nFixed costs create operating risk because they must be covered whatever volume is sold [k]. Harbridge Cycles sells £540,000 of bicycles while a nearby rival charges £420 [app]. If customers switch to that rival, the firm's £66,000 operating profit could disappear quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices increase profit per bicycle",
-            "A cheaper rival may cause lost sales"
+            "Operating expenses such as rent stay fixed when sales fall",
+            "Fixed costs create operating risk because they must be covered whatever volume is sold"
           ],
           "application_max_2": [
-            "8% price rise with unchanged £324,000 cost of sales",
-            "Rival bicycle priced at £420"
+            "Carries £150,000 of expenses against £216,000 gross profit",
+            "Sells £540,000 of bicycles while a nearby rival charges £420"
           ],
           "analysis_max_2": [
-            "Improves the 12.2% margin if volume is maintained",
-            "Lost volume could offset the higher margin"
+            "A small drop in sales removes gross profit while costs remain, so profit falls faster",
+            "If customers switch to the rival, the firm's £66,000 operating profit could disappear quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "£324,000",
-            "£150,000",
-            "revenue"
+            "Harbridge Cycles Ltd",
+            "£540,000 revenue",
+            "£324,000 cost of sales",
+            "£150,000 operating expenses",
+            "£420 rival",
+            "£66,000 operating profit",
+            "Toronto"
           ]
         }
       },
@@ -1041,28 +1047,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Garnock Metals Ltd in deciding whether it should fund the £200,000 furnace with a bank loan rather than a share issue.",
-        "model_answer": "Point 1: A bank loan keeps existing ownership intact [k], and the £650,000 of net assets provides security for the £200,000 furnace loan [app], while the new furnace should add output of aluminium parts for window frames [an].\n\nPoint 2: Loan interest must be paid even if demand for window frames falls [k], whereas a share issue brings permanent capital with no fixed charge but dilutes control [app], so fixed payments could strain cash [an].\n\nConclusion: The directors should use the loan because the asset base is strong and control is preserved. They should reconsider only if the furnace cannot service its interest.",
+        "question_text": "Explain why Garnock Metals Ltd's £200,000 furnace is treated as capital expenditure.",
+        "model_answer": "Capital expenditure buys productive assets kept and used over several years [k]. Garnock Metals Ltd plans a £200,000 furnace to cast aluminium parts [app]. The furnace is recorded as a non-current asset rather than a cost of one year [an].\n\nNon-current assets are depreciated so their cost is spread over the years they are used [k]. The Glasgow firm already holds £620,000 of non-current assets [app]. Only part of the £200,000 reduces profit each year, not the full cost at once [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bank loan keeps ownership with existing shareholders",
-            "Share issue needs no fixed interest but dilutes control"
+            "Capital expenditure buys productive assets kept and used over several years",
+            "Non-current assets are depreciated so their cost is spread over the years they are used"
           ],
           "application_max_2": [
-            "£650,000 net assets support the £200,000 furnace loan",
-            "New shares would reduce the existing stake"
+            "Plans a £200,000 furnace to cast aluminium parts",
+            "The Glasgow firm already holds £620,000 of non-current assets"
           ],
           "analysis_max_2": [
-            "Furnace output can help service the loan",
-            "Fixed interest is a burden if demand falls"
+            "The furnace is recorded as a non-current asset rather than a cost of one year",
+            "Only part of the £200,000 reduces profit each year, not the full cost at once"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£650,000",
-            "£200,000",
-            "net assets",
-            "share issue"
+            "Garnock Metals Ltd",
+            "£200,000 furnace",
+            "£620,000 non-current assets",
+            "£88,000 inventories",
+            "£150,000 current liabilities",
+            "Glasgow",
+            "aluminium parts"
           ]
         }
       },
@@ -1784,28 +1793,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakstrand Fisheries Ltd in deciding whether it should use the current ratio alone to decide if it is safe to borrow.",
-        "model_answer": "Point 1: The ratio has risen from 1.2 : 1 to 1.5 : 1 [k], and current assets of £210,000 now cover the £140,000 of current liabilities more comfortably [app], which supports the application for a new bank loan [an].\n\nPoint 2: The ratio ignores the quality of frozen fish stock and the timing of cash flows [k], so it cannot prove that the firm will repay the loan [app], and other measures are needed [an].\n\nConclusion: The finance director should use the current ratio alongside a cash forecast. The ratio should not be relied on alone for the loan decision.",
+        "question_text": "Explain why Oakstrand Fisheries Ltd's working capital rose from £30,000 to £70,000.",
+        "model_answer": "Working capital equals current assets less current liabilities for a given year [k]. Oakstrand Fisheries Ltd moved from £180,000 against £150,000 to £210,000 against £140,000 [app]. Working capital has grown from £30,000 to £70,000, giving more room to meet short-term bills [an].\n\nMore working capital gives room to absorb short-term debts as they fall due [k]. Current liabilities at Oakstrand Fisheries Ltd fell by £10,000 at the same time [app]. Liquidity is stronger, so the firm can cover fish purchases, storage and loan interest more easily [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rising current ratio suggests better short-term cover",
-            "The ratio ignores stock quality and cash timing"
+            "Working capital equals current assets less current liabilities for a given year",
+            "More working capital gives room to absorb short-term debts as they fall due"
           ],
           "application_max_2": [
-            "1.5 : 1 this year on £210,000 of current assets",
-            "£140,000 of current liabilities"
+            "Moved from £180,000 against £150,000 to £210,000 against £140,000",
+            "Current liabilities fell by £10,000 at the same time"
           ],
           "analysis_max_2": [
-            "More cover supports a bank loan",
-            "Slow fish stocks could leave the firm short of cash"
+            "Working capital has grown from £30,000 to £70,000, giving more room to meet short-term bills",
+            "Liquidity is stronger, so the firm can cover fish purchases, storage and loan interest more easily"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£210,000",
-            "1.5",
-            "current ratio",
-            "inventories"
+            "Oakstrand Fisheries Ltd",
+            "£210,000 current assets",
+            "£140,000 current liabilities",
+            "£180,000 last year",
+            "£150,000 last year",
+            "£70,000 working capital",
+            "Reykjavik"
           ]
         }
       },
@@ -3516,28 +3528,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dovethwaite Packaging Ltd in deciding whether it should pay cash for the £100,000 press rather than borrow.",
-        "model_answer": "Point 1: Paying cash avoids interest charges [k], and the press would become an asset of the cardboard box business in Hamburg [app], improving long-run returns [an].\n\nPoint 2: Only £30,000 is cash [k], so paying the full £100,000 would leave a small working capital buffer and risk a liquidity shortage [app], which could disrupt payments to suppliers [an].\n\nConclusion: The board should borrow most of the cost of the press. It should keep the £30,000 of cash as a buffer against current liabilities.",
+        "question_text": "Explain why Dovethwaite Packaging Ltd's current ratio of 1.2 : 1 gives limited protection.",
+        "model_answer": "The current ratio compares current assets with current liabilities for short-term cover [k]. Dovethwaite Packaging Ltd has £70,000 stock, £90,000 receivables and £30,000 cash against £160,000 owed [app]. Cover of 1.2 times leaves only £30,000 of working capital [an].\n\nA thin buffer means one late payer or slow-selling batch can cause a cash problem [k]. £160,000 of its £190,000 current assets are stock and receivables, not cash [app]. The firm needs prompt payment from box customers to meet liabilities on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Paying cash avoids interest charges",
-            "Cash payment weakens liquidity"
+            "The current ratio compares current assets with current liabilities for short-term cover",
+            "A thin buffer means one late payer or slow-selling batch can cause a cash problem"
           ],
           "application_max_2": [
-            "£30,000 cash versus £100,000 press",
-            "£30,000 working capital surplus"
+            "Has £70,000 stock, £90,000 receivables and £30,000 cash against £160,000 owed",
+            "£160,000 of its £190,000 current assets are stock and receivables"
           ],
           "analysis_max_2": [
-            "Ownership without debt",
-            "Low cash could cause payment problems"
+            "Cover of 1.2 times leaves only £30,000 of working capital",
+            "The firm needs prompt payment from box customers to meet liabilities on time"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£30,000",
-            "£160,000",
-            "£100,000",
-            "current liabilities"
+            "Dovethwaite Packaging Ltd",
+            "£70,000 inventories",
+            "£90,000 receivables",
+            "£30,000 cash",
+            "£160,000 current liabilities",
+            "£190,000 current assets",
+            "£100,000 printing press"
           ]
         }
       },
@@ -6111,28 +6126,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zelbridge Crafts Ltd in deciding whether it should spend £12,000 on a trade fair stand.",
-        "model_answer": "Point 1: A trade fair can generate new sales [k], and with a 30% margin extra orders above the £300,000 revenue would add profit [app], spreading fixed costs of making hand-carved gifts in Bratislava [an].\n\nPoint 2: The stand is a fixed cost that must be covered [k], so £12,000 is a large share of the £90,000 gross profit [app] and many extra orders would be needed if the fair attracts few buyers [an].\n\nConclusion: Attend only if the fair is known to attract buyers of hand-carved gifts; otherwise use cheaper marketing to protect profit.",
+        "question_text": "Explain what a gross profit margin of 30% means for Zelbridge Crafts Ltd's gift sales.",
+        "model_answer": "Gross margin is the share of sales left after cost of sales [k]. Zelbridge Crafts Ltd earned £90,000 gross profit on £300,000 revenue this year [app]. At 30% of sales, up from 27%, each pound now leaves more gross profit [an].\n\nOnly the amount above cost of sales remains to pay operating expenses and profit [k]. Each £100 of hand-carved gift sales now leaves £30 before overheads [app]. A 3 point improvement adds about £9,000 of gross profit at this revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A trade fair can generate new sales",
-            "The stand is a fixed cost that must be covered"
+            "Gross margin is the share of sales left after cost of sales",
+            "Only the amount above cost of sales remains to pay operating expenses and profit"
           ],
           "application_max_2": [
-            "The £12,000 cost against the £90,000 gross profit and £300,000 revenue",
-            "The 30% gross profit margin on hand-carved gifts"
+            "Earned £90,000 gross profit on £300,000 revenue this year",
+            "Each £100 of hand-carved gift sales now leaves £30 before overheads"
           ],
           "analysis_max_2": [
-            "New orders add contribution and spread fixed costs in Bratislava",
-            "Too few buyers would leave the £12,000 unrecovered"
+            "At 30% of sales, up from 27%, each pound now leaves more gross profit",
+            "A 3 point improvement adds about £9,000 of gross profit at this revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "27%",
-            "£300,000",
-            "gross profit margin"
+            "Zelbridge Crafts Ltd",
+            "£90,000 gross profit",
+            "£300,000 revenue",
+            "27% last year",
+            "30% margin",
+            "£12,000 stand",
+            "hand-carved gifts"
           ]
         }
       },
@@ -8953,28 +8971,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alfreton Biscuits Ltd in deciding whether it should go ahead with the packaging redesign.",
-        "model_answer": "Point 1: Higher sales can increase profit [k], so an 8% rise in sales could add about £57,600 of revenue [app], lifting the £108,000 operating profit and margins on digestive biscuits in Nottingham [an].\n\nPoint 2: A one-off cost must be earned back and the benefit may not occur [k], so £40,000 must be recovered first [app] and the 8% sales lift is uncertain [an].\n\nConclusion: Proceed if the 8% estimate is backed by market research; delay the redesign if the sales lift cannot be relied on.",
+        "question_text": "Explain how Alfreton Biscuits Ltd's current operating profit of £108,000 is calculated.",
+        "model_answer": "Deducting operating expenses from gross profit leaves operating profit [k]. Alfreton Biscuits Ltd earns £288,000 gross profit from £720,000 revenue and £432,000 cost of sales [app]. Deducting £180,000 leaves £108,000, so sales convert into a 15% operating margin [an].\n\nOperating margin expresses operating profit as a percentage of revenue [k]. On these figures the biscuit maker's margin is 15% of £720,000 [app]. Each £100 of extra sales would add only about £15 of operating profit at that margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher sales can increase profit",
-            "A one-off cost must be earned back and the benefit may not occur"
+            "Deducting operating expenses from gross profit leaves operating profit",
+            "Operating margin expresses operating profit as a percentage of revenue"
           ],
           "application_max_2": [
-            "The £57,600 gain against £108,000 profit and £720,000 revenue",
-            "The £40,000 redesign cost in Nottingham"
+            "Earns £288,000 gross profit from £720,000 revenue and £432,000 cost of sales",
+            "The biscuit maker's margin is 15% of £720,000"
           ],
           "analysis_max_2": [
-            "More digestive biscuit sales add contribution in Nottingham",
-            "An over-estimated lift leaves the cost unrecovered"
+            "Deducting £180,000 leaves £108,000, so sales convert into a 15% operating margin",
+            "Each £100 of extra sales would add only about £15 of operating profit at that margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "£40,000",
-            "£720,000",
-            "packaging"
+            "Alfreton Biscuits Ltd",
+            "£720,000 revenue",
+            "£432,000 cost of sales",
+            "£180,000 expenses",
+            "£108,000 operating profit",
+            "£40,000 redesign",
+            "digestive biscuits"
           ]
         }
       },
@@ -9814,28 +9835,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Haddington Bags Ltd in deciding whether it should invest in the sewing line rather than increase marketing.",
-        "model_answer": "Point 1: A rising ROCE suggests improving returns [k], so the move from 14% to 15% and the line could lift the £66,000 operating profit [app] and earn a return on leather handbags in Edinburgh [an].\n\nPoint 2: Extra capital can dilute ROCE if profit is slow [k], so the £80,000 outlay raises capital employed above £440,000 [app] and 15% gives no guarantee of future returns [an].\n\nConclusion: Invest if extra bag sales are likely; otherwise raise marketing first to increase demand before adding capacity.",
+        "question_text": "Explain how Haddington Bags Ltd's return on capital employed changed from 14%.",
+        "model_answer": "ROCE is operating profit expressed as a percentage of capital employed [k]. Haddington Bags Ltd earned £66,000 operating profit on £440,000 of capital employed [app]. That is 15%, up from 14%, so each £100 of capital now earns £15 [an].\n\nA rising ROCE shows capital is being used more productively to generate profit [k]. The Edinburgh handbag maker now earns £15 per £100 of capital, up from £14 [app]. This means the existing £440,000 is working harder without any new investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rising ROCE suggests improving returns",
-            "Extra capital can dilute ROCE if profit is slow"
+            "ROCE is operating profit expressed as a percentage of capital employed",
+            "A rising ROCE shows capital is being used more productively to generate profit"
           ],
           "application_max_2": [
-            "ROCE rising from 14% to 15% and £66,000 profit",
-            "The £80,000 line added to £440,000 capital employed"
+            "Earned £66,000 operating profit on £440,000 of capital employed",
+            "The Edinburgh handbag maker now earns £15 per £100 of capital, up from £14"
           ],
           "analysis_max_2": [
-            "More sewing capacity could raise profit from handbags",
-            "Profit must grow enough to maintain the return"
+            "That is 15%, up from 14%, so each £100 of capital now earns £15",
+            "The existing £440,000 is working harder without any new investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
-            "14%",
-            "£80,000",
-            "ROCE"
+            "Haddington Bags Ltd",
+            "£66,000 operating profit",
+            "£440,000 capital employed",
+            "14% last year",
+            "15% ROCE",
+            "£80,000 sewing line",
+            "Edinburgh"
           ]
         }
       },

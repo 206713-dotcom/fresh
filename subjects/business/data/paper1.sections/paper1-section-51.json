@@ -300,28 +300,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenmere Organics Ltd in deciding whether it should install solar panels on the roof.",
-        "model_answer": "Point 1: Solar power would reduce the energy element of the £1.75 unit cost on 80,000 trays [k]. With £1.75 contribution per £3.50 tray, savings would raise the £56,000 profit over time [app]. It would also cut emissions from the steam presses [an].\n\nPoint 2: Panels need capital that the figures do not quantify [k]. The £84,000 of fixed costs already has to be covered, and grocers will not pay more than £3.50 a tray [app]. Payback could therefore take many years [an].",
+        "question_text": "Explain why Fenmere Organics Ltd breaks even at 48,000 trays a year.",
+        "model_answer": "Break-even is the output where total contribution equals fixed costs [k]. Fenmere's fixed costs are £84,000 and each £3.50 tray has a variable cost of £1.75 [app]. The £1.75 contribution per tray means 48,000 trays cover those fixed costs exactly [an].\n\nEach tray sold above break-even adds its full £1.75 contribution to profit [k]. Fenmere produces 80,000 trays a year, 32,000 above break-even [app]. Those extra trays add 32,000 multiplied by £1.75, or £56,000 profit, showing the cushion against falling sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Solar energy reduces energy costs per unit",
-            "Installation needs capital not yet quantified"
+            "Break-even is the output where total contribution equals fixed costs",
+            "Each tray sold above break-even adds its full £1.75 contribution to profit"
           ],
           "application_max_2": [
-            "£1.75 energy element on 80,000 trays",
-            "Grocers pay £3.50; £84,000 fixed costs"
+            "£84,000 fixed costs, £3.50 price and £1.75 variable cost per tray",
+            "80,000 trays produced, 32,000 above break-even"
           ],
           "analysis_max_2": [
-            "Lower unit costs raise the £56,000 profit and cut emissions",
-            "Payback may be slow with a fixed £3.50 price"
+            "£1.75 contribution means 48,000 trays cover fixed costs exactly",
+            "Extra trays add £56,000 profit, showing the cushion against falling sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fenmere",
-            "solar panels",
+            "Fenmere Organics Ltd",
+            "£84,000",
+            "£3.50",
             "£1.75",
-            "80,000"
+            "48,000 trays",
+            "80,000 trays",
+            "32,000",
+            "£56,000"
           ]
         }
       },
@@ -918,28 +922,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corbrook Software Ltd in deciding whether it should stop producing discs and sell online only.",
-        "model_answer": "Point 1: Selling online would remove the £12.00 unit cost and raise the £54,000 profit on 9,000 copies at £24.00 [k]. With £12.00 contribution per copy, every sale becomes more profitable [app]. Updates reach small firms faster too [an].\n\nPoint 2: Some small firms may expect a disc, and losing them could cut sales below 9,000 [k]. The £54,000 profit also depends on support, which still has to be paid somehow [app]. Lower sales could offset the saving per copy [an].",
+        "question_text": "Explain why packaging and support are variable costs for Corbrook Software.",
+        "model_answer": "Variable costs change directly with the number of units produced or sold [k]. Corbrook Software spends £12 on each copy for packaging and support [app]. Producing 9,000 copies a year therefore costs about £108,000 in variable costs alone [an].\n\nEach unit sold must earn more than its variable cost to contribute towards fixed costs [k]. The accounting software sells for £24 to small firms, leaving £12 contribution per copy [app]. If support calls increase, the cost of serving each buyer could rise, reducing the £12 margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online sales remove packaging cost",
-            "Some customers may still want discs"
+            "Variable costs change directly with the number of units produced or sold",
+            "Each unit sold must earn more than its variable cost to contribute towards fixed costs"
           ],
           "application_max_2": [
-            "£12.00 cost removed on 9,000 copies at £24.00",
-            "Support still needed; £54,000 profit"
+            "£12 per copy for packaging and support across 9,000 copies a year",
+            "£24 selling price to small firms"
           ],
           "analysis_max_2": [
-            "Higher contribution per copy raises profit",
-            "Lost sales could cancel the per-unit saving"
+            "9,000 copies cost about £108,000 in variable costs",
+            "Higher support calls would raise the cost per buyer and reduce the £12 margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Corbrook",
-            "£12.00",
-            "9,000",
-            "£54,000"
+            "Corbrook Software Ltd",
+            "£12",
+            "9,000 copies",
+            "£108,000",
+            "£24",
+            "packaging",
+            "Krakow"
           ]
         }
       },
@@ -1164,28 +1171,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elstow Fasteners Ltd in deciding whether it should cut its selling price to win more orders.",
-        "model_answer": "Point 1: A lower price than £11.00 could win more builders and push sales above 24,000 [k]. With £5.50 contribution on each bolt at present, extra orders would add to the £132,000 total contribution [app]. A price cut could fill spare capacity on the three CNC lathes [an].\n\nPoint 2: Cutting price reduces contribution per bolt, so break-even rises above 12,000 units [k]. The £66,000 fixed costs still have to be covered, and the £5.50 variable cost cannot change [app]. A small rise in sales may not replace the lost contribution [an].",
+        "question_text": "Explain why Elstow Fasteners Ltd's break-even output is 12,000 bolts a year.",
+        "model_answer": "Contribution per sale is the selling price less variable cost [k]. Elstow's £11.00 price leaves £5.50 contribution after £5.50 variable cost [app]. Fixed costs of £66,000 divided by £5.50 give break-even output of 12,000 bolts, where costs are first covered [an].\n\nAt break-even total contribution exactly covers fixed costs, so neither profit nor loss is made [k]. Elstow sells 24,000 bolts a year, double its break-even level [app]. The extra 12,000 bolts generate £66,000 profit and form its margin of safety [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower price can win more orders",
-            "Lower price reduces contribution per unit"
+            "Contribution per sale is the selling price less variable cost",
+            "At break-even total contribution exactly covers fixed costs, so neither profit nor loss is made"
           ],
           "application_max_2": [
-            "£11.00 price; £5.50 variable cost; break-even 12,000",
-            "£66,000 fixed costs; 24,000 bolts"
+            "£11.00 price, £5.50 variable cost and £66,000 fixed costs",
+            "24,000 bolts sold a year, double the break-even level"
           ],
           "analysis_max_2": [
-            "Extra volume can raise total contribution",
-            "Lost contribution may exceed gains from extra sales"
+            "£66,000 divided by £5.50 gives 12,000 bolts break-even",
+            "The extra 12,000 bolts generate £66,000 profit and form the margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Elstow",
-            "12,000",
+            "Elstow Fasteners Ltd",
+            "£11.00",
+            "£5.50",
             "£66,000",
-            "£5.50"
+            "12,000 bolts",
+            "24,000 bolts"
           ]
         }
       },
@@ -1287,28 +1296,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Forres Dairy Ltd in deciding whether it should spend more on checking every pot.",
-        "model_answer": "Point 1: Checking every pot would cut faulty seals and protect the £3.00 price agreed with supermarkets [k]. With £1.50 contribution per pot, avoiding rejects protects the £90,000 profit [app]. Fewer complaints keep orders secure [an].\n\nPoint 2: Inspecting 120,000 pots adds labour on top of the £90,000 fixed costs [k]. If faults are few, that cost may exceed the £1.50 of product saved [app]. Supermarkets already pay a fixed £3.00 [an].\n\nConclusion: Forres should first measure how many seals fail, then add checks only if the saving exceeds the extra cost. The £90,000 profit should not be reduced by unnecessary inspection.",
+        "question_text": "Explain why Forres Dairy Ltd's supermarket buyers care about faulty yoghurt pot seals.",
+        "model_answer": "Seals protect food from contamination and keep it fresh until use [k]. Forres fills 120,000 yoghurt pots a year at £3 each for supermarkets with two packing lines [app]. Faulty seals can allow spoilage, leading supermarkets to reject stock or recall it [an].\n\nSupermarkets face reputational damage if a supplier's food is unsafe [k]. The £90,000 fixed costs at Forres's dairy and refrigeration depend on steady supermarket orders [app]. A leak scare could make buyers move to another dairy, leaving capacity and fixed costs unused [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection reduces faulty output",
-            "Inspection adds labour to fixed costs"
+            "Seals protect food from contamination and keep it fresh until use",
+            "Supermarkets face reputational damage if a supplier's food is unsafe"
           ],
           "application_max_2": [
-            "£3.00 price; £1.50 contribution per pot",
-            "120,000 pots; £90,000 fixed costs"
+            "120,000 yoghurt pots a year at £3 each for supermarkets on two packing lines",
+            "£90,000 fixed costs at the dairy and refrigeration"
           ],
           "analysis_max_2": [
-            "Fewer rejects protect £90,000 profit and orders",
-            "If faults are rare, cost exceeds saving"
+            "Faulty seals can allow spoilage, leading supermarkets to reject or recall stock",
+            "Buyers could move to another dairy, leaving capacity and fixed costs unused"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Forres",
-            "120,000",
-            "£1.50",
-            "£90,000"
+            "Forres Dairy Ltd",
+            "120,000 yoghurt pots",
+            "£3",
+            "supermarkets",
+            "£90,000 fixed costs",
+            "two packing lines",
+            "Cork"
           ]
         }
       },
@@ -1410,28 +1422,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glenthorn Foods Ltd in deciding whether it should move to the larger site near Berlin.",
-        "model_answer": "Point 1: A larger hall would allow more than 15,000 meals, and each adds £7.00 contribution [k]. With £7.00 contribution on a £14.00 meal, extra output would grow the £30,000 profit [app]. More capacity could also win new orders [an].\n\nPoint 2: Moving away from Hamburg may lengthen deliveries of chilled meals and raise the £75,000 fixed costs [k]. If buyers keep orders at £14.00, extra space may not be used [app]. Unused capacity adds cost without sales [an].\n\nConclusion: Glenthorn should stay in Hamburg until orders justify more than 15,000 meals. The £7.00 contribution only helps if output actually rises.",
+        "question_text": "Explain why Glenthorn Foods Ltd's profit margin is narrow when buyers set the £14 price.",
+        "model_answer": "A price taker must accept the market price and cannot easily raise revenue [k]. Glenthorn sells 15,000 chilled ready meals at £14 set by supermarkets [app]. With £7 variable cost, each meal contributes only £7 towards costs [an].\n\nFixed costs then absorb a large share of total contribution [k]. Glenthorn's £75,000 fixed costs leave £30,000 profit from £210,000 revenue [app]. That is only about 14% of revenue, so a small cost rise or sales fall cuts profit sharply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More capacity can raise output and profit",
-            "Moving can raise rent and delivery time"
+            "A price taker must accept the market price and cannot easily raise revenue",
+            "Fixed costs then absorb a large share of total contribution"
           ],
           "application_max_2": [
-            "15,000 meals; £7.00 contribution on £14.00",
-            "£75,000 fixed costs; chilled meals from Hamburg"
+            "15,000 ready meals at £14 set by supermarkets with £7 variable cost",
+            "£75,000 fixed costs leaving £30,000 profit on £210,000 revenue"
           ],
           "analysis_max_2": [
-            "Extra meals at £7.00 grow the £30,000 profit",
-            "Unused space adds fixed cost with no sales"
+            "Each meal contributes only £7 towards costs",
+            "Profit margin is about 14%, so a small cost rise or sales fall cuts profit sharply"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Glenthorn",
-            "Berlin",
+            "Glenthorn Foods Ltd",
+            "15,000",
+            "£14",
+            "£7",
             "£75,000",
-            "£30,000"
+            "£30,000",
+            "£210,000",
+            "supermarkets"
           ]
         }
       },
@@ -4374,28 +4390,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gorbals Cement Ltd in deciding whether it should move nearer the quarry.",
-        "model_answer": "Point 1: Closer raw materials would reduce the £5.25 cost on 32,000 bags and raise the £72,000 profit [k]. With £5.25 contribution per £10.50 bag, lower transport cost raises profit [app]. Steady supply from the quarry also helps [an].\n\nPoint 2: Moving from Dubai may raise the £96,000 fixed costs and lengthen delivery to merchants [k]. Buyers agree £10.50, so savings must cover the move [app]. Moving costs can cancel savings [an].\n\nConclusion: Gorbals should move only if lower material transport costs exceed extra rent. The £5.25 contribution depends on total cost.",
+        "question_text": "Explain how Gorbals Cement Ltd's profit is generated from 32,000 bags of cement.",
+        "model_answer": "What remains after fixed costs are deducted from total contribution is profit [k]. Gorbals sells 32,000 bags at £10.50, with variable cost of £5.25 and fixed costs of £96,000 [app]. Each bag contributes £5.25, so 32,000 bags cover £96,000 fixed costs and leave £72,000 profit [an].\n\nThe number of bags needed to cover fixed costs gives break-even output [k]. Gorbals's £96,000 fixed costs require about 18,286 bags at £5.25 contribution [app]. Its 32,000-bag output gives a margin of safety of around 13,714 bags [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer raw materials lower costs",
-            "Moving can raise rent and delivery time"
+            "What remains after fixed costs are deducted from total contribution is profit",
+            "The number of bags needed to cover fixed costs gives break-even output"
           ],
           "application_max_2": [
-            "£5.25 cost on 32,000 bags; £10.50 price",
-            "£96,000 fixed costs; Dubai"
+            "32,000 bags at £10.50, variable cost £5.25 and fixed costs £96,000",
+            "£96,000 fixed costs divided by £5.25 contribution"
           ],
           "analysis_max_2": [
-            "Lower transport cost raises the £72,000 profit",
-            "Higher rent can cancel savings"
+            "£5.25 contribution gives £168,000 total contribution and £72,000 profit",
+            "Break-even is about 18,286 bags, leaving a 13,714-bag margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Gorbals",
+            "Gorbals Cement Ltd",
+            "32,000 bags",
+            "£10.50",
             "£5.25",
             "£96,000",
-            "£72,000"
+            "18,286",
+            "£72,000",
+            "13,714"
           ]
         }
       },
@@ -4620,28 +4640,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inverness Data Ltd in deciding whether it should buy automated screwdrivers.",
-        "model_answer": "Point 1: Automation could raise output above 12,000 servers and cut damage to £8.50 parts [k]. With £8.50 contribution per £17.00 server, extra saleable output would add to the £34,000 profit [app]. Reliable servers keep cloud firms [an].\n\nPoint 2: The tools would raise the £68,000 fixed costs, and cloud firms pay £17.00 per server [k]. If demand is flat, the saving may be small [app]. Extra fixed cost may not be recovered [an].\n\nConclusion: Inverness should buy the tools only if extra saleable output covers their cost. The £8.50 contribution sets the limit.",
+        "question_text": "Explain how Inverness Data's 12,000-server output affects its annual profit.",
+        "model_answer": "Profit is total contribution less fixed costs, where contribution per unit is price minus variable cost [k]. Inverness Data sells each server for £17.00 with a variable cost of £8.50 [app]. That gives £8.50 per server and £102,000 contribution towards fixed costs [an].\n\nFixed costs must be covered before profit begins, so break-even output is fixed costs divided by contribution [k]. The firm's clean room and test rigs cost £68,000 a year [app]. Subtracting this leaves £34,000 profit, and output can fall to 8,000 servers before a loss appears [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation raises output and reduces damage",
-            "Tools increase fixed costs"
+            "Profit is total contribution minus fixed costs",
+            "Break-even output is fixed costs divided by contribution per unit"
           ],
           "application_max_2": [
-            "12,000 servers; £8.50 on £17.00",
-            "£68,000 fixed costs; cloud firms"
+            "£17.00 selling price and £8.50 variable cost for 12,000 servers",
+            "£68,000 fixed costs for the clean room and test rigs"
           ],
           "analysis_max_2": [
-            "More sold servers raise the £34,000 profit",
-            "Flat demand makes the tools poor value"
+            "£8.50 per server gives £102,000 total contribution",
+            "£34,000 profit remains and output can fall to 8,000 servers before a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Inverness",
-            "12,000",
+            "Inverness Data Ltd",
+            "£17.00",
             "£8.50",
-            "£34,000"
+            "12,000 units",
+            "£102,000",
+            "£68,000",
+            "£34,000",
+            "8,000 servers"
           ]
         }
       },
@@ -5472,28 +5496,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penrith Paper Mills Ltd in deciding whether it should use more recycled fibre.",
-        "model_answer": "Point 1: More recycled fibre would reduce the material cost per roll. [k] Cutting the £1.30 cost across 200,000 rolls would raise the £130,000 profit and save trees. [app] Lower input costs also make the £2.60 rolls more competitive with publishers, supporting long-term orders. [an].\n\nPoint 2: Recycled fibre can cost more to collect and sort. [k] Extra sorting may increase the £130,000 fixed costs, while publishers still pay a fixed £2.60. [app] If collection costs push total cost per roll above the current £1.30, the profit gain would disappear. [an].",
+        "question_text": "Explain how Penrith Paper Mills Ltd's fixed costs create risk if roll orders fall.",
+        "model_answer": "Fixed costs remain payable whatever output a business produces [k]. Penrith carries £130,000 of fixed costs a year while making 200,000 rolls at £2.60 [app]. At £1.30 contribution per roll it needs 100,000 rolls just to cover those costs [an].\n\nWhen orders fall, lost contribution reduces profit faster than revenue [k]. Penrith currently earns £1.30 on each roll and £130,000 profit overall [app]. Losing half of its 200,000 orders would erase that profit while the £130,000 fixed costs still fall due [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycled fibre lowers material cost per roll",
-            "Collection and sorting can add costs"
+            "Fixed costs remain payable whatever output a business produces",
+            "When orders fall, lost contribution reduces profit faster than revenue"
           ],
           "application_max_2": [
-            "Saving £1.30 across 200,000 rolls",
-            "Sorting raises the £130,000 fixed costs"
+            "£130,000 fixed costs a year and 200,000 rolls at £2.60",
+            "£1.30 contribution per roll and £130,000 current profit"
           ],
           "analysis_max_2": [
-            "Lower costs protect £130,000 profit and orders",
-            "Higher delivered cost would erase the gain"
+            "It needs 100,000 rolls just to cover fixed costs",
+            "Losing half its orders would erase profit while fixed costs remain due"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Penrith",
-            "recycled fibre",
+            "Penrith Paper Mills Ltd",
+            "£130,000",
+            "200,000 rolls",
+            "£2.60",
             "£1.30",
-            "200,000"
+            "100,000 rolls"
           ]
         }
       },
@@ -6444,28 +6470,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yeovil Dairy Ltd in deciding whether it should spend more on checking the weight of cheese blocks.",
-        "model_answer": "Point 1: Better checks would reduce weight variations. [k] Saving £4.40 of milk on underweight blocks across 42,000 units would protect the £74,800 profit. [app] Accurate £8.80 blocks would avoid grocer complaints and keep orders. [an].\n\nPoint 2: Checking adds labour cost. [k] Extra checks raise the £110,000 fixed costs while grocers agree a fixed £8.80 price. [app] If weights are already accurate, the saving would be small and the added labour would reduce profit. [an].\n\nConclusion: Yeovil should measure the current level of weight variation before spending. It should invest only if saved milk exceeds the extra cost, because each block contributes £4.40 towards the £74,800 profit..",
+        "question_text": "Explain how Yeovil Dairy Ltd's weight variations affect cheese block costs and trust.",
+        "model_answer": "Inconsistent weights raise costs because overweight blocks give away product [k]. Yeovil presses 42,000 blocks a year at £8.80, with variable cost of £4.40 each [app]. Every overweight block earns less than its full price while still costing £4.40 in variable inputs [an].\n\nUnderweight blocks break the consistent quality standard grocers expect [k]. Yeovil sells its cheese blocks to grocers from one creamery [app]. Grocers receiving uneven blocks may complain or switch suppliers, damaging repeat orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Checks reduce weight variation",
-            "Checking adds labour cost"
+            "Inconsistent weights raise costs because overweight blocks give away product",
+            "Underweight blocks break the consistent quality standard grocers expect"
           ],
           "application_max_2": [
-            "Saving £4.40 on 42,000 blocks",
-            "Higher labour within £110,000 fixed costs"
+            "42,000 blocks a year at £8.80 with £4.40 variable cost each",
+            "Cheese blocks sold to grocers from one creamery"
           ],
           "analysis_max_2": [
-            "Accurate blocks keep grocers",
-            "Small savings may not cover cost"
+            "Overweight blocks earn less than full price while still costing £4.40",
+            "Uneven blocks may make grocers complain or switch, damaging repeat orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Yeovil",
-            "42,000",
+            "Yeovil Dairy Ltd",
+            "42,000 blocks",
+            "£8.80",
             "£4.40",
-            "£74,800"
+            "grocers",
+            "one creamery",
+            "weight variations"
           ]
         }
       },
@@ -7778,28 +7807,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jarrow Forgings Ltd in deciding whether it should expand output beyond 14,000 crankshafts.",
-        "model_answer": "Point 1: With break-even at 10,000, extra crankshafts earn contribution. [k] Each unit above break-even adds £7.80, so sales beyond 14,000 would raise the £31,200 profit. [app] More crankshafts spread the £78,000 fixed costs over a larger output at the two hammers. [an].\n\nPoint 2: Expansion needs extra hammers and buyers. [k] Engine makers may not order beyond 14,000 at £15.60, and new hammers would raise the £78,000 fixed costs. [app] Unsold units would not earn £7.80 contribution, so higher fixed costs would reduce profit. [an].",
+        "question_text": "Explain what would happen to Jarrow Forgings Ltd's profit if output fell to 10,000 crankshafts.",
+        "model_answer": "At break-even, total contribution matches fixed costs exactly [k]. Jarrow earns £7.80 contribution on each £15.60 crankshaft after £7.80 variable cost [app]. Fixed costs of £78,000 divided by £7.80 give 10,000 crankshafts, the output where profit is zero [an].\n\nNo profit arises at break-even because all contribution covers fixed costs [k]. Jarrow currently makes 14,000 crankshafts and earns £31,200 profit [app]. Falling to 10,000 units would remove that £31,200 and leave the firm only covering its £78,000 fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra sales above break-even add contribution",
-            "Expansion raises fixed costs and needs demand"
+            "At break-even, total contribution matches fixed costs exactly",
+            "At break-even a firm makes no profit because all contribution covers fixed costs"
           ],
           "application_max_2": [
-            "£7.80 per unit above 10,000",
-            "New hammers raise £78,000 fixed costs"
+            "£15.60 price, £7.80 variable cost and £78,000 fixed costs",
+            "14,000 crankshafts currently made with £31,200 profit"
           ],
           "analysis_max_2": [
-            "Spreads fixed costs and lifts profit",
-            "Unsold units reduce profit"
+            "Break-even output is 10,000 crankshafts",
+            "Falling to 10,000 units removes £31,200 profit and only covers fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Jarrow",
+            "Jarrow Forgings Ltd",
+            "£7.80",
+            "£15.60",
             "£78,000",
-            "10,000",
-            "£7.80"
+            "10,000 crankshafts",
+            "14,000 crankshafts",
+            "£31,200"
           ]
         }
       },
@@ -8262,28 +8294,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northallerton Systems Ltd in deciding whether it should buy automated test rigs.",
-        "model_answer": "Point 1: Test rigs could raise output and cut waste. [k] Output above 8,000 systems and less £9.25 waste would add to the £18,500 profit. [app] More systems spread the £55,500 fixed costs, and reliable £18.50 systems keep transport firm orders. [an].\n\nPoint 2: Rigs increase fixed costs. [k] They raise the £55,500 fixed costs while transport firms pay only £18.50 per system. [app] If orders are flat, the savings may be small and the extra fixed cost would reduce profit. [an].\n\nConclusion: The directors should check transport firm demand before buying rigs. They should buy only if extra saleable systems and saved boards cover the cost, because £9.25 contribution per system sets the limit..",
+        "question_text": "Explain how Northallerton Systems Ltd's current annual profit is determined by its costs and output.",
+        "model_answer": "Annual profit is found by deducting fixed costs from total contribution [k]. Northallerton sells 8,000 systems at £18.50 with variable cost of £9.25 and fixed costs of £55,500 [app]. Each system contributes £9.25, so 8,000 sales cover £55,500 fixed costs and leave £18,500 profit [an].\n\nThe sales volume that covers every fixed cost is called break-even output [k]. Northallerton's £55,500 fixed costs need 6,000 systems at £9.25 contribution each [app]. Sales of 8,000 leave a 2,000-unit margin of safety before losses begin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rigs raise output and cut waste",
-            "Rigs increase fixed costs"
+            "Profit equals total contribution minus fixed costs",
+            "The sales volume that covers every fixed cost is called break-even output"
           ],
           "application_max_2": [
-            "Output above 8,000 with less £9.25 waste",
-            "Higher fixed costs against £18.50 price"
+            "8,000 systems at £18.50, variable cost £9.25, fixed costs £55,500",
+            "£55,500 fixed costs require 6,000 systems at £9.25 contribution"
           ],
           "analysis_max_2": [
-            "Spreads fixed costs and keeps orders",
-            "Flat orders would cut profit"
+            "Profit is £18,500 after £74,000 total contribution",
+            "Output of 8,000 gives a 2,000-unit margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Northallerton",
-            "8,000",
+            "Northallerton Systems Ltd",
+            "8,000 systems",
+            "£18.50",
             "£9.25",
-            "£18,500"
+            "£55,500",
+            "6,000 systems",
+            "2,000-unit"
           ]
         }
       },
@@ -8383,28 +8418,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Okehampton Textiles Ltd in deciding whether it should invest in water recycling.",
-        "model_answer": "Point 1: Water recycling would lower the cost per cover. [k] Cutting part of the £1.45 cost on 170,000 covers would raise the £127,500 profit and reduce discharge. [app] Lower water use also supports the £2.90 covers sold to bedding brands seeking greener production. [an].\n\nPoint 2: Recycling equipment adds to fixed costs. [k] It raises the £119,000 fixed costs while bedding brands pay a fixed £2.90. [app] If water savings are small, the extra fixed cost would reduce the £127,500 profit. [an].\n\nConclusion: Okehampton should estimate water savings across 170,000 covers before investing. It should invest only if those savings exceed the added fixed cost, because £1.45 contribution per cover sets the limit..",
+        "question_text": "Explain why Okehampton Textiles Ltd's low-water dyeing matters to bedding brands.",
+        "model_answer": "Buyers increasingly value suppliers whose production reduces environmental damage [k]. Okehampton dyes 170,000 duvet covers a year using low-water machines for bedding brands [app]. Brands can present the lower water use to their customers, making Okehampton a more attractive supplier [an].\n\nEnvironmental reputation helps a producer protect contracts and pricing [k]. Okehampton's £2.90 selling price leaves a £1.45 contribution per cover after £1.45 variable cost [app]. Strong green credentials may help it retain repeat orders and resist pressure to cut price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Water recycling lowers unit cost",
-            "Equipment raises fixed costs"
+            "Buyers increasingly value suppliers whose production reduces environmental damage",
+            "Environmental reputation helps a producer protect contracts and pricing"
           ],
           "application_max_2": [
-            "Saving water in £1.45 on 170,000 covers",
-            "Higher fixed costs above £119,000"
+            "170,000 duvet covers a year dyed on low-water machines",
+            "£2.90 selling price with £1.45 variable cost and £1.45 contribution"
           ],
           "analysis_max_2": [
-            "Supports greener £2.90 covers",
-            "Small savings would cut £127,500 profit"
+            "Brands can present lower water use to customers, making Okehampton attractive",
+            "Green credentials may help retain repeat orders and resist price pressure"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Okehampton",
-            "dye water",
+            "Okehampton Textiles Ltd",
+            "170,000 duvet covers",
+            "low-water machines",
+            "£2.90",
             "£1.45",
-            "170,000"
+            "bedding brands"
           ]
         }
       },
@@ -9351,28 +9388,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yatton Preserves Ltd in deciding whether it should spend more on label checks.",
-        "model_answer": "Point 1: More checks would reduce mislabelled jars. [k] Saving £3.25 per mislabelled jar across 36,000 units would protect the £58,500 profit. [app] Correct £6.50 jars would avoid recalls and keep delicatessen orders. [an].\n\nPoint 2: Checks add labour cost. [k] Extra labour raises the £58,500 fixed costs while delicatessens pay a fixed £6.50. [app] If errors are rare, the savings would be small and the added labour would reduce profit. [an].\n\nConclusion: Yatton should measure the current error rate before spending. It should go ahead only if saved jars exceed the extra cost, because each jar contributes £3.25 towards the £58,500 profit..",
+        "question_text": "Explain why Yatton Preserves Ltd's jar labels must be accurate.",
+        "model_answer": "Labels carry ingredient and allergen information that must be correct by law [k]. Yatton jars 36,000 fruit preserves a year for delicatessens [app]. A mislabelled jar could trigger a product recall, legal action and wasted stock [an].\n\nAccurate labels protect trust between a producer and its buyers [k]. Yatton earns a £3.25 contribution on each £6.50 jar [app]. Wrong labels waste that contribution when jars must be relabelled or scrapped, and delicatessens may lose confidence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Checks reduce mislabelled jars",
-            "Checks add labour cost"
+            "Labels carry ingredient and allergen information that must be correct by law",
+            "Accurate labels protect trust between a producer and its buyers"
           ],
           "application_max_2": [
-            "Saving £3.25 on 36,000 jars",
-            "Higher labour within £58,500 fixed costs"
+            "36,000 jars of fruit preserves a year for delicatessens",
+            "£6.50 price and £3.25 contribution per jar"
           ],
           "analysis_max_2": [
-            "Correct jars keep delicatessens",
-            "Few errors may not cover cost"
+            "A mislabelled jar could trigger a recall, legal action and wasted stock",
+            "Wrong labels waste £3.25 contribution per jar and hurt delicatessen confidence"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Yatton",
-            "36,000",
+            "Yatton Preserves Ltd",
+            "36,000 jars",
+            "£6.50",
             "£3.25",
-            "£58,500"
+            "delicatessens",
+            "Bologna",
+            "mislabelled"
           ]
         }
       },
@@ -12190,28 +12230,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zetland Metal Ltd in deciding whether it should expand beyond 28,000 channels.",
-        "model_answer": "Point 1: [k] With break-even at 16,000 channels, extra output adds £6.50 contribution each [app] beyond 28,000 units a year at £13.00 agreed with window makers [an] raising the £78,000 profit.\n\nPoint 2: [k] Extra presses would raise the £104,000 a year of fixed costs [app] and window makers may not order more channels at £13.00 [an] so new capacity could be idle and the extra fixed costs uncovered.\n\nConclusion: Zetland Metal Ltd should expand only with firm orders above 28,000 channels because the £6.50 contribution is earned only when a channel sells.",
+        "question_text": "Explain why Zetland Metal Ltd's profit falls faster than its sales if orders decline.",
+        "model_answer": "Because fixed costs do not fall with output, a drop in sales removes high contribution [k]. Zetland earns £6.50 contribution per £13 channel after £6.50 variable cost [app]. Each channel lost removes £6.50 from profit while fixed costs stay at £104,000 [an].\n\nOperating gearing measures how fixed costs magnify changes in profit [k]. Zetland sells 28,000 channels a year against break-even output of 16,000 [app]. It has a 12,000-channel margin of safety, and its £78,000 profit disappears if sales fall by that amount [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Output above break-even adds contribution",
-            "Extra presses raise fixed costs and need orders"
+            "Because fixed costs do not fall with output, a drop in sales removes high contribution",
+            "Operating gearing measures how fixed costs magnify changes in profit"
           ],
           "application_max_2": [
-            "£6.50 contribution at £13.00 to window makers",
-            "Extra presses raise the £104,000 fixed costs"
+            "£13 price and £6.50 variable cost giving £6.50 contribution",
+            "28,000 channels sold against break-even output of 16,000"
           ],
           "analysis_max_2": [
-            "More sales raise the £78,000 profit",
-            "Idle capacity leaves extra fixed costs uncovered"
+            "Each channel lost removes £6.50 from profit while fixed costs stay at £104,000",
+            "£78,000 profit disappears if sales fall by the 12,000-channel margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Zetland",
+            "Zetland Metal Ltd",
+            "£6.50",
+            "£13",
             "£104,000",
+            "28,000 channels",
             "16,000",
-            "£6.50"
+            "12,000-channel",
+            "£78,000"
           ]
         }
       },

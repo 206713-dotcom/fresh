@@ -5224,29 +5224,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lima Alpaca Yarn Co in deciding whether it should rely on shortlisting rather than using job centres.",
-        "model_answer": "Point 1: [k] Shortlisting by experience helps choose among many applicants cheaply [app], so the 100 applicants for 13 posts in Lima can be sorted without extra advertising costs; [an] focusing on experienced spinners saves manager time and speeds up hiring.\n\nPoint 2: [k] Word of mouth reaches only a limited network [app], so at Lima Alpaca Yarn Co the best spinners may never apply for the 13 posts; [an] shortlisting then only ranks a weak pool, so the strongest candidates are missed.\n\nConclusion: Advertise through job centres first to widen the pool; then shortlist the 100 applicants by experience to fill the 13 spinner posts efficiently.",
+        "question_text": "Explain how Lima Alpaca Yarn Co's 100 applicants compare with its 13 spinners needed.",
+        "model_answer": "The selection ratio compares applicants with the number of vacancies available [k]. Lima Alpaca has 100 applicants for 13 spinner posts [app]. There are about 7.7 applicants per vacancy, giving the firm a wide choice [an].\n\nA large applicant pool can raise the quality of workers selected [k]. Lima received 100 applicants through word of mouth for 13 jobs [app]. Managers can select those with stronger spinning experience, which may reduce training needs and turnover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shortlisting saves time and cost",
-            "Word of mouth gives a limited applicant pool"
+            "The selection ratio compares applicants with the number of vacancies available",
+            "A large applicant pool can raise the quality of workers selected"
           ],
           "application_max_2": [
-            "100 applicants for 13 posts in Lima",
-            "Word-of-mouth recruitment at Lima Alpaca Yarn Co"
+            "100 applicants for 13 spinner posts",
+            "Applicants recruited through word of mouth"
           ],
           "analysis_max_2": [
-            "Experience-based sorting speeds hiring",
-            "A limited pool may miss the best spinners"
+            "There are about 7.7 applicants per vacancy, giving a wide choice",
+            "Managers can select stronger spinning experience, reducing training needs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Lima Alpaca Yarn Co",
+            "100 applicants",
             "13 spinners",
-            "job centres",
-            "shortlisting",
-            "Lima"
+            "7.7",
+            "word of mouth",
+            "Lima",
+            "Peru"
           ]
         }
       },
@@ -5716,29 +5718,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Arequipa Chilli Paste Co in deciding whether it should use an external training provider rather than train inspectors internally.",
-        "model_answer": "Point 1: [k] External providers bring specialist expertise [app], so the six inspectors in Arequipa can learn food-safety skills for checking chilli paste; [an] better checks cut high batch errors and keep unsafe paste from customers.\n\nPoint 2: [k] External courses cost more than internal training [app], and may not match Arequipa Chilli Paste Co's exact bottling process; [an] generic courses may waste budget and less directly fix the inspectors' real batch faults.\n\nConclusion: Use the external provider for technical food-safety standards; then reinforce with internal coaching tailored to the Arequipa chilli-paste process.",
+        "question_text": "Explain why quality inspectors are important to Arequipa Chilli Paste Co's batch production.",
+        "model_answer": "Quality inspectors check batches against standards before products reach customers [k]. Arequipa bottles chilli paste in batches and needs six quality inspectors [app]. Checking each batch helps prevent faulty jars causing complaints or recalls [an].\n\nInspectors need training to identify faults consistently [k]. Arequipa has no formal training for inspectors while batch errors are high [app]. Untrained inspectors may miss errors, letting more defective paste reach buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "External providers bring specialist expertise",
-            "Internal training is cheaper and tailored"
+            "Quality inspectors check batches against standards before products reach customers",
+            "Inspectors need training to identify faults consistently"
           ],
           "application_max_2": [
-            "Six inspectors in Arequipa",
-            "Chilli-paste bottling process"
+            "Bottles chilli paste in batches and needs six quality inspectors",
+            "No formal training exists while batch errors are high"
           ],
           "analysis_max_2": [
-            "Better checks cut batch errors",
-            "Generic courses may waste budget"
+            "Checking each batch helps prevent faulty jars causing complaints or recalls",
+            "Untrained inspectors may miss errors, letting more defective paste reach buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Arequipa Chilli Paste Co",
-            "6 quality inspectors",
-            "training needs analysis",
-            "external training provider",
-            "Arequipa"
+            "six quality inspectors",
+            "batch errors",
+            "Arequipa",
+            "Peru",
+            "chilli paste"
           ]
         }
       },
@@ -5839,29 +5842,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kaunas Wood Pellets Ltd in deciding whether it should hold team meetings instead of issuing a handbook.",
-        "model_answer": "Point 1: [k] Team meetings allow two-way communication [app], so the 65 staff at each Kaunas shift can ask about safety changes immediately; [an] questions are answered on the spot, reducing confusion during chaotic shift changes.\n\nPoint 2: [k] Meetings are one-off and easily forgotten [app], whereas a handbook stays available to the 65 workers at both Kaunas plants; [an] without a written record, staff may miss safety updates again.\n\nConclusion: Use a handbook as the permanent record of rules; and hold brief shift meetings to explain changes to the 65 staff at Kaunas Wood Pellets Ltd.",
+        "question_text": "Explain why missed safety updates are dangerous at Kaunas Wood Pellets Ltd.",
+        "model_answer": "Safety information must reach every worker to prevent accidents [k]. Shift changes are chaotic and safety updates are missed at two plants [app]. Workers may use unsafe procedures without knowing, increasing injury risk [an].\n\nPoor safety communication can expose the firm to legal penalties [k]. Kaunas employs 65 staff making fuel pellets [app]. An accident could lead to fines, compensation claims and lost production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meetings allow two-way communication",
-            "A handbook is a lasting reference"
+            "Safety information must reach every worker to prevent accidents",
+            "Poor safety communication can expose the firm to legal penalties"
           ],
           "application_max_2": [
-            "65 staff at two Kaunas plants",
-            "Short team meetings at shift start"
+            "Chaotic shift changes with safety updates missed at two plants",
+            "65 staff making fuel pellets"
           ],
           "analysis_max_2": [
-            "Immediate answers reduce confusion",
-            "Forgotten updates risk safety"
+            "Workers may use unsafe procedures without knowing, increasing injury risk",
+            "An accident could lead to fines, compensation claims and lost production"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Kaunas Wood Pellets Ltd",
             "65 staff",
-            "staff handbook",
-            "team meetings",
-            "Kaunas"
+            "two plants",
+            "safety updates",
+            "shift changes",
+            "Kaunas",
+            "Lithuania"
           ]
         }
       },
@@ -6457,20 +6462,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Puebla Textile Mills Ltd in deciding whether it should offer a pay rise instead of family-friendly policies.",
-        "model_answer": "Point 1: [k] A pay rise rewards all staff with a visible benefit [app], so all 92 workers in Puebla gain and it may reduce the 16% turnover simply; [an] higher wages can improve motivation and make the firm more competitive.\n\nPoint 2: [k] Pay does not solve school-run clashes [app], which drive the 16% turnover among the 92 workers in Puebla; [an] parents may still leave despite higher wages, so the cause of turnover remains.\n\nConclusion: Introduce family-friendly policies first to tackle the cause; then consider a pay rise if retention at Puebla Textile Mills Ltd improves.",
+        "question_text": "Explain how Puebla Textile Mills Ltd's 16% turnover affects its weaving output.",
+        "model_answer": "Turnover removes experienced weavers and increases recruitment and training costs [k]. Puebla has 92 workers with 16% turnover [app]. About 15 workers leave each year, so remaining weavers must cover gaps [an].\n\nRepeated vacancies interrupt production and reduce continuity [k]. Parents struggle with school runs and turnover is 16% [app]. Output and denim quality may fall while new staff learn the work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A pay rise benefits all staff",
-            "Pay does not fix school-run clashes"
+            "Turnover removes experienced weavers and increases recruitment and training costs",
+            "Repeated vacancies interrupt production and reduce continuity"
           ],
           "application_max_2": [
-            "92 workers in Puebla",
-            "16% turnover linked to school runs"
+            "92 workers with 16% turnover",
+            "Parents struggle with school runs"
           ],
           "analysis_max_2": [
-            "Higher wages may lift motivation",
-            "Parents may still leave over shifts"
+            "About 15 workers leave each year, so remaining weavers cover gaps",
+            "Output and denim quality may fall while new staff learn"
           ]
         },
         "qwen_marking_keys": {
@@ -6478,8 +6483,11 @@
             "Puebla Textile Mills Ltd",
             "92 workers",
             "16%",
-            "family-friendly policies",
-            "pay rise"
+            "15 workers",
+            "school runs",
+            "denim",
+            "Puebla",
+            "Mexico"
           ]
         }
       },
@@ -6580,29 +6588,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halle Brickworks Ltd in deciding whether it should replace task-oriented leadership with people-oriented leadership.",
-        "model_answer": "Point 1: [k] People-oriented leadership hears worker concerns [app], so listening to the 75 workers in Halle can reveal reasons for the 6% defects; [an] raising morale may improve brick quality and reduce waste.\n\nPoint 2: [k] Task-oriented leadership keeps output targets clear [app], so Halle Brickworks Ltd maintains high brick output when orders are tight; [an] losing target focus could lower productivity.\n\nConclusion: Keep clear output goals but add people-oriented listening; this combines clarity with concern to cut the 6% defects at Halle Brickworks Ltd.",
+        "question_text": "Explain why task-oriented leadership has raised defects at Halle Brickworks Ltd.",
+        "model_answer": "Task-oriented leaders focus on production targets rather than employees' concerns [k]. Halle Brickworks supervisors ignore worker concerns while pressing for output [app]. Workers may feel disregarded and take less care, helping defects rise 6% [an].\n\nIgnoring employee concerns prevents problems being discussed and solved [k]. The 75 workers have no channel through their supervisors for raising issues [app]. Faults in clay bricks go unreported and defective output continues [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "People-oriented leadership listens to staff",
-            "Task-oriented leadership keeps output clear"
+            "Task-oriented leaders focus on production targets rather than employees' concerns",
+            "Ignoring employee concerns prevents problems being discussed and solved"
           ],
           "application_max_2": [
-            "75 workers in Halle with 6% defects",
-            "Output targets for clay bricks"
+            "Supervisors ignore worker concerns while pressing for output",
+            "75 workers with no channel for raising issues"
           ],
           "analysis_max_2": [
-            "Listening can reveal defect causes",
-            "Losing focus could reduce output"
+            "Workers may feel disregarded and take less care, helping defects rise 6%",
+            "Faults in clay bricks go unreported and defective output continues"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Halle Brickworks Ltd",
             "75 workers",
+            "6%",
             "task-oriented",
-            "people-oriented",
-            "6%"
+            "defects",
+            "Halle",
+            "Germany",
+            "clay bricks"
           ]
         }
       },
@@ -8552,29 +8563,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Poznan Office Furniture Ltd in deciding whether it should keep centrally set targets instead of management by objectives.",
-        "model_answer": "Point 1: [k] Central targets are quick to set and give clear direction [app], so the 130 staff in Poznan get firm goals across four layers; [an] a single direction avoids team confusion.\n\nPoint 2: [k] Imposed goals may not fit each team [app], whereas shared goals at Poznan Office Furniture Ltd gain commitment and cut conflicting work; [an] agreed targets make teams cooperate.\n\nConclusion: Use management by objectives for team goals; and keep only broad central targets for the whole firm at Poznan Office Furniture Ltd.",
+        "question_text": "Explain why Poznan Office Furniture Ltd's teams pursue different goals.",
+        "model_answer": "Different departments may interpret priorities differently when objectives are not aligned [k]. Poznan's teams pursue separate goals despite having only four management layers [app]. Effort is duplicated and desk output rises more slowly [an].\n\nClear shared objectives help staff coordinate their work towards one target [k]. Poznan employs 130 staff, so small differences in priorities affect many tasks [app]. Without agreement on goals, teams may work against each other and waste resources [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Central targets are quick and clear",
-            "Shared goals gain commitment"
+            "Different departments may interpret priorities differently when objectives are not aligned",
+            "Clear shared objectives help staff coordinate their work towards one target"
           ],
           "application_max_2": [
-            "130 staff in Poznan",
-            "Teams pursuing different desk goals"
+            "Teams pursue separate goals despite only four management layers",
+            "130 staff making desks in Poznan"
           ],
           "analysis_max_2": [
-            "Clear direction avoids confusion",
-            "Agreed targets reduce conflicting work"
+            "Effort is duplicated and desk output rises more slowly",
+            "Without agreement on goals, teams may work against each other and waste resources"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Poznan Office Furniture Ltd",
+            "four layers",
             "130 staff",
-            "management by objectives",
-            "shared goals",
-            "Poznan"
+            "desks",
+            "Poznan",
+            "Poland",
+            "shared goals"
           ]
         }
       },
@@ -9291,29 +9304,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ljubljana Furniture Ltd in deciding whether it should use staff surveys instead of a confidential feedback channel.",
-        "model_answer": "Point 1: [k] Surveys collect views from all staff systematically [app], so the 95 workers in Ljubljana give measurable results on the paint process; [an] trends can be tracked over time.\n\nPoint 2: [k] Surveys only ask set questions [app], while a confidential channel lets workers at Ljubljana Furniture Ltd raise unexpected problems; [an] new concerns may be missed by a fixed survey.\n\nConclusion: Use surveys for broad trends across the 95 staff; and keep the confidential channel for detailed, sensitive concerns at Ljubljana Furniture Ltd.",
+        "question_text": "Explain why managers at Ljubljana Furniture Ltd lack information about the new paint process.",
+        "model_answer": "Managers need upward feedback from employees to learn about production problems [k]. Managers do not know what the 95 staff think about the new paint process [app]. Without employee views, managers may fail to spot faults or safety concerns [an].\n\nEmployees may stay silent if they fear criticism or punishment [k]. The company is considering a confidential feedback channel so workers can report without fear [app]. If staff remain silent, problems with paint quality continue unnoticed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Surveys give measurable results",
-            "Confidential channel raises unexpected issues"
+            "Managers need upward feedback from employees to learn about production problems",
+            "Employees may stay silent if they fear criticism or punishment"
           ],
           "application_max_2": [
-            "95 staff in Ljubljana",
-            "New paint process concerns"
+            "Managers do not know what the 95 staff think about the new paint process",
+            "Confidential feedback channel would let workers report without fear"
           ],
           "analysis_max_2": [
-            "Surveys track trends",
-            "Fixed questions miss new issues"
+            "Without employee views, managers may fail to spot faults or safety concerns",
+            "If staff remain silent, problems with paint quality continue unnoticed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ljubljana Furniture Ltd",
             "95 staff",
-            "staff surveys",
+            "new paint process",
             "confidential feedback channel",
-            "Ljubljana"
+            "surveys",
+            "Ljubljana",
+            "Slovenia"
           ]
         }
       },
@@ -9909,29 +9924,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trnava Glass Bottles Ltd in deciding whether it should offer flexible benefits rather than an across-the-board pay rise for all 84 workers.",
-        "model_answer": "Point 1: Flexible benefits let the 84 workers at Trnava Glass Bottles Ltd select rewards they personally value, so motivation rises more than from one fixed increase [k]. Choice makes the package feel tailored, which can strengthen commitment to glass bottles [app]. Workers who pick a perk they want are more likely to stay, reducing the need to replace staff at the Trnava plant [an].\n\nPoint 2: An across-the-board pay rise gives all 84 workers extra cash immediately and is simple to run across the whole site [k]. A guaranteed rise is easy to explain to every worker in Trnava and needs little administration [app]. It avoids the cost of setting up a benefits system and may be preferred by workers who want higher wages rather than perks [an].",
+        "question_text": "Explain why employee preferences matter when motivating the 84 workers at Trnava Glass Bottles Ltd.",
+        "model_answer": "Different employees value different financial and non-financial rewards [k]. Many of Trnava's 84 workers want a larger wage while managers compare flexible benefits [app]. Rewards that staff do not value may fail to raise motivation [an].\n\nWasting a reward budget on unwanted perks reduces its effect [k]. Trnava is choosing between flexible benefits and an across-the-board pay rise [app]. If money is spent on disliked benefits, morale and output may stay unchanged [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flexible benefits let workers choose rewards that suit them",
-            "A pay rise gives all workers extra cash and is simple to administer"
+            "Different employees value different financial and non-financial rewards",
+            "Wasting a reward budget on unwanted perks reduces its effect"
           ],
           "application_max_2": [
-            "84 workers at Trnava Glass Bottles Ltd selecting perks they value",
-            "Across-the-board pay rise for all 84 workers in Trnava"
+            "84 workers want a larger wage while managers compare flexible benefits",
+            "Choice between flexible benefits and an across-the-board pay rise"
           ],
           "analysis_max_2": [
-            "Tailored perks raise commitment to glass bottles and reduce staff turnover",
-            "A uniform rise is easy to explain but ignores differing needs and costs little to run"
+            "Rewards that staff do not value may fail to raise motivation",
+            "If money is spent on disliked benefits, morale and output may stay unchanged"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Trnava Glass Bottles Ltd",
             "84 workers",
+            "larger wage",
             "flexible benefits",
-            "pay rise",
-            "Trnava"
+            "across-the-board pay rise",
+            "Trnava",
+            "Slovakia"
           ]
         }
       },
@@ -10156,29 +10173,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Iloilo Fish Sauce Co in deciding whether it should set clearer probation targets instead of using a buddy system.",
-        "model_answer": "Point 1: Clear probation targets tell the 12 fermenters at Iloilo Fish Sauce Co exactly what is required, reducing confusion and early quitting [k]. Written targets give recruits a measurable standard during probation in Iloilo [app]. New starters can see their progress and improve before the end of probation [an].\n\nPoint 2: Targets alone do not teach fermentation routines, which a senior buddy demonstrates every day [k]. Without guidance, the 12 new fermenters may still struggle with fish-sauce processes despite knowing the targets [app]. Early leaving could continue because recruits lack the practical skills to meet those targets [an].",
+        "question_text": "Explain why new hires leaving during probation is a problem for Iloilo Fish Sauce Co.",
+        "model_answer": "Turnover during probation wastes recruitment and induction effort [k]. Iloilo needs 12 fermenters but new hires often leave during probation [app]. Each departure forces managers to advertise, select and train replacements again [an].\n\nFermentation work needs reliable staff to maintain product quality [k]. The company ferments fish sauce in Iloilo while trying to fill 12 fermenter roles [app]. Repeated departures disrupt shift routines and may lower consistency of batches [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clear probation targets reduce confusion for new starters",
-            "Targets alone do not teach practical fermentation routines"
+            "Turnover during probation wastes recruitment and induction effort",
+            "Fermentation work needs reliable staff to maintain product quality"
           ],
           "application_max_2": [
-            "12 fermenters at Iloilo Fish Sauce Co with measurable probation targets",
-            "Buddy demonstrating fish-sauce routines in Iloilo"
+            "Needs 12 fermenters while new hires often leave during probation",
+            "Ferments fish sauce in Iloilo"
           ],
           "analysis_max_2": [
-            "Measurable targets let recruits track progress before probation ends",
-            "Without practical help early leaving may continue"
+            "Each departure forces managers to advertise, select and train replacements again",
+            "Repeated departures disrupt shift routines and may lower batch consistency"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Iloilo Fish Sauce Co",
             "12 fermenters",
-            "probation period",
-            "buddy system",
-            "Iloilo"
+            "probation",
+            "fish sauce",
+            "Iloilo",
+            "Philippines"
           ]
         }
       },
@@ -11508,29 +11526,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Edinburgh Print Works Ltd in deciding whether it should keep its informal network rather than strengthen the hierarchy.",
-        "model_answer": "Point 1: Informal networks let the 85 staff at Edinburgh Print Works Ltd solve brochure problems quickly without rigid procedures [k]. Informal contacts help workers share know-how across the print floor [app]. Flexibility can speed up urgent jobs in Edinburgh [an].\n\nPoint 2: Unclear reporting lines cause confusion and duplicated work when jobs are urgent [k]. The 85 staff in Edinburgh are unsure who approves print jobs, so deadlines are missed [app]. Without formal roles, mistakes are hard to trace and fix [an].",
+        "question_text": "Explain why weak formal hierarchy creates missed deadlines at Edinburgh Print Works Ltd.",
+        "model_answer": "A formal hierarchy defines who reports to whom and who makes decisions [k]. Edinburgh Print Works has weak reporting lines and 85 staff rely on informal networks [app]. Confusion over responsibilities can delay jobs past print deadlines [an].\n\nInformal networks may not include everyone who needs information [k]. Workers depend on personal contacts to get brochures printed [app]. When a contact is absent, work stalls and coordination suffers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Informal networks allow fast, flexible problem solving",
-            "Weak hierarchy causes confusion and duplicated work"
+            "A formal hierarchy defines who reports to whom and who makes decisions",
+            "Informal networks may not include everyone who needs information"
           ],
           "application_max_2": [
-            "85 staff at Edinburgh Print Works Ltd using informal contacts",
-            "Unclear approval of print jobs among 85 staff in Edinburgh"
+            "Weak reporting lines with 85 staff relying on informal networks",
+            "Workers depend on personal contacts to get brochures printed"
           ],
           "analysis_max_2": [
-            "Flexibility speeds urgent brochure jobs",
-            "Missing deadlines and unclear accountability harm service"
+            "Confusion over responsibilities can delay jobs past print deadlines",
+            "When a contact is absent, work stalls and coordination suffers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Edinburgh Print Works Ltd",
             "85 staff",
-            "formal hierarchy",
-            "informal network",
-            "Edinburgh"
+            "informal networks",
+            "brochures",
+            "deadlines",
+            "Edinburgh",
+            "formal hierarchy"
           ]
         }
       },
@@ -12247,29 +12267,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wellington Leather Ltd in deciding whether it should use product leaflets instead of regional sales meetings.",
-        "model_answer": "Point 1: Product leaflets give all 55 retailers consistent bag details in Wellington and abroad at low cost [k]. Leaflets reach retailers in different areas who cannot attend a meeting [app]. They provide a lasting reference about new leather bags [an].\n\nPoint 2: Leaflets cannot answer questions or show leather texture, which regional meetings demonstrate directly [k]. At Wellington Leather Ltd, buyers can feel the bags and ask about new ranges [app]. Without meetings, retailers may learn of products too late to promote them [an].",
+        "question_text": "Explain why poor product updates damage Wellington Leather Ltd's retailer relationships.",
+        "model_answer": "External communication keeps business customers informed about new products [k]. Buyers say they hear little about new ranges from Wellington Leather [app]. Retailers cannot plan orders or promotions, so they may buy less [an].\n\nLate information frustrates retailers and weakens trust in the supplier [k]. Some retailers in Wellington learn of products too late [app]. They may switch to rival suppliers who communicate more reliably [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leaflets give consistent low-cost information",
-            "Meetings allow questions and product demonstration"
+            "External communication keeps business customers informed about new products",
+            "Late information frustrates retailers and weakens trust in the supplier"
           ],
           "application_max_2": [
-            "Leaflets for 55 retailers in Wellington and abroad",
-            "Buyers examining leather bags at Wellington Leather Ltd meetings"
+            "Buyers hear little about new ranges from Wellington Leather",
+            "Some retailers in Wellington learn of products too late"
           ],
           "analysis_max_2": [
-            "Wide reach at low cost",
-            "Late information loses sales opportunities"
+            "Retailers cannot plan orders or promotions, so they may buy less",
+            "They may switch to rival suppliers who communicate more reliably"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wellington Leather Ltd",
             "55 retailers",
-            "regional sales meetings",
-            "product leaflets",
-            "Wellington"
+            "new ranges",
+            "Wellington",
+            "New Zealand",
+            "buyers",
+            "product leaflets"
           ]
         }
       },

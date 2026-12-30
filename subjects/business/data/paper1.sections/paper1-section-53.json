@@ -1436,29 +1436,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lima Weaving Private limited company in deciding whether it should buy more wool now using its forecast cash surplus.",
-        "model_answer": "Point 1: The £22,400 closing balance suggests spare cash [k], and bulk alpaca wool could lower the £12,000 cost [app], raising margins on scarves [an].\n\nPoint 2: Export receipts can be late [k], and tying up cash in wool could leave the £15,000 wages uncovered [app], threatening the £19,500 net cash flow [an].\n\nConclusion: Buy only a modest extra amount, because one month's £22,400 balance does not justify risking the wage bill if the £8,500 receipt slips. In this case, It will pay wages £15,000, wool £12,000, rent £3,800 and a £2,200 loan instalment.",
+        "question_text": "Explain how Lima Weaving Private limited company's June closing balance is built up.",
+        "model_answer": "Cash inflows are money entering a business, such as cash sales and export receipts [k]. Lima Weaving receives £44,000 from cash sales and £8,500 from exports [app]. These £52,500 of inflows exceed £33,000 of wages, wool, rent and loan costs [an].\n\nThe closing balance equals the opening balance plus net cash flow [k]. An opening balance of £2,900 plus £19,500 gives £22,400 at June's end [app]. A surplus of this size shows the month generates more cash than its operations consume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bulk buying can reduce material costs",
-            "Late receipts and tied-up cash can create a shortfall"
+            "Cash inflows are money entering a business, such as cash sales and export receipts",
+            "The closing balance equals the opening balance plus net cash flow"
           ],
           "application_max_2": [
-            "The £22,400 closing balance and £12,000 wool cost",
-            "The £15,000 wages and £8,500 export receipt timing"
+            "Receives £44,000 from cash sales and £8,500 from exports",
+            "An opening balance of £2,900 plus £19,500 gives £22,400"
           ],
           "analysis_max_2": [
-            "Cheaper wool raises the margin on scarves",
-            "Tying up cash could leave wages unpaid and weaken net cash flow"
+            "Inflows of £52,500 exceed £33,000 of wages, wool, rent and loan costs",
+            "A surplus of this size shows the month generates more cash than operations consume"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£12,000",
-            "£8,500",
-            "£2,200",
-            "Lima Weaving Cooperative",
-            "cooperative"
+            "Lima Weaving Private limited company",
+            "£44,000 cash sales",
+            "£8,500 export receipt",
+            "£15,000 wages",
+            "£12,000 wool",
+            "£2,900 opening balance",
+            "£22,400"
           ]
         }
       },
@@ -2317,29 +2319,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobh Boatbuilders Ltd in deciding whether it should reduce its £190,000 loan using the £14,000 cash.",
-        "model_answer": "Point 1: Paying off part of the £190,000 loan saves interest [k], and £38,000 of working capital suggests some cash is spare [app], reducing debt before 2034 [an].\n\nPoint 2: The £14,000 cash backs the £71,000 current liabilities [k], and timber purchases need ready cash [app], so repaying could cause a shortage [an].\n\nConclusion: Keep the £14,000 for operations, because £38,000 of working capital is a thin cushion while the £190,000 loan is not due until 2034. In this case, At the year end its non-current assets were £380,000, inventories £66,000, trade receivables £29,000 and cash £14,000.",
+        "question_text": "Explain why Cobh Boatbuilders Ltd's working capital of £38,000 is largely illiquid.",
+        "model_answer": "Subtracting current liabilities from current assets leaves working capital [k]. Cobh Boatbuilders Ltd holds £66,000 of inventories, £29,000 of receivables and £14,000 cash against £71,000 owed [app]. That leaves £38,000 of working capital, yet liquid assets of £43,000 cover only 0.6 of the debts [an].\n\nA boatbuilder's stock consists of part-built boats that take time to finish and sell [k]. Relying on inventories of £66,000 means the owner has little cash in hand [app]. Cash therefore depends on completing sailing boats and collecting payment quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early repayment saves loan interest",
-            "Cash is needed for current liabilities and materials"
+            "Subtracting current liabilities from current assets leaves working capital",
+            "A boatbuilder's stock consists of part-built boats that take time to finish and sell"
           ],
           "application_max_2": [
-            "The £190,000 loan due in 2034 against £38,000 working capital",
-            "The £14,000 cash backs £71,000 of current liabilities"
+            "Holds £66,000 of inventories, £29,000 of receivables and £14,000 cash against £71,000 owed",
+            "Inventories of £66,000 are held while cash is only £14,000"
           ],
           "analysis_max_2": [
-            "Lower debt reduces the burden before 2034",
-            "Timber purchases could create a cash shortage"
+            "That leaves £38,000 of working capital, yet liquid assets cover only 0.6 of the debts",
+            "Cash depends on completing sailing boats and collecting payment quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£380,000",
-            "£66,000",
             "Cobh Boatbuilders Ltd",
-            "inventories",
-            "long-term loan"
+            "£66,000 inventories",
+            "£29,000 receivables",
+            "£14,000 cash",
+            "£71,000 current liabilities",
+            "£38,000 working capital",
+            "£190,000 loan"
           ]
         }
       },
@@ -3078,29 +3082,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kolkata Spice Traders in deciding whether it should take on a larger warehouse given its ratios.",
-        "model_answer": "Point 1: A 30% gross margin and £18,000 operating profit suggest trading is profitable [k], and a bigger warehouse could lift the £150,000 revenue [app], raising profit [an].\n\nPoint 2: The current ratio of 1.5:1 offers limited cushion [k], and a lease adds fixed costs [app], which could strain the £28,000 liabilities [an].\n\nConclusion: Delay expansion until margins hold for another year, because a 30% margin does not guarantee the £18,000 profit can absorb new fixed costs. In this case, Last year revenue was £150,000, gross profit £45,000 and operating profit £18,000.",
+        "question_text": "Explain why Kolkata Spice Traders' £45,000 gross profit shrinks to £18,000 operating profit.",
+        "model_answer": "Gross profit less operating expenses such as rent gives operating profit [k]. Kolkata Spice Traders earns £45,000 gross profit from £150,000 of spice sales [app]. Expenses of £27,000 leave only £18,000, so a 12% margin remains for the partners [an].\n\nWhen expenses rise, operating profit falls even if gross profit holds [k]. Rent has risen this year for the Kolkata partnership [app]. With a 12% margin, higher rent claims a larger share of profit and leaves less for the partners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profitable margins can support expansion",
-            "Thin liquidity and new fixed costs create risk"
+            "Gross profit less operating expenses such as rent gives operating profit",
+            "When expenses rise, operating profit falls even if gross profit holds"
           ],
           "application_max_2": [
-            "The 30% margin and £18,000 operating profit against £150,000 revenue",
-            "The 1.5:1 ratio and £28,000 liabilities with higher rentals"
+            "Earns £45,000 gross profit from £150,000 of spice sales",
+            "Rent has risen this year for the Kolkata partnership"
           ],
           "analysis_max_2": [
-            "A larger warehouse could raise spice sales and profit",
-            "A lease could strain the £28,000 liabilities"
+            "Expenses of £27,000 leave only £18,000, so a 12% margin remains for the partners",
+            "Higher rent claims a larger share of profit and leaves less for the partners"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "£18,000",
-            "£42,000",
             "Kolkata Spice Traders",
-            "partnership"
+            "£150,000 revenue",
+            "£45,000 gross profit",
+            "£18,000 operating profit",
+            "£42,000 current assets",
+            "£28,000 current liabilities",
+            "higher rent"
           ]
         }
       },
@@ -3203,29 +3209,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antalya Olive Oil Co in deciding whether it should take the £20,000 bank loan at 8%.",
-        "model_answer": "Point 1: The loan completes funding for the £55,000 bottling line [k], and a good harvest should raise olive oil sales [app], covering the £1,600 interest [an].\n\nPoint 2: Sales cash is received slowly [k], and the £1,600 interest plus the £15,000 supplier bill could coincide [app], squeezing liquidity [an].\n\nConclusion: Take the loan only after agreeing longer credit on the £15,000, because the harvest benefit is worthless if cash runs out before bottles sell. In this case, It needs £55,000 for a new bottling line and has £20,000 of retained profit.",
+        "question_text": "Explain why Antalya Olive Oil Co's slow cash receipts create a cash flow problem.",
+        "model_answer": "Cash flow records the timing of money entering and leaving a business, not just profit [k]. Antalya has a good olive harvest but cash from sales arrives slowly [app]. The firm may lack cash for pressing, bottling and wages even when its oil has been sold [an].\n\nA funding gap appears when planned spending exceeds available cash [k]. Antalya needs £55,000 for a bottling line and holds only £20,000 retained profit [app]. Slow receipts widen that gap and may force reliance on trade credit or borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan can complete funding for an investment",
-            "Slow cash receipts can create a liquidity squeeze"
+            "Cash flow records the timing of money entering and leaving a business, not just profit",
+            "A funding gap appears when planned spending exceeds available cash"
           ],
           "application_max_2": [
-            "The £20,000 loan completes the £55,000 line against a good harvest",
-            "The £1,600 interest may coincide with the £15,000 supplier bill"
+            "Good olive harvest but cash from sales arrives slowly",
+            "£55,000 bottling line with only £20,000 retained profit"
           ],
           "analysis_max_2": [
-            "Higher sales from the harvest can service the interest",
-            "Slow cash could leave bills unpaid despite the harvest"
+            "The firm may lack cash for pressing, bottling and wages despite selling oil",
+            "Slow receipts widen the funding gap and may force reliance on trade credit or borrowing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,600",
-            "8%",
-            "£15,000",
             "Antalya Olive Oil Co",
-            "trade credit"
+            "olive harvest",
+            "£55,000",
+            "£20,000",
+            "bottling line",
+            "trade credit",
+            "slow cash"
           ]
         }
       },
@@ -3453,29 +3461,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ghent Chocolate House in deciding whether it should raise prices rather than change the recipe.",
-        "model_answer": "Point 1: A price rise protects the £95,000 gross profit [k], and handmade quality may support higher prices [app], keeping the £43,000 operating profit [an].\n\nPoint 2: Higher prices could lose tourists to rivals [k], lowering the £190,000 revenue [app], while a recipe tweak might cut the £95,000 cost [an].\n\nConclusion: Raise prices modestly first, because preserving taste protects the brand and the £43,000 profit gives room to test demand before changing the recipe. In this case, Last year revenue was £190,000, cost of sales £95,000 and operating expenses £52,000.",
+        "question_text": "Explain why Ghent Chocolate House's £43,000 operating profit is exposed to cocoa prices.",
+        "model_answer": "Cocoa is a raw material, so its price increase raises cost of sales directly [k]. Ghent Chocolate House earns £95,000 gross profit from £190,000 revenue with £52,000 operating expenses [app]. Its £43,000 operating profit absorbs any rise in cocoa costs [an].\n\nA higher cost of sales reduces the gross margin even when sales volumes hold [k]. Last year's figures show a 50% gross margin on handmade chocolates [app]. Each rise in cocoa prices therefore shrinks that 50% margin if volumes stay the same [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises can protect gross profit when quality is valued",
-            "Higher prices may lose customers to rivals"
+            "Cocoa is a raw material, so its price increase raises cost of sales directly",
+            "A higher cost of sales reduces the gross margin even when sales volumes hold"
           ],
           "application_max_2": [
-            "Handmade chocolates may support higher prices and the £43,000 profit",
-            "Tourist demand could fall, reducing the £190,000 revenue"
+            "Earns £95,000 gross profit from £190,000 revenue with £52,000 operating expenses",
+            "Last year's figures show a 50% gross margin on handmade chocolates"
           ],
           "analysis_max_2": [
-            "Premium pricing keeps operating profit intact",
-            "A cheaper recipe could cut costs if sales hold"
+            "Its £43,000 operating profit absorbs any rise in cocoa costs",
+            "Each rise in cocoa prices shrinks that 50% margin if volumes stay the same"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£190,000",
-            "£95,000",
-            "tourist sales",
             "Ghent Chocolate House",
-            "cocoa"
+            "£190,000 revenue",
+            "£95,000 gross profit",
+            "£52,000 operating expenses",
+            "£43,000 operating profit",
+            "cocoa prices",
+            "50% margin"
           ]
         }
       },
@@ -12408,29 +12418,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zanzibar Spice Exports in deciding whether it should fund a new packing line given its ratios.",
-        "model_answer": "Point 1: Ratios show capacity to invest [k]. A 2:1 current ratio and £37,000 operating profit support a new packing line [app], which could raise the £245,000 revenue from cloves and nutmeg and lift profit [an].\n\nPoint 2: A packing line uses cash and adds fixed costs [k]. The 40% gross margin may not fund it quickly, and spending could reduce the £52,000 current assets backing £26,000 liabilities [app], weakening liquidity [an].\n\nConclusion: Fund the line only with confirmed buyer orders. The 2:1 ratio looks sound, but the £37,000 profit must keep covering the £26,000 liabilities during the outlay.",
+        "question_text": "Explain what Zanzibar Spice Exports' 2 : 1 current ratio indicates about its liquidity.",
+        "model_answer": "A current ratio of 2 : 1 means current assets are twice current liabilities [k]. Zanzibar Spice Exports holds £52,000 of current assets against £26,000 owed [app]. It therefore has £26,000 of working capital and covers short-term debts twice over [an].\n\nDay-to-day working capital buys spices and packs them before export sales are paid [k]. The exporter packs cloves and nutmeg while holding that £52,000 [app]. Cash tied in the business is unavailable for a packing line despite the ratio [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Healthy ratios support investment",
-            "New line adds fixed costs and uses cash"
+            "A current ratio of 2 : 1 means current assets are twice current liabilities",
+            "Day-to-day working capital buys spices and packs them before export sales are paid"
           ],
           "application_max_2": [
-            "2:1 ratio and £37,000 operating profit",
-            "£52,000 assets vs £26,000 liabilities"
+            "Holds £52,000 of current assets against £26,000 owed",
+            "Packs cloves and nutmeg while holding £52,000 of current assets"
           ],
           "analysis_max_2": [
-            "Line could lift £245,000 spice revenue",
-            "Outlay may strain liquidity"
+            "Has £26,000 of working capital and can cover short-term debts twice over",
+            "Cash tied in the business is unavailable for a packing line despite the ratio"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2:1",
-            "£52,000",
-            "£37,000",
             "Zanzibar Spice Exports",
-            "rival"
+            "£52,000 current assets",
+            "£26,000 current liabilities",
+            "£245,000 revenue",
+            "£98,000 gross profit",
+            "£37,000 operating profit",
+            "cloves and nutmeg"
           ]
         }
       },

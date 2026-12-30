@@ -2629,29 +2629,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Braythorn Footwear in deciding whether it should spend £4,900 on a survey of 600 casual walkers.",
-        "model_answer": "Point 1: A wider survey reaches the casual walkers who make up much of the demand for shoes at £75 [k]. A survey of 600 would show whether casual buyers would pay £75 and which sole feature matters most before tooling changes [app]. It gives evidence the trial cannot provide [an].\n\nPoint 2: The trial tested real walking and produced specific comments on the sole at almost no cost [k]. Only 28 pairs returned comments, but £4,900 is a large sum for a partnership that can just afford it [app]. The partners already know the main problem, so the money may be better kept for the redesign [an].",
+        "question_text": "Explain how Braythorn Footwear's annual revenue compares with the £4,900 survey cost.",
+        "model_answer": "Each pair of walking shoes sold adds £75 to sales income [k]. Braythorn sells 3,600 pairs of walking shoes a year at £75 [app]. Annual revenue is £270,000, so the £4,900 survey needs careful justification [an].\n\nA research cost can be compared with revenue and the sales needed to cover it [k]. The survey of 600 casual walkers would cost £4,900 [app]. Covering £4,900 needs about 66 extra pairs at £75, before any profit gain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A wider survey reaches the casual walkers who are the target market",
-            "The trial used real walking conditions at almost no cost"
+            "Revenue equals pairs sold multiplied by selling price",
+            "A research cost can be compared with revenue and the sales needed to cover it"
           ],
           "application_max_2": [
-            "600 casual walkers for £4,900 versus 28 trial comments",
-            "12 of 40 pairs gave no feedback; 3,600 pairs at £75 at stake"
+            "3,600 pairs of walking shoes a year at £75",
+            "Survey of 600 casual walkers would cost £4,900"
           ],
           "analysis_max_2": [
-            "Survey shows willingness to pay £75 and the sole feature buyers value",
-            "Trial evidence is narrow but cheap and already signals the problem"
+            "Annual revenue is £270,000, so the £4,900 survey needs careful justification",
+            "About 66 extra pairs at £75 are needed to cover the £4,900 cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "28 pairs",
-            "40",
+            "Braythorn Footwear",
             "3,600 pairs",
             "£75",
-            "experienced walkers"
+            "£270,000",
+            "£4,900",
+            "600",
+            "66 pairs",
+            "40 pairs",
+            "28 pairs"
           ]
         }
       },
@@ -4340,29 +4344,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penmorva Holidays in deciding whether it should offer winter breaks at £520 or close in winter.",
-        "model_answer": "Point 1: Winter breaks use the empty lodges and bring in £140,400 from the 15 already let plus any extra bookings, money that closing would lose entirely [k]. The site pays maintenance and staff costs anyway, so extra letting helps cover them [app]. Keeping the site open protects staff and condition [an].\n\nPoint 2: Opening for winter adds heating, cleaning and staff costs, and £520 is £260 below the peak rate, so bookings may not cover the extra expense [k]. Closing cuts costs and allows maintenance before the 34-week season [app]. Winter costs could exceed the revenue [an].",
+        "question_text": "Explain why empty lodges in winter still cost Penmorva Holidays money.",
+        "model_answer": "Fixed costs such as maintenance and staff wages must be paid whether or not customers use the service [k]. Penmorva Holidays lets only 15 of its 82 lodges during the 18 winter weeks, yet pays site costs [app]. Each occupied lodge carries more overheads, raising cost per let week [an].\n\nUnderused capacity wastes income that assets could earn [k]. The site's normal summer rate is £780 a week for 34 weeks [app]. With 67 lodges empty in winter, potential letting income is lost while lodges still need upkeep [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Winter lets bring in revenue that closing would lose",
-            "Opening in winter adds heating and staffing costs"
+            "Fixed costs such as maintenance and staff must be paid whether or not customers use the service",
+            "Underused capacity wastes the income that assets could earn"
           ],
           "application_max_2": [
-            "15 lodges x 18 weeks x £520 = £140,400; 82 lodges total",
-            "£520 versus £780 peak and a 34-week season"
+            "Only 15 of 82 lodges let during the 18 winter weeks",
+            "Summer rate of £780 a week for 34 weeks"
           ],
           "analysis_max_2": [
-            "Empty lodges can contribute to fixed costs",
-            "Extra winter costs may exceed the £520 weekly rate"
+            "Each occupied lodge carries more overheads, raising cost per let week",
+            "67 lodges empty in winter lose potential income while still needing upkeep"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Penmorva Holidays",
+            "82 lodges",
             "15 lodges",
             "18 winter weeks",
-            "£520",
+            "£780",
             "34 weeks",
-            "£780"
+            "67 lodges"
           ]
         }
       },

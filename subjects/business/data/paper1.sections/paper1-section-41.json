@@ -5500,28 +5500,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Manila Paper Ltd in deciding whether it should let supervisors call engineers directly.",
-        "model_answer": "Point 1: Delegating authority removes delays [k]. Direct calls to engineers would end the six-day repair wait at Manila Paper Ltd, so fewer than 17 orders would be delayed and requests would not be lost between offices [app]. Quicker repairs keep the 260 employees working and get recycled paper orders out on time [an].\n\nPoint 2: Delegation without control wastes specialist time [k]. Engineers could be called for minor faults across 260 employees, taking them from urgent jobs [app]. With requests no longer filtered, the six-day wait might simply become an overloaded engineering team and still delay the 17 orders [an].",
+        "question_text": "Explain how Manila Paper Ltd's seven management layers create problems.",
+        "model_answer": "A tall hierarchy slows communication because messages pass through many levels [k]. Manila Paper has 260 employees and seven management layers [app]. Requests between maintenance and offices get lost, contributing to 17 delayed orders last month [an].\n\nExtra management layers increase salary costs and delay decisions [k]. A machine repair takes six days at Manila Paper [app]. The firm pays for additional managers while production loses time waiting for decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegating authority can remove decision delays",
-            "Delegation without control can waste specialist time"
+            "A tall hierarchy slows communication because messages pass through many levels",
+            "Extra management layers increase salary costs and delay decisions"
           ],
           "application_max_2": [
-            "Direct calls would end the six-day wait and lost requests at Manila Paper Ltd",
-            "Engineers could be called for minor faults across 260 employees"
+            "260 employees and seven management layers",
+            "Machine repair takes six days with 17 orders delayed last month"
           ],
           "analysis_max_2": [
-            "Faster repairs keep 260 employees productive and cut 17 delays",
-            "Unfiltered calls could overload engineers and still delay orders"
+            "Requests between maintenance and offices get lost, contributing to delayed orders",
+            "The firm pays for additional managers while production loses time waiting"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Seven management layers",
+            "Manila Paper Ltd",
+            "260 employees",
+            "seven management layers",
             "six days",
             "17 orders",
-            "supervisors"
+            "three layers",
+            "Philippines"
           ]
         }
       },
@@ -8537,28 +8540,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Georgetown Rice Ltd in deciding whether it should use a milling test instead of interviews alone.",
-        "model_answer": "Point 1: A practical test checks skills interviews miss [k]. A milling test at Georgetown Rice Ltd could cut the two workers who failed last year and save £190 each [app]. With 14 applicants for eight posts on a two-shift mill, testing milling skill should improve rice quality [an].\n\nPoint 2: Testing takes time and resources [k]. Running a milling test for 14 applicants uses manager time across two shifts at the Guyana rice firm [app]. It may also favour practice over reliability, so the two failures could still occur [an].",
+        "question_text": "Explain how Georgetown Rice Ltd's two failed recruits affected its milling shifts.",
+        "model_answer": "Failed recruits waste the money spent on training and supervision [k]. Georgetown trains each new worker at £190 and two failed last year [app]. The two failures cost £380 and delayed work in a mill with eight vacancies [an].\n\nUnsuitable hires can reduce output quality on milling shifts [k]. Georgetown runs two shifts with 70 staff and 14 applicants for eight vacancies [app]. If unsuitable workers remain on shifts, errors or slower output may require closer supervision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A practical test checks skills interviews miss",
-            "Testing takes time and resources"
+            "Failed recruits waste money spent on training and supervision",
+            "Unsuitable hires can reduce output quality on production shifts"
           ],
           "application_max_2": [
-            "A milling test could cut two failures and save £190 each at Georgetown Rice Ltd",
-            "Testing 14 applicants uses manager time across two shifts"
+            "£190 training per new worker with two failed last year",
+            "Two shifts, 70 staff and 14 applicants for eight vacancies"
           ],
           "analysis_max_2": [
-            "Better skill checks should improve rice quality",
-            "Time cost and bias may still allow failures"
+            "The two failures cost £380 and delayed work in a mill with eight vacancies",
+            "Errors or slower output may require closer supervision"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "14",
+            "Georgetown Rice Ltd",
+            "£190",
+            "two failed",
+            "70 staff",
+            "14 applicants",
             "eight mill vacancies",
-            "two",
-            "milling test"
+            "two shifts",
+            "Guyana"
           ]
         }
       },
@@ -8779,28 +8786,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kuching Hardwoods Ltd in deciding whether it should give saw teams whole orders.",
-        "model_answer": "Point 1: Job ownership can raise motivation and quality [k]. A saw team following an order from cutting to dispatch would give the 124 workers at Kuching Hardwoods Ltd more meaning in their £9 work and may cut the 7% absence [app]. Teams seeing the whole order may also suggest fixes for the two orders shipped late [an].\n\nPoint 2: Wider responsibility needs training and can slow work [k]. Saw teams at the Malaysian hardwood firm would need dispatch training, which may slow sawing at first [app]. With only three ideas last year, extra duties could add confusion and worsen the two late orders [an].",
+        "question_text": "Explain how Kuching Hardwoods Ltd's 7% absence rate affects its sawing output.",
+        "model_answer": "Absence reduces the number of workers available for production each day [k]. Kuching has 124 workers with a 7% absence rate [app]. About nine workers are absent at a time, leaving saw teams short-handed [an].\n\nShort-handed teams can slow cutting and delay customer orders [k]. Two orders were shipped late this month [app]. Late dispatch may damage relationships with buyers and reduce future orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job ownership can raise motivation and quality",
-            "Wider responsibility needs training and can slow work"
+            "Absence reduces the number of workers available for production each day",
+            "Short-handed teams can slow cutting and delay customer orders"
           ],
           "application_max_2": [
-            "A whole order would give 124 workers more meaningful £9 work at Kuching Hardwoods Ltd",
-            "Teams need dispatch training and may slow sawing at first"
+            "124 workers with a 7% absence rate",
+            "Two orders shipped late this month"
           ],
           "analysis_max_2": [
-            "Ownership may cut 7% absence and fix two late orders",
-            "Extra duties could add confusion and lateness"
+            "About nine workers are absent at a time, leaving saw teams short-handed",
+            "Late dispatch may damage relationships with buyers and reduce future orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Kuching Hardwoods Ltd",
+            "124 workers",
             "7%",
-            "three ideas",
+            "nine workers",
             "two orders",
-            "£9"
+            "£9 an hour",
+            "Kuching",
+            "Malaysia"
           ]
         }
       },
@@ -9387,28 +9398,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Minsk Machinery Ltd in deciding whether it should let section heads approve design edits.",
-        "model_answer": "Point 1: Delegation speeds up replies [k]. Section heads at Minsk Machinery Ltd could end the five-day wait for a design request and cut the 13 delayed orders, answering client demands for faster replies [app]. Quick local approvals keep the 175 employees making farm equipment [an].\n\nPoint 2: Local edits can create unsafe products [k]. Approving design changes without all seven management layers may produce unsafe farm equipment at the Belarus firm [app]. Faulty edits could delay more than 13 orders and harm clients [an].",
+        "question_text": "Explain why Minsk Machinery Ltd's seven management layers slow design requests.",
+        "model_answer": "A tall hierarchy requires decisions to pass through several levels of management [k]. Minsk Machinery has seven layers across 175 employees, so requests move slowly [app]. Each extra approval adds waiting time, and a design request currently takes five days [an].\n\nCentralised authority stops section heads approving even small design edits [k]. Section heads must pass requests upward while 13 orders were delayed last month [app]. Clients wait longer for replies and may place future orders with faster competitors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds up replies",
-            "Local edits can create unsafe products"
+            "A tall hierarchy requires decisions to pass through several levels of management",
+            "Centralised authority stops section heads approving even small design edits"
           ],
           "application_max_2": [
-            "Section heads could end the five-day wait and cut 13 delays at Minsk Machinery Ltd",
-            "Skipping seven layers may create unsafe equipment"
+            "Seven layers across 175 employees",
+            "13 orders delayed last month"
           ],
           "analysis_max_2": [
-            "Faster approvals keep 175 employees productive",
-            "Faulty edits could raise delays and harm clients"
+            "Each extra approval adds waiting time, so a design request takes five days",
+            "Clients wait longer and may place future orders with faster competitors"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Seven management layers",
+            "Minsk Machinery Ltd",
+            "seven layers",
+            "175 employees",
             "five days",
             "13 orders",
-            "section heads"
+            "section heads",
+            "Belarus"
           ]
         }
       },

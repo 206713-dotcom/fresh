@@ -6443,28 +6443,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrelwood Furniture Ltd in deciding whether it should cut its selling prices to raise revenue.",
-        "model_answer": "Point 1: Sales volumes were unchanged from 2024 [k], so lower prices on oak tables and chairs could attract new customers and lift revenue above £640,000 [app], helping to cover the £198,000 of expenses [an].\n\nPoint 2: The gross margin is 40% [k], and a price cut reduces the £256,000 of gross profit on every table sold [app], leaving little to pay the £46,000 of loan interest and £12,000 of dividends [an].\n\nConclusion: Do not cut prices; instead find the cheaper timber supplier to reduce the £384,000 of material costs, because profit is too thin for a lower margin.",
+        "question_text": "Explain why Kestrelwood Furniture Ltd's £256,000 gross profit shrinks to £58,000.",
+        "model_answer": "Gross profit deducts only cost of sales, whereas profit for the year also deducts expenses and interest [k]. Kestrelwood Furniture Ltd earns £256,000 gross profit from £640,000 revenue and £384,000 cost of sales [app]. Expenses of £198,000 remove most of that, leaving only £58,000 for dividends or reinvestment [an].\n\nA small final profit leaves little to retain once dividends are paid [k]. It will pay £12,000 in dividends, retaining only £46,000 [app]. Such low retention limits funds for extra timber stock or new machinery [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices can increase demand and total revenue when volumes are static.",
-            "A price cut reduces gross profit per unit when margins are fixed."
+            "Gross profit deducts only cost of sales, whereas profit for the year also deducts expenses and interest",
+            "A small final profit leaves little to retain once dividends are paid"
           ],
           "application_max_2": [
-            "Kestrelwood Furniture Ltd had unchanged volumes and £640,000 revenue in 2025.",
-            "Gross profit is £256,000 and expenses including £46,000 interest must be covered."
+            "Earns £256,000 gross profit from £640,000 revenue and £384,000 cost of sales",
+            "Will pay £12,000 in dividends, retaining only £46,000"
           ],
           "analysis_max_2": [
-            "Extra customers could raise revenue enough to cover the £198,000 expenses.",
-            "A lower margin on each oak table would quickly erode the £256,000 gross profit."
+            "Expenses of £198,000 remove most of that, leaving only £58,000 for dividends or reinvestment",
+            "Low retention limits funds for extra timber stock or new machinery"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£384,000",
-            "£256,000",
-            "£640,000",
-            "£198,000"
+            "Kestrelwood Furniture Ltd",
+            "£640,000 revenue",
+            "£384,000 cost of sales",
+            "£198,000 expenses",
+            "£46,000 interest",
+            "£12,000 dividends",
+            "£58,000 profit"
           ]
         }
       },
@@ -7197,28 +7200,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairlop Hardware Ltd in deciding whether it should accept the 3% discount and pay within ten days.",
-        "model_answer": "Point 1: A 3% saving on stock would add to the £32,000 of working capital over a year [k], and with sales of £740,000 the discount on regular purchases is worthwhile [app], reducing the cost of the £58,000 of stock [an].\n\nPoint 2: Paying within ten days uses cash the two shops do not hold [k], because customers pay by card and only £32,000 of working capital is available [app], so wages and suppliers could go unpaid [an].\n\nConclusion: Accept the discount only on fast-selling lines, because the 3% gain is small compared with the risk of running short of cash.",
+        "question_text": "Explain why Fairlop Hardware Ltd's acid test ratio is lower than its current ratio.",
+        "model_answer": "The current ratio includes stock, while the acid test excludes it [k]. Fairlop Hardware Ltd holds £96,000 of current assets, including £58,000 of stock, against £64,000 owed [app]. The current ratio is 1.5 but the acid test falls to 0.59 [an].\n\nStock cannot always be turned into cash quickly, so the acid test leaves it out [k]. The two DIY shops hold little cash because customers pay by card [app]. Short-term debts therefore depend on selling hardware, not on cash on hand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early payment discounts reduce the cost of purchases.",
-            "Paying sooner uses scarce cash and can create a liquidity shortage."
+            "The current ratio includes stock, while the acid test excludes it",
+            "Stock cannot be turned into cash quickly, so the acid test leaves it out"
           ],
           "application_max_2": [
-            "Fairlop Hardware Ltd has £32,000 of working capital and £58,000 of stock in two DIY shops.",
-            "Customers pay by card, so cash reaches the bank slowly."
+            "Holds £96,000 of current assets, including £58,000 of stock, against £64,000 owed",
+            "The two DIY shops hold little cash because customers pay by card"
           ],
           "analysis_max_2": [
-            "A 3% discount would lower the cost of restocking and add to working capital.",
-            "Ten-day payment could leave too little cash for wages on £740,000 of sales."
+            "The current ratio is 1.5 but the acid test falls to 0.59",
+            "Short-term debts depend on selling hardware rather than on available cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£740,000",
-            "£32,000",
-            "£96,000",
-            "£58,000"
+            "Fairlop Hardware Ltd",
+            "£96,000 current assets",
+            "£58,000 stock",
+            "£64,000 current liabilities",
+            "3% discount",
+            "£740,000 sales",
+            "two DIY shops"
           ]
         }
       },
@@ -7447,28 +7453,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnfield Coachworks in deciding whether it should accept the £60,000 loan with personal guarantees or build a smaller workshop bay.",
-        "model_answer": "Point 1: The full £250,000 bay would let the brothers repair more buses and lorries [k], using revenue of £720,000 to cover repayments and lift profit above £54,000 [app], with £95,000 of retained profit showing the firm is established [an].\n\nPoint 2: The guarantees put the brothers' homes behind a £60,000 debt [k], and with only £54,000 of profit a year a downturn in repairs could force the sale of personal assets [app], while the £95,000 gap still needs funding [an].",
+        "question_text": "Explain why Tarnfield Coachworks' £54,000 annual profit makes the £250,000 bay difficult to fund internally.",
+        "model_answer": "Retained profit is internal finance that depends on how much surplus the business keeps [k]. Tarnfield earns £720,000 revenue but only £54,000 profit for the year [app]. Its profit margin is 7.5%, leaving a small annual surplus towards a £250,000 workshop bay [an].\n\nSaving enough profit takes time when the investment greatly exceeds annual profit [k]. Tarnfield already holds £95,000 retained profit, still short of the full cost [app]. Even saving all £54,000 a year takes almost three more years to close the £155,000 gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A larger workshop can increase capacity and revenue.",
-            "Personal guarantees put owners' private assets at risk for business debts."
+            "Retained profit is internal finance that depends on how much surplus the business keeps",
+            "Saving enough profit takes time when the investment greatly exceeds annual profit"
           ],
           "application_max_2": [
-            "Tarnfield Coachworks has £95,000 retained profit, a £60,000 loan offer and £720,000 revenue.",
-            "Profit for the year is £54,000, yet the workshop bay costs £250,000."
+            "£720,000 revenue and £54,000 profit for the year",
+            "£95,000 retained profit against a £250,000 workshop bay"
           ],
           "analysis_max_2": [
-            "More vehicle repairs could raise profit above £54,000 and cover loan repayments.",
-            "A fall in bus and lorry work could leave the brothers' homes exposed for £60,000."
+            "Profit margin is 7.5%, leaving a small annual surplus",
+            "Saving £54,000 a year takes almost three years to close the £155,000 gap"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Tarnfield Coachworks",
             "£250,000",
             "£95,000",
-            "£60,000",
+            "£720,000",
             "£54,000",
+            "7.5%",
+            "£155,000",
             "partnership"
           ]
         }
@@ -7949,28 +7958,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmore Plastics Ltd moulds containers for food producers. Operating profit in 2025 in deciding whether Dunmore Plastics Ltd should invest £300,000 in the second moulding machine.",
-        "model_answer": "Point 1: The machine adds £36,000 to operating profit [k], a 12% return on £300,000 that beats the 5% bank base rate [app], lifting total profit to £276,000 [an].\n\nPoint 2: That 12% return is below the current ROCE of 15.0% [k], so the average return on the £1,600,000 of capital employed would fall [app], even though absolute profit rises [an].\n\nConclusion: Invest in the second moulding machine, because 12% comfortably beats borrowing at 5% and a lower average ROCE is acceptable while profit grows.",
+        "question_text": "Explain how Dunmore Plastics Ltd's return on capital employed is calculated.",
+        "model_answer": "Return on capital employed compares operating profit with the capital used to generate it [k]. Dunmore Plastics Ltd earned £240,000 operating profit on £1,600,000 of capital employed [app]. That gives 15%, so every £100 of capital earns £15 of operating profit [an].\n\nInterest is a finance cost that reduces profit for the year but not operating profit [k]. It pays £40,000 of interest, with a bank base rate of 5% [app]. Enough operating profit must be earned to cover that interest before shareholders gain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A project's return should be compared with the cost of borrowing.",
-            "A new investment with a return below current ROCE lowers the average return."
+            "Return on capital employed compares operating profit with the capital used to generate it",
+            "Interest is a finance cost that reduces profit for the year but not operating profit"
           ],
           "application_max_2": [
-            "Dunmore Plastics Ltd expects £36,000 extra profit from a £300,000 machine, a 12% return.",
-            "Current ROCE is 15.0% on £1,600,000 of capital employed."
+            "Earned £240,000 operating profit on £1,600,000 of capital employed",
+            "Pays £40,000 of interest, with a bank base rate of 5%"
           ],
           "analysis_max_2": [
-            "A 12% return exceeds the 5% base rate and raises profit to £276,000.",
-            "Adding a 12% project to a 15.0% business dilutes the average ROCE."
+            "That gives 15%, so every £100 of capital earns £15 of operating profit",
+            "Enough operating profit must be earned to cover interest before shareholders gain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£240,000",
-            "£1,600,000",
-            "£40,000",
-            "£300,000"
+            "Dunmore Plastics Ltd",
+            "£240,000 operating profit",
+            "£1,600,000 capital employed",
+            "£40,000 interest",
+            "5% base rate",
+            "15% ROCE",
+            "£300,000 machine"
           ]
         }
       },
@@ -11335,28 +11347,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rowanhill Bistro in deciding whether the owner should use £5,000 of personal savings to cover January or postpone the kitchen extractor.",
-        "model_answer": "Point 1: Personal savings can immediately cover a cash deficit [k]. The £5,000 would clear the £700 shortfall [app] and leave a cushion before February's £2,800 net inflow arrives [an].\n\nPoint 2: Delaying capital spending removes the cause of an outflow [k]. The £3,100 of January outflows includes the new kitchen extractor [app], and with February already forecast positive the £700 deficit can be absorbed without touching savings [an].\n\nConclusion: Postpone the extractor rather than use the savings. It is only a £700 gap and February's £2,800 inflow will restore a positive balance without risking the owner's own money.",
+        "question_text": "Explain how Rowanhill Bistro's cash balance moves from January into February.",
+        "model_answer": "Adding net cash flow to opening cash gives the month-end balance [k]. Rowanhill Bistro opens January with £2,400 and a net outflow of £3,100, closing at -£700 [app]. Paying for the kitchen extractor therefore turns positive cash negative [an].\n\nEach month's closing figure becomes the following month's starting cash [k]. February's £2,800 lifts the -£700 opening figure to £2,100 at the month end [app]. The recovery shows the shortage is a timing problem, not a permanent cash shortage [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Personal savings can immediately cover a cash deficit",
-            "Delaying capital spending removes the cause of an outflow"
+            "The month-end balance comes from adding net cash flow to the opening balance",
+            "Each month's closing figure becomes the following month's starting cash"
           ],
           "application_max_2": [
-            "£5,000 of savings could clear the £700 deficit before February's £2,800",
-            "The £3,100 January outflow includes the new kitchen extractor"
+            "Opens January with £2,400 and a net outflow of £3,100, closing at -£700",
+            "February's £2,800 lifts the -£700 opening figure to £2,100"
           ],
           "analysis_max_2": [
-            "Using savings gives a cushion but risks the owner's own money",
-            "Postponement fixes the deficit without using personal funds"
+            "Paying for the kitchen extractor turns positive cash negative",
+            "The recovery shows the shortage is a timing problem, not a permanent cash shortage"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£700",
-            "£2,800",
-            "£5,000",
-            "Rowanhill Bistro"
+            "Rowanhill Bistro",
+            "£2,400 opening balance",
+            "-£3,100 net cash flow",
+            "-£700",
+            "£2,800 February",
+            "£2,100 closing balance",
+            "kitchen extractor"
           ]
         }
       },
@@ -11581,28 +11596,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Longmead Sports Ltd in deciding whether it should arrange an overdraft for the spring peak.",
-        "model_answer": "Point 1: An overdraft can cover a short-term seasonal cash gap [k]. With no overdraft [app], building £90,000 of stock before spring uses cash while £140,000 of current liabilities still fall due [an].\n\nPoint 2: Overdraft interest and loose stock control add costs [k]. Working capital is already £70,000 [app], and interest on a facility would reduce profit if the £90,000 of stock is overbought [an].\n\nConclusion: Arrange a small overdraft. A temporary facility suits seasonal trade more cheaply than holding cash all year, but stock levels must be planned to limit the amount needed.",
+        "question_text": "Explain why the £250,000 loan repayable in 2030 is excluded from Longmead Sports Ltd's working capital.",
+        "model_answer": "Current liabilities are subtracted from current assets to give working capital [k]. Longmead Sports Ltd has £90,000 stock, £80,000 receivables and £40,000 cash against £140,000 owed [app]. That leaves £70,000 free for short-term obligations, while the £250,000 loan sits outside it [an].\n\nNon-current liabilities fall due after more than a year and are shown separately [k]. The company's £250,000 loan is not repayable until 2030 [app]. Because it is not due soon, liquidity depends on the spring sales peak rather than the loan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft can cover short-term seasonal cash gaps",
-            "Overdraft interest and loose stock control can add costs"
+            "Current liabilities are subtracted from current assets to give working capital",
+            "Non-current liabilities fall due after more than a year and are shown separately"
           ],
           "application_max_2": [
-            "No existing overdraft; £90,000 stock build-up before spring with £140,000 due",
-            "Working capital of £70,000 could support a small facility"
+            "Has £90,000 stock, £80,000 receivables and £40,000 cash against £140,000 owed",
+            "The £250,000 loan is not repayable until 2030"
           ],
           "analysis_max_2": [
-            "Cash is used before spring sales arrive, so a facility prevents a shortage",
-            "Interest would reduce profit if stocks are not sold"
+            "That leaves £70,000 free for short-term obligations, while the £250,000 loan sits outside it",
+            "Liquidity depends on the spring sales peak rather than the loan"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£90,000",
-            "£80,000",
-            "£140,000",
-            "seasonal"
+            "Longmead Sports Ltd",
+            "£90,000 stock",
+            "£80,000 receivables",
+            "£40,000 cash",
+            "£140,000 current liabilities",
+            "£250,000 loan",
+            "2030"
           ]
         }
       },
@@ -12075,29 +12093,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowborough Cycle Works in deciding whether the owner should buy the £70,000 wheel-building machine using a bank loan at 8% interest.",
-        "model_answer": "Point 1: Savings greater than interest improve profit [k]. The machine saves £21,000 a year [app] while 8% interest on £70,000 costs £5,600, leaving a net gain of about £15,400 on profit of £56,000 [an].\n\nPoint 2: Debt is risky if expected savings do not occur [k]. Revenue is expected to stay at £350,000 [app], and £70,000 of debt is a burden if the £21,000 saving is not achieved every year [an].\n\nConclusion: Buy the machine. The £21,000 saving is almost four times the £5,600 interest and the machine pays for itself in under four years.",
+        "question_text": "Explain how Stowborough Cycle Works' £350,000 revenue produces £56,000 profit.",
+        "model_answer": "Profit for the year is revenue minus cost of sales and expenses [k]. Stowborough Cycle Works has £350,000 revenue, £196,000 cost of sales and £98,000 expenses [app]. Gross profit of £154,000 less £98,000 expenses leaves £56,000 profit for the owner [an].\n\nThe proprietor retains all profit but must finance machinery from profit or loans [k]. That £56,000 is the only internal finance for the £70,000 wheel-building machine [app]. Internal funds fall £14,000 short, so the owner cannot buy it without outside money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Savings greater than interest improve profit",
-            "Debt is risky if expected savings do not occur"
+            "Profit for the year is revenue minus cost of sales and expenses",
+            "The proprietor retains all profit but must finance machinery from profit or loans"
           ],
           "application_max_2": [
-            "£21,000 annual saving versus £5,600 interest on the £70,000 loan",
-            "Revenue expected to stay at £350,000 with profit of £56,000"
+            "Has £350,000 revenue, £196,000 cost of sales and £98,000 expenses",
+            "That £56,000 is the only internal finance for the £70,000 machine"
           ],
           "analysis_max_2": [
-            "A net gain of about £15,400 raises profit",
-            "No saving would leave the owner servicing debt from the same revenue"
+            "Gross profit of £154,000 less expenses leaves £56,000 for the owner",
+            "Internal funds fall £14,000 short, so the owner cannot buy it without outside money"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£70,000",
-            "£21,000",
-            "£350,000",
-            "£98,000",
-            "£154,000"
+            "Stowborough Cycle Works",
+            "£350,000 revenue",
+            "£196,000 cost of sales",
+            "£98,000 expenses",
+            "£56,000 profit",
+            "£70,000 machine",
+            "8% interest"
           ]
         }
       },

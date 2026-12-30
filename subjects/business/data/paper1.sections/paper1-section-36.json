@@ -5263,29 +5263,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mistleigh Nurseries Ltd in deciding whether it should buy the £700,000 heat pump.",
-        "model_answer": "Point 1: Cutting gas use by 60% saves £156,000 a year at current prices [k]. That is more than four times the £31,500 interest cost [app], and it shields the nursery from further energy inflation [an].\n\nPoint 2: £700,000 is heavy debt for a plant grower, and gas prices could fall [k]. Heat pumps work best in well-insulated greenhouses, which may need extra spending [app], so the full saving is not guaranteed [an].\n\nConclusion: Buy it with a fixed-rate loan. The saving comfortably covers interest, and insulation should be upgraded at the same time to secure the 60% reduction.",
+        "question_text": "Explain why Mistleigh Nurseries Ltd cannot cut its heating costs when plant sales fall.",
+        "model_answer": "Heating glasshouses is a fixed cost because plants need warmth whether customers buy or not [k]. Mistleigh Nurseries Ltd pays a £260,000 gas bill that energy inflation of 18% has increased [app]. Lower sales cut revenue without cutting heating spend [an].\n\nWhere a cost cannot be cut to match sales, profit falls faster than revenue [k]. Energy inflation adds about £46,800 to the gas bill, while new loans cost 4.5% [app]. The nursery must cover this standing cost before earning profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Energy-saving investment can cut costs more than its financing cost",
-            "The expected saving depends on the fit and on energy prices"
+            "Heating glasshouses is a fixed cost because plants need warmth whether or not customers buy",
+            "Where a cost cannot be cut to match sales, profit falls more sharply than revenue"
           ],
           "application_max_2": [
-            "A 60% cut saves £156,000 against £31,500 interest",
-            "Poor insulation or falling gas prices could reduce the saving"
+            "A £260,000 annual gas bill raised by 18% energy inflation",
+            "Interest rates on new loans at 4.5%"
           ],
           "analysis_max_2": [
-            "Large savings protect margins from continuing energy inflation",
-            "Extra insulation cost and price falls weaken the case"
+            "Costs continue while sales are quiet, so profit falls faster than revenue",
+            "Energy inflation adds about £46,800, which the nursery must cover before earning profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£46,800",
-            "£31,500",
+            "Mistleigh Nurseries Ltd",
+            "£260,000",
             "18%",
-            "4.5%",
-            "Mistleigh Nurseries Ltd"
+            "£46,800",
+            "4.5%"
           ]
         }
       },
@@ -9873,28 +9873,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Salterby Seafoods Ltd lands langoustines in Scotland and in deciding whether Salterby Seafoods Ltd should leave the EU market.",
-        "model_answer": "Point 1: Leaving avoids GBP 417,000 of compliance cost and the risk of further rules [k]. The catch could be sold in the UK where labelling is simpler, and two rivals have already exited [app]. A focus on home sales would cut overheads [an].\n\nPoint 2: The EU is a large, high-value market for 2,300,000 kg of langoustines [k]. Two rivals' exit leaves their customers available [app]. GBP 322,000 of the cost is variable and can be priced into each kilogram [an].",
+        "question_text": "Explain why two rivals leaving the EU market is an opportunity for Salterby Seafoods Ltd.",
+        "model_answer": "Fewer competitors reduce supply and give remaining sellers more bargaining power [k]. Two rival exporters have stopped shipping to the EU rather than meet the new rules [app]. Buyers who still need langoustines have fewer suppliers to choose from [an].\n\nA competitor's exit frees market share for firms willing to comply [k]. Salterby Seafoods Ltd sells 2,300,000 kg a year into the EU and faces a GBP 95,000 licence plus labelling [app]. Buyers left by rivals could bring extra volume at firmer prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Withdrawing saves compliance costs",
-            "The EU market is valuable and competitors have left"
+            "Fewer competitors reduce supply and give remaining sellers more bargaining power",
+            "A competitor's exit frees market share for firms willing to comply"
           ],
           "application_max_2": [
-            "GBP 417,000 cost versus a UK alternative; two rivals exited EU exports",
-            "2,300,000 kg of Scottish langoustines and GBP 322,000 variable labelling"
+            "Two rivals stopped exporting rather than comply",
+            "2,300,000 kg a year with a GBP 95,000 licence and GBP 0.14 a kg labelling cost"
           ],
           "analysis_max_2": [
-            "Leaving cuts costs but throws away high-value sales",
-            "Variable costs can be recovered in export prices"
+            "Buyers needing langoustines have fewer suppliers to choose from",
+            "Buyers left by rivals could bring extra volume at firmer prices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "GBP 417,000",
-            "GBP 0.14",
+            "Salterby Seafoods Ltd",
+            "two rivals",
             "2,300,000 kg",
-            "Salterby Seafoods Ltd"
+            "GBP 95,000",
+            "GBP 0.14"
           ]
         }
       },

@@ -568,29 +568,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Savanna Honey Collective in deciding whether it should spend £7,200 on radio adverts rather than cut its price to £6.",
-        "model_answer": "Point 1: Adverts about local honey could win back the 600 jars lost this quarter [k], so they could protect the £8 price instead of matching the £5 imports and defend the 4,500 jars sold to Lusaka grocers [app], keeping revenue per jar high [an].\n\nPoint 2: £7,200 is more than the £4,800 lost on 600 jars at £8 [k], and radio may not reach the grocers who actually buy the honey [app], so the spend may not recover the lost sales [an].",
+        "question_text": "Explain how the 600-jar fall in sales affects Savanna Honey Collective's revenue.",
+        "model_answer": "Falling sales volume reduces revenue and can lower market share [k]. Savanna normally sells 4,500 jars a month at £8 [app]. Sales have fallen by 600 jars this quarter, equal to £4,800 lost revenue at £8 a jar [an].\n\nA large price gap encourages grocers and buyers to choose cheaper brands [k]. Imported brands sell at £5 against Savanna's £8 [app]. The £3 difference may make grocers cut orders unless local sourcing attracts buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising can rebuild demand for a product",
-            "Large ad cost may not pay back"
+            "Falling sales volume reduces revenue and can lower market share",
+            "A large price gap encourages grocers and buyers to choose cheaper brands"
           ],
           "application_max_2": [
-            "£8 price versus £5 imports for 4,500 jars in Lusaka",
-            "£7,200 cost versus £4,800 lost revenue on 600 jars"
+            "4,500 jars a month at £8",
+            "600 fewer jars sold with imports at £5"
           ],
           "analysis_max_2": [
-            "Protecting the £8 price preserves revenue",
-            "Radio may miss the real buyers so sales may not recover"
+            "600 fewer jars equals £4,800 lost revenue at £8 a jar",
+            "The £3 price difference may make grocers cut orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£5",
+            "Savanna Honey Collective",
+            "4,500 jars",
             "£8",
             "600 jars",
-            "4,500 jars",
-            "£7,200"
+            "£4,800",
+            "£5",
+            "£3",
+            "£7,200",
+            "Zambia"
           ]
         }
       },
@@ -695,29 +699,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hue Incense Studio in deciding whether it should spend £1,800 on an online survey rather than act on the trial results already collected.",
-        "model_answer": "Point 1: A wider survey could test whether buyers outside Hanoi want the gift box [k], so it would reduce the risk of relying on only 300 visitors when 60 of 90 said yes but did not buy [app], giving a clearer demand picture [an].\n\nPoint 2: £1,800 is about two months of revenue on 900 boxes at £12 [k], and online answers may be as unreliable as the 90 claims [app], so the survey might not add useful evidence [an].",
+        "question_text": "Explain why only 60 of the 90 interested visitors bought at Hue Incense Studio.",
+        "model_answer": "Stated buying intention is not the same as an actual purchase, because answering costs nothing [k]. In Hue Incense Studio's trial, 90 of 300 visitors said they would buy, but only 60 did [app]. Interest was overstated by a third, so forecast demand should be treated cautiously [an].\n\nTrial results also depend on how typical the sampled visitors are [k]. The studio normally sells 900 boxes a month at £12 to tourists in Hanoi [app]. If enthusiasm fades once visitors leave, boxes may stay unsold and tie up cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Surveys can test wider demand",
-            "Survey cost must be justified"
+            "Stated buying intention is not the same as an actual purchase",
+            "Trial results depend on how typical the sampled visitors are"
           ],
           "application_max_2": [
-            "Test buyers beyond 300 Hanoi visitors where 60 of 90 bought",
-            "£1,800 cost versus 900 boxes at £12"
+            "90 of 300 visitors said they would buy but only 60 did",
+            "900 boxes a month sold at £12 to tourists in Hanoi"
           ],
           "analysis_max_2": [
-            "Wider data reduces reliance on weak trial evidence",
-            "Online answers may be as unreliable as stated interest"
+            "Interest was overstated by a third, so forecast demand should be treated cautiously",
+            "If enthusiasm fades once visitors leave, boxes may stay unsold and tie up cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "90",
+            "Hue Incense Studio",
+            "90 of 300",
             "60",
-            "£12",
-            "300 visitors",
-            "900 boxes"
+            "gift box",
+            "900 boxes",
+            "£12"
           ]
         }
       },
@@ -949,29 +954,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oaxaca Chocolate Co in deciding whether it should spend £5,000 on a festival stall rather than £2,000 on social media adverts.",
-        "model_answer": "Point 1: Tasting at a festival suits a chocolate product [k], so it may win a bigger slice of the 60,000-bar market than online ads and lift sales above 3,000 [app], building loyalty through direct contact [an].\n\nPoint 2: The £5,000 stall needs more than 830 extra bars at £6 to cover its cost [k], while £2,000 of adverts is cheaper and easier to measure [app], so the lower-cost option may grow the 5% share more efficiently [an].\n\nConclusion: Start with the cheaper social media adverts, keep the festival for later if sales from the 3,000 base do not grow.",
+        "question_text": "Explain how Oaxaca Chocolate Co's market share and monthly revenue are calculated.",
+        "model_answer": "Market share expresses a firm's sales as a percentage of all sales in its market [k]. Oaxaca sells 3,000 bars a month in a market of 60,000 bars [app]. That gives 5% of the market, so a rival's push could cut its sales [an].\n\nEach bar sold contributes £6 to monthly income [k]. The chocolate maker sells those bars at £6 through local shops [app]. At £6 a bar, revenue reaches £18,000, so a 1% share gain adds £3,600 of sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tasting suits a food product",
-            "Cheaper advertising is easier to measure"
+            "Market share expresses a firm's sales as a percentage of all sales in its market",
+            "Monthly revenue equals the number of bars sold multiplied by price"
           ],
           "application_max_2": [
-            "Festival tasting of £6 bars in a 60,000-bar market",
-            "£5,000 needs 830 bars; £2,000 ads are cheaper"
+            "3,000 bars a month in a market of 60,000 bars",
+            "3,000 bars at £6"
           ],
           "analysis_max_2": [
-            "Direct contact can build loyalty and sales",
-            "Lower cost raises share more efficiently"
+            "Market share is 5%",
+            "Monthly revenue is £18,000 and each 1% share adds £3,600"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Oaxaca Chocolate Co",
+            "3,000 bars",
+            "60,000 bars",
+            "5%",
             "£6",
-            "60,000",
-            "3,000",
-            "£5,000",
-            "£2,000"
+            "£18,000",
+            "600 bars",
+            "£3,600",
+            "Oaxaca"
           ]
         }
       },
@@ -1330,29 +1339,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bratislava Knitwear in deciding whether it should buy the £9,000 knitting machine rather than lower the price to £36.",
-        "model_answer": "Point 1: Better patterns could justify the £40 price and win back shops lost to the £32 outlet [k], so they may recover the 300 jumpers lost this season [app], defending revenue per jumper [an].\n\nPoint 2: The £9,000 machine is most of the £12,000 lost on 300 jumpers at £40 [k], and shops may still choose the cheaper outlet jumper [app], so the investment may not restore orders [an].\n\nConclusion: Reduce the price to £36 for one season first, buy the machine only if that fails to restore orders.",
+        "question_text": "Explain why losing 300 jumper orders matters to Bratislava Knitwear.",
+        "model_answer": "Orders are the source of revenue, so lost orders leave sales that cannot be replaced quickly [k]. Bratislava Knitwear normally sells 2,500 jumpers a month at £40, but 300 fewer were ordered this season [app]. That removes £12,000 of sales revenue and leaves machines idle [an].\n\nWhen output falls, fixed factory costs are spread over fewer jumpers [k]. The Bratislava factory outlet sells similar jumpers at £32, £8 below Knitwear's price [app]. Cheaper stock makes further order losses likely, pushing unit costs higher [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better product can defend a higher price",
-            "High machine cost may not pay back"
+            "Orders are the source of revenue, so lost orders leave sales that cannot be replaced quickly",
+            "When output falls, fixed factory costs are spread over fewer units"
           ],
           "application_max_2": [
-            "£40 price versus £32 outlet after 300 lost orders",
-            "£9,000 machine versus £12,000 lost revenue"
+            "2,500 jumpers a month at £40, with 300 fewer ordered",
+            "Factory outlet sells similar jumpers at £32"
           ],
           "analysis_max_2": [
-            "Protecting £40 preserves revenue per jumper",
-            "Price-sensitive shops may still choose the outlet"
+            "The shortfall removes £12,000 of sales revenue and leaves machines idle",
+            "Cheaper stock makes further losses likely, pushing unit costs higher"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bratislava Knitwear",
+            "2,500 jumpers",
             "£40",
-            "£36",
-            "£32",
             "300",
-            "£9,000"
+            "£12,000",
+            "£32",
+            "factory outlet"
           ]
         }
       },
@@ -7682,29 +7693,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrakesh Leather Goods in deciding whether it should spend £6,100 on a tanning vat.",
-        "model_answer": "Point 1: [k] Investing in a tanning vat could help Marrakesh Leather Goods compete with the factory rather than rely on price alone. [app] It sells 950 bags a month at £42 to customers in Fes, while the factory charges £30 and 105 fewer bags were bought. [an] A stronger offer could justify the £42 price, win back some lost sales and protect the £4,410 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 105 fewer bags represent £4,410 of lost revenue a month, and spending £6,100 on a tanning vat is a large sum for Marrakesh Leather Goods. [an] A cut to £36 would be a cheaper first step and could recover sales sooner, whereas £6,100 would need many extra bags to pay for itself.",
+        "question_text": "Explain how factory competition has reduced Marrakesh Leather Goods' sales.",
+        "model_answer": "Competition gives buyers alternative suppliers and can reduce a firm's sales [k]. Marrakesh sells 950 bags a month at £42, while a factory sells at £30 [app]. The factory is £12 cheaper, and 105 fewer bags were bought this month, cutting sales [an].\n\nLost sales reduce revenue and leave stock unsold [k]. At £42 each, 105 fewer bags means £4,410 less revenue this month and stock left unsold [app]. If the trend continues, the business may need to cut output or prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Competition gives buyers alternative suppliers and can reduce a firm's sales",
+            "Lost sales reduce revenue and leave stock unsold"
           ],
           "application_max_2": [
-            "Marrakesh Leather Goods sells 950 bags a month at £42 against the factory's £30, having lost 105 bags",
-            "The 105 fewer bags cost £4,410 a month, while spending £6,100 on a tanning vat is large"
+            "950 bags a month at £42 against a factory price of £30",
+            "105 fewer bags bought this month"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £42 and recover 105 bags, protecting £4,410",
-            "Cutting to £36 is cheaper and faster, but £6,100 needs many extra bags to be repaid"
+            "The factory is £12 cheaper with 105 fewer bags bought",
+            "105 fewer bags at £42 means £4,410 less revenue this month"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£30",
+            "Marrakesh Leather Goods",
+            "950 bags",
             "£42",
-            "105",
+            "£30",
+            "£12",
+            "105 bags",
+            "£4,410",
             "£6,100",
-            "950 bags"
+            "Morocco"
           ]
         }
       },

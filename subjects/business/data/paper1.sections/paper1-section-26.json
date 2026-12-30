@@ -5306,29 +5306,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Melbury Foods Ltd in deciding whether it should buy the £300,000 automated packing line.",
-        "model_answer": "Point 1: The line would cut labour cost on 260,000 meals and pack more consistently, reducing damaged trays that waste £2.05 of ingredients [k]. Supermarkets expect reliable packing, so automation helps keep the £3.60 contracts [app]. Extra capacity could support more orders [an].\n\nPoint 2: £300,000 is nearly five times the £62,000 profit, and 18 redundancies bring cost and bad publicity [k]. A line built for one tray size is slow to change for seasonal meals, and training adds to £341,000 fixed costs [app]. Demand from supermarkets may not grow [an].",
+        "question_text": "Explain how Melbury Foods' annual profit is calculated from its 260,000 meals.",
+        "model_answer": "Profit is total contribution less fixed costs, where unit contribution is price minus variable cost [k]. Melbury Foods sells each meal for £3.60 with a variable cost of £2.05 [app]. That leaves £1.55 per meal, giving £403,000 total contribution across 260,000 meals [an].\n\nSubtracting the £341,000 fixed costs for the kitchen lease and chefs gives annual profit [k]. The remaining £62,000 profit represents only about 24 pence on each ready meal sold [app]. Such a thin margin means a small rise in ingredient prices could quickly reduce profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "automation improves consistency and cuts labour cost",
-            "high outlay, redundancies and inflexibility are risks"
+            "Profit is total contribution minus fixed costs",
+            "Subtracting fixed costs from total contribution gives annual profit"
           ],
           "application_max_2": [
-            "260,000 meals at £3.60 and £2.05 inputs",
-            "£300,000 against £62,000 profit"
+            "£3.60 price and £2.05 variable cost across 260,000 meals",
+            "£341,000 fixed costs for the kitchen lease and chefs"
           ],
           "analysis_max_2": [
-            "fewer damaged trays protect contracts",
-            "retraining and rigid trays limit gains"
+            "£1.55 per meal gives £403,000 total contribution",
+            "£62,000 profit is about 24 pence per meal, so a small ingredient price rise cuts profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Melbury",
-            "260,000 units",
-            "£300,000",
-            "packing staff",
-            "automated packing line"
+            "Melbury Foods Ltd",
+            "£3.60",
+            "£2.05",
+            "£1.55",
+            "260,000 meals",
+            "£403,000",
+            "£341,000",
+            "£62,000"
           ]
         }
       },

@@ -2432,28 +2432,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fennymoor Publishing Ltd in deciding whether it should close its print line and sell only online.",
-        "model_answer": "Point 1: Digital sales are growing [k], and dropping print removes stock and printing costs, so the £9 contribution per guide is kept with less risk of unsold copies at the Oxford firm [app]; online files reach schools across the country [an].\n\nPoint 2: Many schools still buy class sets of printed books [k], and closing the line means redundancy costs and writing off equipment while fixed costs of £315,000 remain [app]; switching to a rival would lose sales of the 48,000 units [an].",
+        "question_text": "Explain why falling printed sales threaten Fennymoor Publishing's print line.",
+        "model_answer": "A product with falling sales earns less contribution while fixed costs stay unchanged [k]. Fennymoor Publishing produces 48,000 revision guides a year with £315,000 fixed costs [app]. Each guide earns £9, so current output covers the £315,000 fixed costs comfortably [an].\n\nFixed costs per unit rise when output falls, weakening profitability [k]. Printed sales are declining while digital sales rise [app]. If the print run shrinks, the same £315,000 spreads over fewer guides, pushing unit costs up [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Digital sales are growing and avoid stock costs",
-            "Many schools still want print; closure has redundancy and write-off costs"
+            "A product with falling sales earns less contribution while fixed costs stay unchanged",
+            "Fixed costs per unit rise when output falls, weakening profitability"
           ],
           "application_max_2": [
-            "£9 contribution per guide and 48,000 units at Oxford",
-            "£315,000 fixed costs remain after closure"
+            "48,000 revision guides a year and £315,000 fixed costs",
+            "£14 price and £5 variable cost; printed sales falling as digital sales rise"
           ],
           "analysis_max_2": [
-            "Online files widen the market nationally",
-            "Lost school sales and closure costs reduce profit"
+            "Each guide earns £9, so current output covers fixed costs comfortably",
+            "Spreading £315,000 over fewer guides pushes unit costs up"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Fennymoor Publishing Ltd",
+            "48,000 units",
             "£315,000",
             "£14",
-            "48,000 units"
+            "£5",
+            "£9",
+            "print line"
           ]
         }
       },
@@ -2682,28 +2685,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ryehill Glassworks Ltd in deciding whether it should sign a fixed-price energy contract or keep buying at market prices.",
-        "model_answer": "Point 1: A fixed price removes uncertainty [k], so the £35 contribution on each of the 18,600 units can be planned and quotes to builders stay firm [app]; with energy prices rising, this protects the current 3,600-unit safety margin [an].\n\nPoint 2: If energy prices fall, Ryehill would be locked into paying more than rivals [k], and a long contract adds a commitment on top of fixed costs of £525,000 [app]; the firm would lose competitiveness against other glassworks [an].",
+        "question_text": "Explain why Ryehill Glassworks Ltd's high fixed costs make it vulnerable to falling demand.",
+        "model_answer": "High fixed costs create operating gearing, so profit falls sharply when sales drop [k]. Ryehill's fixed costs are £525,000 a year against a £35 contribution per pane [app]. It must sell 15,000 panes to break even from its 18,600-unit output [an].\n\nThe margin of safety shows how far sales can fall before a loss [k]. Ryehill sells only 3,600 panes above its 15,000 break-even level [app]. A 3,600-pane fall removes its £126,000 profit while the £525,000 fixed costs remain unpaid by sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed price gives cost certainty",
-            "A fixed contract prevents benefiting from falling prices"
+            "High fixed costs create operating gearing, so profit falls sharply when sales drop",
+            "The margin of safety shows how far sales can fall before a loss"
           ],
           "application_max_2": [
-            "£35 contribution on 18,600 units and 3,600 safety margin",
-            "£525,000 fixed costs plus a long energy commitment"
+            "£525,000 fixed costs a year with £35 contribution per pane",
+            "18,600-unit output is 3,600 panes above 15,000 break-even"
           ],
           "analysis_max_2": [
-            "Quotes to builders stay firm and margin protected",
-            "Locked-in high prices hurt competitiveness"
+            "Break-even output is 15,000 panes",
+            "A 3,600-pane fall removes £126,000 profit while fixed costs remain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ryehill Glassworks Ltd",
             "£525,000",
-            "£75",
-            "18,600 units"
+            "£35",
+            "15,000 panes",
+            "18,600",
+            "3,600 panes",
+            "£126,000"
           ]
         }
       },
@@ -3557,28 +3563,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Waverley Cosmetics Ltd in deciding whether it should benchmark against the rival or cut its selling price.",
-        "model_answer": "Point 1: The consumer test shows that quality, not price, is the weakness [k], so benchmarking addresses the real problem and protects the £18 price and £12 contribution on each of the 56,000 units [app]; matching the rival could win back pharmacy orders [an].\n\nPoint 2: Benchmarking takes time and the rival's formula cannot be copied exactly [k], while a price cut would raise sales quickly but reduce contribution on all 56,000 units [app]; profit would fall across the whole range [an].",
+        "question_text": "Explain why Waverley Cosmetics Ltd is threatened by a rival scoring higher in a consumer test.",
+        "model_answer": "Consumer test results influence how pharmacies and shoppers judge product quality [k]. A rival face cream scored higher while Waverley sells 56,000 units at £18 to pharmacies [app]. Pharmacies may switch to the higher-rated rival, reducing Waverley's sales volume and reputation [an].\n\nLost sales reduce contribution while fixed costs remain [k]. Waverley's unit contribution is £12 against £540,000 fixed costs, giving £132,000 profit [app]. A fall of 11,000 units removes all that profit, so the higher-scoring rival creates real financial risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality is the weakness; benchmarking fixes it",
-            "A price cut reduces contribution on all sales"
+            "Consumer test results influence how pharmacies and shoppers judge product quality",
+            "Lost sales reduce contribution while fixed costs remain"
           ],
           "application_max_2": [
-            "£18 price and £12 contribution on 56,000 units protected",
-            "Price cut reduces contribution across 56,000 units"
+            "Rival face cream scored higher; Waverley sells 56,000 units at £18 to pharmacies",
+            "£12 unit contribution against £540,000 fixed costs and £132,000 profit"
           ],
           "analysis_max_2": [
-            "Matching rival could win back pharmacy orders",
-            "Lower price shrinks margin without fixing quality"
+            "Pharmacies may switch to the rival, reducing sales volume and reputation",
+            "A fall of 11,000 units removes all £132,000 profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Waverley Cosmetics Ltd",
-            "£540,000",
+            "rival face cream",
+            "56,000 units",
             "£18",
-            "56,000 units"
+            "£12",
+            "£540,000",
+            "£132,000",
+            "11,000 units"
           ]
         }
       },
@@ -6312,29 +6322,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thistlebrook Joinery Ltd in deciding whether it should buy the £95,000 spray booth.",
-        "model_answer": "Point 1: A booth would cut the 4% defect rate and speed finishing [k], and £95,000 is modest beside £532,000 of fixed costs and healthy profit on 520 kitchens [app], so rework falls and output rises [an].\n\nPoint 2: Demand may not last and £95,000 spent on one process adds to fixed costs [k], so if orders fall towards the 380-unit break-even the firm loses its cushion [app], leaving little room for error in Malaysia [an].\n\nConclusion: Overall, Thistlebrook Joinery Ltd should buy the booth, because the 4% rework rate and orders for 560 kitchens show quality and capacity are the real constraints.",
+        "question_text": "Explain why the 560 kitchen orders create a capacity problem for Thistlebrook Joinery.",
+        "model_answer": "Capacity is the maximum output a business can produce with its existing resources [k]. Thistlebrook Joinery Ltd can make 520 fitted kitchens a year but holds orders for 560 [app]. The 40-order gap means some customers must wait or be turned away, losing £3,200 of sales per lost kitchen [an].\n\nQuality defects reduce effective capacity because rejected work must be redone [k]. Thistlebrook rejects 4% of doors for chipped edges [app]. Rework consumes factory time that could make saleable kitchens, widening the gap between orders and output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A spray booth reduces defects and raises finishing speed",
-            "Extra fixed costs raise risk if demand falls"
+            "Capacity is the maximum output a business can produce with existing resources",
+            "Quality defects reduce effective capacity because rejected work must be redone"
           ],
           "application_max_2": [
-            "£95,000 against £532,000 fixed costs and 520 kitchens in Malaysia",
-            "Orders for 560 kitchens versus a 380-unit break-even"
+            "Can make 520 kitchens a year but holds orders for 560",
+            "Rejects 4% of doors for chipped edges"
           ],
           "analysis_max_2": [
-            "Less rework increases saleable output per worker",
-            "A demand fall would quickly erode the safety margin"
+            "The 40-order gap means waiting or turned-away customers, losing £3,200 per kitchen",
+            "Rework consumes factory time, widening the gap between orders and output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Thistlebrook Joinery Ltd",
-            "520 kitchens",
+            "520 fitted kitchens",
+            "560",
+            "40",
             "4%",
-            "rework",
-            "£95,000"
+            "£3,200",
+            "chipped edges"
           ]
         }
       },
@@ -7315,20 +7327,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Reedmarsh Paper Mill plc in deciding whether it should spend £250,000 on waste-reduction equipment.",
-        "model_answer": "Point 1: The equipment cuts the 20,000 tonnes of waste that attract £40 fines [k], and avoiding even half the fine saves £400,000 a year [app], which exceeds the £250,000 cost [an].\n\nPoint 2: The mill already carries £1,120,000 of fixed costs [k], and £250,000 more raises break-even above 140,000 of 165,000 units in Romania [app], leaving only 25,000 units of safety if demand falls [an].\n\nConclusion: Overall, Reedmarsh Paper Mill plc should buy the equipment, because the recurring £40 fine on 20,000 tonnes repays £250,000 within a year.",
+        "question_text": "Explain why Reedmarsh Paper Mill plc's waste output creates financial risk under the new rules.",
+        "model_answer": "Fines for exceeding a waste permit are an extra operating cost that lowers profit [k]. Reedmarsh produces 20,000 tonnes of waste a year and faces £40 for every tonne above its permit [app]. If all 20,000 tonnes exceeded the permit, the charge would reach £800,000 [an].\n\nAnnual profit of £200,000 can be wiped out by costs larger than profit [k]. Reedmarsh earns £13 a unit on 165,000 units against £1,120,000 fixed costs [app]. A charge of £800,000 exceeds that £200,000 profit four times over and threatens cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Waste equipment reduces recurring fines",
-            "The outlay raises fixed costs and break-even"
+            "Fines for exceeding a waste permit are an extra operating cost that lowers profit",
+            "Annual profit can be wiped out by costs larger than the surplus"
           ],
           "application_max_2": [
-            "£40 fine on 20,000 tonnes versus £250,000 cost",
-            "£1,120,000 fixed costs and 165,000 units in Romania"
+            "20,000 tonnes of waste a year and £40 per tonne above permit",
+            "£13 a unit on 165,000 units against £1,120,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Avoided fines exceed the capital cost",
-            "A higher break-even reduces the safety margin"
+            "Charging all 20,000 tonnes would create £800,000 of fines",
+            "The £800,000 charge exceeds the £200,000 profit four times over"
           ]
         },
         "qwen_marking_keys": {
@@ -7336,8 +7348,11 @@
             "Reedmarsh Paper Mill plc",
             "20,000 tonnes",
             "£40",
-            "165,000",
-            "£8"
+            "165,000 units",
+            "£1,120,000",
+            "£13",
+            "£800,000",
+            "£200,000"
           ]
         }
       },
@@ -7441,29 +7456,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrystone Aggregates plc in deciding whether it should invest £1,200,000 in the rail link.",
-        "model_answer": "Point 1: The link cuts haulage from £7 to £3 on 110,000 tonnes [k], saving £440,000 a year [app], so £1,200,000 is recovered in under three years [an].\n\nPoint 2: The licence limits output to 115,000 tonnes [k], so the link cannot carry much more than today's 110,000 tonnes [app], while £1,200,000 adds to £990,000 of fixed costs and rivals cut prices 6% in Indonesia [an].\n\nConclusion: Overall, Quarrystone Aggregates plc should invest, because £440,000 a year of haulage savings repays £1,200,000 in under three years despite the licence cap.",
+        "question_text": "Explain why Quarrystone Aggregates plc's 115,000-tonne licence limits its output growth.",
+        "model_answer": "A production licence sets a maximum output a firm is legally allowed to sell [k]. Quarrystone currently produces 110,000 tonnes against a 115,000-tonne limit [app]. Only 5,000 tonnes of headroom remain, so extra demand can add just limited output [an].\n\nCapped output limits the contribution a firm can earn from additional sales [k]. Quarrystone earns £11 contribution on each £19 tonne after £8 variable cost [app]. The remaining 5,000 tonnes can add at most £55,000 contribution, restraining profit growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rail link cuts haulage cost per tonne",
-            "A licence cap and price cuts limit the benefit"
+            "A production licence sets a maximum output a firm is legally allowed to sell",
+            "Capped output limits the contribution a firm can earn from additional sales"
           ],
           "application_max_2": [
-            "£440,000 saved on 110,000 tonnes against £1,200,000 cost",
-            "Licence of 115,000 tonnes and 6% rival price cuts in Indonesia"
+            "110,000 tonnes produced against a 115,000-tonne limit",
+            "£11 contribution on each £19 tonne after £8 variable cost"
           ],
           "analysis_max_2": [
-            "Higher contribution builds up to repay the investment",
-            "Limited extra volume and price cuts slow the payback"
+            "Only 5,000 tonnes of headroom remain for extra demand",
+            "The remaining 5,000 tonnes add at most £55,000 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Quarrystone Aggregates plc",
-            "£7",
             "110,000 tonnes",
+            "115,000-tonne",
+            "5,000 tonnes",
             "£11",
-            "6%"
+            "£19",
+            "£8",
+            "£55,000"
           ]
         }
       },
@@ -7945,29 +7963,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harkwell Circuits plc in deciding whether it should cut its price to £44 to match the rival.",
-        "model_answer": "Point 1: Matching £44 keeps volume at 78,000 boards [k], and contribution falls from £26 to £22, still £1,716,000 in total [app], enough to cover £1,664,000 of fixed costs in Bangladesh [an].\n\nPoint 2: A £4 cut gives away £312,000 of contribution at 78,000 boards [k], and profit would collapse from £364,000 to about £52,000 [app], leaving nothing to fix the software failures that delayed 9,000 boards [an].\n\nConclusion: Overall, Harkwell Circuits plc should not match the price, because the cut destroys most profit and software reliability, not price, is what loses customers.",
+        "question_text": "Explain why Harkwell Circuits' plc status helps it upgrade its production software.",
+        "model_answer": "A public limited company can raise finance by issuing shares to outside investors [k]. Harkwell Circuits plc runs a single factory with £1,664,000 annual fixed costs [app]. Its plc status gives access to larger funds after software failures delayed 9,000 boards [an].\n\nShareholders in a plc enjoy limited liability and spread risk across many investors [k]. The firm produces 78,000 control boards a year for demanding buyers [app]. Funding better control systems is easier with share capital, though investors expect profits [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price matching can defend sales volume",
-            "A price cut destroys contribution and profit"
+            "A public limited company can raise finance by issuing shares to outside investors",
+            "Shareholders in a plc enjoy limited liability and spread risk across many investors"
           ],
           "application_max_2": [
-            "£22 contribution on 78,000 boards covers £1,664,000 fixed costs",
-            "Profit falls from £364,000 to £52,000 in Bangladesh"
+            "Single factory with £1,664,000 annual fixed costs",
+            "Software failures stopped the line twice, delaying 9,000 boards"
           ],
           "analysis_max_2": [
-            "Volume is protected but at a much lower contribution",
-            "Lost profit cannot fund software fixes after 9,000 delayed boards"
+            "Plc status gives access to larger funds for upgrading software",
+            "Share capital makes funding easier, though investors expect profits"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Harkwell Circuits plc",
+            "£1,664,000",
             "9,000 boards",
-            "£26",
-            "78,000",
-            "£44"
+            "78,000 units",
+            "Bangladesh",
+            "production software"
           ]
         }
       },
@@ -9214,29 +9233,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Norbury Springs Ltd in deciding whether it should move next to the steel supplier.",
-        "model_answer": "Point 1: The move cuts the £9 variable cost by £2, adding £96,000 of contribution at 48,000 springs [k], and daily steel deliveries reduce stock in Poland [app], so the saving quickly offsets moving costs [an].\n\nPoint 2: The new site is 200 miles from the main customers [k], raising delivery cost and slowing response [app], while output of 48,000 is only 7,000 above break-even [an].\n\nConclusion: Overall, Norbury Springs Ltd should move, because £96,000 of extra contribution is large against £84,000 profit and steel is the biggest input.",
+        "question_text": "Explain how Norbury Springs Ltd currently earns its annual profit of £84,000.",
+        "model_answer": "Contribution per spring is selling price minus variable cost [k]. Norbury sells 48,000 springs at £21 with a variable cost of £9 and fixed costs of £492,000 [app]. Each spring contributes £12, giving £576,000 total contribution [an].\n\nProfit remains after fixed costs are deducted from total contribution [k]. Norbury's £492,000 fixed costs leave £84,000 profit at 48,000 springs [app]. Break-even is 41,000 springs, so it has a 7,000-spring margin of safety [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Moving near the supplier cuts material cost and stock",
-            "Distance from customers raises delivery cost"
+            "Contribution per spring is selling price minus variable cost",
+            "Profit remains after fixed costs are deducted from total contribution"
           ],
           "application_max_2": [
-            "£2 saving raises contribution across 48,000 springs in Poland",
-            "200 miles from main customers with 7,000 units of safety"
+            "48,000 springs at £21, variable cost £9 and fixed costs £492,000",
+            "£492,000 fixed costs deducted from total contribution"
           ],
           "analysis_max_2": [
-            "Lower material cost adds £96,000 a year",
-            "Slower customer response could offset the saving"
+            "£12 contribution gives £576,000 total contribution",
+            "Profit is £84,000 with break-even at 41,000 and a 7,000-spring margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Norbury Springs Ltd",
-            "£9",
-            "£2",
             "48,000 springs",
-            "200 miles"
+            "£21",
+            "£9",
+            "£492,000",
+            "£12",
+            "£576,000",
+            "£84,000",
+            "41,000"
           ]
         }
       },

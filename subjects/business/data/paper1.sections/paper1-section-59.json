@@ -417,28 +417,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Guayaquil Rice Mills Co in deciding whether it should delay the new dryer purchase.",
-        "model_answer": "Point 1: Delaying capital spending preserves cash when borrowing is expensive [k]. The 11% loan adds £4,500 a month while rice demand is down 3% at Guayaquil Rice Mills Co [app]. Keeping that cash eases the burden of costly credit [an].\n\nPoint 2: Old equipment may fail and disrupt production [k]. The firm is considering a new dryer, and a breakdown could cut output just as customers are buying less rice [app]. Lost output would reduce revenue at a difficult time [an].",
+        "question_text": "Explain why Guayaquil Rice Mills Co's costs per tonne rise when demand falls 3%.",
+        "model_answer": "When output falls, fixed costs spread over fewer tonnes, raising unit cost [k]. Guayaquil Rice Mills Co sells rice to domestic supermarkets and demand has fallen 3% [app]. Fewer tonnes milled share fixed milling costs over less output [an].\n\nFinance costs such as interest are due regardless of sales volume [k]. The firm now pays £4,500 a month more interest after its loan rate rose to 11% [app]. That charge continues while demand is lower, so each tonne carries more cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying capital spending preserves cash when borrowing is expensive",
-            "Old equipment may fail and disrupt production"
+            "When output falls, fixed costs spread over fewer tonnes raise unit cost",
+            "Finance costs such as interest are due regardless of sales volume"
           ],
           "application_max_2": [
-            "£4,500 a month extra interest on the 11% loan and rice demand down 3%",
-            "A new dryer is being considered by Guayaquil Rice Mills Co in Ecuador"
+            "Demand from domestic supermarkets has fallen 3%",
+            "£4,500 a month more interest after the loan rate rose to 11%"
           ],
           "analysis_max_2": [
-            "Preserved cash eases the burden of expensive credit",
-            "Breakdowns could cut output just as demand is weak, losing sales"
+            "Fewer tonnes milled means fixed costs are shared over less output",
+            "Interest continues while demand is lower, so each tonne carries more cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8.5%",
-            "11%",
+            "Guayaquil Rice Mills Co",
             "3%",
-            "£4,500"
+            "£4,500",
+            "£180,000",
+            "11%"
           ]
         }
       },
@@ -662,28 +663,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hanoi Components Ltd in deciding whether it should absorb the 12% tariff rather than raise prices.",
-        "model_answer": "Point 1: Holding the price protects competitiveness in the importing market [k]. Absorbing the £9.60 keeps the £80 price of Hanoi Components Ltd's consignments against a Mexican supplier that pays no tariff [app]. Keeping that price preserves US orders that a rise could lose [an].\n\nPoint 2: Absorbing a duty permanently lowers profit per unit [k]. The 12% tariff cuts the margin on every consignment, and half of the firm's output goes to the United States [app]. If the tariff lasts, the lower margin is unsustainable [an].",
+        "question_text": "Explain how Hanoi Components Ltd's reliance on US exports exposes it to the tariff.",
+        "model_answer": "Tying a large share of sales to one foreign market creates export dependence [k]. Half of Hanoi Components Ltd's bicycle parts are exported to the United States [app]. The new 12% tariff adds £9.60 to an £80 consignment, squeezing buyers' willingness to order [an].\n\nA tariff raises the price of imports relative to untaxed rivals [k]. A competitor in Mexico faces no tariff on parts sold into the same market [app]. US buyers may switch to the Mexican supplier, cutting export orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Holding the price protects competitiveness in the importing market",
-            "Absorbing a duty permanently lowers profit per unit"
+            "Tying a large share of sales to one foreign market creates export dependence",
+            "A tariff raises the price of imports relative to untaxed rivals"
           ],
           "application_max_2": [
-            "£9.60 duty on an £80 consignment, with a Mexican rival paying no tariff",
-            "Half of Hanoi Components Ltd's output is exported to the United States"
+            "Half of bicycle parts exported to the United States",
+            "12% tariff adds £9.60 to an £80 consignment"
           ],
           "analysis_max_2": [
-            "Keeping the £80 price preserves US orders that a price rise could lose",
-            "A sustained 12% tariff would keep eroding margin on every consignment"
+            "The tariff hits half of output, adding £9.60 per £80 consignment",
+            "US buyers may switch to the tariff-free Mexican supplier, cutting export orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Hanoi Components Ltd",
+            "half of output",
             "12%",
             "£9.60",
-            "Mexico",
-            "United States"
+            "£80 consignment",
+            "Mexican competitor"
           ]
         }
       },
@@ -1273,27 +1276,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Concepcion Seafood Ltd in deciding whether it should buy electric trucks rather than carbon offsets.",
-        "model_answer": "Point 1: Electric vehicles can deliver a lasting cut in emissions [k]. A permanent cut of the required 186 tonnes from 1,240 tonnes would protect European contracts for Concepcion Seafood Ltd [app]. A lasting reduction secures those buyers and may lower fuel spending [an].\n\nPoint 2: Carbon offsets achieve a reduction with no large capital outlay [k]. Offsets are cheaper initially and deliver the 15% cut without spending £320,000 [app]. They avoid upfront cash but do not change the firm's own emissions [an].",
+        "question_text": "Explain how Concepcion Seafood Ltd's 15% carbon cut affects its emissions.",
+        "model_answer": "A percentage cut is found by multiplying current emissions by that percentage [k]. Concepcion Seafood Ltd emits 1,240 tonnes of carbon dioxide a year from refrigerated trucks [app]. A 15% reduction means cutting 186 tonnes, leaving 1,054 tonnes a year to meet buyers' requirement [an].\n\nEmissions per tonne of output show the carbon each unit of production causes [k]. At 0.8 tonnes of carbon dioxide per tonne of fish, output is about 1,550 tonnes [app]. Meeting the cut may need electric trucks costing £320,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric vehicles can deliver a lasting cut in emissions",
-            "Carbon offsets achieve a reduction with no large capital outlay"
+            "A percentage cut is found by multiplying current emissions by the required percentage",
+            "Emissions per tonne of output show how much carbon each unit of production causes"
           ],
           "application_max_2": [
-            "A required 186-tonne cut from 1,240 tonnes at Concepcion Seafood Ltd",
-            "£320,000 electric trucks versus buying offsets for European buyers"
+            "1,240 tonnes of carbon dioxide emitted a year",
+            "0.8 tonnes of carbon dioxide per tonne of fish with electric trucks at £320,000"
           ],
           "analysis_max_2": [
-            "A permanent cut secures European contracts and may reduce fuel spending",
-            "Offsets avoid upfront cash but do not change the firm's own emissions"
+            "A 15% cut leaves 1,054 tonnes to meet buyers' requirement",
+            "Meeting the cut may need £320,000 trucks, a heavy cost for buyers' requirement"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
+            "Concepcion Seafood Ltd",
+            "1,240 tonnes",
             "0.8 tonnes",
-            "Europe",
+            "15%",
+            "186 tonnes",
+            "1,054 tonnes",
             "£320,000"
           ]
         }
@@ -1516,28 +1522,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lagos Furniture Works Ltd in deciding whether it should run the 12% discount promotion.",
-        "model_answer": "Point 1: A discount can clear slow-moving stock [k]. A 12% promotion should shift the £55,000 of finished stock and attract customers during the festive season at Lagos Furniture Works Ltd [app]. Lower prices should bring buyers back despite a 21% fall in showroom visits [an].\n\nPoint 2: Discounting when costs have risen can erase profit [k]. Imported timber prices are up 10%, so a 12% discount could push prices below cost [app]. Selling stock at a loss would worsen cash rather than help it [an].",
+        "question_text": "Explain why Lagos Furniture Works Ltd's £55,000 finished stock ties up cash.",
+        "model_answer": "Stock is a current asset that ties up cash until sold [k]. Lagos Furniture Works Ltd holds £55,000 of finished tables and chairs [app]. That cash sits locked in the showroom while consumer confidence has fallen to 62 points [an].\n\nWorking capital is the cash locked in stock and other day-to-day assets [k]. Showroom visits are down 21% and imported timber costs 10% more [app]. Money in unsold furniture cannot pay wages or suppliers before the festive season [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A discount can clear slow-moving stock",
-            "Discounting when costs have risen can erase profit"
+            "Stock is a current asset, and cash spent on it cannot be used elsewhere until sold",
+            "Working capital is the cash locked in stock and other day-to-day assets, including stock"
           ],
           "application_max_2": [
-            "£55,000 of finished stock and a 12% promotion at Lagos Furniture Works Ltd",
-            "Imported timber costs up 10% and showroom visits down 21%"
+            "£55,000 of finished tables and chairs held in stock",
+            "Showroom visits down 21% with timber costs up 10%"
           ],
           "analysis_max_2": [
-            "Lower prices should attract buyers during the festive season",
-            "A 12% cut may leave prices below cost on high-timber items"
+            "Cash is locked in the showroom while consumer confidence falls to 62 points",
+            "Money in unsold furniture cannot pay wages or suppliers before the festive season"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "62",
+            "Lagos Furniture Works Ltd",
+            "£55,000",
+            "62 points",
             "21%",
-            "10%",
-            "showroom visits"
+            "10%"
           ]
         }
       },
@@ -2126,28 +2133,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Monterrey Auto Parts Ltd in deciding whether it should source pads from Asia.",
-        "model_answer": "Point 1: Cheaper sourcing can restore price competitiveness [k]. Sourcing at the £11 Asian cost would let Monterrey Auto Parts Ltd compete with imports and recover part of the £180,000 sales lost [app]. Lower costs allow competitive pricing and lost orders to be won back [an].\n\nPoint 2: Imported supply can bring delivery and quality risks [k]. Longer lead times and quality concerns could upset local garages that value quick delivery [app]. Garages that need pads quickly may switch to other suppliers [an].",
+        "question_text": "Calculate the percentage fall in Monterrey Auto Parts Ltd's sales from £1.2 million to £1.02 million.",
+        "model_answer": "Percentage change is the fall divided by the original figure, multiplied by 100 [k]. Monterrey Auto Parts Ltd's sales dropped from £1.2 million to £1.02 million [app]. That is a fall of £180,000, or 15% of original sales [an].\n\nA 15% revenue fall matters when unit costs already exceed rivals' [k]. Chinese imports have taken 18% of the home market while Monterrey's unit cost is £14 against £11 [app]. With £180,000 less revenue, fixed costs spread over fewer pads and profit shrinks further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper sourcing can restore price competitiveness",
-            "Imported supply can bring delivery and quality risks"
+            "Percentage change is the fall divided by the original figure, multiplied by 100",
+            "A revenue fall matters more when unit costs exceed rivals'"
           ],
           "application_max_2": [
-            "£11 Asian cost versus the £14 local cost after a £180,000 sales fall",
-            "Local garages value quick delivery from Monterrey Auto Parts Ltd"
+            "Sales dropped from £1.2 million to £1.02 million",
+            "18% of the home market taken while unit cost is £14 against £11"
           ],
           "analysis_max_2": [
-            "Lower costs allow competitive pricing and lost sales to be won back",
-            "Longer lead times could lose customers who need pads quickly"
+            "A fall of £180,000 is 15% of original sales",
+            "Lower revenue spreads fixed costs over fewer pads, shrinking profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Monterrey Auto Parts Ltd",
+            "£1.2 million",
+            "£1.02 million",
+            "£180,000",
+            "15%",
             "18%",
             "£14",
-            "£11",
-            "garages"
+            "£11"
           ]
         }
       },
@@ -2978,28 +2989,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lahore Bike Assembly Co in deciding whether it should raise the price to £175.",
-        "model_answer": "Point 1: A price rise can recover higher material costs [k]. The 9.4% rise from £160 to £175 recovers much of the £28 steel increase at Lahore Bike Assembly Co [app]. The extra £15 per bike restores some lost margin [an].\n\nPoint 2: Raising prices when demand is falling can increase stock [k]. Demand is already down 6%, so dearer bicycles could add to the 1,200 in stock [app]. A higher price could slow sales further and add to stock [an].",
+        "question_text": "Explain why Lahore Bike Assembly Co's 1,200 bikes in stock pressure its prices.",
+        "model_answer": "Excess stock means supply on hand exceeds what buyers want [k]. Lahore Bike Assembly Co holds 1,200 bicycles while demand has fallen 6% [app]. Unsold bikes must still be sold, so the price may be held or cut to clear them [an].\n\nPrice settles where supply and demand balance, and surplus stock pushes it down [k]. Each bike sells at £160, while a 17% steel rise has added £28 per bike [app]. Cutting price to clear 1,200 bikes shrinks contribution on each one [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can recover higher material costs",
-            "Raising prices when demand is falling can increase stock"
+            "Excess stock means supply on hand exceeds what buyers currently want",
+            "Price settles where supply and demand balance, and surplus stock pushes it down"
           ],
           "application_max_2": [
-            "A 9.4% rise from £160 to £175 against a £28 steel increase at Lahore Bike Assembly Co",
-            "Demand down 6% with 1,200 bikes already in stock"
+            "1,200 bicycles in stock with demand fallen 6%",
+            "Bikes sell at £160 and a 17% steel rise adds £28 each"
           ],
           "analysis_max_2": [
-            "The extra £15 per bike restores some lost margin",
-            "A higher price could slow sales further and add to stock"
+            "Unsold bikes may require a held or reduced price to clear them",
+            "Cutting price to clear 1,200 bikes shrinks contribution per bike"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "17%",
-            "£28",
+            "Lahore Bike Assembly Co",
+            "1,200 bicycles",
             "6%",
-            "1,200 bikes"
+            "£160",
+            "£28",
+            "17%"
           ]
         }
       },
@@ -3958,28 +3971,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Isfahan Carpet Weavers Co in deciding whether it should seek new markets in Asia rather than raise euro prices.",
-        "model_answer": "Point 1: New markets can reduce reliance on difficult payment routes [k]. Seeking buyers in Asia reduces dependence on sanctioned payment routes and keeps the €2,400 price competitive for Isfahan Carpet Weavers Co [app]. Asian buyers could replace sales threatened by sanctions [an].\n\nPoint 2: Higher prices can immediately increase revenue from a weak currency [k]. Raising euro prices would use the 14% depreciation to gain 50,400 rials per sale immediately [app]. A price rise would gain revenue but might lose orders [an].",
+        "question_text": "Explain why Isfahan Carpet Weavers Co faces payment delays under sanctions.",
+        "model_answer": "Sanctions restrict banks from processing payments for a country's exporters [k]. Isfahan Carpet Weavers Co cannot easily collect payment from European buyers for its €2,400 carpets [app]. Money can be held between banks, so the exporter ships before receiving cash [an].\n\nDelayed receipts create a cash flow gap while costs continue [k]. The rial has depreciated 14%, so each €2,400 carpet now converts to 410,400 rials rather than 360,000 [app]. Higher rial income arrives only when payment clears, leaving cash tied up [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New markets can reduce reliance on difficult payment routes",
-            "Higher prices can immediately increase revenue from a weak currency"
+            "Sanctions restrict banks from processing payments for a country's exporters",
+            "Delayed receipts create a cash flow gap while costs continue"
           ],
           "application_max_2": [
-            "50,400 extra rials per €2,400 carpet with sanctions on bank payments at Isfahan Carpet Weavers Co",
-            "A 14% rial depreciation and current euro price of €2,400"
+            "€2,400 carpets sold to European buyers",
+            "14% depreciation taking €2,400 from 360,000 to 410,400 rials"
           ],
           "analysis_max_2": [
-            "Asian buyers could replace sales threatened by sanctions",
-            "A price rise would gain revenue but might lose orders"
+            "Money held between banks means goods ship before cash arrives",
+            "Cash stays tied up in unpaid export sales until payment clears"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "sanctions",
+            "Isfahan Carpet Weavers Co",
             "€2,400",
-            "410,400",
-            "Asia"
+            "14%",
+            "410,400 rials",
+            "360,000 rials"
           ]
         }
       },
@@ -4080,28 +4094,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing San Jose Fresh Produce Ltd in deciding whether it should cut planting rather than find new customers.",
-        "model_answer": "Point 1: Cutting output avoids waste when demand is low [k]. Cutting planting avoids adding to £140,000 of waste while orders are down 12% at San Jose Fresh Produce Ltd [app]. Less planting reduces the amount that rots unsold [an].\n\nPoint 2: New customers can absorb surplus production [k]. New customers could absorb the extra salad and spread the £18,000 fertiliser cost [app]. Finding buyers spreads fixed costs over more sales [an].\n\nConclusion: Look for new buyers before cutting planting. Salads are perishable and 60 workers need steady work.",
+        "question_text": "Explain why San Jose Fresh Produce Ltd's £140,000 of unsold salads is at risk of loss.",
+        "model_answer": "Perishable stock loses value quickly because salads cannot be stored for long [k]. San Jose Fresh Produce Ltd holds £140,000 of unsold produce after orders fell 12% [app]. If not sold soon they spoil, so the £140,000 may never become revenue [an].\n\nWaste turns money already spent on inputs and wages into a loss [k]. The exporter has 60 seasonal workers and a £360,000 fertiliser bill that has risen 5% [app]. Paying for produce that spoils leaves a cash shortfall during the recession [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting output avoids waste when demand is low",
-            "New customers can absorb surplus production"
+            "Perishable stock loses value quickly because salads cannot be stored for long",
+            "Waste turns money already spent on inputs and wages into a loss"
           ],
           "application_max_2": [
-            "£140,000 of unsold produce and orders down 12% at San Jose Fresh Produce Ltd",
-            "An extra £18,000 fertiliser cost and 60 seasonal workers"
+            "£140,000 of unsold produce after orders fell 12%",
+            "60 seasonal workers and a £360,000 fertiliser bill up 5%"
           ],
           "analysis_max_2": [
-            "Less planting reduces the amount that rots unsold",
-            "Finding buyers spreads fixed costs over more sales"
+            "Unsold salads spoil, so the £140,000 may never become revenue",
+            "Paying for produce that spoils leaves a cash shortfall during the recession"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
+            "San Jose Fresh Produce Ltd",
             "£140,000",
-            "£18,000",
-            "60 seasonal workers"
+            "12%",
+            "60 seasonal workers",
+            "5%",
+            "£360,000"
           ]
         }
       },
@@ -10315,26 +10331,27 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beira Sugar Co in deciding whether it should discount its sugar or hold the 300 tonnes of stock until demand recovers.",
-        "model_answer": "Point 1: [k] Discounting can clear surplus stock quickly and release cash for the business [app], so with orders down 10% and 300 tonnes of sugar in stock, Beira Sugar Co could turn that stock into cash to cover its 9% higher transport costs [an], reducing storage needs and improving short-term cash flow.\n\nPoint 2: [k] Holding stock can be better when a product keeps well and prices may recover [app], so if demand returns as growth picks up from 2.4%, Beira Sugar Co could sell its 300 tonnes later at full price [an], avoiding the margin lost through a discount.",
+        "question_text": "Explain why a 9% transport cost rise squeezes Beira Sugar Co's margins.",
+        "model_answer": "Transport is an operating cost of moving goods from mill to buyer [k]. Beira Sugar Co pays 9% more for transport as orders have fallen 10% [app]. Cost per tonne delivered rises while demand is weaker, reducing margin on each sale [an].\n\nDeclining sales leave less revenue over which to spread higher distribution costs [k]. It holds 300 tonnes of stock as economic growth has slowed to 2.4% [app]. Revenue from that stock is lower while transport costs are higher, squeezing profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Discounting clears stock and releases cash",
-            "Holding stock can earn a better price when demand recovers"
+            "Transport is an operating cost of moving goods from mill to buyer",
+            "Declining sales leave less revenue over which to spread higher distribution costs"
           ],
           "application_max_2": [
-            "Orders down 10% with 300 tonnes in stock and transport up 9%",
-            "Growth has slowed from 5.1% to 2.4%"
+            "Transport costs up 9% while orders have fallen 10%",
+            "300 tonnes of stock held as growth slowed to 2.4%"
           ],
           "analysis_max_2": [
-            "Selling stock improves cash flow and cuts storage costs",
-            "Waiting for recovery avoids losing margin on a discount"
+            "Cost per tonne delivered rises while demand is weaker, reducing margin",
+            "Lower revenue from stock with higher transport costs squeezes profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
+            "Beira Sugar Co",
             "9%",
+            "10%",
             "300 tonnes",
             "2.4%"
           ]
@@ -10436,28 +10453,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mulanje Tea Ltd in deciding whether it should install the £180,000 treatment plant to meet the new discharge cap.",
-        "model_answer": "Point 1: [k] Installing a plant brings discharge below the legal limit and ends recurring fines [app], so the £180,000 plant would cut Mulanje Tea Ltd's effluent from 45,000 to 15,000 litres a day, below the 20,000 cap, stopping the £1,800 monthly penalties [an], and protecting the river used by downstream villages.\n\nPoint 2: [k] A large outlay is costly and cheaper process changes might achieve compliance [app], so the £180,000 could strain Mulanje Tea Ltd's cash [an], and if simpler changes could cut the 25,000-litre excess, the full plant may not be necessary.",
+        "question_text": "Explain why Mulanje Tea Ltd's effluent affects villages downstream.",
+        "model_answer": "Effluent is waste liquid discharged into a river, creating pollution [k]. Mulanje Tea Ltd releases 45,000 litres a day into a river used by villages downstream [app]. Villagers face contamination, a social cost the firm does not pay [an].\n\nPollution harming third parties invites regulation and penalties [k]. The new cap is 20,000 litres a day, far below current discharge, with £1,800 monthly fines [app]. Pressure to install the £180,000 treatment plant follows, returning pollution to the firm as costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A treatment plant can bring discharge below the legal cap and stop fines",
-            "The large outlay may be avoidable through cheaper process changes"
+            "Effluent is waste liquid discharged into a river, creating pollution",
+            "Pollution that harms third parties invites regulation and penalties"
           ],
           "application_max_2": [
-            "Cutting 45,000 to 15,000 litres ends £1,800 monthly fines at Mulanje Tea Ltd",
-            "The £180,000 cost against a 25,000-litre daily excess"
+            "45,000 litres a day released into a river used by villages",
+            "Cap of 20,000 litres with £1,800 monthly fines and a £180,000 plant"
           ],
           "analysis_max_2": [
-            "Compliance protects the river used by downstream villages",
-            "Cheaper changes might meet the cap without the large spend"
+            "Villagers face contamination, a social cost the firm does not pay",
+            "Pressure to buy the £180,000 plant returns the pollution to the firm as costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Mulanje Tea Ltd",
+            "45,000 litres",
+            "20,000 litres",
             "£1,800",
-            "£180,000",
-            "15,000",
-            "villages downstream"
+            "£180,000"
           ]
         }
       },

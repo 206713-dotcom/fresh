@@ -2150,28 +2150,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windhoek Bottled Water in deciding whether it should take the franchise deal instead of buying a line.",
-        "model_answer": "Point 1: [k] A franchise gives brand support and reach. [app] The drinks group could help supply more than 640 shops in three regions cheaply. [an] Faster expansion may meet demand before competitors do.\n\nPoint 2: [k] Franchising reduces the founders' control. [app] The two friends who invested £12,000 may lose the local focus over 30 workers. [an] Rules from the drinks group could limit decisions.\n\nConclusion: Buy the second line with £76,000 to keep local control. Take the franchise only if demand in three regions cannot be met alone.",
+        "question_text": "Explain two consequences for Windhoek Bottled Water of demand exceeding supply in three regions.",
+        "model_answer": "Unmet demand means customers cannot buy from the business and sales are lost [k]. Demand in three regions exceeds supply while 30 workers serve 640 shops [app]. Lost orders reduce potential revenue and may push shops toward competing water suppliers [an].\n\nSupply shortages put pressure on existing production and distribution capacity [k]. The founders started with £12,000 and now employ 30 workers [app]. Serving only 640 shops while three regions wait could leave staff overstretched and slow deliveries [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchise offers brand and market reach",
-            "Franchise reduces owner control"
+            "Unmet demand means customers cannot buy and sales are lost",
+            "Supply shortages put pressure on existing production and distribution capacity"
           ],
           "application_max_2": [
-            "Drinks group reaching beyond 640 shops in three regions",
-            "Two founders' £12,000 and local focus over 30 workers"
+            "Demand in three regions exceeds supply while 30 workers serve 640 shops",
+            "Founded with £12,000 and now employing 30 workers"
           ],
           "analysis_max_2": [
-            "Quick expansion captures unmet demand",
-            "External rules may restrict decisions"
+            "Lost orders reduce potential revenue and may push shops toward rivals",
+            "Staff could become overstretched and deliveries slower while three regions wait"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£76,000",
+            "Windhoek Bottled Water",
+            "£12,000",
             "30 workers",
+            "640 shops",
             "three regions",
-            "second bottling line"
+            "£76,000",
+            "Namibia"
           ]
         }
       },
@@ -10811,28 +10814,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Essaouira Fishing Private limited company in deciding whether it should elect a manager with authority to sell the catch.",
-        "model_answer": "Point 1: [k] A single decision-maker speeds up sales. [app] A manager could secure the £40,000 contract and sell the 260 tonnes quickly. [an] Faster sales keep fish fresh and protect the £310,000 of sales.\n\nPoint 2: [k] One manager reduces democratic control. [app] The 90 boat owners currently vote on how the catch is sold. [an] Members may feel excluded from decisions about their own income.\n\nConclusion: Elect a manager with a clear mandate. This gains speed while members keep control of major decisions over £310,000.",
+        "question_text": "Explain two consequences for Essaouira Fishing of a two-day delay in selling its catch.",
+        "model_answer": "Fish is perishable and loses freshness when sales are delayed [k]. Essaouira Fishing lands 260 tonnes a month while committee votes delay sales by two days [app]. Slower sales risk lower prices and spoilt fish, cutting the £310,000 monthly sales value [an].\n\nDelayed sales reduce cash inflows while boat and crew costs continue [k]. The 90 boat owners share £310,000 of monthly sales [app]. Waiting two extra days for payment can leave members short of cash for fuel, ice and repairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A single decision-maker speeds up sales",
-            "One manager reduces democratic control"
+            "Fish is perishable and loses freshness when sales are delayed",
+            "Delayed sales reduce cash inflows while boat and crew costs continue"
           ],
           "application_max_2": [
-            "£40,000 contract and 260 tonnes at Essaouira Fishing Private limited company",
-            "90 boat owners voting on sales"
+            "260 tonnes a month with sales delayed two days",
+            "90 boat owners sharing £310,000 of monthly sales"
           ],
           "analysis_max_2": [
-            "Faster sales keep fish fresh",
-            "Members may feel excluded from income decisions"
+            "Slower sales risk lower prices and spoilt fish, cutting sales value",
+            "Waiting for payment can leave members short of cash for fuel, ice and repairs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£40,000",
+            "Essaouira Fishing",
             "260 tonnes",
+            "two days",
             "£310,000",
-            "90 boat owners"
+            "90 boat owners",
+            "£40,000",
+            "Morocco"
           ]
         }
       },
@@ -11921,28 +11927,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Podgorica Bakery in deciding whether it should take the rival chain's franchise deal instead of buying a third oven with £80,000 of savings.",
-        "model_answer": "Point 1: [k] Franchising can reach new markets cheaply. [app] The rival chain could sell bread beyond the two supermarket chains. [an] More outlets could grow the £640,000 sales without buying ovens.\n\nPoint 2: [k] Franchising can weaken quality control. [app] The 44 staff built quality at Podgorica Bakery. [an] A rival may change recipes and damage the bread's reputation.\n\nConclusion: Buy the third oven with £80,000 first. Local demand for 14,000 loaves already exists. In this case, It grew from one oven to 44 staff and £640,000 sales, making 14,000 loaves a week, but a rival chain offers a franchise deal.",
+        "question_text": "Explain how Podgorica Bakery's weekly loaf output relates to its annual revenue.",
+        "model_answer": "Annual output equals weekly production multiplied by the number of weeks in a year [k]. Podgorica Bakery makes 14,000 loaves a week and earns £640,000 sales [app]. Over 52 weeks it produces 728,000 loaves, an average price of about £0.88 each [an].\n\nOutput per employee shows the average loaves handled by each worker [k]. Podgorica has 44 staff making 14,000 loaves weekly [app]. Each worker handles about 318 loaves a week, so labour efficiency helps keep unit costs low [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchising can reach new markets cheaply",
-            "Franchising can weaken quality control"
+            "Annual output equals weekly production multiplied by the number of weeks in a year",
+            "Output per employee divides weekly loaves by the number of workers"
           ],
           "application_max_2": [
-            "Markets beyond two supermarket chains",
-            "44 staff at Podgorica Bakery"
+            "14,000 loaves a week with £640,000 sales",
+            "44 staff making 14,000 loaves weekly"
           ],
           "analysis_max_2": [
-            "More outlets grow sales without ovens",
-            "A rival may change recipes and reputation"
+            "728,000 loaves a year gives an average price of about £0.88",
+            "Each worker handles about 318 loaves a week, supporting low unit costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "14,000 loaves",
-            "two supermarket chains",
-            "£80,000",
-            "44 staff"
+            "Podgorica Bakery",
+            "14,000",
+            "£640,000",
+            "52 weeks",
+            "728,000",
+            "£0.88",
+            "44 staff",
+            "318"
           ]
         }
       },

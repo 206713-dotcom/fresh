@@ -3672,29 +3672,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beacon Print Works in deciding whether Beacon should use postal questionnaires rather than telephone interviews.",
-        "model_answer": "Point 1: Postal questionnaires reach 500 randomly selected local firms at low cost [k], and 60 replies give a broad view of demand for the design service [app], which suits a partnership of two owners with limited time [an].\n\nPoint 2: Telephone interviews with 40 existing clients allow questions to be explained and answers explored [k], producing richer evidence about what clients would pay [app], although those clients may not represent new firms [an].\n\nConclusion: Postal questionnaires are the better choice, because Beacon needs to test demand among firms it does not yet serve, and a random sample of 500 gives wider evidence than 40 existing clients.",
+        "question_text": "Explain what a 12% response rate means for Beacon Print Works' postal survey.",
+        "model_answer": "Response rate is the share of people surveyed who return completed answers [k]. Beacon plans 500 postal questionnaires with an expected 12% response [app]. It should expect about 60 responses, so most local firms' views may be missed [an].\n\nA low response rate can create non-response bias in market research [k]. If only 60 of 500 firms reply, 440 do not [app]. Their missing views may make results unrepresentative of local firms [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A postal survey reaches many firms cheaply",
-            "Interviews give richer but narrower evidence"
+            "Response rate is the share of people surveyed who return completed answers",
+            "A low response rate can create non-response bias in market research"
           ],
           "application_max_2": [
-            "500 firms with 60 replies vs 40 existing clients",
-            "£640,000 revenue and a 9% profit margin"
+            "500 postal questionnaires with an expected 12% response",
+            "Only 60 of 500 firms reply"
           ],
           "analysis_max_2": [
-            "A broad market view for a small partnership",
-            "Existing clients may not reflect new demand"
+            "Beacon should expect about 60 responses",
+            "Missing views from 440 firms may make results unrepresentative"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "postal questionnaires",
+            "Beacon Print Works",
             "500",
             "12%",
-            "small firms",
-            "Beacon Print Works"
+            "60 responses",
+            "440",
+            "£640,000",
+            "9%",
+            "postal questionnaires"
           ]
         }
       },

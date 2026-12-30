@@ -675,30 +675,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrelford Cycles plc in deciding whether it should build a factory inside the trade bloc.",
-        "model_answer": "Point 1: A factory inside the bloc removes the tariff [k]. Kestrelford Cycles plc would avoid the £13.30 duty on each £95 bicycle and protect access to the German market that takes much of its 480,000 output [app]. Local production also shortens delivery time and improves service [an].\n\nPoint 2: Moving production abroad gives up existing advantages [k]. A German plant loses low Bangladeshi wages and the 6% depreciation that already helps its exports [app]. The investment is large and the tariff may be removed by a future trade deal [an].",
+        "question_text": "Explain why Kestrelford Cycles plc benefits from the taka's 6% depreciation.",
+        "model_answer": "Depreciation lowers a currency's value, making exports cheaper abroad [k]. The taka has fallen 6% against the pound while Kestrelford Cycles plc sells 480,000 bikes a year at £95 [app]. Production costs fall in pound terms, offsetting part of the new 14% tariff [an].\n\nA weaker currency improves price competitiveness without cutting the selling price [k]. German buyers now face a 14% duty instead of duty-free access [app]. A 6% cost advantage softens that rise, protecting some of the 480,000 bikes ordered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local production avoids the 14% tariff",
-            "A foreign factory loses low wages and a currency advantage"
+            "Depreciation lowers a currency's value, making exports cheaper abroad",
+            "A weaker currency improves price competitiveness without cutting the selling price"
           ],
           "application_max_2": [
-            "Avoiding £13.30 on each £95 bicycle protects 480,000 units",
-            "A 6% depreciation already supports exports from Bangladesh"
+            "Taka fallen 6% against the pound",
+            "480,000 bikes a year at £95 facing a 14% tariff"
           ],
           "analysis_max_2": [
-            "Tariff-free local production improves access and delivery",
-            "A trade deal could make the investment unnecessary"
+            "Costs fall in pound terms, offsetting part of the 14% tariff",
+            "A 6% cost advantage softens the border price rise, protecting some bike orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£95",
-            "£13.30",
-            "14%",
-            "480,000",
+            "Kestrelford Cycles plc",
             "6%",
-            "Kestrelford Cycles plc"
+            "480,000 bikes",
+            "£95",
+            "14%"
           ]
         }
       },
@@ -2278,29 +2277,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkmoor Bus Co Ltd in deciding whether it should cut 20 buses from its network.",
-        "model_answer": "Point 1: Removing buses cuts costs quickly [k]. Larkmoor Bus Co Ltd saves fuel and wages on 20 of its 180 buses and protects the routes carrying most of 24,000,000 passengers [app]. With fares capped for three years, a 26% diesel rise is hard to absorb [an].\n\nPoint 2: Cutting routes loses passengers permanently [k]. Travellers may move to minibuses, and the government may reduce support for a smaller network [app]. Lost fares reduce the £15,600,000 revenue needed to cover fixed costs [an].",
+        "question_text": "Explain why Larkmoor Bus Co Ltd cannot simply pass the 26% diesel rise into fares.",
+        "model_answer": "A fare cap is a government limit on the fare a bus operator may charge [k]. The Thai government set a three-year cap, so Larkmoor Bus Co Ltd must keep fares at £0.65 [app]. Revenue per journey cannot match the 26% diesel rise, so costs must be absorbed [an].\n\nFuel is a variable cost that rises with kilometres run [k]. The firm operates 180 city buses carrying 24,000,000 passengers a year [app]. Each journey earns less contribution after fuel, reducing network profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting buses saves fuel and wages",
-            "Cutting routes loses passengers and support"
+            "A fare cap is a government limit on the price a transport operator may charge",
+            "Fuel is a variable cost, so higher diesel prices raise the cost of every kilometre run"
           ],
           "application_max_2": [
-            "20 of 180 buses withdrawn with diesel up 26%",
-            "Fares capped on 24,000,000 journeys worth £15,600,000"
+            "Fares capped at £0.65 a journey for three years",
+            "180 city buses carrying 24,000,000 passengers a year"
           ],
           "analysis_max_2": [
-            "Costs fall immediately on busy routes",
-            "Lost passengers reduce long-term revenue"
+            "Revenue per journey cannot match the 26% diesel rise, so the cost must be absorbed",
+            "Each journey earns a smaller contribution after fuel, reducing profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Larkmoor Bus Co Ltd",
             "26%",
-            "180 buses",
-            "24,000,000",
-            "£15,600,000",
-            "Larkmoor Bus Co Ltd"
+            "three years",
+            "£0.65",
+            "180 city buses",
+            "24,000,000 passengers"
           ]
         }
       },
@@ -2897,30 +2897,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pierhead Containers plc in deciding whether it should open a plant in Germany rather than pay the duty.",
-        "model_answer": "Point 1: A German plant removes the duty and freight cost [k]. Pierhead Containers plc would avoid the £315 duty and cut the 19% rail cost on the 70% of 22,000 containers sold in Germany [app]. A local presence also improves service for its largest market [an].\n\nPoint 2: A new plant adds permanent costs [k]. German wages and energy cost more than Hungarian ones, and 22,000 containers a year may not justify the capital [app]. Demand could fall before the plant pays back [an].",
+        "question_text": "Explain why Pierhead Containers plc faces higher unit costs from a 19% rise in rail freight.",
+        "model_answer": "Transport is a variable cost of delivering exports and adds to the cost of each unit sold [k]. Pierhead Containers plc ships containers to Germany by rail, now 19% more expensive [app]. Each container carries a higher delivery cost, reducing contribution from its £3,150 selling price [an].\n\nRising distribution costs alongside a 10% duty squeeze export margins [k]. 70% of the 22,000 containers produced go to Germany [app]. About 15,400 containers have their margin cut by two cost increases at once [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A local plant avoids duty and freight",
-            "Higher German costs make investment risky"
+            "Transport is a variable cost of delivering exports and adds to the cost of each unit sold",
+            "Rising distribution costs alongside a 10% duty squeeze export margins"
           ],
           "application_max_2": [
-            "£315 duty on 70% of 22,000 containers",
-            "19% rail freight rise supports local production"
+            "Rail freight up 19% on containers sent to Germany",
+            "70% of 22,000 containers exported to Germany"
           ],
           "analysis_max_2": [
-            "Local service could win more German orders",
-            "Permanent wage costs remain after the duty ends"
+            "Higher delivery cost reduces contribution from the £3,150 selling price",
+            "About 15,400 containers face two cost increases at once"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
-            "£315",
-            "£3,150",
+            "Pierhead Containers plc",
             "19%",
             "70%",
-            "Pierhead Containers plc"
+            "22,000 containers",
+            "£3,150",
+            "15,400"
           ]
         }
       },
@@ -3146,29 +3146,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Swallowgate Catering Ltd in deciding whether it should raise meal prices by 12%.",
-        "model_answer": "Point 1: A price rise recovers part of the new costs [k]. Swallowgate Catering Ltd faces organic food 24% dearer and a £0.28 sugar tax, so £3.81 per meal protects the margin on 9,600,000 meals [app]. Some recovery is needed because the rules are compulsory [an].\n\nPoint 2: Schools hold fixed catering budgets [k]. The 240 schools paying £3.40 may tender elsewhere if prices rise, and cutting portions risks complaints [app]. Lost contracts would exceed the margin saved [an].\n\nConclusion: Raise prices by 12% but reformulate drinks. Schools expect the organic cost, yet the £0.28 sugar tax can be designed out rather than passed on.",
+        "question_text": "Explain why Swallowgate Catering Ltd may struggle to source 60% organic food.",
+        "model_answer": "Organic food must be certified and comes from farms avoiding certain chemicals [k]. New rules require 60% of Swallowgate Catering Ltd's food to be organic across 9,600,000 meals a year [app]. Certified supplies are fewer and cost 24% more, straining 240 school canteens [an].\n\nLimited supply of a required input raises cost and lengthens lead times [k]. The caterer also faces a sugar tax of £0.28 a litre on drinks [app]. Finding enough organic volume while absorbing higher costs will strain its budget [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise recovers compulsory cost increases",
-            "Schools with fixed budgets may resist higher prices"
+            "Organic food must be certified and comes from farms avoiding certain chemicals",
+            "Limited supply of a required input raises cost and may lengthen lead times"
           ],
           "application_max_2": [
-            "24% dearer organic food and a £0.28 tax affect 9,600,000 meals",
-            "240 schools currently pay £3.40"
+            "60% of food must be organic across 9,600,000 meals",
+            "Organic costs 24% more while a £0.28 a litre sugar tax applies"
           ],
           "analysis_max_2": [
-            "Partial recovery protects the meal margin",
-            "Lost contracts cost more than the saved margin"
+            "Fewer certified suppliers must serve 240 school canteens",
+            "Finding enough organic volume while absorbing higher costs strains the budget"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "24%",
-            "£0.28",
+            "Swallowgate Catering Ltd",
+            "60%",
             "9,600,000 meals",
-            "£3.40",
-            "240 schools"
+            "240 schools",
+            "24%",
+            "£0.28"
           ]
         }
       },
@@ -3897,29 +3898,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollowdean Creamery Ltd in deciding whether it should switch to certified sustainable palm oil.",
-        "model_answer": "Point 1: Switching protects sales at risk [k]. Hollowdean Creamery Ltd could keep £10,621,600 from the chain holding 22% of sales and answer the Greenpeace campaign [app]. Certified oil also appeals to other retailers checking supply chains [an].\n\nPoint 2: Certified oil costs 16% more [k]. That cuts the margin on 6,800 tonnes sold at £7,100, and the supermarket may still change supplier [app]. The investment may not guarantee the contract [an].\n\nConclusion: Switch immediately. The £10,621,600 of sales at risk dwarfs a 16% input increase, and reputational damage in food retail spreads quickly.",
+        "question_text": "Explain why Hollowdean Creamery Ltd depends heavily on one supermarket chain.",
+        "model_answer": "Customer dependence exists when one buyer takes a large share of a firm's sales [k]. One supermarket chain accounts for 22% of Hollowdean Creamery Ltd's sales [app]. Revenue is 6,800 tonnes at £7,100 a tonne, so that buyer takes roughly £10,620,000 [an].\n\nA powerful buyer can demand changes because losing its orders would hurt [k]. The supermarket wants certified sustainable palm oil costing 16% more after Greenpeace's allegation [app]. The creamery must meet those terms or lose over a fifth of its sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Switching protects threatened retailer sales",
-            "Certified oil raises input costs by 16%"
+            "Customer dependence exists when one buyer takes a large share of a firm's sales",
+            "A powerful buyer can demand changes because losing its orders would hurt"
           ],
           "application_max_2": [
-            "£10,621,600 is at risk with the 22% chain",
-            "6,800 tonnes at £7,100 face dearer oil"
+            "One supermarket chain accounts for 22% of sales",
+            "6,800 tonnes at £7,100 a tonne with certified oil costing 16% more"
           ],
           "analysis_max_2": [
-            "Certification helps win other retailer orders",
-            "The higher cost may not secure the contract"
+            "That buyer takes roughly £10,620,000 of revenue",
+            "The creamery must meet the buyer's terms or lose over a fifth of sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Hollowdean Creamery Ltd",
             "22%",
-            "£48,280,000",
-            "£10,621,600",
-            "16%",
-            "Hollowdean Creamery Ltd"
+            "6,800 tonnes",
+            "£7,100",
+            "£10,620,000",
+            "16%"
           ]
         }
       },
@@ -4147,30 +4149,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonewick Pottery Ltd in deciding whether it should raise prices by 9%.",
-        "model_answer": "Point 1: A price rise recovers part of the cost increase [k]. Moving from £16.50 to £17.99 helps cover electricity up 31% and inflation at 12.4% on 410,000 plates [app]. Without a rise the margin would shrink sharply [an].\n\nPoint 2: A 9% rise may lose customers [k]. Buyers can switch to imported plates, and a rise to £17.99 still does not cover the 31% energy increase [app]. Profit may fall despite higher prices [an].\n\nConclusion: Raise prices by more than 9% for trade customers only. Restaurants accept rises when quality is consistent, while price-sensitive retail buyers need a smaller increase.",
+        "question_text": "Explain how Stonewick Pottery Ltd's 410,000 plates affect its unit costs.",
+        "model_answer": "Fixed costs spread over more output lower the average cost of each unit [k]. Stonewick Pottery Ltd fires 410,000 stoneware plates a year sold at £16.50 each [app]. Spreading kiln costs across 410,000 plates keeps unit cost low enough for a margin [an].\n\nA rise in variable input costs lifts the cost of every unit produced [k]. Electricity at Stonewick has risen 31% while inflation is 12.4% [app]. Higher energy cost per fired plate squeezes the margin unless output grows or prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise recovers some cost increases",
-            "A rise may lose customers and still not cover costs"
+            "Fixed costs spread over more output lower the average cost of each unit",
+            "A rise in variable input costs lifts the cost of every unit produced"
           ],
           "application_max_2": [
-            "£17.99 against 31% electricity and 12.4% inflation",
-            "410,000 plates face imported competition"
+            "410,000 plates a year sold at £16.50 each",
+            "Electricity prices have risen 31% with inflation at 12.4%"
           ],
           "analysis_max_2": [
-            "Some recovery is better than shrinking margins",
-            "Lost volume would worsen the energy impact"
+            "Spreading kiln and equipment costs over 410,000 plates keeps unit cost low enough for a margin",
+            "Higher energy cost per plate squeezes the margin unless output grows or prices rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Stonewick Pottery Ltd",
+            "410,000 plates",
+            "£16.50",
             "31%",
-            "12.4%",
-            "410,000",
-            "£17.99",
-            "£560,000",
-            "6.5%"
+            "12.4%"
           ]
         }
       },
@@ -6032,29 +6033,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larchmont Bikes Ltd in deciding whether it should raise prices by 10%.",
-        "model_answer": "Point 1: Steel costs are up 21% and inflation is 15.8%, so a 10% rise to £319 recovers part of the increase [k]. It protects the margin on 128,000 bikes [app]. Passing on some cost keeps Larchmont viable without cutting production or jobs [an].\n\nPoint 2: Households facing 18% interest rates are already cutting spending [k]. A 10% rise on a £290 bike may reduce sales when 128,000 units must be sold [app]. Losing volume would spread fixed costs over fewer bikes and deepen the squeeze from 21% dearer steel [an].",
+        "question_text": "Explain why Larchmont Bikes Ltd faces a falling margin as frame steel rises 21%.",
+        "model_answer": "Frame steel is a variable cost, so a 21% rise adds to the cost of every bike built [k]. Larchmont Bikes Ltd produces 128,000 mountain bikes a year sold at £290 each [app]. Each bike leaves less contribution towards wages and interest [an].\n\nProfit margin narrows when costs rise faster than price [k]. Inflation in Ukraine is 15.8% and interest rates are 18%, so wages and finance cost more too [app]. With 128,000 bikes carrying dearer steel, profit falls unless prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Raising prices passes rising input costs on to customers and protects margin.",
-            "In a high-rate market, higher prices can reduce demand for discretionary goods."
+            "Frame steel is a variable cost, so a price rise adds to the cost of every bike built",
+            "Profit margin narrows when costs rise faster than the selling price"
           ],
           "application_max_2": [
-            "A 10% rise takes Larchmont's £290 bike to £319 while steel costs rose 21%.",
-            "Larchmont sells 128,000 bikes a year into a market with 18% interest rates."
+            "128,000 mountain bikes a year sold at £290 each",
+            "Inflation at 15.8% with interest rates at 18%"
           ],
           "analysis_max_2": [
-            "A modest rise recovers some cost while keeping bikes affordable.",
-            "Higher prices may cut unit sales, spreading costs over fewer of the 128,000 bikes."
+            "Each bike leaves less contribution towards wages and loan interest",
+            "Dearer steel on 128,000 bikes lowers profit unless customers accept a higher price"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18%",
-            "15.8%",
-            "21%",
+            "Larchmont Bikes Ltd",
             "128,000",
-            "Larchmont Bikes Ltd"
+            "£290",
+            "21%",
+            "15.8%",
+            "18%"
           ]
         }
       },
@@ -6536,29 +6538,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nimara Garments in deciding whether it should fund the £180,000 audit.",
-        "model_answer": "Point 1: The audit costs £180,000 but removes a £1,296,000 annual tariff on £14,400,000 of exports [k]. Tariff-free status lets Nimara price 900,000 shirts competitively in Europe [app]. It could win extra orders and secure the jobs of 1,300 staff [an].\n\nPoint 2: The audit may reveal problems that are expensive to fix [k]. The trade bloc could change its rules, and £180,000 is significant for a firm paying 1,300 wages [app]. Costs could rise well beyond the fee before any saving is earned [an].",
+        "question_text": "Explain how Nimara Garments' output per worker is calculated.",
+        "model_answer": "Output per worker divides total production by the number of employees [k]. Nimara Garments sews 900,000 shirts a year with 1,300 staff [app]. Each employee produces about 692 shirts, so output per worker determines labour cost per shirt [an].\n\nLabour productivity determines how much wage cost each shirt carries [k]. Revenue is £14,400,000, giving £16 a shirt, while a 9% EU tariff threatens that price [app]. If productivity falls, labour cost per shirt rises just as the tariff pressures price, cutting margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Paying an audit fee can remove a much larger recurring tariff cost.",
-            "Certification may uncover compliance costs and rule changes that add risk."
+            "Output per worker divides total production by the number of employees",
+            "Labour productivity determines how much wage cost each shirt carries"
           ],
           "application_max_2": [
-            "Nimara's £180,000 audit removes a £1,296,000 tariff on £14,400,000 of exports.",
-            "The garment maker has 1,300 staff and sews 900,000 shirts a year."
+            "900,000 shirts a year with 1,300 staff",
+            "£14,400,000 revenue giving £16 a shirt under a 9% tariff"
           ],
           "analysis_max_2": [
-            "Tariff-free pricing can win orders and protect 1,300 jobs.",
-            "Hidden compliance costs could erode the benefit of the £180,000 audit."
+            "Each employee produces about 692 shirts a year",
+            "Falling productivity raises labour cost per shirt while the tariff pressures price"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,296,000",
-            "£180,000",
-            "9%",
             "Nimara Garments",
-            "Bangladesh"
+            "900,000 shirts",
+            "1,300 staff",
+            "692 shirts",
+            "£14,400,000",
+            "£16",
+            "9%"
           ]
         }
       },
@@ -7038,28 +7042,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marisol Ceramics in deciding whether it should invest £900,000 in a second kiln.",
-        "model_answer": "Point 1: Falling unemployment is lifting demand for home tiles [k]. A second kiln would let Marisol sell beyond 240,000 tiles and spread the £163,800 wage increase over more units [app]. Extra capacity can raise revenue above £6,720,000 as 78 staff serve more orders [an].\n\nPoint 2: Wages are up 7.5% and clay costs rose with 3.2% inflation [k]. A £900,000 kiln adds fixed costs that 78 staff must justify even in a quiet year [app]. If the extra tiles do not sell, the partnership carries costly idle capacity [an].",
+        "question_text": "Explain why Marisol Ceramics' £2,184,000 wage bill is significant.",
+        "model_answer": "Labour is an operating cost covered before any profit is earned [k]. Marisol Ceramics pays 78 staff £2,184,000 out of revenue of £6,720,000 [app]. Wages absorb about 32.5% of revenue, so each 1% pay rise adds roughly £21,840 [an].\n\nA wage bill is largely fixed once staff are employed [k]. Unemployment has fallen to 5.4% and wages risen 7.5%, while inflation of 3.2% lifts clay and glaze costs [app]. Higher pay with dearer materials squeezes the margin on 240,000 tiles a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity lets a firm meet rising demand and spread fixed costs over more output.",
-            "New fixed costs are risky when wages and material prices are already rising."
+            "Labour is an operating cost that must be covered before profit is earned",
+            "A wage bill is largely fixed once staff are employed and rises with pay awards"
           ],
           "application_max_2": [
-            "Marisol's £900,000 kiln would add to a £2,184,000 wage bill up £163,800.",
-            "It makes 240,000 tiles a year with 78 staff on £6,720,000 revenue."
+            "78 staff paid £2,184,000 out of £6,720,000 revenue",
+            "Unemployment at 5.4% with wages up 7.5% and inflation at 3.2%"
           ],
           "analysis_max_2": [
-            "More tiles could lift revenue as employment and home renovation demand grow.",
-            "Idle capacity would strain cash if the extra tiles cannot be sold."
+            "Wages absorb about 32.5% of revenue, so each 1% rise adds roughly £21,840",
+            "Higher pay with dearer materials squeezes the margin on 240,000 tiles"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Marisol Ceramics",
+            "£2,184,000",
+            "78 staff",
+            "£6,720,000",
             "5.4%",
             "7.5%",
-            "£163,800",
-            "Marisol Ceramics"
+            "3.2%"
           ]
         }
       },
@@ -8038,29 +8045,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hikurangi Seafood in deciding whether it should accept the multinational retailer's contract.",
-        "model_answer": "Point 1: The contract guarantees sales of 40% of output, or £14,400,000 [k]. Global distribution may outweigh the £1,728,000 price concession [app]. It also secures a buyer for 18,000 tonnes while a 7% tariff looms [an].\n\nPoint 2: Exclusivity blocks other buyers who might pay more [k]. The 12% cut is permanent and a 7% tariff may make exports less profitable [app]. Losing other customers would leave 240 staff dependent on one retailer's decisions [an].\n\nConclusion: Accept only with shorter exclusivity and a price floor. Otherwise keep several customers and absorb the 7% tariff rather than surrender £1,728,000 a year.",
+        "question_text": "Explain how Hikurangi Seafood's 18,000 tonnes are affected by a 7% tariff.",
+        "model_answer": "A tariff raises the price of imported seafood in the destination market [k]. Hikurangi Seafood exports 18,000 tonnes worth £36,000,000 and now faces a 7% tariff [app]. At £2,000 a tonne the duty is about £140, raising the price buyers pay [an].\n\nHigher prices can reduce demand and force exporters to absorb the tax [k]. With 240 staff and one multinational retailer seeking 40% of output, buyers are concentrated [app]. Buyer resistance could cut the 18,000 tonnes shipped and its revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A large contract guarantees volume and gives access to global distribution.",
-            "Exclusivity and permanent price cuts increase dependence and reduce flexibility."
+            "A tariff raises the price of imported seafood in the destination market",
+            "Higher prices can reduce demand and force exporters to absorb the tax"
           ],
           "application_max_2": [
-            "The retailer wants 40% of Hikurangi's £36,000,000 revenue at 12% less.",
-            "A 7% tariff on frozen seafood affects its 18,000 tonnes of mussel exports."
+            "18,000 tonnes worth £36,000,000 facing a 7% tariff",
+            "240 staff and one retailer seeking 40% of output"
           ],
           "analysis_max_2": [
-            "Guaranteed sales protect 240 staff while export tariffs create uncertainty.",
-            "Exclusivity could block better-paying buyers and deepen the £1,728,000 loss."
+            "The duty equals about £140 a tonne on £2,000 mussels",
+            "Buyer resistance could cut the 18,000 tonnes shipped and reduce revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "40%",
-            "£14,400,000",
-            "12%",
-            "£1,728,000",
-            "Hikurangi Seafood"
+            "Hikurangi Seafood",
+            "18,000 tonnes",
+            "£36,000,000",
+            "7%",
+            "£2,000",
+            "£140",
+            "240 staff"
           ]
         }
       },
@@ -8164,28 +8173,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Confectionery in deciding whether it should accept the supermarket's £2.30 fixed-price contract.",
-        "model_answer": "Point 1: The chain guarantees volume for 6,000,000 bars and predictable revenue during 5.6% inflation [k]. Keeping the factory running supports 310 staff [app]. Steady orders help cover the £540,000 sugar cost increase [an].\n\nPoint 2: £2.30 loses £1,200,000 a year against £2.50 [k]. With sugar up 18% and inflation at 5.6%, two years of fixed prices could turn profit into loss [app]. The £15,000,000 revenue base would be locked at a lower level [an].\n\nConclusion: Do not accept £2.30 as it stands. Negotiate £2.40 or a one-year term that at least covers the £540,000 cost rise.",
+        "question_text": "Explain how the extra £540,000 of sugar cost divides across Larkspur Confectionery's 6,000,000 bars.",
+        "model_answer": "Cost per unit is found by dividing total cost by units produced [k]. Larkspur Confectionery spends £540,000 more on sugar across 6,000,000 chocolate bars a year [app]. The increase adds nine pence to the cost of each bar made [an].\n\nA small rise in unit cost matters more when the selling price is low [k]. Revenue of £15,000,000 gives £2.50 a bar at the current price [app]. Nine pence is only 3.6% of £2.50, yet across 6,000,000 bars it removes £540,000 of profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fixed-price contracts bring guaranteed volume and predictable revenue.",
-            "A price below cost plus rising inputs can turn a profitable line into a loss."
+            "Cost per unit is found by dividing a total cost by the number of units produced",
+            "A small rise in unit cost matters more when the selling price is low"
           ],
           "application_max_2": [
-            "At £2.30 Larkspur loses £1,200,000 against £2.50 on 6,000,000 bars.",
-            "Sugar costs rose 18%, or £540,000, for the 310-staff Canadian firm."
+            "£540,000 more spent on sugar across 6,000,000 bars",
+            "£15,000,000 revenue from 6,000,000 bars at £2.50 each"
           ],
           "analysis_max_2": [
-            "Guaranteed volume keeps 310 staff and the factory busy.",
-            "Two years at £2.30 with 5.6% inflation could push costs above revenue."
+            "The increase adds nine pence to the cost of each bar",
+            "Nine pence is 3.6% of £2.50, removing £540,000 of profit across 6,000,000 bars"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18%",
+            "Larkspur Confectionery",
             "£540,000",
-            "5.6%",
-            "Larkspur Confectionery"
+            "6,000,000 bars",
+            "£15,000,000",
+            "£2.50",
+            "£0.09"
           ]
         }
       },
@@ -9050,28 +9061,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oaxaca Tiles in deciding whether it should build the £2,400,000 treatment plant or relocate production.",
-        "model_answer": "Point 1: The £2,400,000 plant ends £720,000 of annual fines and keeps 480 jobs [k]. It protects sales to builders who check environmental credentials [app]. Fines alone would cover the plant in about three and a third years [an].\n\nPoint 2: Relocating may avoid the capital cost [k]. Moving kilns is expensive and disrupts the 2,000,000 tiles made each day [app]. Campaigners may publicise the move, damaging the £42,000,000 business [an].\n\nConclusion: Build the treatment plant. Fines cover the cost in about three and a third years, and relocation only postpones tighter rules.",
+        "question_text": "Explain why Oaxaca Tiles' £60,000 monthly pollution fine damages profit.",
+        "model_answer": "A fine is a penalty expense that reduces profit without producing any output [k]. Oaxaca Tiles pays £60,000 a month, which is £720,000 over a year [app]. That equals about 1.7% of its £42,000,000 revenue, paid away every month [an].\n\nRecurring penalties drain cash that could fund production assets [k]. The firm employs 480 staff and new water rules require a treatment plant costing £2,400,000 [app]. Paying fines each month slows saving for compliance and weakens profit available for investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing in treatment equipment ends recurring fines and protects reputation.",
-            "Relocation avoids capital cost but brings disruption and bad publicity."
+            "A fine is a penalty expense that reduces profit without producing output",
+            "Recurring penalties drain cash that could fund production assets"
           ],
           "application_max_2": [
-            "Oaxaca's £720,000 annual fines compare with a £2,400,000 plant.",
-            "It has 480 staff and £42,000,000 revenue making 2,000,000 tiles a day."
+            "£60,000 a month paid in fines, £720,000 a year",
+            "£42,000,000 revenue with 480 staff and a £2,400,000 plant required"
           ],
           "analysis_max_2": [
-            "Ending fines protects builders' orders and 480 jobs.",
-            "Moving kilns disrupts daily output and invites negative campaigner publicity."
+            "The fine equals about 1.7% of revenue every year",
+            "Monthly fines slow saving for compliance and weaken profit for investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,400,000",
+            "Oaxaca Tiles",
+            "£60,000",
             "£720,000",
+            "£42,000,000",
             "480 staff",
-            "Oaxaca Tiles"
+            "£2,400,000"
           ]
         }
       },
@@ -9550,28 +9563,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marmara Auto Parts in deciding whether it should pay £1,400,000 for EU safety testing.",
-        "model_answer": "Point 1: Testing costs £1,400,000 but saves £2,916,000 in tariffs on £32,400,000 of European sales [k]. Certification strengthens ties with car makers across 45% of revenue [app]. It protects 560 jobs from rival suppliers [an].\n\nPoint 2: The fee is paid before approval is certain [k]. EU rules may change, and Middle Eastern markets might grow faster without such testing [app]. That would leave £1,400,000 spent with little return on £72,000,000 of revenue [an].\n\nConclusion: Pay for the testing. The tariff saving is more than double the cost, but keep some Middle Eastern sales to diversify.",
+        "question_text": "Explain why Marmara Auto Parts' 45% European revenue share makes it dependent on the EU market.",
+        "model_answer": "Relying on one overseas market for much of sales is export dependence [k]. 45% of Marmara Auto Parts' £72,000,000 revenue comes from Europe, about £32,400,000 [app]. Changes to EU trade terms therefore affect nearly half the firm's income directly [an].\n\nAccess to a market depends on meeting its rules and tariffs [k]. A customs union removes the 9% tariff on exports to Europe but requires safety testing costing £1,400,000 [app]. Meeting EU standards is needed to keep that £32,400,000 flowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testing opens tariff-free access worth far more than its cost.",
-            "Approval is uncertain and rules can change, so the fee carries risk."
+            "Relying on one overseas market for much of sales is export dependence",
+            "Access to a market depends on meeting its rules and tariffs"
           ],
           "application_max_2": [
-            "Marmara's £1,400,000 testing saves £2,916,000 on £32,400,000 of EU sales.",
-            "It makes 1,200,000 brake discs with 560 staff and £72,000,000 revenue."
+            "45% of £72,000,000 revenue from Europe",
+            "9% tariff removed but £1,400,000 safety testing required"
           ],
           "analysis_max_2": [
-            "Tariff-free access protects 45% of revenue and 560 jobs.",
-            "Rule changes could reduce the benefit of the £1,400,000 fee."
+            "About £32,400,000 of income is exposed to EU trade terms",
+            "The firm must meet EU standards to protect that £32,400,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,916,000",
-            "£1,400,000",
+            "Marmara Auto Parts",
             "45%",
-            "Marmara Auto Parts"
+            "£72,000,000",
+            "£32,400,000",
+            "9%",
+            "£1,400,000"
           ]
         }
       },

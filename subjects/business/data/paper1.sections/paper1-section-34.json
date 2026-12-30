@@ -8056,30 +8056,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowgarth Ceramics Ltd in deciding whether it should cut its euro price by 5% to keep American distributors.",
-        "model_answer": "Point 1: A 5% cut on EUR 1,500,000 gives back about EUR 75,000 to buyers [k]. That offsets much of the $90,000 rise in dollar prices, helping Portuguese wall tiles stay competitive with United States suppliers [app]. Holding on to distributors keeps the kilns busy and spreads fixed costs [an].\n\nPoint 2: The cut costs EUR 75,000 of revenue when the firm still faces a $90,000 price rise abroad [k]. American rivals may match the cut, leaving Willowgarth Ceramics Ltd with a lower price and no extra volume [app]. A price war would erode margins on every tile [an].",
+        "question_text": "Explain why Willowgarth Ceramics Ltd's euro revenue is unchanged while US sales become dearer.",
+        "model_answer": "Invoicing in the home currency fixes a seller's receipts whatever the exchange rate does [k]. Willowgarth Ceramics Ltd invoices EUR 1,500,000 a year in euros to US distributors [app]. Euro income stays at that amount while the euro rises from $1.08 to $1.14 [an].\n\nAppreciation raises the importer's price because each euro costs more dollars [k]. American distributors previously paid about $1,620,000, now paying around $1,710,000 [app]. The $90,000 extra falls on buyers, who may order less or press for a price cut [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price cut restores price competitiveness",
-            "A price cut reduces revenue and may trigger retaliation"
+            "Invoicing in the home currency fixes a seller's receipts whatever the exchange rate does",
+            "Appreciation raises the importer's price because each euro costs more dollars"
           ],
           "application_max_2": [
-            "5% of EUR 1,500,000 is about EUR 75,000 against a $90,000 rise",
-            "United States distributors of Portuguese wall tiles"
+            "EUR 1,500,000 invoiced in euros to US distributors",
+            "Euro rose from $1.08 to $1.14"
           ],
           "analysis_max_2": [
-            "Keeping volume spreads kiln costs over more tiles",
-            "Rivals matching the cut would leave margins lower"
+            "Euro income stays fixed while the euro appreciates",
+            "Buyers pay $90,000 more, about $1,710,000, and may order less or seek a price cut"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Willowgarth Ceramics Ltd",
+            "EUR 1,500,000",
             "$1.08",
             "$1.14",
-            "$1,710,000",
             "$1,620,000",
-            "euro",
-            "Portugal"
+            "$1,710,000"
           ]
         }
       },
@@ -8180,30 +8180,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kabira Tea Estates Ltd in deciding whether it should grant the union's 7.8% pay rise.",
-        "model_answer": "Point 1: A 7.8% rise protects the real wages of 640 pickers [k]. Paying it avoids strikes at harvest in Kenya, when the quality of the leaf decides the £2.05 auction price [app]. Experienced pickers stay, so plucking quality and output are maintained [an].\n\nPoint 2: The award adds £148,200 to costs of £1,900,000 while the tea price is weak [k]. Other estates may freeze wages, leaving Kabira Tea Estates Ltd with higher unit costs [app]. Without a price rise, margin per kilogram falls and profit is squeezed [an].",
+        "question_text": "Explain why the £2.05 auction price squeezes Kabira Tea Estates Ltd's margins.",
+        "model_answer": "Auction prices are set by market demand and supply [k]. Kabira Tea Estates Ltd sells black tea at £2.05 a kilogram while costs run at £1,900,000 a year [app]. A lower price means less revenue and contribution from every kilogram sold [an].\n\nInflation of 7.8% raises input costs while the selling price stays low [k]. The union demands a matching 7.8% pay rise for the 640 pickers [app]. Costs climb as price per kilogram weakens, compressing the margin on each kilogram [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay rise maintains real wages and industrial peace",
-            "Pay rise increases unit costs when tea prices are soft"
+            "Auction prices are set by market demand and supply, so growers accept the price offered",
+            "Inflation of 7.8% raises input costs while the selling price stays low"
           ],
           "application_max_2": [
-            "7.8% on £1,900,000 adds £148,200 at Kabira Tea Estates Ltd",
-            "640 pickers and a £2.05 auction price in Kenya"
+            "Tea sells at £2.05 a kilogram with costs of £1,900,000 a year",
+            "The union demands a matching 7.8% pay rise for 640 pickers"
           ],
           "analysis_max_2": [
-            "Avoiding a strike protects harvest quality and auction price",
-            "Higher costs than rival estates reduce competitiveness"
+            "Lower prices mean less revenue and contribution per kilogram sold",
+            "Rising costs with a weak price compress the margin on each kilogram"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7.8%",
-            "£148,200",
+            "Kabira Tea Estates Ltd",
+            "£2.05",
             "£1,900,000",
-            "640",
-            "Kenya",
-            "£2.05"
+            "640 pickers",
+            "7.8%"
           ]
         }
       },
@@ -10648,29 +10647,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nemunas Furniture Ltd in deciding whether it should open the distribution depot costing £350,000 a year.",
-        "model_answer": "Point 1: A depot shortens delivery and lets retailers hold less stock, which can lift sales above the £4,800,000 now exported [k]. It shows commitment, making buyers less likely to leave because of the 6% tariff [app]. Faster service protects the 60% of sales that go to that market [an].\n\nPoint 2: The depot costs £350,000 a year, more than the £288,000 tariff [k]. With one market already taking 60% of £8,000,000 of sales, concentrating further increases risk for Nemunas Furniture Ltd [app]. The depot does not remove the tariff [an].",
+        "question_text": "Explain why Nemunas Furniture Ltd's heavy reliance on one export market is risky.",
+        "model_answer": "Dependence on a single market makes revenue sensitive to that country's policies [k]. Nemunas Furniture Ltd sells £8,000,000 of furniture a year, with 60% going to one export market [app]. About £4,800,000 of sales sit under one government's tariff decisions, nearly half of revenue [an].\n\nA tariff in that market raises prices and could cut orders sharply [k]. The market has imposed a 6% tariff, and a depot there would cost £350,000 a year [app]. Losing part of £4,800,000 of exports would be hard to replace quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Depot improves service and commitment",
-            "Depot cost exceeds the tariff and raises concentration risk"
+            "Dependence on a single market makes revenue sensitive to that country's demand and policies",
+            "A tariff in that market raises prices and could cut orders sharply"
           ],
           "application_max_2": [
-            "£350,000 a year versus £288,000 tariff",
-            "60% of £8,000,000 sales in one export market"
+            "£8,000,000 sales with 60% to one export market",
+            "6% tariff imposed and depot costing £350,000 a year"
           ],
           "analysis_max_2": [
-            "Faster delivery can win shelf space",
-            "Greater dependence on one market increases risk"
+            "About £4,800,000 of sales sit under one government's tariff decisions, nearly half of revenue",
+            "Losing part of £4,800,000 of exports would be hard to replace quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6%",
-            "£288,000",
+            "Nemunas Furniture Ltd",
+            "£8,000,000",
+            "60%",
             "£4,800,000",
-            "£350,000",
-            "Lithuania"
+            "6%",
+            "£350,000"
           ]
         }
       },
@@ -10771,29 +10771,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Istria Marine Ltd in deciding whether it should make 25 staff redundant.",
-        "model_answer": "Point 1: Redundancy cuts wage costs immediately and matches the 18% fall that removes £900,000 of sales [k]. Keeping 95 rather than 120 staff may suit the smaller order book and protect cash through winter [app]. The firm avoids paying for hours it does not need [an].\n\nPoint 2: Skilled winch makers are hard to replace, and rehiring before next summer is slow [k]. Cutting one day a week for all 120 staff shares the pain and avoids redundancy payments [app]. Morale and skill stay intact for the season [an].",
+        "question_text": "Explain why Istria Marine Ltd's profit is exposed to the expected 18% fall in orders.",
+        "model_answer": "Contribution is what each sale leaves to cover fixed costs [k]. Istria Marine Ltd's sales are £5,000,000 and orders are expected to fall 18% [app]. That could cut sales to about £4,100,000, removing a large slice of contribution [an].\n\nFixed costs such as skilled salaries are paid whatever the output level [k]. Its 120 skilled staff build stainless winches and cannot be replaced quickly [app]. Costs stay high while contribution falls, so profit drops faster than sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Redundancy cuts costs quickly",
-            "Short-time working keeps skilled staff"
+            "Contribution is what each sale leaves to cover fixed costs after variable costs",
+            "Fixed costs such as skilled salaries are paid whatever the output level"
           ],
           "application_max_2": [
-            "25 redundancies among 120 staff after a £900,000 sales fall",
-            "Yacht winch demand returning next summer in Croatia"
+            "Sales of £5,000,000 with orders expected to fall 18%",
+            "120 skilled staff build stainless winches"
           ],
           "analysis_max_2": [
-            "Lower wages protect cash through the winter",
-            "A four-day week spreads the burden without losing skills"
+            "Sales could fall to about £4,100,000, removing much contribution",
+            "Costs stay high while contribution falls, so profit drops faster than sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18%",
-            "£900,000",
+            "Istria Marine Ltd",
             "£5,000,000",
-            "120",
-            "Istria Marine Ltd"
+            "18%",
+            "£4,100,000",
+            "120 skilled staff"
           ]
         }
       },
@@ -12248,29 +12248,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bergslagen Batteries Ltd in deciding whether it should proceed with the £9,000,000 second production line.",
-        "model_answer": "Point 1: Battery demand grows as transport electrifies, so a second line can win contracts before rivals [k]. Interest of £405,000 is under 3% of £14,000,000 of sales for Bergslagen Batteries Ltd [app]. Early capacity supports 220 employees and future growth [an].\n\nPoint 2: Borrowing at 4.5% costs £112,500 more than before, and customers are delaying orders [k]. Building capacity as demand slows could leave the line idle while interest is still due [app]. Swedish hauliers may wait for cheaper finance [an].",
+        "question_text": "Explain how Bergslagen Batteries Ltd's annual interest bill changed and why the change matters.",
+        "model_answer": "Interest is calculated by multiplying the amount borrowed by the annual rate [k]. Bergslagen Batteries Ltd would pay 4.5% on a £9,000,000 loan [app]. That gives £405,000 a year, up from £292,500 at 3.25%, an extra £112,500 [an].\n\nInterest must be paid from sales before any profit belongs to owners [k]. The firm has sales of £14,000,000 and 220 employees [app]. £405,000 absorbs about 2.9% of sales, leaving less profit for reinvestment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Growing demand supports expansion",
-            "Higher interest and delayed orders create risk"
+            "Interest is calculated by multiplying the amount borrowed by the annual interest rate",
+            "Interest must be paid from sales before profit belongs to owners"
           ],
           "application_max_2": [
-            "£405,000 interest on £9,000,000 against £14,000,000 sales",
-            "4.5% rates and 220 employees in Sweden"
+            "A 4.5% rate on a £9,000,000 loan",
+            "Sales of £14,000,000 with 220 employees"
           ],
           "analysis_max_2": [
-            "Early capacity wins contracts before rivals",
-            "Idle capacity would still leave fixed interest due"
+            "Annual interest is £405,000, up £112,500 from £292,500 at 3.25%",
+            "£405,000 absorbs about 2.9% of sales, leaving less profit for reinvestment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bergslagen Batteries Ltd",
+            "£9,000,000",
             "4.5%",
-            "3.25%",
             "£405,000",
-            "£112,500",
-            "Bergslagen Batteries Ltd"
+            "3.25%",
+            "£14,000,000",
+            "220 employees"
           ]
         }
       },

@@ -827,29 +827,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Highland Weavers in deciding whether it should accept the £9,000 order on 60 days' credit and use the £5,000 overdraft.",
-        "model_answer": "Point 1: The £9,000 order adds sales in Edinburgh [k], and the £5,000 overdraft can fund materials while waiting 60 days [app], with the £500 monthly surplus helping to repay it [an].\n\nPoint 2: Sixty days' credit may push cash below the £3,200 opening balance [k], and overdraft interest would reduce profit on the £9,000 order [app], so the gain may be small [an].\n\nConclusion: The owner should accept the order if the overdraft is arranged early, but must check that material costs do not exceed the £5,000 facility.",
+        "question_text": "Explain how Highland Weavers' May closing balance is calculated.",
+        "model_answer": "Subtracting total outflows from total inflows gives net cash flow [k]. Highland Weavers expects £28,000 in and £27,500 for materials, wages and rent [app]. Receipts exceed payments by just £500, leaving a thin margin before the next bills [an].\n\nClosing cash comes from adding that net inflow or outflow to opening cash [k]. Highland Weavers opens May with £3,200 and carries the £500 surplus forward [app]. The £3,700 balance leaves no room for the £9,000 order's 60-day credit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The order adds sales and the overdraft funds the gap",
-            "Credit delay and interest reduce profit"
+            "Subtracting total outflows from total inflows gives net cash flow",
+            "The month-end balance adds opening cash to that net inflow or outflow"
           ],
           "application_max_2": [
-            "£9,000 order with a £5,000 overdraft",
-            "£500 surplus versus £3,200 opening cash"
+            "Expects £28,000 in and £27,500 for materials, wages and rent",
+            "Adding £500 to the opening £3,200 leaves £3,700"
           ],
           "analysis_max_2": [
-            "The surplus repays the overdraft over time",
-            "Cash could dip and interest erodes the gain"
+            "The month produces only £500 of surplus cash flow",
+            "The £3,700 balance leaves no room for the £9,000 order's 60-day credit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£500",
-            "£3,200",
-            "£9,000",
-            "£5,000",
-            "Edinburgh"
+            "Highland Weavers",
+            "£28,000 inflows",
+            "£19,000 materials",
+            "£6,000 wages",
+            "£2,500 rent",
+            "£3,200 opening",
+            "£3,700",
+            "£9,000 order"
           ]
         }
       },
@@ -1081,29 +1084,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Danube Glassworks in deciding whether it should fund the £40,000 furnace with a new bank loan.",
-        "model_answer": "Point 1: A loan spreads the £40,000 cost over time [k], so the Budapest firm keeps its £18,000 cash for the £88,000 current liabilities [app], and the furnace adds to the £410,000 asset base [an].\n\nPoint 2: Total borrowing would rise above the existing £150,000 [k], adding interest that reduces profit [app], although furnace savings may offset this if bottle output rises [an].\n\nConclusion: A loan is reasonable if the furnace's extra output covers the interest, but the board should check the total debt burden first.",
+        "question_text": "Explain why borrowing £40,000 for a furnace leaves Danube Glassworks' net assets unchanged.",
+        "model_answer": "Buying a non-current asset with borrowed money increases assets and liabilities equally [k]. Danube Glassworks would add a £40,000 furnace to £410,000 of non-current assets and owe £40,000 more [app]. Net assets, the difference between the two, stay the same [an].\n\nNet assets show the value left for owners after liabilities are deducted [k]. Its £132,000 of current assets against £88,000 of liabilities give £44,000 of working capital [app]. That buffer is untouched, though the new loan adds interest to future costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan spreads cost and preserves cash",
-            "More debt raises interest costs"
+            "Buying a non-current asset with borrowed money increases assets and liabilities equally",
+            "Net assets show the value left for owners after liabilities are deducted"
           ],
           "application_max_2": [
-            "£40,000 loan with £18,000 cash",
-            "£150,000 of existing loans at Budapest"
+            "Would add a £40,000 furnace to £410,000 of non-current assets and owe £40,000 more",
+            "£132,000 of current assets against £88,000 of liabilities give £44,000 of working capital"
           ],
           "analysis_max_2": [
-            "Cash kept for current liabilities",
-            "Extra output may offset interest"
+            "Net assets, the difference between the two, stay the same",
+            "That buffer is untouched, though the new loan adds interest to future costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£410,000",
-            "£132,000",
-            "£150,000",
-            "£88,000",
-            "Budapest"
+            "Danube Glassworks",
+            "£410,000 non-current assets",
+            "£40,000 furnace",
+            "£132,000 current assets",
+            "£88,000 current liabilities",
+            "£150,000 long-term loans",
+            "£44,000 working capital"
           ]
         }
       },
@@ -1339,29 +1344,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chao Phraya Rice Mills in deciding whether it should lease the dryer rather than take the six-year bank loan.",
-        "model_answer": "Point 1: Leasing costs £18,000 a year and preserves cash in Bangkok during the slack season [k], fitting a seasonal mill with uneven cash flow [app], without a large loan repayment [an].\n\nPoint 2: The partners never own the dryer [k], and lease payments continue indefinitely [app], whereas after six years the £54,000 interest buys an asset worth keeping [an].\n\nConclusion: Leasing suits the seasonal cash flow, but ownership favours the loan if the dryer will last beyond six years.",
+        "question_text": "Explain why Chao Phraya Rice Mills' seasonal cash flow makes the dryer risky.",
+        "model_answer": "Seasonal trade brings receipts in part of the year while payments recur [k]. Chao Phraya Rice Mills earns most of its money in the milling season but owes a dryer payment yearly [app]. A quiet month leaves little cash, so a payment could be missed [an].\n\nPartners have unlimited liability, so cash shortfalls reach their personal assets [k]. The partnership holds £30,000 retained profit against a £90,000 dryer [app]. The other £60,000 must come from outside and be repaid whatever the season brings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leasing suits seasonal cash flow",
-            "A loan leads to ownership"
+            "Seasonal trade brings receipts in part of the year while payments recur",
+            "Partners have unlimited liability, so cash shortfalls reach their personal assets"
           ],
           "application_max_2": [
-            "£18,000 a year in Bangkok",
-            "£54,000 of interest over six years"
+            "Earns most money in the milling season but owes a dryer payment yearly",
+            "Retained profit of £30,000 against a £90,000 dryer"
           ],
           "analysis_max_2": [
-            "No large repayment in slack months",
-            "Ownership after the loan ends"
+            "A quiet month leaves little cash, so a payment could be missed",
+            "The other £60,000 must be repaid whatever the season brings"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
-            "£90,000",
-            "£9,000",
-            "Bangkok",
-            "leasing"
+            "Chao Phraya Rice Mills",
+            "£30,000 retained profit",
+            "£90,000 dryer",
+            "£18,000 a year lease",
+            "10% bank loan",
+            "partnership",
+            "seasonal trade"
           ]
         }
       },
@@ -5421,29 +5428,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bali Bamboo Furniture in deciding whether it should buy the £55,000 glue machines.",
-        "model_answer": "Point 1: The saving raises profit [k], and £22,000 a year in Denpasar would lift the £137,000 net profit and recover the £55,000 in about two and a half years [app], so the investment is worthwhile [an].\n\nPoint 2: Furniture sales could fall [k], and borrowing £55,000 in Denpasar adds interest [app], so the £22,000 saving may not cover the cost if demand drops [an].\n\nConclusion: Buy the machines if demand for stools and tables is steady, since £22,000 a year is a good return on £55,000.",
+        "question_text": "Explain how the payback period of the glue machines is calculated for Bali Bamboo Furniture.",
+        "model_answer": "Payback period is the time for savings from an investment to repay its cost [k]. The £55,000 glue machines at Bali Bamboo Furniture would cut cost of sales by £22,000 yearly [app]. Dividing £55,000 by £22,000 gives 2.5 years, short enough to limit investment risk [an].\n\nA short payback reduces the risk that an investment's cost is never recovered [k]. Bali Bamboo Furniture earns £312,000 gross profit from £780,000 revenue [app]. Recovering the £55,000 within 2.5 years means the machines could then add to profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Annual saving increases profit",
-            "Falling sales and interest create risk"
+            "Payback period is the time for savings from an investment to repay its cost",
+            "A short payback reduces the risk that an investment's cost is never recovered"
           ],
           "application_max_2": [
-            "£22,000 lifts £137,000 net profit in Denpasar",
-            "£55,000 borrowing adds interest"
+            "£55,000 glue machines would cut cost of sales by £22,000 yearly",
+            "Earns £312,000 gross profit from £780,000 revenue"
           ],
           "analysis_max_2": [
-            "Cost recovered in about two and a half years",
-            "Saving may be cancelled by interest"
+            "Dividing £55,000 by £22,000 gives 2.5 years, short enough to limit investment risk",
+            "Recovering the £55,000 within 2.5 years means the machines could then add to profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£22,000",
-            "£468,000",
-            "£312,000",
-            "£55,000",
-            "£137,000"
+            "Bali Bamboo Furniture",
+            "£55,000 glue machines",
+            "£22,000 saving",
+            "£780,000 revenue",
+            "£468,000 cost of sales",
+            "2.5 years",
+            "stools and tables"
           ]
         }
       },
@@ -6310,29 +6319,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zambezi Timber Exports in deciding how Zambezi Timber Exports compares with the rival's 44% gross profit margin.",
-        "model_answer": "Point 1: A 40% gross margin from £172,000 on £430,000 revenue in Lusaka is close to the rival's 44% [k], and £51,600 net profit shows the trade is profitable [app], so performance is sound [an].\n\nPoint 2: The four-point gap suggests higher costs [k], and the 1.2 : 1 acid test trails 1.5 : 1 in Lusaka [app], so both margin and liquidity are weaker [an].\n\nConclusion: Performance is adequate but behind the rival, so stock and costs should be reviewed.",
+        "question_text": "Explain how Zambezi Timber Exports' acid test ratio of 1.2 : 1 is calculated.",
+        "model_answer": "The acid test compares current assets excluding inventories with current liabilities [k]. Zambezi Timber Exports has £170,000 of current assets, including £68,000 of inventories, against £85,000 owed [app]. Excluding stock leaves £102,000, giving 1.2 : 1 [an].\n\nA ratio above 1 : 1 suggests liquid assets cover short-term debts [k]. Its current ratio is 2 : 1 because £68,000 of hardwood stock is included [app]. The gap between the two ratios shows how much liquidity depends on selling that stock [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "40% margin is close to rival's 44%",
-            "Margin gap and lower acid test show weakness"
+            "The acid test compares current assets excluding inventories with current liabilities",
+            "A ratio above 1 : 1 suggests liquid assets cover short-term debts"
           ],
           "application_max_2": [
-            "£172,000 on £430,000 gives 40% in Lusaka",
-            "1.2 : 1 acid test against rival's 1.5 : 1"
+            "Has £170,000 of current assets, including £68,000 of inventories, against £85,000 owed",
+            "Its current ratio is 2 : 1 because £68,000 of hardwood stock is included"
           ],
           "analysis_max_2": [
-            "Profitable hardwood trade",
-            "Both margin and liquidity trail"
+            "Excluding stock leaves £102,000, giving 1.2 : 1",
+            "The gap between the two ratios shows how much liquidity depends on selling that stock"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.2 : 1",
-            "£68,000",
-            "44%",
-            "Lusaka",
-            "Zambia"
+            "Zambezi Timber Exports",
+            "£170,000 current assets",
+            "£68,000 inventories",
+            "£85,000 current liabilities",
+            "£430,000 revenue",
+            "£51,600 net profit",
+            "44% rival margin"
           ]
         }
       },
@@ -6437,28 +6448,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing River Plate Bakeries in deciding how River Plate Bakeries should finance the £24,000 new oven.",
-        "model_answer": "Point 1: Internal funds cover the cost without interest [k], and £14,000 savings plus £10,000 retained profit in Rosario meets the £24,000 price, avoiding £9,600 interest [app], so the owner keeps control [an].\n\nPoint 2: Spending £14,000 of savings leaves a smaller personal reserve [k], and a loan in Rosario would preserve savings [app], although it costs £9,600 over four years [an].\n\nConclusion: Use internal funds if the savings are spare, because avoiding £9,600 of interest is valuable for a small bakery.",
+        "question_text": "Explain why River Plate Bakeries' owner cannot rely on £24,000 of savings again.",
+        "model_answer": "Savings are finite and, once spent, cannot fund later needs [k]. The River Plate Bakeries owner would use £14,000 of savings plus £10,000 of profit on the oven [app]. Future repairs or stock would then need fresh finance [an].\n\nUnlimited liability puts the proprietor's own money at risk in the business [k]. Should bread sales slip in the steady trade, the owner's £14,000 could be lost [app]. That loss would hit the owner's household finances as well as the bakery [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal funds avoid interest and keep control",
-            "Using savings reduces personal reserves"
+            "Savings are finite and, once spent, cannot fund later needs",
+            "Unlimited liability puts the proprietor's own money at risk"
           ],
           "application_max_2": [
-            "£14,000 plus £10,000 cover £24,000 in Rosario",
-            "Loan preserves savings but costs £9,600"
+            "Would use £14,000 of savings plus £10,000 of profit on the oven",
+            "Bread sales could slip in the steady trade, risking the owner's £14,000"
           ],
           "analysis_max_2": [
-            "Owner keeps control",
-            "Reserve reduced but interest saved"
+            "Future repairs or stock would need fresh finance",
+            "The loss would hit the owner's household finances as well as the bakery"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£10,000",
-            "£14,000",
-            "£24,000",
-            "£9,600",
+            "River Plate Bakeries",
+            "£14,000 savings",
+            "£10,000 retained profit",
+            "£24,000 oven",
+            "sole trader",
+            "four-year loan",
             "Rosario"
           ]
         }
@@ -6564,29 +6577,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cape Town Ceramics in deciding how Cape Town Ceramics should fund the £14,000 order.",
-        "model_answer": "Point 1: An overdraft funds materials now [k], so £7,000 in Cape Town covers the £6,000 needed while cash is kept for £8,000 wages [app], and the £4,000 monthly surplus can repay it [an].\n\nPoint 2: Interest on £7,000 is an extra cost [k], and using cash reserves in Cape Town avoids it [app], but reserves are only £3,500 [an].\n\nConclusion: Use the overdraft because £3,500 of reserves cannot fund £6,000 of materials, then repay from the £4,000 surplus. In this case, In October it receives £38,000 and pays £22,000 for clay, £8,000 in wages and £4,000 in rent.",
+        "question_text": "Explain how Cape Town Ceramics' £3,500 opening cash becomes £7,500 in October.",
+        "model_answer": "Adding receipts minus payments to opening cash produces the closing balance [k]. Cape Town Ceramics receives £38,000 and pays £22,000 for clay, £8,000 wages and £4,000 rent [app]. The £4,000 net inflow lifts opening cash to £7,500, still short of the £6,000 material bill [an].\n\nA cash surplus arises when receipts exceed payments in the period [k]. October's £38,000 covers the £34,000 of pottery costs with £4,000 to spare [app]. That surplus is smaller than the £6,000 of materials the new order needs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft funds materials but costs interest",
-            "Reserves avoid interest but too small"
+            "Adding receipts minus payments to opening cash produces the closing balance",
+            "A cash surplus arises when receipts exceed payments in the period"
           ],
           "application_max_2": [
-            "£7,000 covers £6,000 materials while £8,000 wages are paid in Cape Town",
-            "£3,500 reserves against £6,000 need"
+            "Receives £38,000 and pays £22,000 for clay, £8,000 wages and £4,000 rent",
+            "October's £38,000 covers £34,000 of pottery costs with £4,000 to spare"
           ],
           "analysis_max_2": [
-            "Wages protected and surplus repays borrowing",
-            "Reserves insufficient"
+            "The £4,000 net inflow lifts opening cash to £7,500, still short of the £6,000 material bill",
+            "That surplus is smaller than the £6,000 of materials the new order needs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6,000",
-            "£14,000",
-            "90 days",
-            "£3,500",
-            "Cape Town"
+            "Cape Town Ceramics",
+            "£38,000 receipts",
+            "£22,000 clay",
+            "£8,000 wages",
+            "£4,000 rent",
+            "£3,500 opening",
+            "£7,500",
+            "£6,000 materials"
           ]
         }
       },

@@ -6760,28 +6760,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ostrey Pickles in deciding whether it should meet the 9% pay claim in full.",
-        "model_answer": "Point 1: Meeting the £97,200 claim removes the risk of industrial action and shows the 60 staff they are valued [k]; with output flat for three years, the raise may improve effort at Ostrey Pickles [app], so goodwill could return and disputes end [an].\n\nPoint 2: Revenue is £1,800,000 and the claim adds £97,200 to a £1,080,000 wage bill, cutting the margin for new equipment [k]; if output stays flat at Ostrey Pickles the cost becomes permanent [app], so profit available for investment falls [an].",
+        "question_text": "Explain how Ostrey Pickles' wage bill compares with its annual revenue.",
+        "model_answer": "Wage cost as a proportion of revenue shows how much sales income goes to employees [k]. Ostrey's wage bill is £1,080,000 on revenue of £1,800,000 [app]. Wages absorb 60% of revenue, leaving £720,000 before other costs [an].\n\nA percentage pay rise raises total wage cost by that percentage [k]. The union's 9% claim would add about £97,200 to the £1,080,000 wage bill [app]. That would cut the surplus available for other costs unless output or prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay awards can settle disputes and lift morale.",
-            "Unfunded pay rises reduce margins permanently."
+            "Wage cost as a proportion of revenue shows how much sales income goes to employees",
+            "A percentage pay rise raises total wage cost by that percentage"
           ],
           "application_max_2": [
-            "9% of £1,080,000 = £97,200; revenue £1,800,000; 60 staff.",
-            "Output per worker flat for three years."
+            "Wage bill of £1,080,000 on revenue of £1,800,000",
+            "Union's 9% pay claim on the £1,080,000 wage bill"
           ],
           "analysis_max_2": [
-            "Settling the claim may raise morale after flat output.",
-            "A permanent cost would reduce funds for equipment."
+            "Wages absorb 60% of revenue, leaving £720,000 before other costs",
+            "A 9% rise adds about £97,200, cutting the surplus available for other costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Ostrey Pickles",
             "60 staff",
             "£1,080,000",
+            "£1,800,000",
             "9%",
-            "Ostrey Pickles"
+            "60%",
+            "£720,000",
+            "£97,200"
           ]
         }
       },
@@ -10540,29 +10544,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhurst Credit Union serves members from three branches and employs 51 staff. Head office sends policy changes by email to branch managers, who in deciding whether the chief executive should hold a weekly video conference for branch managers.",
-        "model_answer": "Point 1: [k] Live discussion clears up ambiguity. [app] A weekly call lets managers question a lending rule before applying it across three branches, instead of relying on email. [an] Clarification should prevent a repeat of the three incorrectly approved loans and the missed deadline.\n\nPoint 2: [k] A meeting does not replace written rules. [app] Managers still need a shared policy page to check exact wording between calls, and a video conference for 51 staff takes time from serving members. [an] Details may be misremembered after the call, so errors could still occur.",
+        "question_text": "Explain why incorrect loan approvals create problems for Oakhurst Credit Union.",
+        "model_answer": "Lending errors can cause financial losses and regulatory breaches [k]. A lending rule change reached only two branches and three loans were approved incorrectly [app]. The credit union may face defaults, fines or compensation costs [an].\n\nInconsistent decisions damage members' trust in the credit union [k]. Oakhurst serves members from three branches with 51 staff [app]. Members may lose confidence and move savings elsewhere if rules are applied unevenly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Live calls allow questions about policy",
-            "Written rules are still needed between meetings"
+            "Lending errors can cause financial losses and regulatory breaches",
+            "Inconsistent decisions damage members' trust in the credit union"
           ],
           "application_max_2": [
-            "Three branches and 51 staff under a lending rule change",
-            "Three loans approved incorrectly before the deadline"
+            "Lending rule change reached only two branches and three loans were approved incorrectly",
+            "Members served from three branches with 51 staff"
           ],
           "analysis_max_2": [
-            "Clarification prevents repeat incorrect loans",
-            "Misremembered details can still cause errors"
+            "The credit union may face defaults, fines or compensation costs",
+            "Members may lose confidence and move savings elsewhere if rules are applied unevenly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "51 staff",
+            "Oakhurst Credit Union",
             "three branches",
-            "17 staff",
+            "51 staff",
+            "two branches",
             "three loans",
-            "Oakhurst Credit Union"
+            "lending rule",
+            "email"
           ]
         }
       },

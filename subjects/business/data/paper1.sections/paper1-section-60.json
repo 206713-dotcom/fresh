@@ -1165,29 +1165,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Osprey Wheels Ltd in deciding whether it should buy the £520,000 automated lathe rather than hire 20 extra workers.",
-        "model_answer": "Point 1: [k] A machine can replace labour and cut unit costs over time [app], so the £520,000 lathe costs the same as one year of wages for 20 workers and avoids the 3% insurance rise, lowering unit costs for Osprey Wheels Ltd [an], which could raise output without ongoing wage increases.\n\nPoint 2: [k] Financing a machine costs more when interest rates are high, and machines are less flexible than workers [app], so at 5.5% interest the lathe is expensive to fund and cannot adapt to custom wheel orders as 20 workers could [an], risking lost bespoke business.",
+        "question_text": "Explain why Osprey Wheels Ltd's £2,900,000 sales are exposed to a 5.5% bank rate.",
+        "model_answer": "A bank rate is the interest rate set by the central bank [k]. Osprey Wheels Ltd earns £2,900,000 a year and faces a 5.5% bank rate [app]. Borrowing to expand costs more in interest, so more of each sale goes to lenders [an].\n\nHigher interest rates also reduce spending on expensive goods [k]. Bicycle buyers often pay by instalments, and the firm sells wheels into European bicycles [app]. If cyclists spend less, demand for wheels weakens and sales come under pressure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation can lower unit costs and replace dear labour",
-            "Machines cost more to finance and are less flexible"
+            "A bank rate is the interest rate set by the central bank, raising borrowing costs",
+            "Higher interest rates also reduce customer spending on expensive goods"
           ],
           "application_max_2": [
-            "The £520,000 lathe equals one year of wages for 20 workers",
-            "A 3% insurance rise and 5.5% interest at Osprey Wheels Ltd"
+            "£2,900,000 sales with a bank rate of 5.5%",
+            "Bicycle wheels sold into European bicycles often bought on instalments"
           ],
           "analysis_max_2": [
-            "The lathe avoids ongoing wages and the 3% rise",
-            "Custom wheel orders may suffer without flexible workers"
+            "Interest costs take a larger share of sales before profit is earned",
+            "Weaker cycling demand would pressure the £2,900,000 sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3%",
-            "£520,000",
+            "Osprey Wheels Ltd",
+            "£2,900,000",
             "5.5%",
-            "Bratislava",
-            "Osprey Wheels Ltd"
+            "3%",
+            "£520,000"
           ]
         }
       },
@@ -1288,29 +1288,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marigold Pottery Ltd in deciding whether it should install the £340,000 filtration system or keep dumping the sludge.",
-        "model_answer": "Point 1: [k] Filtration stops the waste and the penalty it attracts [app], so ending the 3,200 kg of monthly sludge would also end the threatened £60,000 fine, protecting Marigold Pottery Ltd's £1.85 million tile business and the local river in Kutaisi [an], avoiding environmental damage and closure risk.\n\nPoint 2: [k] A single fine may be cheaper than a large system [app], so £340,000 is high relative to one £60,000 penalty [an], and if tile demand in Georgia is weak the outlay may not be justified by the saving.",
+        "question_text": "Explain why Marigold Pottery Ltd's 3,200 kg of monthly sludge is costly waste.",
+        "model_answer": "Waste is material bought and processed but not converted into saleable output [k]. Marigold Pottery Ltd's glazing process releases 3,200 kg of chemical sludge every month [app]. That is 38,400 kg a year of input turned into disposal rather than tiles [an].\n\nWaste raises unit cost because more input is needed per unit of sale [k]. Annual sales are £1,850,000 and regulators have warned of a £60,000 penalty [app]. Buying and disposing of material that earns nothing reduces the margin on tiles sold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filtration ends waste, fines and environmental harm",
-            "A single fine is cheaper than a large system"
+            "Waste is material bought and processed but not converted into saleable output",
+            "Waste raises unit cost because more input is needed per unit of sale"
           ],
           "application_max_2": [
-            "Ending 3,200 kg of sludge and a £60,000 fine on £1.85 million sales",
-            "The £340,000 system at Marigold Pottery Ltd in Kutaisi"
+            "3,200 kg of chemical sludge released every month",
+            "Annual sales of £1,850,000 with a warned £60,000 penalty"
           ],
           "analysis_max_2": [
-            "Protecting the river reduces closure risk",
-            "Weak tile demand could make the outlay hard to justify"
+            "38,400 kg a year of input becomes disposal rather than tiles",
+            "Material that earns nothing reduces the margin on tiles sold"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£60,000",
-            "£1,850,000",
+            "Marigold Pottery Ltd",
             "3,200 kg",
-            "Kutaisi",
-            "Marigold Pottery Ltd"
+            "38,400 kg",
+            "£1,850,000",
+            "£60,000",
+            "£340,000"
           ]
         }
       },
@@ -2152,29 +2153,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mekong Rice Exports Ltd in deciding whether it should cut its rice price by 8% or find buyers in the Middle East.",
-        "model_answer": "Point 1: [k] Matching a rival's price cut protects existing sales volume [app], so an 8% cut from £500 to £460 would help Mekong Rice Exports Ltd keep its £6.2 million of African buyers, and the 3% weaker dong gives room to lower prices in pound terms [an], defending market share.\n\nPoint 2: [k] A deep price cut sharply reduces the margin on every tonne [app], so dropping from £500 to £460 cuts revenue per tonne by £40, while Middle Eastern buyers might pay a better price without any cut [an], making an 8% reduction costly.",
+        "question_text": "Explain why Mekong Rice Exports Ltd's £500 a tonne price is vulnerable to Thai rice at £460.",
+        "model_answer": "Price competitiveness depends on how a price compares with rivals' [k]. Mekong Rice Exports Ltd charges £500 a tonne while Thai competitors now sell at £460 [app]. The £40 gap makes Thai rice about 8% cheaper for African buyers [an].\n\nA rival's price cut can pull price-sensitive buyers away unless quality or service differs [k]. The dong's 3% depreciation gives a small cost advantage, less than Thailand's 8% cut [app]. With £6,200,000 of African exports at stake, lost buyers would cut revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching rivals' price cuts protects sales volume",
-            "A deep price cut reduces margin per tonne"
+            "Price competitiveness depends on how a product's price compares with rivals'",
+            "A rival's price cut can pull price-sensitive buyers away unless quality or service differs"
           ],
           "application_max_2": [
-            "An 8% cut from £500 to £460 against £6.2 million of African sales",
-            "A 3% weaker dong and potential Middle East buyers"
+            "£500 a tonne against Thai rice at £460",
+            "3% dong depreciation against Thailand's 8% price cut with £6,200,000 of African exports"
           ],
           "analysis_max_2": [
-            "A smaller cut defends share using the currency gain",
-            "Middle East buyers may pay more without a deep cut"
+            "The £40 gap makes Thai rice about 8% cheaper for African buyers",
+            "Lost buyers would reduce £6,200,000 of export revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3%",
+            "Mekong Rice Exports Ltd",
+            "£500",
+            "£460",
+            "£40",
             "8%",
-            "£6,200,000",
-            "Can Tho",
-            "dong"
+            "3%",
+            "£6,200,000"
           ]
         }
       },
@@ -6831,29 +6834,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orange Grove Citrus Ltd in deciding whether it should install the £480,000 drip system.",
-        "model_answer": "Point 1: Drips cut 224,000 litres of weekly water use [k], protecting orange groves during Spanish droughts and a reservoir at a ten year low [app]; saved water keeps trees productive [an].\n\nPoint 2: £480,000 is steep against £3,860,000 sales [k], and water may remain available for now [app]; flood irrigation is cheaper in the short term [an].\n\nConclusion: Install the system; water scarcity in Seville is a long-term threat and lower bills help repay £480,000. In this case, Orange Grove Citrus Ltd is a private limited company growing oranges in Seville, Spain, with sales of £3,860,000.",
+        "question_text": "Explain why the ten-year low in Orange Grove Citrus Ltd's reservoir threatens its sales.",
+        "model_answer": "Water is an essential input for growing citrus fruit [k]. Orange Grove Citrus Ltd uses 32,000 litres daily while the reservoir sits at a ten-year low [app]. Without irrigation, trees yield fewer oranges for the sales bringing £3,860,000 a year [an].\n\nA shortage of a key input raises its price and limits output [k]. In a drought, managers compete for scarce water to keep groves alive [app]. Lower yields cut fruit available to sell and raise cost per orange [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Drips save water and bills",
-            "The system is expensive"
+            "Water is an essential input for growing citrus fruit",
+            "A shortage of a key input raises its price and limits output"
           ],
           "application_max_2": [
-            "Cuts 224,000 litres weekly; reservoir low",
-            "£480,000 against £3,860,000 sales"
+            "32,000 litres of water used daily",
+            "Reservoir at a ten-year low with sales of £3,860,000"
           ],
           "analysis_max_2": [
-            "Saved water sustains groves",
-            "Flood irrigation is cheaper now"
+            "Less irrigation means fewer or smaller oranges to sell",
+            "Lower yields cut fruit available and raise cost per orange"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "224,000 litres",
-            "£3,860,000",
+            "Orange Grove Citrus Ltd",
             "32,000 litres",
-            "Seville",
-            "Orange Grove Citrus Ltd"
+            "ten-year low",
+            "£3,860,000"
           ]
         }
       },

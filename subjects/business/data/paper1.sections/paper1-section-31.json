@@ -6996,28 +6996,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenhill Plumbing Ltd in deciding whether it should accept the developers' work with 45-day payment terms.",
-        "model_answer": "Point 1: [k] Steady work keeps staff busy. [app] Two housing developers could fill the diaries of six plumbers beyond one-off domestic repairs. [an] More jobs would spread the £14,000 van cost and raise revenue above £52,000.\n\nPoint 2: [k] Late payment deepens a cash shortage. [app] Waiting 45 days for money would worsen May's deficit, when outflows already exceed inflows by £9,000. [an] Wages and parts for six weeks must be funded before payment arrives.\n\nConclusion: Accept the work but arrange an overdraft first. The steady contracts are valuable, but the 45-day wait could turn the £9,000 deficit into a crisis.",
+        "question_text": "Explain why Brackenhill Plumbing Ltd's May closing balance falls to £9,000.",
+        "model_answer": "Adding the month's net cash flow to opening cash gives the closing balance [k]. Brackenhill Plumbing Ltd opens May with £18,000 and records £52,000 in against £61,000 out [app]. The -£9,000 net outflow halves the cash cushion to £9,000, leaving less room for late payers [an].\n\nOne-off payments reduce net cash flow in the month they are paid [k]. The £14,000 van and £9,000 tax bill absorb £23,000 of the £61,000 outflows [app]. Without them May would show a £14,000 surplus, so the fall is a timing effect [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Steady contracts keep resources utilised",
-            "Late payment worsens cash flow"
+            "Adding the month's net cash flow to opening cash gives the closing balance",
+            "One-off payments reduce net cash flow in the month they are paid"
           ],
           "application_max_2": [
-            "Two developers offering work to six plumbers",
-            "May outflows exceeding inflows by £9,000"
+            "Opens May with £18,000 and records £52,000 in against £61,000 out",
+            "The £14,000 van and £9,000 tax bill absorb £23,000 of outflows"
           ],
           "analysis_max_2": [
-            "More jobs spread the £14,000 van cost",
-            "Six weeks of wages must be funded up front"
+            "The -£9,000 net outflow halves the cash cushion to £9,000, leaving less room for late payers",
+            "Without them May would show a £14,000 surplus, so the fall is a timing effect"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£14,000",
-            "£9,000",
-            "£5,000",
-            "£18,000"
+            "Brackenhill Plumbing Ltd",
+            "£18,000 opening",
+            "£52,000 inflows",
+            "£61,000 outflows",
+            "£14,000 van",
+            "£9,000 tax",
+            "six plumbers"
           ]
         }
       },
