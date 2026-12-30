@@ -22,7 +22,8 @@ import { runInNewContext } from 'node:vm';
  *     the `[data-act="prev-case"]` and `[data-act="next-case"]` buttons:
  *     either `Case <position> of <total>` or the shipped `<position> / <total>`
  *     (comma-grouped total). The full active set is the visible set the
- *     index offers: the 300 written cases, with places 1..3000 left out.
+ *     index offers: all 3,300 cases (3,000 rebuilt old cases + 300 written),
+ *     with left_out empty.
  *   - navigation contract: `stepCase(+1/-1)` advances/retreats one offered
  *     case without wrap at the ends, and crosses section boundaries by
  *     loading the next section before rendering the new index.
@@ -34,10 +35,11 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const source = read('js/views/paper2.js');
 const indexJson = JSON.parse(read('data/paper2-index.json'));
 const SIZE = indexJson.sectionSize;          // 55 cases per old chunk, from the index
-const OFFERED = indexJson.total - indexJson.left_out.length; // 300 written cases
-const FIRST_OFFERED = indexJson.left_out.length + 1;         // place 3001 (P2_SET_3001)
+const OFFERED = indexJson.total - indexJson.left_out.length; // all 3,300 cases
+const FIRST_OFFERED = 1;                                     // place 1 (P2_SET_01)
 const FIRST_SECTION = indexJson.sections.find(s => s.start === FIRST_OFFERED);
 const NEXT_SECTION = indexJson.sections.find(s => s.n === FIRST_SECTION.n + 1);
+const WRITTEN_SECTION = indexJson.sections.find(s => s.start === 3001);
 const section1 = JSON.parse(read('data/paper2.sections/paper2-section-1.json'));
 
 /* Every chunk is real data from disk. Loading them all keeps the harness
@@ -232,21 +234,20 @@ async function chooseSection(harness, n) {
   assert.equal(harness.api.state().filterUnit, 'section-' + n);
 }
 
-test('counter total reflects the visible set (300 written cases, not 3,300)', async () => {
+test('counter total reflects the full visible bank (3,300 cases, left_out empty)', async () => {
   const harness = await startHarness();
   const state = harness.api.state();
 
-  assert.equal(state.totalCases, OFFERED, 'the active set is the 300 cases the index offers (left_out hides the old 3,000)');
-  assert.equal(OFFERED, 300, 'the visible set is exactly the 300 written cases');
+  assert.equal(state.totalCases, OFFERED, 'the active set is all 3,300 cases the index offers');
+  assert.equal(OFFERED, 3300, 'the visible set is the 3,000 rebuilt cases plus the 300 written ones');
+  assert.equal(indexJson.left_out.length, 0, 'left_out is empty');
   assert.equal(indexJson.sections.length, 61, 'the index describes 61 chunks: 55 old ones and 6 of written cases');
   assert.equal(section1.length, SIZE, `chunk 1 on disk holds ${SIZE} cases`);
 
   const counter = readCounter(harness.main);
   assert.equal(counter.position, 1, 'first offered case should show position 1');
-  assert.equal(counter.total, 300,
-    `counter must say "1 / 300" (300), not "1 / 3,300" — the old cases are left out`);
-  assert.equal(currentScenarioId(harness), 'P2_SET_3001', 'the first offered case is the first written one');
-  assert.ok(!/3,300/.test(counter.text), 'the hidden old cases never appear in the counter');
+  assert.equal(counter.total, 3300, 'counter must show the full 3,300-case bank');
+  assert.equal(currentScenarioId(harness), 'P2_SET_01', 'the first offered case is the first rebuilt old case');
   assert.ok(!new RegExp(`Case\\s+\\d+\\s+of\\s+${SIZE}\\b`).test(harness.main.innerHTML),
     'the toolbar must not label the active set as one old chunk');
 });
@@ -254,16 +255,16 @@ test('counter total reflects the visible set (300 written cases, not 3,300)', as
 test('Next from the first case moves to case 2 of the SAME set, not case 1 again', async () => {
   const harness = await startHarness();
   const firstId = currentScenarioId(harness);
-  assert.equal(firstId, 'P2_SET_3001');
+  assert.equal(firstId, 'P2_SET_01');
 
   harness.main.clickAction('next-case');
   await flush();
 
   const counter = readCounter(harness.main);
   assert.equal(counter.position, 2, 'Next must advance the displayed case position from 1 to 2');
-  assert.equal(counter.total, 300, 'the active set must stay the visible 300 after Next');
-  assert.equal(currentScenarioId(harness), 'P2_SET_3002', 'the second written case should load');
-  assert.equal(harness.api.state().section, FIRST_SECTION.n, 'still inside the first written chunk');
+  assert.equal(counter.total, 3300, 'the active set must stay the visible 3,300 after Next');
+  assert.equal(currentScenarioId(harness), 'P2_SET_02', 'the second case should load');
+  assert.equal(harness.api.state().section, FIRST_SECTION.n, 'still inside the first chunk');
   assert.notEqual(currentScenarioId(harness), firstId, 'Next must not leave the case at case 1');
 });
 
@@ -285,7 +286,7 @@ test('Prev on the first case is disabled at the boundary (no wrap to the last ca
 test('crossing a section boundary loads the next section and continues with the correct index (no flash)', async () => {
   const harness = await startHarness();
 
-  /* Jump to the last case of the first written chunk using the view's own handler. */
+  /* Jump to the last case of the first chunk using the view's own handler. */
   const lastG = FIRST_SECTION.end - 1;
   harness.api.selectCase(lastG);
   await flush();
@@ -293,21 +294,21 @@ test('crossing a section boundary loads the next section and continues with the 
   assert.equal(harness.api.state().index, FIRST_SECTION.count - 1);
   assert.equal(readCounter(harness.main).position, FIRST_SECTION.count);
 
-  /* Next crosses the boundary into the next written chunk. */
+  /* Next crosses the boundary into the next chunk. */
   harness.main.clickAction('next-case');
   await flush();
 
   const state = harness.api.state();
-  assert.equal(state.section, NEXT_SECTION.n, 'the view should now be in the next written chunk');
+  assert.equal(state.section, NEXT_SECTION.n, 'the view should now be in the next chunk');
   assert.equal(state.index, 0, 'local index restarts at 0 inside the new chunk');
-  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.start}`, 'the next global case is the next written one');
+  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.start}`, 'the next global case is the next one in the bank');
   assert.ok(state.sectionCache[NEXT_SECTION.n], 'the next chunk must be fetched and cached before the render');
   assert.ok(harness.requested.includes(`paper2.sections/paper2-section-${NEXT_SECTION.n}`),
     'the next chunk load must be requested through EC.load');
 
   const counter = readCounter(harness.main);
   assert.equal(counter.position, FIRST_SECTION.count + 1, 'the counter must show the visible position');
-  assert.equal(counter.total, 300, 'the counter must still show the visible 300');
+  assert.equal(counter.total, 3300, 'the counter must still show the visible 3,300');
   assert.ok(!new RegExp(`Case\\s+1\\s+of\\s+${FIRST_SECTION.count}\\b`).test(counter.text),
     'crossing a boundary must not reset the displayed case to "Case 1 of count"');
   assert.ok(!/data-p2-section-status[^>]*hidden=false/.test(harness.main.innerHTML),
@@ -329,7 +330,7 @@ test('unit filter counter shows the position inside the ACTIVE chunk with a clea
   const n = NEXT_SECTION.n;
   await chooseSection(harness, n);
 
-  assert.equal(harness.api.state().section, n, 'the filtered view opens the chosen written chunk');
+  assert.equal(harness.api.state().section, n, 'the filtered view opens the chosen chunk');
   assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.start}`);
 
   const first = readCounter(harness.main);
@@ -396,17 +397,17 @@ test('prefetches the next chunk within 10 cases of the current chunk end', async
     'prefetch must not change the UI');
 });
 
-test('P2_SET_3001 stays reachable at its own set number and no hidden old chunk is fetched', async () => {
+test('P2_SET_3001 stays reachable at its own set number and opens its written chunk', async () => {
   const harness = makeHarness();
   const done = harness.definition.render(harness.main, new URLSearchParams('case=3001'));
   await done;
   await flush();
   assert.equal(currentScenarioId(harness), 'P2_SET_3001', 'opening set 3001 still returns P2_SET_3001');
-  assert.equal(harness.api.state().section, FIRST_SECTION.n, 'it opens the first written chunk');
+  assert.equal(harness.api.state().section, WRITTEN_SECTION.n, 'it opens the first written chunk');
   assert.equal(harness.api.globalIndexOf({ scenario_id: 'P2_SET_3001' }), 3000, 'numbering is unchanged (place 3001)');
-  assert.equal(readCounter(harness.main).total, 300, 'the visible count is 300');
-  assert.ok(!harness.requested.some(n => /paper2-section-(?:[1-9]|[1-4]\d|5[0-5])$/.test(n)),
-    'no hidden old chunk is requested');
+  assert.equal(readCounter(harness.main).total, 3300, 'the visible count is 3,300');
+  assert.ok(harness.requested.includes(`paper2.sections/paper2-section-${WRITTEN_SECTION.n}`),
+    'the written chunk is requested');
 });
 
 test('never fetches the monolithic paper2.json', async () => {

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-/* Checks the 300 hand-written Paper 2 cases (data/paper2.sections/paper2-section-56..61.json).
-   node tools/check-paper2.mjs                       checks all six chunks (must be 50 each, 300 in all)
+/* Checks the Paper 2 cases (the 300 hand-written chunks 56..61, or the whole bank).
+   node tools/check-paper2.mjs                       checks all six written chunks (must be 50 each, 300 in all)
+   node tools/check-paper2.mjs --all                 checks every chunk in the bank (3,300 cases)
+   node tools/check-paper2.mjs --old                 checks the 3,000 rebuilt old cases (chunks 1..55)
    node tools/check-paper2.mjs --file <path>         checks one file (50 cases unless --partial)
    node tools/check-paper2.mjs --file <path> --partial  checks one file while it is being written
    Exports checkPaper2(cases, opts) for the test suite. */
@@ -78,7 +80,49 @@ function hasSentence(s) {
   return /[A-Za-z]{4,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(plain);
 }
 
-function checkArithmeticInAnswer(c, q, errs) {
+function buildDerived(c) {
+  const text = caseText(c);
+  const base = numbersIn(text).flatMap(n => n.pct ? [n.v, n.v / 100, 1 - n.v / 100, 1 + n.v / 100, 100 - n.v] : [n.v]).filter(v => isFinite(v) && v !== 0);
+  const uniq = [...new Set(base)];
+  const one = [];
+  for (const x of uniq) for (const y of uniq) one.push(x + y, Math.abs(x - y), x * y, x / y);
+  const uniqSorted = [...new Set(uniq)].filter(v => isFinite(v)).sort((a, b) => a - b);
+  const oneSorted = [...new Set(one)].filter(v => isFinite(v) && Math.abs(v) < 1e12).sort((a, b) => a - b);
+  return { uniq, uniqSorted, oneSorted };
+}
+function sortedNear(sorted, target, tol) {
+  let lo = 0, hi = sorted.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const val = sorted[mid];
+    if (Math.abs(val - target) <= tol) return true;
+    if (val < target) lo = mid + 1; else hi = mid - 1;
+  }
+  return false;
+}
+function sortedInRange(sorted, center, width, cb) {
+  let lo = 0, hi = sorted.length;
+  const min = center - width, max = center + width;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (sorted[mid] < min) lo = mid + 1; else hi = mid; }
+  for (let i = lo; i < sorted.length && sorted[i] <= max; i++) { if (cb(sorted[i])) return true; }
+  return false;
+}
+function twoStepOk(oneSorted, uniqSorted, v) {
+  const tol = Math.max(Math.abs(v) * 0.012, 0.011);
+  for (const b of uniqSorted) {
+    if (sortedInRange(oneSorted, v - b, tol, k => near(k + b, v, 0.012))) return true;
+    if (sortedInRange(oneSorted, b + v, tol, k => near(Math.abs(k - b), v, 0.012))) return true;
+    if (sortedInRange(oneSorted, b - v, tol, k => near(Math.abs(k - b), v, 0.012))) return true;
+    if (b !== 0 && sortedInRange(oneSorted, v / b, tol / Math.abs(b), k => near(k * b, v, 0.012))) return true;
+    if (b !== 0 && sortedInRange(oneSorted, v * b, tol * Math.abs(b), k => near(k / b, v, 0.012))) return true;
+    if (b !== 0 && v !== 0) {
+      const w = tol * Math.abs(b) / (Math.abs(v) * Math.abs(v)) + 0.0001;
+      if (sortedInRange(oneSorted, b / v, w, k => { const d = b / k; return isFinite(d) && near(d, v, 0.012); })) return true;
+    }
+  }
+  return false;
+}
+function checkArithmeticInAnswer(c, q, errs, derived) {
   const a = q.model_answer || '';
   // verify simple binary equations a op b = c
   const re = /(?:£|\$|€)?(\d[\d,]*(?:\.\d+)?)\s*(?:\s?(million|billion|thousand|m|k|bn)\b)?\s*([+\-×x*/÷−])\s*(?:£|\$|€)?(\d[\d,]*(?:\.\d+)?)\s*(?:\s?(million|billion|thousand|m|k|bn)\b)?\s*(?:=|equals|gives|leaves)\s*(?:about |around |roughly |approximately )?(?:£|\$|€)?(\d[\d,]*(?:\.\d+)?)/gi;
@@ -93,24 +137,14 @@ function checkArithmeticInAnswer(c, q, errs) {
     }
   }
   // every figure in the answer should be in the case, or reachable from its figures
-  const text = caseText(c);
-  const base = numbersIn(text).flatMap(n => n.pct ? [n.v, n.v / 100, 1 - n.v / 100, 1 + n.v / 100, 100 - n.v] : [n.v]).filter(v => isFinite(v) && v !== 0);
-  const uniq = [...new Set(base)];
-  const one = [];
-  for (const x of uniq) for (const y of uniq) one.push(x + y, Math.abs(x - y), x * y, x / y);
-  const known = [...new Set([...uniq, ...one].filter(v => isFinite(v) && Math.abs(v) < 1e12))];
+  const d = derived || buildDerived(c);
   for (const n of numbersIn(a)) {
     if (n.v <= 12 && !n.money) continue;
     const vs = n.pct ? [n.v, n.v / 100] : [n.v];
-    let ok = vs.some(v => known.some(k => near(k, v, 0.012)));
-    if (!ok) {
-      // one more step from derived values with a base number
-      for (const v of vs) {
-        for (const k of one) for (const b of uniq) {
-          if (near(k + b, v, 0.012) || near(Math.abs(k - b), v, 0.012) || near(k * b, v, 0.012) || near(k / b, v, 0.012) || near(b / k, v, 0.012)) { ok = true; break; }
-        }
-        if (ok) break;
-      }
+    let ok = false;
+    for (const v of vs) {
+      const tol = Math.max(Math.abs(v) * 0.012, 0.011);
+      if (sortedNear(d.uniqSorted, v, tol) || sortedNear(d.oneSorted, v, tol) || twoStepOk(d.oneSorted, d.uniqSorted, v)) { ok = true; break; }
     }
     if (!ok) { errs.push(`${c.scenario_id} ${q.number}: figure not stated in or derivable from the case: ${n.raw}`); break; }
   }
@@ -119,7 +153,7 @@ function checkArithmeticInAnswer(c, q, errs) {
 function checkOneCase(c, errs, warns) {
   const id = c && c.scenario_id || '(no id)';
   if (!c || typeof c !== 'object') { errs.push(`${id}: not an object`); return; }
-  if (!/^P2_SET_\d{4}$/.test(String(c.scenario_id || ''))) errs.push(`${id}: scenario_id should be P2_SET_3001..P2_SET_3300`);
+  if (!/^P2_SET_(?:\d{1,4})$/.test(String(c.scenario_id || ''))) errs.push(`${id}: scenario_id should be a P2_SET number`);
   if (!c.business_name || String(c.business_name).trim().length < 2) errs.push(`${id}: missing business_name`);
   if (!SECTIONS.includes(String(c.syllabus_section))) errs.push(`${id}: syllabus_section must be 1-6`);
   const csi = c.case_study_insert || {};
@@ -149,6 +183,7 @@ function checkOneCase(c, errs, warns) {
   if (qs.length !== 8) errs.push(`${id}: expected 8 questions, found ${qs.length}`);
   let total = 0;
   const names = businessNames(c);
+  const derived = buildDerived(c);
   qs.forEach((q, i) => {
     if (!q || typeof q !== 'object') { errs.push(`${id}: question ${i + 1} missing`); return; }
     if (q.number !== Q_NUMBERS[i]) errs.push(`${id} q${i + 1}: number should be ${Q_NUMBERS[i]} (got ${q.number})`);
@@ -289,7 +324,7 @@ function checkOneCase(c, errs, warns) {
     // exchange-rate / international trade needs trade words in case
     if (TRADE_Q.test(qt) && !TRADE_CASE.test(fullText)) errs.push(`${id} ${q.number}: trade/exchange-rate question on a case with no exporting/importing/overseas/foreign/trade`);
     // numeric reconciliation
-    if (ma) checkArithmeticInAnswer(c, q, errs);
+    if (ma) checkArithmeticInAnswer(c, q, errs, derived);
   });
   if (total !== 80) errs.push(`${id}: eight marks sum to ${total}, not 80`);
   // four groups, four distinct syllabus sections, group 1 is the home section
@@ -346,13 +381,19 @@ function main() {
   const args = process.argv.slice(2);
   const fi = args.indexOf('--file'), hasFile = fi >= 0;
   const partial = args.includes('--partial');
+  const allMode = args.includes('--all');
+  const oldMode = args.includes('--old');
   let files, secOf = new Map();
+  const idx = JSON.parse(readFileSync(join(DATA, 'paper2-index.json'), 'utf8'));
   if (hasFile) {
     files = [args[fi + 1]];
+  } else if (allMode) {
+    files = (idx.sections || []).map(s => join(DATA, s.file));
+  } else if (oldMode) {
+    files = (idx.sections || []).filter(s => !s.handWritten).map(s => join(DATA, s.file));
   } else {
     /* The 300 written cases are served as the chunks data/paper2.sections/paper2-section-56..61.json
        (listed as handWritten in data/paper2-index.json), one chunk of 50 for each syllabus section. */
-    const idx = JSON.parse(readFileSync(join(DATA, 'paper2-index.json'), 'utf8'));
     const hand = (idx.sections || []).filter(s => s.handWritten);
     files = hand.map(s => join(DATA, s.file));
     hand.forEach((s, i) => secOf.set(basename(s.file), String(i + 1)));
@@ -378,7 +419,13 @@ function main() {
     }
   }
   if (missing.length) { console.error('Missing:', missing.join(', ')); process.exitCode = 1; }
-  if (!hasFile && !partial && !missing.length) {
+  if (!hasFile && (allMode || oldMode) && !missing.length) {
+    const res = checkPaper2(all, { partial: true });
+    console.log(`\nALL: ${all.length} cases, ${res.errors.length} errors`);
+    for (const e of res.errors.slice(0, 80)) console.log('  ERROR', e);
+    if (res.errors.length > 80) console.log(`  ... ${res.errors.length - 80} more`);
+    if (res.errors.length) process.exitCode = 1;
+  } else if (!hasFile && !partial && !missing.length) {
     const res = checkPaper2(all, { partial: false });
     console.log(`\nALL: ${all.length} cases, ${res.errors.length} errors`);
     for (const e of res.errors.slice(0, 80)) console.log('  ERROR', e);

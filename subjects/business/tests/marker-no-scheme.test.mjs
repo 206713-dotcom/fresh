@@ -183,7 +183,7 @@ test('check 5: 8-mark Paper 2 explain pasted with no scheme marks sensibly again
   p.set('[data-bt-type]', 'paper2_8m_a');
   p.set('[data-bt-qtext]', P2_EXPLAIN.question_text);
   p.set('[data-bt-case]', CASE_STEM);
-  p.set('[data-bt-answer]', 'Benefit 1: A formal contract clearly sets out job duties and working hours for the 10 employees, so they understand what is expected when serving customers and preparing luxury desserts. Benefit 2: It gives legal security and notice periods, reducing sudden staff turnover so the 50 cafes can keep operating smoothly.');
+  p.set('[data-bt-answer]', 'Tasty Treats could aim to increase market share in its 50 cafes, because winning more customers in Country X raises sales and helps cover its costs. It could also aim to improve liquidity, since cutting trade payables from 5.0 to 3.0 would reduce the pressure from the bank overdraft rising from 0.0 to 5.0 and protect its cash flow.');
   const { result, status } = await p.clickMark();
   assert.match(status, /Matched a bank question \(Paper 2, 8 marks\)/);
   const m = /<b>(\d+)<\/b><span>\/ 8<\/span>/.exec(result);

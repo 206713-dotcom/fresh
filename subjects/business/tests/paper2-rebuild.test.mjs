@@ -29,11 +29,10 @@ const BANNED = [/described in the case/i, /in the case \[/i, /Official Cambridge
 const TRADE_Q = /\b(exchange rate|exchange rates|currency|currencies|international trade|overseas trade|export\w*|import\w*|foreign trade|globali[sz]ation|tariff\w*|quota\w*|trade barrier\w*)\b/i;
 const TRADE_CASE = /\b(export\w*|import\w*|overseas|foreign|trade)\b/i;
 
-test('the old 3,000 machine-made cases are hidden with left_out, and the 300 written cases are the ones on offer', () => {
+test('all 3,300 cases are on offer: the 3,000 rebuilt old cases are no longer left out and the 300 written cases stay', () => {
   assert.equal(index.total, 3300, 'the bank holds the 3,000 old cases and the 300 written ones');
-  assert.equal(index.left_out.length, 3000, 'the 3,000 old machine-made cases are left out');
-  assert.deepEqual(index.left_out, Array.from({ length: 3000 }, (_, i) => i + 1), 'left_out covers places 1..3000');
-  assert.equal(index.total - index.left_out.length, 300, '300 cases are offered');
+  assert.deepEqual(index.left_out, [], 'left_out is empty after the rebuild');
+  assert.equal(index.total - index.left_out.length, 3300, 'all 3,300 cases are offered');
   assert.equal(index.sections.length, 61, '55 old chunks plus 6 chunks of written cases');
   assert.equal(hand.length, 6, 'six handWritten chunks, one for each syllabus section');
   for (const s of hand) {
@@ -44,12 +43,16 @@ test('the old 3,000 machine-made cases are hidden with left_out, and the 300 wri
     assert.equal(readJSON('data/' + s.file).length, 50, `${s.file} holds 50 cases`);
   }
   const oldCases = allChunks.slice(0, 55).flat();
-  assert.equal(oldCases.length, 3000, 'the old chunks are untouched and still hold 3,000 cases');
-  const ids = offered.map(c => c.scenario_id);
-  assert.equal(new Set(ids).size, 300);
-  for (let n = 3001; n <= 3300; n++) assert.ok(ids.includes('P2_SET_' + n), `P2_SET_${n} is offered`);
+  assert.equal(oldCases.length, 3000, 'the old chunks hold the 3,000 rebuilt cases');
+  const allCases = allChunks.flat();
+  const allIds = allCases.map(c => c.scenario_id);
+  assert.equal(new Set(allIds).size, 3300, 'every case has a unique scenario_id');
+  const writtenIds = offered.map(c => c.scenario_id);
+  assert.equal(new Set(writtenIds).size, 300);
+  for (let n = 3001; n <= 3300; n++) assert.ok(writtenIds.includes('P2_SET_' + n), `P2_SET_${n} is offered`);
   const oldIds = new Set(oldCases.map(c => c.scenario_id));
-  for (const id of ids) assert.ok(!oldIds.has(id), `${id} is not an old machine-made case`);
+  assert.equal(oldIds.size, 3000, 'the old 3,000 cases keep their scenario_ids');
+  assert.ok(oldIds.has('P2_SET_01') && oldIds.has('P2_SET_3000'), 'the old range is places 1..3000');
 });
 
 test('the 300 written cases pass the Paper 2 check: 50 per section, 8 questions, 80 marks, four distinct sections, calculations reconciled', () => {
