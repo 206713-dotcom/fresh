@@ -5239,19 +5239,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
-        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nProfit is exposed because the £289,000 fixed costs must be covered before any gain arises [k]. Harbourside needs 3,400 packs to break even, so 4,500 packs give only a 1,100-pack cushion [app]. Losing those 1,100 packs would remove the entire £93,500 profit while fixed cold-store costs continue [an].",
+        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nA Reykjavik base would raise transport costs because London is far away [k]. Harbourside sells 4,500 packs a year to London supermarkets, 800 km farther from a Reykjavik port [app]. Those extra freight costs would cut the £93,500 profit unless fresher fish offsets them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Harbourside earns £85 contribution from each of 4,500 frozen packs",
-            "The £289,000 fixed costs must be covered before any gain arises"
+            "A Reykjavik base would raise transport costs because London is far away"
           ],
           "application_max_2": [
             "4,500 packs at £140 with £55 variable cost",
-            "3,400 packs needed to break even, leaving a 1,100-pack cushion"
+            "4,500 packs a year to London supermarkets, 800 km farther from a Reykjavik port"
           ],
           "analysis_max_2": [
             "£382,500 total contribution leaves £93,500 profit after fixed costs",
-            "Losing 1,100 packs would remove the entire £93,500 profit"
+            "Extra freight costs would cut the £93,500 profit unless fresher fish offsets them"
           ]
         },
         "qwen_marking_keys": {
@@ -8400,19 +8400,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
-        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nFixed costs make that £92 contribution essential for reaching break-even [k]. Lindenvale needs 3,300 loaves to cover £303,600 fixed costs, so its 4,300 output gives a 1,000-loaf margin [app]. Losing 1,000 sales would wipe out the £92,000 profit, showing how sensitive profit is to price and cost changes [an].",
+        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nSlow dough preparation leaves spare oven capacity at night [k]. Lindenvale bakes 4,300 loaves a year in four ovens while dough preparation slows the line [app]. Buying pre-mixed dough could fill that spare capacity, spreading the £303,600 fixed costs and lifting profit even if the £58 variable cost rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "£92 difference between £150 price and £58 variable cost is contribution per loaf",
-            "Fixed costs make the £92 contribution essential for reaching break-even"
+            "Slow dough preparation leaves spare oven capacity at night"
           ],
           "application_max_2": [
             "4,300 loaves give £395,600 towards £303,600 fixed costs",
-            "3,300 loaves needed to break even, leaving a 1,000-loaf margin"
+            "4,300 loaves a year in four ovens while dough preparation slows the line"
           ],
           "analysis_max_2": [
             "After fixed costs, annual profit is £92,000",
-            "Losing 1,000 sales would wipe out the £92,000 profit"
+            "Pre-mixed dough could fill spare capacity, spreading £303,600 fixed costs and lifting profit"
           ]
         },
         "qwen_marking_keys": {

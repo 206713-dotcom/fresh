@@ -11231,19 +11231,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Yarmouth Nets Ltd might be making a loss from 250 nets a year.",
-        "model_answer": "Yarmouth's 250 custom nets bring in £30,000 of contribution against £50,000 fixed costs [k]. Each £260 net costs £140 in materials and labour, leaving £120 [app]. Total contribution falls £20,000 short of fixed costs, so the business makes a £20,000 loss [an].\n\nA loss continues unless contribution rises enough to cover fixed costs [k]. Yarmouth needs about 417 nets at £120 to break even, but 12 net-makers produce 250 a year [app]. Selling more nets or raising contribution per net would reduce the loss, while 250 leaves a shortfall [an].",
+        "model_answer": "Yarmouth's 250 custom nets bring in £30,000 of contribution against £50,000 fixed costs [k]. Each £260 net costs £140 in materials and labour, leaving £120 [app]. Total contribution falls £20,000 short of fixed costs, so the business makes a £20,000 loss [an].\n\nCustom nets made one at a time prevent batch production and keep output low [k]. Yarmouth's 12 net-makers complete only 250 nets a year, each sized for a particular vessel [app]. Without standard runs, the firm cannot spread its £50,000 fixed costs over more nets [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "250 custom nets bring £30,000 contribution against £50,000 fixed costs",
-            "A loss continues unless contribution rises enough to cover fixed costs"
+            "Custom nets made one at a time prevent batch production and keep output low"
           ],
           "application_max_2": [
             "Each £260 net costs £140 in materials and labour, leaving £120",
-            "12 net-makers produce 250 nets a year against 417 needed to break even"
+            "12 net-makers complete only 250 nets a year, each sized for a particular vessel"
           ],
           "analysis_max_2": [
             "Contribution falls £20,000 short, so Yarmouth makes a £20,000 loss",
-            "More nets or higher contribution would reduce the loss"
+            "Without standard runs, fixed costs of £50,000 cannot be spread over more nets"
           ]
         },
         "qwen_marking_keys": {

@@ -1209,19 +1209,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
-        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nThe heavy £640,000 fixed cost base makes profit vulnerable to a fall in output [k]. Porto needs 16,000 pairs to break even, so current output is only 4,000 pairs above that level [app]. Losing 4,000 pairs of sales would remove £160,000 contribution and erase the entire profit [an].",
+        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nPorto can take the retailer's 5,000-pair order without adding fixed costs [k]. The offer pays £60 a pair against a £45 variable cost, while current output is 20,000 pairs a year [app]. Accepting uses spare capacity and adds £75,000 to profit, raising it from £160,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Porto earns £40 contribution from each of its 20,000 pairs, giving £800,000 before fixed costs",
-            "The heavy £640,000 fixed cost base makes profit vulnerable to a fall in output"
+            "Porto can take the retailer's 5,000-pair order without adding fixed costs"
           ],
           "application_max_2": [
             "20,000 pairs at £85 with £45 variable cost and £640,000 fixed costs",
-            "16,000 pairs needed to break even, leaving a 4,000-pair cushion"
+            "Offer pays £60 a pair against £45 variable cost, with current output of 20,000 pairs"
           ],
           "analysis_max_2": [
             "The remaining annual profit is £160,000",
-            "Losing 4,000 pairs would remove £160,000 contribution and erase profit"
+            "Accepting uses spare capacity and adds £75,000 to profit from £160,000"
           ]
         },
         "qwen_marking_keys": {
