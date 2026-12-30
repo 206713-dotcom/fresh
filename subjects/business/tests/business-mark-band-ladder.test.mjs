@@ -124,7 +124,12 @@ test('2, 4, 6 and 8-mark ladders come from each question own mark_scheme tiers',
 });
 
 test('P2 8-mark application_analysis tiers only show rungs the scheme states, verbatim', () => {
-  const { q } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme && x.mark_scheme.application_analysis_max_6);
+  /* The rebuilt Paper 2 schemes use points/identification/working + explanation
+     keys, so build a scheme with the application_analysis tier key on a real
+     P2 question to keep the ladder's tier handling covered. */
+  const { q: base } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme);
+  const tierTexts = ['Band 1: application and analysis of the case facts in context.', 'Band 2: developed causal analysis applied to the case facts.'];
+  const q = Object.assign({}, base, { mark_scheme: { points_max_2: ['Award 1 mark for each valid point.'], application_analysis_max_6: tierTexts } });
   const ladder = MV.buildBandLadder(q);
   assert.ok(ladder);
   assert.deepEqual(Array.from(ladder.rungs, (r) => r.bandMark), [2, 8]);
@@ -151,7 +156,7 @@ test('explicit level band schemes use their own level wording and highlight by l
 });
 
 test('questions with no band wording show no ladder and no fallback general band', () => {
-  const { q: workingQ } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme && x.mark_scheme.working_marks);
+  const { q: workingQ } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme && (x.mark_scheme.working_max_4 || x.mark_scheme.working_max_2));
   assert.equal(MV.buildBandLadder(workingQ), null);
   assert.equal(MV.bandLadderHtml(workingQ, null), '');
   assert.equal(MV.bandLadderHtml(workingQ, { totalScore: 5 }), '');

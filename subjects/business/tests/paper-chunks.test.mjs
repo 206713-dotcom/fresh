@@ -254,29 +254,29 @@ test('study site maps a section index to the right global case', async () => {
   assert.notEqual(first.scenario_id, last.scenario_id);
 });
 
-test('study site opens Paper 2 on the new cases chunk, never fetches the hidden old chunks, and offers 300 cases', async () => {
+test('study site opens Paper 2 on the first chunk and offers all 3,300 cases once left_out is empty', async () => {
   const p2 = readJSON('data/paper2-index.json');
-  const oldChunk = /paper2-section-(?:[1-9]|[1-4]\d|5[0-5])\.json/;
+  const allChunk = /paper2-section-\d+\.json/;
   const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: {} }) });
   const resp = await h.api.lazyBank(2);
   assert.equal(resp.ok, true);
   const bank = await resp.json();
   await flush();
-  const chunkFetches = h.fetched.filter(u => /paper2\.sections\/paper2-section-\d+\.json/.test(u));
+  const chunkFetches = h.fetched.filter(u => allChunk.test(u));
   assert.equal(chunkFetches.length, 1, 'exactly one Paper 2 chunk is fetched initially');
-  assert.equal(bank.section, 56, 'the first chunk of written cases is the one opened');
-  assert.equal(bank.total, 3300, 'the bank holds the 3,000 old cases and the 300 written ones');
-  assert.equal(bank.leftOut.size, 3000, 'the old machine-made cases are left out');
+  assert.equal(bank.section, 1, 'the first chunk is the one opened');
+  assert.equal(bank.total, 3300, 'the bank holds the 3,000 rebuilt old cases and the 300 written ones');
+  assert.equal(bank.leftOut.size, 0, 'left_out is empty after the rebuild');
+  assert.equal(p2.left_out.length, 0, 'the index left_out is empty');
   const kept = bank.kept('1');
-  assert.equal(kept.length, 300, 'the 300 written cases are the ones on offer');
+  assert.equal(kept.length, 3300, 'all 3,300 cases are on offer');
   assert.ok(!h.fetched.some(u => /paper2\.json/.test(u)), 'the monolithic bank is never fetched');
-  assert.ok(!h.fetched.some(u => oldChunk.test(u)), 'no old machine-made chunk is fetched');
   const first = await bank.caseAt('1', kept[0]);
   const last = await bank.caseAt('1', kept[kept.length - 1]);
-  assert.equal(first.scenario_id, 'P2_SET_3001', 'the first offered case is the first written one');
-  assert.equal(last.scenario_id, 'P2_SET_3300', 'the last offered case is the last written one');
+  assert.equal(first.scenario_id, 'P2_SET_01', 'the first offered case is the first rebuilt old case');
+  assert.equal(last.scenario_id, 'P2_SET_3300', 'the last offered case is still the last written one');
   assert.equal(p2.sections[p2.sections.length - 1].end, 3300);
   await bank.loadAll();
-  assert.equal(bank.filter(() => true).length, 300, 'a search only sees the written cases');
-  assert.ok(!h.fetched.some(u => oldChunk.test(u)), 'loading the whole bank for a search still skips the hidden chunks');
+  assert.equal(bank.filter(() => true).length, 3300, 'a search sees the whole bank');
+  assert.equal(new Set(h.fetched.filter(u => allChunk.test(u))).size, 61, 'loading the whole bank fetches all 61 chunks');
 });

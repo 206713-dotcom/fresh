@@ -243,7 +243,8 @@ test('recorded baseline fixtures (marker-accuracy-before.json) replay with solid
     const prefix = String(fx.caseStemExcerpt || '').slice(0, 40);
     const scenario = scenarioSrc.find(s => String(fx.paper === 2 ? (s.case_study_insert || {}).main_stem || '' : s.scenario_stem || '').indexOf(prefix) === 0);
     if (!scenario) continue; /* excerpt not resolvable to a real scenario — skip */
-    const q = scenario.questions.find(q => Number(q.mark_value) === Number(fx.band));
+    const part = String(fx.questionId || '').split('/')[1] || '';
+    const q = scenario.questions.find(q => String(q.number) === part) || scenario.questions.find(q => Number(q.mark_value) === Number(fx.band));
     if (!q) continue;
     const info = {
       mark_value: Number(fx.band), marks: Number(fx.band), question_text: q.question_text,
