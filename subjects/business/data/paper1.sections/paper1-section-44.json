@@ -1532,29 +1532,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Manila Circuits Ltd in deciding whether it should pay the £90 team bonus.",
-        "model_answer": "Point 1: The £90 bonus could motivate all 15 teams to reach 220 boards, raising total output and helping the 6 weak teams catch up [k]. At Manila Circuits Ltd, each team of 10 shares the same target [app]. Higher output moves the firm toward 3,300 boards a week [an].\n\nPoint 2: Paying 15 bonuses each week is costly, and strong teams may resent supporting the 6 weak ones [k]. At Manila, teams that already hit 220 boards may feel the reward is unfair [app]. Resentment could reduce cooperation and output [an].",
+        "question_text": "Explain two consequences for Manila Circuits Ltd of six teams regularly missing targets.",
+        "model_answer": "Teams that miss output targets reduce total factory production and delay customer orders [k]. Six of Manila Circuits' 15 assembly teams regularly miss targets despite averaging 220 boards a week [app]. Fewer completed boards mean orders are late and managers may pay overtime to catch up [an].\n\nRepeated underperformance also lowers morale and puts pressure on stronger teams [k]. The Manila plant employs 150 workers organised into 15 teams of 10 [app]. Workers in weak teams may feel blamed while reliable teams face extra work, raising absence and turnover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team bonus motivates joint effort",
-            "Bonus can cause resentment and is costly"
+            "Teams missing output targets reduce factory production and delay orders",
+            "Repeated underperformance lowers morale and pressures stronger teams"
           ],
           "application_max_2": [
-            "15 teams and £90 bonuses at Manila Circuits Ltd",
-            "6 teams missing targets in Manila"
+            "Six of 15 teams regularly miss targets; average 220 boards a week",
+            "150 assembly workers organised into 15 teams of 10"
           ],
           "analysis_max_2": [
-            "Higher output approaches 3,300 boards a week",
-            "Unfairness may harm cooperation"
+            "Fewer completed boards mean late orders and overtime to catch up",
+            "Weak teams feel blamed while reliable teams face extra work"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Manila Circuits",
-            "150",
-            "15",
-            "220",
-            "£90"
+            "Manila Circuits Ltd",
+            "six teams",
+            "15 teams",
+            "150 assembly workers",
+            "220 boards",
+            "10 workers",
+            "Manila",
+            "electronic boards"
           ]
         }
       },
@@ -2147,29 +2150,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Singapore Hotels Ltd manages 5 city hotels in Singapore with 400 staff. All hiring and purchasing decisions in deciding whether Singapore Hotels Ltd should give managers local spending authority.",
-        "model_answer": "Point 1: Letting 5 managers spend up to £1,500 removes the 6-day delay on £300 repairs and improves guest service [k]. At Singapore Hotels Ltd, a broken machine can be replaced the same day [app]. Guests wait less and service improves across the 5 hotels [an].\n\nPoint 2: Head office would lose control of buying across 400 staff, and managers might overspend [k]. At Singapore, separate hotels may pay different prices for the same machine [app]. Inconsistent buying could raise costs [an].",
+        "question_text": "Explain two consequences for Singapore Hotels Ltd of the six-day delay in replacing a broken machine.",
+        "model_answer": "A broken machine left unrepaired reduces guest service quality [k]. Singapore Hotels manages five city hotels and a hotel manager needs six days to replace a £300 machine [app]. Guests wait longer for repairs, become dissatisfied and may post complaints or choose rival hotels [an].\n\nSlow repairs also force staff to work around faulty equipment, raising costs and stress [k]. The group employs 400 staff while each hotel waits for head-office approval [app]. Employees may lose time on workarounds, and repeated failures could raise maintenance costs across five hotels [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local authority speeds repairs",
-            "Delegation risks inconsistent spending"
+            "A broken machine left unrepaired reduces service quality",
+            "Slow repairs force staff to work around faulty equipment"
           ],
           "application_max_2": [
-            "5 hotels waiting 6 days for £300 machines",
-            "400 staff under head office at Singapore Hotels Ltd"
+            "Five city hotels; six days to replace a £300 machine",
+            "400 staff waiting for head-office approval"
           ],
           "analysis_max_2": [
-            "Faster repairs improve guest service",
-            "Different purchase choices may raise costs"
+            "Guests wait longer, become dissatisfied and complain or switch",
+            "Workarounds waste staff time and repeated failures raise maintenance costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Singapore Hotels",
-            "5",
-            "400",
-            "6",
-            "£1,500"
+            "Singapore Hotels Ltd",
+            "five city hotels",
+            "six days",
+            "£300",
+            "400 staff",
+            "hotel manager",
+            "head office"
           ]
         }
       },
@@ -5389,29 +5394,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glasgow Radio Ltd in deciding whether it should use one email template for all 35 advertisers.",
-        "model_answer": "Point 1: A template gives 35 businesses consistent briefs [k]. It reduces confusion about advert content at the station [app]. Standard briefs save the 8 producers time [an].\n\nPoint 2: Different advertisers need different details [k]. A standard email may miss specific needs that 8 producers must handle [app]. The 6 on-air mistakes show clear, tailored messages matter [an].\n\nConclusion: The template is justified for routine briefs with space for custom details. The 35 businesses need clarity without losing individual requirements.",
+        "question_text": "Explain two consequences for Glasgow Radio Ltd of the six on-air mistakes.",
+        "model_answer": "On-air mistakes reduce the professionalism listeners hear and can damage audience trust [k]. Glasgow Radio made six on-air mistakes last month after scripts reached presenters late [app]. Listeners may switch station, lowering audience figures that attract national advertisers [an].\n\nBroadcast errors also risk upsetting the 35 local advertisers sponsoring shows [k]. Advertisers want clearer briefs and reliable promotion from 26 presenters and 8 producers [app]. Repeated mistakes may prompt them to cancel or move adverts, cutting station revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Template gives consistent briefs",
-            "Different advertisers need tailored details"
+            "On-air mistakes damage professionalism and audience trust",
+            "Broadcast errors upset advertisers sponsoring shows"
           ],
           "application_max_2": [
-            "Template serves 35 local businesses",
-            "8 producers handle specific needs and 6 on-air mistakes"
+            "Six on-air mistakes last month and scripts reaching presenters late",
+            "35 local advertisers, 26 presenters and 8 producers"
           ],
           "analysis_max_2": [
-            "Standard briefs save producer time",
-            "Tailored messages reduce errors"
+            "Listeners switch station, lowering audience figures for advertisers",
+            "Advertisers may cancel or move adverts, cutting station revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Glasgow Radio",
-            "26",
-            "8",
-            "6",
-            "35"
+            "Glasgow Radio Ltd",
+            "six mistakes",
+            "on-air",
+            "35 local advertisers",
+            "26 presenters",
+            "8 producers",
+            "scripts"
           ]
         }
       },
@@ -6768,29 +6775,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chittagong Apparel Ltd in deciding whether it should spend £1,600 on the course.",
-        "model_answer": "Point 1: A £1,600 course could cut 12 faulty cuts and 15 leavers among 250 staff [k]. It trains 20 cutters in pattern reading and machine safety [app]. Better skills raise shirt quality [an].\n\nPoint 2: The 1-day instruction is cheaper [k]. Twenty trainees lose production time during 3 weeks [app]. The £80 per trainee adds up to £1,600 [an].\n\nConclusion: The course is justified because £1,600 is small compared with faulty shirts and replacing 15 cutters. The long-term savings outweigh the cost.",
+        "question_text": "Explain two consequences for Chittagong Apparel Ltd of faulty cuts made by new cutters.",
+        "model_answer": "Faulty cutting wastes fabric and creates rework [k]. Twelve new cutters made faulty cuts last month after receiving only one day of instruction [app]. Ruined cloth and replacement cutting add cost and delay the 250 sewing staff awaiting pieces [an].\n\nRepeated cutting errors also weaken quality and customer confidence in the shirts [k]. Chittagong Apparel makes shirts in Bangladesh with 250 sewing staff depending on accurate cut pieces [app]. Orders may be rejected or delayed, raising costs and risking buyers who expect consistent quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Course reduces faults and turnover",
-            "Current training is cheaper but weaker"
+            "Faulty cutting wastes fabric and creates work that must be redone",
+            "Repeated cutting errors weaken quality and customer confidence"
           ],
           "application_max_2": [
-            "£1,600 course targets 12 faulty cuts and 15 leavers",
-            "20 trainees lose 3 weeks of production at £80 each"
+            "Twelve new cutters made faulty cuts after only one day of instruction",
+            "250 sewing staff depending on accurate cut pieces"
           ],
           "analysis_max_2": [
-            "Better pattern reading raises shirt quality",
-            "Lost production time is a real cost"
+            "Ruined cloth and replacement cutting add cost and delay sewers",
+            "Rejected or delayed orders risk losing quality-conscious buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Chittagong Apparel",
-            "250",
-            "12",
-            "3-week",
-            "£80"
+            "Chittagong Apparel Ltd",
+            "twelve cutters",
+            "faulty cuts",
+            "250 sewing staff",
+            "shirts",
+            "one day of instruction"
           ]
         }
       },
@@ -7270,29 +7278,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lahore Foods Ltd in deciding whether it should pay the £1,800 agency fee.",
-        "model_answer": "Point 1: The £1,800 fee brings 50 applicants for 9 posts [k]. That is far more than the 2 qualified internal candidates [app]. A bigger pool improves hiring quality [an].\n\nPoint 2: Only 2 of 6 internal staff qualified [k]. Cheaper advertising might also work, saving the £1,800 [app]. The fee may not guarantee qualified supervisors [an].\n\nConclusion: Paying is justified if 9 supervisors cannot be found internally. A cheaper advert should be tried first because 4 of 6 internal applicants were unqualified.",
+        "question_text": "Explain two consequences for Lahore Foods Ltd of having only two qualified internal applicants.",
+        "model_answer": "Internal recruitment only works when enough existing staff have the required skills [k]. Lahore Foods advertised nine supervisor posts internally, drew six applicants and found only two qualified [app]. Seven posts remain unfilled, leaving production teams short of supervision or needing outside candidates [an].\n\nA lack of qualified internal applicants also increases the time and cost of filling vacancies [k]. The frozen meals business needs nine production supervisors in Lahore [app]. More spending on advertising and selection is needed, while existing supervisors carry extra duties that slow decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Agency brings a wide applicant pool",
-            "Cheaper advertising may suffice"
+            "Internal recruitment works only when existing staff have the required skills",
+            "A shortage of qualified applicants increases time and cost of filling vacancies"
           ],
           "application_max_2": [
-            "£1,800 fee brings 50 applicants for 9 posts",
-            "Only 2 of 6 internal applicants qualified"
+            "Nine supervisor posts, six internal applicants, only two qualified",
+            "Frozen meals production in Lahore"
           ],
           "analysis_max_2": [
-            "A bigger pool improves hiring quality",
-            "A cheaper advert could save the fee"
+            "Seven posts remain unfilled leaving teams short of supervision",
+            "Extra advertising and selection costs while supervisors carry extra duties"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lahore Foods",
-            "9",
-            "6",
-            "50",
-            "£1,800"
+            "Lahore Foods Ltd",
+            "nine supervisor posts",
+            "six applicants",
+            "two qualified",
+            "frozen meals",
+            "Lahore"
           ]
         }
       },
@@ -9988,29 +9997,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Recife Seafood Ltd prepares fish in Recife, Brazil, with 95 workers in 5 teams. Each team in deciding whether Recife Seafood Ltd should pay the £45 bonus as well as giving praise.",
-        "model_answer": "Point 1: The £45 bonus rewards output while praise targets the 36% who feel unnoticed among 95 workers [k]. The 2 teams missing 30 crates get a clear incentive [app]. Money and recognition tackle different problems [an].\n\nPoint 2: Two rewards cost more, and teams may compete rather than cooperate [k]. With only 5 teams, a team bonus could cause friction [app]. Competition may harm the shared fish-processing work [an].\n\nConclusion: Both are justified because money drives the 30-crate target while praise reaches 34 unnoticed workers. They solve different problems for the 95 staff.",
+        "question_text": "Explain two consequences for Recife Seafood Ltd of 11 workers leaving last year.",
+        "model_answer": "High turnover removes trained fish preparation staff and forces recruitment and training costs [k]. Eleven of Recife Seafood's 95 workers left last year while two teams already miss targets [app]. Replacing them takes time and money, while weaker teams fall further behind their 30-crate target [an].\n\nLosing workers also reduces experience and disrupts team routines [k]. Recife organises 95 workers into five teams processing fish in Recife [app]. New staff need time to learn standards, so quality and output may suffer while team members cover gaps [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Money rewards output while praise meets recognition needs",
-            "Two rewards cost more and may cause competition"
+            "High turnover removes trained staff and adds recruitment and training costs",
+            "Losing workers reduces experience and disrupts team routines"
           ],
           "application_max_2": [
-            "£45 bonus and praise for 95 workers and 5 teams",
-            "2 teams miss 30 crates and 34 feel unnoticed"
+            "11 of 95 workers left last year with two teams missing targets",
+            "Five teams processing 30 crates a shift"
           ],
           "analysis_max_2": [
-            "Different problems are tackled together",
-            "Competition may harm cooperation"
+            "Replacing leavers takes time and money while weak teams fall further behind",
+            "New staff need time to learn standards while team members cover gaps"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Recife Seafood",
-            "95",
-            "5",
-            "30",
-            "£45"
+            "Recife Seafood Ltd",
+            "11 workers",
+            "95 workers",
+            "five teams",
+            "30 crates",
+            "two teams",
+            "Recife",
+            "fish"
           ]
         }
       },
@@ -10111,29 +10123,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Porto Alegre Tech Ltd develops software in Porto Alegre, Brazil, with 100 developers in 10 self-managed teams. No one in deciding whether Porto Alegre Tech Ltd should appoint 10 team leads.",
-        "model_answer": "Point 1: Ten leads with £1,200 authority would end 5-day delays stopping 100 developers [k]. A £600 licence can be approved locally [app]. Development can continue without costly stoppages [an].\n\nPoint 2: Hierarchy may harm the creativity that self-managed teams value [k]. Developers may see 10 leads as controlling [app]. Lost creativity could damage the software [an].\n\nConclusion: Leads are justified as a rotating role. Controlled authority up to £12,000 total ends delays without permanently limiting creativity. In this case, Managers want to appoint 10 team leads with spending power up to £1,200.",
+        "question_text": "Explain two consequences for Porto Alegre Tech Ltd of the five-day wait to approve a £600 licence.",
+        "model_answer": "Waiting for approval can leave skilled staff unable to work [k]. Porto Alegre Tech has 100 developers in 10 self-managed teams waiting five days for a £600 licence [app]. Work stops during that wait, so salaried developers produce nothing and project deadlines slip [an].\n\nApproval delays also raise the risk that clients lose confidence in the software firm [k]. The company operates in Porto Alegre with 100 developers organised in self-managed teams [app]. Repeated pauses can delay releases and force managers to spend time chasing authorisation, increasing costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leads end approval delays",
-            "Hierarchy may harm creativity"
+            "Waiting for approval can leave skilled staff unable to continue work",
+            "Approval delays risk clients losing confidence in the firm"
           ],
           "application_max_2": [
-            "10 leads and £1,200 authority for 100 developers",
-            "Self-managed teams fear losing creativity"
+            "100 developers in 10 self-managed teams waiting five days for a £600 licence",
+            "Software development in Porto Alegre"
           ],
           "analysis_max_2": [
-            "Work continues without stoppages",
-            "Lower creativity could harm software quality"
+            "Work stops, salaried developers produce nothing and deadlines slip",
+            "Repeated pauses delay releases and managers spend time chasing approval"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Porto Alegre Tech",
-            "100",
-            "10",
-            "5",
-            "£1,200"
+            "Porto Alegre Tech Ltd",
+            "100 developers",
+            "10 self-managed teams",
+            "five days",
+            "£600",
+            "licence",
+            "software"
           ]
         }
       },
@@ -10357,29 +10371,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Winnipeg Cover Ltd in deciding whether it should email its 90 policyholders quarterly.",
-        "model_answer": "Point 1: An email bulletin keeps 90 policyholders informed quickly and cuts postage [k]. Quarterly updates reach all 90 at once [app]. Regular news keeps clients aware of changes [an].\n\nPoint 2: Important policy changes may be ignored in email and some clients prefer letters [k]. Outdated advice from 23 agents shows how messages fail [app]. Missed emails could cause complaints [an].\n\nConclusion: The email is justified for routine news. Letters should cover formal changes because 90 clients need clarity as well as speed.",
+        "question_text": "Explain two consequences for Winnipeg Cover Ltd of 23 agents giving clients outdated advice.",
+        "model_answer": "Outdated advice can leave clients with unsuitable insurance and cause complaints [k]. Twenty-three agents at Winnipeg Cover gave clients outdated advice after policy changes arrived by memo [app]. Clients may discover poor cover when claiming, damaging trust and prompting refunds or compensation [an].\n\nAdvice errors also expose an insurer to regulatory scrutiny and lost sales [k]. Winnipeg Cover employs 140 agents and 12 managers serving policyholders in Canada [app]. Regulators could impose penalties, while unhappy clients move to rivals and reduce renewal income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email is quick and cheap for clients",
-            "Important changes may be ignored in email"
+            "Outdated advice leaves clients with unsuitable cover and complaints",
+            "Advice errors expose an insurer to regulatory scrutiny and lost sales"
           ],
           "application_max_2": [
-            "90 policyholders emailed quarterly",
-            "23 agents gave outdated advice after memos failed"
+            "23 agents gave outdated advice after policy changes arrived by memo",
+            "140 agents, 12 managers and 90 policyholders"
           ],
           "analysis_max_2": [
-            "Regular news keeps clients informed",
-            "Missed messages could cause complaints"
+            "Clients discover poor cover when claiming, prompting refunds or compensation",
+            "Regulators may impose penalties while unhappy clients move to rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Winnipeg Cover",
-            "140",
-            "12",
-            "23",
-            "90"
+            "Winnipeg Cover Ltd",
+            "23 agents",
+            "outdated advice",
+            "policy changes",
+            "140 agents",
+            "12 managers",
+            "90 policyholders",
+            "memo"
           ]
         }
       },

@@ -3518,29 +3518,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coppersedge Plating Ltd in deciding whether it should spend £310,000 sealing the plant rather than pay the charge.",
-        "model_answer": "Point 1: Sealing stops a charge that recurs every year [k]. Coppersedge Plating Ltd pays £256,000 annually on 640,000 parts, so the £310,000 one-off cost is repaid in about fifteen months [app]. It also stops chrome entering groundwater used by households [an].\n\nPoint 2: The outlay is large and may disrupt work [k]. A business charging £2.75 a part must find £310,000, and sealing may interrupt production [app]. The charge may not be enforced for long [an].\n\nConclusion: Seal the plant. The charge repays the cost within fifteen months and repeated pollution would damage the contracts that keep the line busy.",
+        "question_text": "Explain how Coppersedge Plating Ltd's output of 640,000 parts generates revenue.",
+        "model_answer": "Revenue equals the number of parts coated multiplied by the price charged per part [k]. Coppersedge Plating treats 640,000 parts a year at £2.75 each [app]. That produces £1,760,000 annual revenue from chrome coating [an].\n\nHigh output helps a plating firm spread fixed costs over more parts [k]. Coppersedge operates a chrome plating plant in Paraguay [app]. Strong demand keeps the plant busy and helps cover its fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sealing ends a recurring annual charge",
-            "The £310,000 outlay can interrupt production"
+            "Revenue equals parts coated multiplied by price charged per part",
+            "High output helps a plating firm spread fixed costs over more parts"
           ],
           "application_max_2": [
-            "£256,000 a year on 640,000 parts",
-            "A £310,000 outlay against £2.75 per part"
+            "640,000 parts a year at £2.75 each",
+            "Chrome plating plant in Paraguay"
           ],
           "analysis_max_2": [
-            "The one-off cost is repaid quickly",
-            "Lost production reduces the immediate benefit"
+            "Output produces £1,760,000 annual revenue",
+            "Strong demand keeps the plant busy and helps cover fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£0.40",
+            "Coppersedge Plating Ltd",
             "640,000 parts",
-            "£256,000",
+            "£2.75",
+            "£1,760,000",
+            "£0.40",
             "£310,000",
-            "Coppersedge Plating Ltd"
+            "Paraguay",
+            "chrome"
           ]
         }
       },
@@ -3766,30 +3769,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fennick Appliances Ltd in deciding whether it should offer interest-free credit rather than cut output by 15%.",
-        "model_answer": "Point 1: Interest-free credit answers the rate rise directly [k]. Fennick Appliances Ltd can keep 190,000 units selling despite 10.25% rates, while a 15% output cut would idle plant and raise fixed cost per refrigerator [app]. Keeping output avoids idle capacity [an].\n\nPoint 2: Offering credit costs the business interest [k]. With incomes down 3%, the 15% tax adds £64.50 to a £430 refrigerator and some buyers may default, so Fennick must fund the credit itself [app]. Defaults would turn sales into losses [an].",
+        "question_text": "Explain how selling 190,000 refrigerators at £430 determines Fennick Appliances Ltd's revenue.",
+        "model_answer": "Revenue equals quantity sold multiplied by selling price [k]. Fennick Appliances makes 190,000 refrigerators a year sold at £430 each [app]. Total revenue is £81,700,000, the base from which production costs must be covered [an].\n\nHigh sales volume helps spread fixed costs across many appliances [k]. Fennick assembles refrigerators in Namibia with 190,000 units of annual output [app]. If sales tax or lower incomes reduce demand, revenue and profit could fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Credit supports sales when borrowing is dear",
-            "Interest-free credit carries cost and default risk"
+            "Revenue equals quantity sold multiplied by selling price",
+            "High sales volume helps spread fixed costs across many appliances"
           ],
           "application_max_2": [
-            "10.25% rates affect 190,000 units",
-            "Incomes down 3% on £430 refrigerators"
+            "190,000 refrigerators a year sold at £430 each",
+            "Refrigerators assembled in Namibia"
           ],
           "analysis_max_2": [
-            "Maintaining output avoids idle capacity",
-            "Defaults would reduce the benefit of credit"
+            "Total revenue is £81,700,000 from which production costs are covered",
+            "If demand falls, revenue and profit could fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
+            "Fennick Appliances Ltd",
+            "190,000",
             "£430",
-            "£64.50",
+            "£81,700,000",
+            "15%",
             "10.25%",
             "3%",
-            "Fennick Appliances Ltd"
+            "Namibia",
+            "refrigerators"
           ]
         }
       },
@@ -4014,30 +4020,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakharrow Furniture plc in deciding whether it should raise its pound price to cover the tariff.",
-        "model_answer": "Point 1: Passing on the tariff protects the margin [k]. Oakharrow Furniture plc could recover the £148 on the 45% of 58,000 tables sold in the United States [app]. American buyers may accept a rise because local tables are dearer still [an].\n\nPoint 2: A full rise could push buyers to local suppliers [k]. A 20% increase on a £740 table is large, and the 13% peso depreciation already gives room to absorb part of it [app]. Losing orders would idle Mexican capacity [an].",
+        "question_text": "Explain how Oakharrow Furniture plc's sales to the United States contribute to revenue.",
+        "model_answer": "Export revenue is the number of exported units multiplied by the selling price [k]. Oakharrow Furniture makes 58,000 tables at £740 each and exports 45% to the United States [app]. It exports 26,100 tables worth £19,314,000, about 45% of £42,920,000 total revenue [an].\n\nA high export share makes a company sensitive to conditions in that overseas market [k]. Oakharrow sells oak tables from Mexico, with 26,100 tables going to US buyers [app]. A fall in US orders would cut almost half of revenue and reduce profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Passing on the tariff protects margin",
-            "A full rise may lose orders to local makers"
+            "Export revenue is exported units multiplied by selling price",
+            "A high export share makes a company sensitive to that overseas market"
           ],
           "application_max_2": [
-            "£148 on 45% of 58,000 tables",
-            "A 13% peso fall offsets part of the 20% tariff"
+            "58,000 tables at £740 each with 45% exported to the United States",
+            "Oak tables made in Mexico"
           ],
           "analysis_max_2": [
-            "Local prices may allow a rise",
-            "Lost volume would raise unit costs"
+            "26,100 exported tables are worth £19,314,000 of £42,920,000 revenue",
+            "A fall in US orders would cut almost half of revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20%",
-            "£148",
+            "Oakharrow Furniture plc",
+            "58,000",
             "£740",
             "45%",
-            "13%",
-            "Oakharrow Furniture plc"
+            "26,100",
+            "£19,314,000",
+            "£42,920,000",
+            "Mexico",
+            "United States"
           ]
         }
       },
@@ -4262,30 +4271,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensholt Vet Clinics Ltd in deciding whether it should switch to the pricier supplier.",
-        "model_answer": "Point 1: Switching protects the clinic's reputation [k]. Ravensholt Vet Clinics Ltd depends on pet owners' trust for 210,000 visits at £28, and a link to testing on dogs could be damaging [app]. Animal welfare is central to a veterinary business [an].\n\nPoint 2: The switch adds significant cost [k]. A 21% higher bill adds £336,000 to £1,600,000 across 34 clinics, and clients may not care about the supplier [app]. Prices may have to rise, losing more clients [an].\n\nConclusion: Switch to the pricier supplier. The £336,000 is small beside revenue from 210,000 visits, and a boycott would be far more damaging.",
+        "question_text": "Explain how Ravensholt Vet Clinics Ltd's annual revenue is generated from 210,000 visits.",
+        "model_answer": "Veterinary revenue equals the number of visits multiplied by the price per visit [k]. Ravensholt Vet Clinics treats 210,000 animals a year at £28 a visit [app]. That generates £5,880,000 annual revenue across 34 clinics [an].\n\nDividing total revenue across clinics shows average income per site [k]. Ravensholt operates 34 animal clinics in Honduras [app]. Revenue averages about £172,941 per clinic, while its £1,600,000 drug bill uses over a quarter of income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Switching protects reputation and trust",
-            "The switch raises the drug bill by £336,000"
+            "Veterinary revenue equals visits multiplied by price per visit",
+            "Dividing total revenue across clinics shows average income per site"
           ],
           "application_max_2": [
-            "210,000 visits at £28 depend on trust",
-            "A 21% rise on £1,600,000 across 34 clinics"
+            "210,000 visits a year at £28 a visit",
+            "34 animal clinics in Honduras and £1,600,000 drug bill"
           ],
           "analysis_max_2": [
-            "Animal welfare is core to the service",
-            "Higher prices could deter clients"
+            "Revenue is £5,880,000 a year across 34 clinics",
+            "Average revenue is about £172,941 per clinic and drugs use over a quarter of income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "210,000",
+            "Ravensholt Vet Clinics Ltd",
+            "210,000 animals",
             "£28",
+            "£5,880,000",
+            "34 clinics",
+            "£172,941",
             "£1,600,000",
-            "21%",
-            "£336,000",
-            "Ravensholt Vet Clinics Ltd"
+            "Honduras",
+            "21%"
           ]
         }
       },
@@ -8277,28 +8289,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vistula Furniture in deciding whether it should certify all supplies rather than switch to recycled board.",
-        "model_answer": "Point 1: Certification keeps solid oak tables, which customers pay premium prices for [k]. At £2.89 per table the £260,000 fee is easily absorbed on 90,000 tables [app]. It restores legal compliance and answers campaigner claims about 15% of oak [an].\n\nPoint 2: Recycled board avoids dependence on forest certification and may appeal to green buyers [k]. Switching changes the product and could need new machinery for a firm with 420 staff [app]. It risks the £54,000,000 revenue built on solid oak tables [an].",
+        "question_text": "Explain how Vistula Furniture's labour productivity is calculated from 90,000 tables and 420 staff.",
+        "model_answer": "Labour productivity measures the number of tables produced per employee [k]. Vistula Furniture makes 90,000 oak tables a year with 420 staff [app]. Output is about 214 tables per worker a year [an].\n\nHigher productivity allows a furniture maker to spread labour costs over more tables [k]. Vistula earns £54,000,000 revenue from 90,000 oak tables in Poland [app]. Efficient production helps keep cost per table competitive against other furniture makers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects existing premium products and ensures legal sourcing.",
-            "Switching materials changes the product and may require new investment."
+            "Labour productivity measures tables produced per employee",
+            "Higher productivity spreads labour costs over more tables"
           ],
           "application_max_2": [
-            "The £260,000 fee is £2.89 on each of Vistula's 90,000 oak tables.",
-            "15% of Vistula's oak is from unclear sources, risking its £54,000,000 revenue."
+            "90,000 oak tables a year with 420 staff",
+            "£54,000,000 revenue in Poland"
           ],
           "analysis_max_2": [
-            "Keeping oak protects premium prices and resolves campaigner concerns.",
-            "Recycled board would need new machinery and could lose oak customers."
+            "Output is about 214 tables per worker a year",
+            "Efficient production keeps cost per table competitive"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
+            "Vistula Furniture",
+            "90,000",
+            "420 staff",
+            "£54,000,000",
             "£260,000",
-            "£2.89",
-            "Vistula Furniture"
+            "15%",
+            "Poland",
+            "oak tables"
           ]
         }
       },
@@ -8527,28 +8543,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sablewave Audio in deciding whether it should borrow £20,000,000 to automate assembly or cut export prices by 9%.",
-        "model_answer": "Point 1: Robots would offset the strong won by lowering unit costs [k]. The £1,300,000 interest is affordable on £64,000,000 of revenue [app]. Automation protects the margin on 800,000 speakers without giving away price [an].\n\nPoint 2: A 9% price cut directly protects export volume [k]. It gives away margin permanently and may not stop buyers switching [app]. With 520 staff and 6.5% interest, a £20,000,000 loan adds fixed cost if orders fall [an].\n\nConclusion: Automate rather than cut prices. Fix the interest rate and phase the £20,000,000 spend while the won is strong.",
+        "question_text": "Explain how Sablewave Audio's labour productivity is calculated from its output and staff.",
+        "model_answer": "Labour productivity measures output produced per employee over a period [k]. Sablewave Audio makes 800,000 wireless speakers a year with 520 staff [app]. Output per worker is about 1,538 speakers a year [an].\n\nHigher productivity means a firm can produce more output with the same workforce [k]. Sablewave earns £64,000,000 revenue from its 520 staff in South Korea [app]. Strong output per employee helps cover wage costs and keeps unit costs competitive [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers unit costs, tackling the cause of uncompetitive prices.",
-            "A price cut protects volume but permanently reduces margin per unit."
+            "Labour productivity measures output produced per employee over a period",
+            "Higher productivity means more output with the same workforce"
           ],
           "application_max_2": [
-            "The £1,300,000 interest on £20,000,000 at 6.5% is 2% of Sablewave's £64,000,000 revenue.",
-            "Sablewave makes 800,000 speakers with 520 staff as the won rises 9%."
+            "800,000 wireless speakers a year with 520 staff",
+            "£64,000,000 revenue from staff in South Korea"
           ],
           "analysis_max_2": [
-            "Lower costs from robots offset the 9% stronger won without losing margin.",
-            "A 9% cut plus new loan interest could squeeze profit if volume falls."
+            "Output per worker is about 1,538 speakers a year",
+            "Strong output per employee helps cover wage costs and keep unit costs competitive"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9%",
+            "Sablewave Audio",
+            "800,000",
+            "520 staff",
             "£64,000,000",
-            "£1,300,000",
-            "Sablewave Audio"
+            "£20,000,000",
+            "South Korea",
+            "wireless speakers",
+            "9%"
           ]
         }
       },
@@ -9905,28 +9925,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mekelle Leather in deciding whether it should accept the global brand's offer.",
-        "model_answer": "Point 1: The brand buys 60% of output and opens 20 countries [k]. Design training could transform Mekelle into a recognised exporter with 700 jobs [app]. It reduces dependence on a few local buyers [an].\n\nPoint 2: £38 against £50 loses £2,160,000 a year [k]. The 15% export tax cuts the return further on £15,000,000 of revenue [app]. Dependence on one buyer grows across 180,000 bags [an].\n\nConclusion: Accept only for a limited period and volume. Gain skills and contacts without locking 60% of output into a low price.",
+        "question_text": "Explain how Mekelle Leather's output per worker is calculated.",
+        "model_answer": "Labour productivity measures output produced per employee [k]. Mekelle Leather makes 300,000 leather bags a year with 700 staff [app]. Output is about 429 bags per worker, showing the workforce's current productivity [an].\n\nHigher productivity allows a business to produce more bags with the same number of staff [k]. Mekelle employs 700 staff in Ethiopia earning £15,000,000 revenue [app]. Improving output per worker can lower average cost per bag and strengthen competitiveness [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A large contract with training and market access can build an exporter.",
-            "A low price and export tax reduce returns and create buyer dependence."
+            "Labour productivity measures output produced per employee",
+            "Higher productivity allows more bags to be produced with the same staff"
           ],
           "application_max_2": [
-            "The brand's £38 price loses £2,160,000 on 180,000 bags against £50.",
-            "Mekelle has 700 staff and £15,000,000 revenue with a 15% export tax."
+            "300,000 leather bags a year with 700 staff",
+            "£15,000,000 revenue in Ethiopia"
           ],
           "analysis_max_2": [
-            "New skills and 20-country access can diversify Mekelle's customers.",
-            "A 15% tax on top of a £12 price cut deepens the revenue loss."
+            "Output is about 429 bags per worker",
+            "Improving output per worker can lower average cost per bag"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,160,000",
-            "180,000",
-            "15%",
-            "Mekelle Leather"
+            "Mekelle Leather",
+            "300,000 bags",
+            "700 staff",
+            "£15,000,000",
+            "£38",
+            "£50",
+            "Ethiopia",
+            "leather bags"
           ]
         }
       },

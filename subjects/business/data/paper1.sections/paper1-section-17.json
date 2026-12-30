@@ -9251,29 +9251,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stannary Print in deciding whether the directors should appoint a third supervisor for £34,000 a year or train 6 team leaders for £8,200.",
-        "model_answer": "Point 1: [k] A third supervisor narrows the span. [app] The load falls from 31 operators to about 21 each across 6 presses, so queries are answered faster and the 9 hours of weekly downtime should fall. [an] At £34,000 a year it is a permanent fix for the 74 staff, with clear authority to act.\n\nPoint 2: [k] Training is cheaper and uses existing staff. [app] At £8,200 six senior operators could solve first-line problems on their presses, leaving supervisors for bigger issues. [an] Trained team leaders still run machines and may be ignored without formal authority, so the 6.8% defect rate may persist.",
+        "question_text": "Explain two consequences for Stannary Print of a 6.8% defect rate and nine hours of weekly downtime.",
+        "model_answer": "Defective printing wastes materials and requires rework before orders can be finished [k]. Stannary Print has a 6.8% defect rate while running six printing presses [app]. Each faulty batch uses paper and machine time again, raising costs and reducing the good output delivered to customers [an].\n\nMachine breakdowns reduce available production capacity and delay customer orders [k]. Downtime averages nine hours a week across operations employing 74 staff [app]. Lost press time pushes back deadlines, may require overtime or outsourcing, and can damage customer relationships [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More supervisors reduce spans and speed decisions",
-            "Team leader training is cheaper but may lack authority"
+            "Defective printing wastes materials and requires rework",
+            "Machine breakdowns reduce production capacity and delay orders"
           ],
           "application_max_2": [
-            "31 operators per supervisor; 6.8% defects and 9 hours downtime",
-            "£34,000 supervisor versus £8,200 training at Stannary Print"
+            "6.8% defect rate across six printing presses",
+            "Nine hours of downtime a week and 74 staff"
           ],
           "analysis_max_2": [
-            "Faster answers cut downtime across 6 presses",
-            "Unauthorised team leaders may not reduce defects"
+            "Faulty batches use paper and machine time again, raising costs",
+            "Lost press time delays deadlines and may require overtime or outsourcing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "31 operators",
-            "6 presses",
-            "9 hours",
+            "Stannary Print",
             "6.8%",
-            "Stannary Print"
+            "six printing presses",
+            "nine hours",
+            "74 staff",
+            "downtime",
+            "defect rate"
           ]
         }
       },

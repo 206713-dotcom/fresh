@@ -6332,29 +6332,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Reykjavik Fishing Gear Ltd in deciding whether it should send service updates instead of visiting clients.",
-        "model_answer": "Point 1: [k] Written service updates reach all customers cheaply [app], so the 30 operators in Reykjavik get consistent spare-part information in writing; [an] regular updates keep every operator informed without travel costs.\n\nPoint 2: [k] Updates cannot demonstrate parts or hear concerns [app], whereas visiting the 30 operators lets crews at Reykjavik Fishing Gear Ltd ask about net failures; [an] face-to-face contact resolves problems immediately.\n\nConclusion: Send regular service updates for routine spare-part changes; and reserve client visits for complex gear problems and key customers.",
+        "question_text": "Explain two consequences for Reykjavik Fishing Gear Ltd of service staff giving different advice.",
+        "model_answer": "Inconsistent advice confuses customers and can lead them to fit the wrong spare parts [k]. Service staff at Reykjavik Fishing Gear give different advice to 30 fishing operators [app]. Crews may order incorrect components or damage nets, increasing costs and delaying repairs at sea [an].\n\nContradictory messages also undermine trust in the supplier's expertise [k]. Operators already complain they learn about spare-part changes late [app]. If crews cannot rely on advice, they may switch to another gear supplier, costing Reykjavik repeat orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Service updates are cheap and consistent",
-            "Visits allow demonstration and feedback"
+            "Inconsistent advice confuses customers and risks fitting wrong parts",
+            "Contradictory messages undermine trust in supplier expertise"
           ],
           "application_max_2": [
-            "30 operators in Reykjavik",
-            "Net failures and spare-part changes"
+            "Service staff giving different advice to 30 fishing operators",
+            "Crews learning about spare-part changes late"
           ],
           "analysis_max_2": [
-            "Updates reach all operators without travel",
-            "Face-to-face contact resolves issues fast"
+            "Crews order incorrect components or damage nets, adding cost and delay",
+            "Unreliable advice prompts operators to switch suppliers and lose repeat orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Reykjavik Fishing Gear Ltd",
             "30 fishing operators",
-            "client visits",
-            "service updates",
-            "Reykjavik"
+            "service staff",
+            "spare-part changes",
+            "nets",
+            "Reykjavik",
+            "Iceland"
           ]
         }
       },
@@ -8426,29 +8428,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Granada Olive Oil Ltd in deciding whether it should give a pay rise rather than extra responsibility.",
-        "model_answer": "Point 1: [k] A pay rise rewards all staff quickly [app], so the 50 workers in Granada gain immediately and may value it more than added duties; [an] a visible reward can lift morale fast.\n\nPoint 2: [k] Pay does not address lack of control [app], which underlies low morale at Granada Olive Oil Ltd and risks premium oil quality; [an] without ownership, quality checks may stay weak.\n\nConclusion: Offer extra responsibility first to rebuild morale; then consider a modest pay rise once quality improves at Granada Olive Oil Ltd.",
+        "question_text": "Explain two consequences for Granada Olive Oil Ltd of low morale among its workers.",
+        "model_answer": "Low morale reduces effort and care, lowering productivity and product quality [k]. Granada Olive Oil employs 50 workers bottling premium olive oil while morale has dipped [app]. Careless bottling could create defects that undermine the premium brand's reputation [an].\n\nPoor morale also raises absence and turnover among staff [k]. Granada relies on 50 workers to bottle and market premium oil to customers [app]. Managers may need to recruit and train replacements, raising costs and disrupting output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay rise rewards staff quickly",
-            "Responsibility addresses lack of control"
+            "Low morale reduces effort and care, lowering productivity and quality",
+            "Poor morale raises absence and turnover among staff"
           ],
           "application_max_2": [
-            "50 workers in Granada",
-            "Quality checks on premium olive oil"
+            "50 workers bottling premium olive oil while morale has dipped",
+            "Granada's premium brand reputation"
           ],
           "analysis_max_2": [
-            "Visible reward lifts morale fast",
-            "Lack of control harms quality"
+            "Careless bottling creates defects that undermine premium reputation",
+            "Recruiting and training replacements raises costs and disrupts output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Granada Olive Oil Ltd",
             "50 workers",
-            "extra responsibility",
-            "pay rise",
-            "Granada"
+            "premium olive oil",
+            "Granada",
+            "morale",
+            "brand reputation"
           ]
         }
       },
@@ -8672,29 +8675,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chiang Rai Tea Estates Co in deciding whether it should use a job advertisement rather than community groups.",
-        "model_answer": "Point 1: [k] A clear job advertisement states terms and dates [app], so all 15 picker applicants in Chiang Rai know the harvest dates and what is expected; [an] clarity means fewer late or badly informed pickers.\n\nPoint 2: [k] Advertisements may not reach remote communities [app], where reliable pickers live near Chiang Rai Tea Estates Co; [an] community groups can reach workers an advert misses.\n\nConclusion: Post a clear job advertisement with harvest dates; and share it through community groups to reach reliable local pickers for the 15 posts.",
+        "question_text": "Explain two consequences for Chiang Rai Tea Estates Co of unreliable seasonal recruitment.",
+        "model_answer": "Seasonal harvesting depends on enough pickers arriving when tea leaves are ready [k]. Chiang Rai Tea Estates needs 15 pickers each season, yet workers arrive without knowing harvest dates [app]. If too few arrive on time, leaves picked late lose quality and cut estate income [an].\n\nUnreliable recruitment also forces managers to spend time chasing workers instead of planning picking [k]. The estate grows and picks tea leaves in Chiang Rai using 15 seasonal pickers [app]. Repeated uncertainty raises recruitment costs and leaves labour short at the busiest point [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Adverts state clear terms",
-            "Community groups reach remote workers"
+            "Seasonal harvesting depends on enough pickers arriving when leaves are ready",
+            "Unreliable recruitment diverts managers from planning picking"
           ],
           "application_max_2": [
-            "15 picker posts in Chiang Rai",
-            "Workers coming without harvest-date information"
+            "15 pickers needed each season; workers arriving without knowing harvest dates",
+            "Tea leaves grown and picked in Chiang Rai"
           ],
           "analysis_max_2": [
-            "Clarity cuts late starts",
-            "Groups reach workers adverts miss"
+            "Late picking loses leaf quality and reduces estate income",
+            "Repeated uncertainty raises recruitment costs and leaves labour short"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Chiang Rai Tea Estates Co",
             "15 pickers",
-            "community groups",
-            "job advertisement",
-            "Chiang Rai"
+            "tea leaves",
+            "harvest dates",
+            "Chiang Rai",
+            "seasonal"
           ]
         }
       },
@@ -9533,29 +9537,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Klaipeda Port Services Ltd in deciding whether it should keep leaders working alongside teams.",
-        "model_answer": "Point 1: [k] Leaders who do the work understand it [app], so those loading cargo with the 130 staff in Klaipeda gain respect and know the job; [an] shared work helps leaders relate to teams.\n\nPoint 2: [k] Manual duties leave little time to supervise [app], so safety rules may be missed among the 130 workers at Klaipeda Port Services Ltd; [an] busy shifts risk accidents without proper checks.\n\nConclusion: Keep leaders close to the work but give protected supervision time; so the 130 workers in Klaipeda get safety checks during cargo operations.",
+        "question_text": "Explain why health and safety is important for Klaipeda Port Services Ltd.",
+        "model_answer": "Port work involves manual handling and machinery that can injure workers [k]. Klaipeda Port Services employs 130 workers loading cargo, with team leaders working alongside crews [app]. An accident could stop operations, injure staff and expose the company to fines and compensation claims [an].\n\nA strong safety culture also protects the company's reputation with shipping customers and insurers [k]. Klaipeda handles cargo in Lithuania with 130 workers organised into teams [app]. Poor safety may lead customers to use rival ports and raise insurance costs, damaging contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Working leaders understand the job",
-            "Manual duties reduce supervision time"
+            "Port work involves manual handling and machinery risks",
+            "A safety culture protects reputation with customers and insurers"
           ],
           "application_max_2": [
-            "130 workers in Klaipeda",
-            "Leaders loading cargo alongside teams"
+            "130 workers loading cargo with team leaders working alongside crews",
+            "Cargo handling in Klaipeda, Lithuania"
           ],
           "analysis_max_2": [
-            "Shared work builds respect",
-            "Busy shifts risk missed safety checks"
+            "Accidents stop operations and bring fines or compensation",
+            "Poor safety may lose customers and raise insurance costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Klaipeda Port Services Ltd",
             "130 workers",
-            "team leader",
-            "supervision",
-            "Klaipeda"
+            "cargo",
+            "team leaders",
+            "Klaipeda",
+            "Lithuania",
+            "safety"
           ]
         }
       },
@@ -11747,28 +11753,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bologna Food Packaging Ltd in deciding whether it should hold feedback sessions instead of sending email digests.",
-        "model_answer": "Point 1: Feedback sessions let the 130 staff at Bologna Food Packaging Ltd ask about machine changes and confirm understanding immediately [k]. Supervisors can answer questions on the spot in Bologna [app]. Misunderstandings are corrected before faulty food trays are made [an].\n\nPoint 2: Sessions cannot reach everyone, while digests deliver the same information to every shift [k]. Some shift workers in Bologna may miss a session and use old machine settings [app]. Without a written digest, wasted material and faulty trays may continue [an].",
+        "question_text": "Explain two ways Bologna Food Packaging Ltd could reduce wasted material in making food trays.",
+        "model_answer": "Waste falls when machine settings are checked and faulty trays are spotted early [k]. Bologna Food Packaging employs 130 staff making food trays where faulty output wastes material [app]. Regular checks and clearer changeover procedures would catch problems sooner and reduce rejected trays [an].\n\nTraining staff to understand machine changes also cuts material waste [k]. Shift workers at the Bologna plant currently miss updates about machine changes [app]. Better knowledge of settings helps operators avoid misruns, lowering material costs and improving output quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sessions allow immediate questions",
-            "Digests reach every shift with a record"
+            "Checking machine settings and spotting faults early reduces waste",
+            "Training staff to understand machine changes cuts material waste"
           ],
           "application_max_2": [
-            "130 staff asking about machine changes in Bologna",
-            "Shift workers at Bologna Food Packaging Ltd missing sessions"
+            "130 staff making food trays with faulty output and wasted material",
+            "Shift workers miss updates about machine changes"
           ],
           "analysis_max_2": [
-            "Clarification prevents faulty food trays",
-            "Missed messages cause waste and faults"
+            "Regular checks catch problems sooner and reduce rejected trays",
+            "Better knowledge of settings helps operators avoid misruns and lower costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Bologna Food Packaging Ltd",
             "130 staff",
-            "email digests",
-            "feedback sessions",
+            "food trays",
+            "machine changes",
+            "shift workers",
+            "wasted material",
             "Bologna"
           ]
         }

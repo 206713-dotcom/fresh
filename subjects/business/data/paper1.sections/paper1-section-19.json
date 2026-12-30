@@ -9379,28 +9379,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Legal in deciding whether the partners should create three department heads with budgets of £20,000 each at Ashcombe Legal.",
-        "model_answer": "Point 1: Department heads would remove two layers and control £60,000 of spending [k], so at Ashcombe Legal stationery and case decisions no longer wait for six partners [app], speeding work on 252 cases [an].\n\nPoint 2: Three new posts add management cost and may simply create another layer [k], while partners lose direct control and seven vacancies already stretch the firm [app], so savings may not appear [an].\n\nConclusion: Department heads should be appointed, because £60,000 is small against the cost of delaying 252 cases and losing assistants.",
+        "question_text": "Explain two consequences for Ashcombe Legal of its 19% labour turnover and 5.8% absence.",
+        "model_answer": "High labour turnover removes trained legal staff and forces recruitment and training costs [k]. Ashcombe has 84 staff, 19% turnover, 5.8% absence and seven assistant vacancies [app]. Losing assistants interrupts the 252 cases handled at a time and adds cost and pressure [an].\n\nAbsence adds to the workload of remaining staff and partners who must cover missing duties [k]. With seven vacancies and 19% turnover, too few assistants are available for casework [app]. Partners may spend more time supervising or doing routine work, slowing client service and raising costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed decisions and devolve budgets",
-            "New posts add cost and reduce partner control"
+            "High labour turnover removes trained staff and adds recruitment costs",
+            "Absence increases workload for remaining staff and partners"
           ],
           "application_max_2": [
-            "Three heads with £20,000 budgets at Ashcombe Legal",
-            "252 cases and seven legal assistant vacancies"
+            "84 staff, 19% turnover, 5.8% absence and seven vacancies",
+            "252 cases handled at a time"
           ],
           "analysis_max_2": [
-            "Faster decisions improve case handling",
-            "Added layers and lost control may offset gains"
+            "Losing assistants interrupts casework and adds cost",
+            "Partners spend more time on routine work, slowing client service"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ashcombe Legal",
+            "84 staff",
+            "19%",
+            "5.8%",
+            "seven vacancies",
             "252 cases",
-            "7 legal assistant vacancies",
-            "19%"
+            "partners"
           ]
         }
       },

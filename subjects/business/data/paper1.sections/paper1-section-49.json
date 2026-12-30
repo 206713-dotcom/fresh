@@ -1547,30 +1547,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lomond Fabricators Ltd in deciding whether it should standardise its gates.",
-        "model_answer": "Point 1: [k] Batches could raise output and add to the £220 contribution per gate [app], improving profit from the 400-gate level [an].\n\nPoint 2: [k] Customers value the bespoke design that job production provides [app], so standardising may lose the premium £480 price [an].\n\nConclusion: Lomond should standardise only the two popular designs while keeping bespoke gates, balancing efficiency with customer choice. In this case, Each gate sells for £480 with a variable cost of £260. In this case, Each gate is built to a customer's own design by one craftswoman from start to finish, and the firm makes 400 gates a year.",
+        "question_text": "Explain why each gate's £220 contribution matters to Lomond Fabricators Ltd.",
+        "model_answer": "Contribution is the amount each sale leaves towards fixed costs after variable costs [k]. Lomond Fabricators sells each steel gate for £480 with a variable cost of £260 [app]. Every gate completed adds £220 towards fixed costs and profit, so steady job output matters [an].\n\nJob production requires skilled craftswomen, so each completed gate represents scarce labour being used profitably [k]. Lomond makes 400 made-to-order gates a year in Glasgow [app]. Keeping the workshop busy on 400 gates produces £88,000 contribution before fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches raise output and contribution",
-            "Bespoke designs support a premium price"
+            "Contribution is what each sale leaves towards fixed costs after variable costs",
+            "Job production requires skilled craftswomen whose labour must be used profitably"
           ],
           "application_max_2": [
-            "£220 contribution on 400 gates",
-            "Bespoke steel gates sold at £480"
+            "Each steel gate sells for £480 with variable cost £260",
+            "400 made-to-order gates a year in Glasgow"
           ],
           "analysis_max_2": [
-            "Higher volume raises total profit",
-            "Lost uniqueness may cut price and sales"
+            "Every gate adds £220 towards fixed costs and profit",
+            "400 gates produce £88,000 contribution before fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "400 gates",
-            "two popular designs",
+            "Lomond Fabricators Ltd",
+            "£480",
             "£260",
             "£220",
-            "Lomond Fabricators Ltd",
-            "£480"
+            "400 gates",
+            "Glasgow",
+            "steel gates"
           ]
         }
       },
@@ -2416,30 +2417,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Selkirk Motors Ltd in deciding whether it should install the £260,000 assembly system.",
-        "model_answer": "Point 1: [k] Saving about 18 returns plus 60 extra engines adds roughly £15,600 contribution a month [app], repaying the £260,000 in under two years [an].\n\nPoint 2: [k] Retraining 18 technicians may damage the firm's skilled reputation [app], and output only rises if demand exists [an].\n\nConclusion: Selkirk should install it with a retraining plan, because fewer errors and higher output justify the £260,000. In this case, A computer-guided assembly system costing £260,000 would cut returns to 2% and raise output to 360 engines.",
+        "question_text": "Explain two consequences for Selkirk Motors Ltd of returning 8% of rebuilt engines.",
+        "model_answer": "Returned engines require technicians to strip and rebuild work again, wasting skilled labour [k]. Eight percent of 300 engines rebuilt each month at Selkirk Motors are returned for assembly errors [app]. Rework uses hours that could rebuild other engines, adding cost and slowing customer orders [an].\n\nRepeated faults also damage confidence in the firm's skilled reputation [k]. The West Midlands remanufacturer relies on 18 technicians rebuilding engines by hand [app]. Customers who receive faulty engines may send work elsewhere, reducing future orders and contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra contribution can recover the cost",
-            "Retraining and demand risk limit benefits"
+            "Returned engines require technicians to strip and rebuild work again",
+            "Repeated faults damage confidence in the firm's skilled reputation"
           ],
           "application_max_2": [
-            "£15,600 monthly contribution and £260,000 cost",
-            "18 technicians and the skilled reputation"
+            "8% of 300 engines rebuilt each month returned for assembly errors",
+            "18 technicians rebuilding engines by hand in the West Midlands"
           ],
           "analysis_max_2": [
-            "Repaid cost then adds profit",
-            "No demand leaves capacity unused"
+            "Rework uses technician hours, adds cost and slows customer orders",
+            "Faulty engines may prompt customers to send work elsewhere and cut orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Selkirk Motors Ltd",
             "8%",
-            "2%",
-            "360",
-            "£200",
+            "300 engines",
             "18 technicians",
-            "Selkirk Motors Ltd"
+            "£200",
+            "West Midlands",
+            "assembly errors",
+            "remanufacturing"
           ]
         }
       },
@@ -3535,30 +3538,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dendron Glass Ltd in deciding whether it should introduce statistical process control.",
-        "model_answer": "Point 1: [k] Avoiding 480 smashed bottles saves £480 a day [app], and each good bottle earns £2 contribution [an].\n\nPoint 2: [k] Sensors and training cost money [app], and monitoring may slow the 16,000-bottle line [an].\n\nConclusion: Dendron should introduce it, because the rejected shipment shows quality failures already cost sales and materials. In this case, It produces 16,000 bottles a day, but 3% are rejected for bubbles and are smashed, costing £1 each in materials. In this case, Each good bottle earns £2 contribution.",
+        "question_text": "Explain two consequences for Dendron Glass Ltd of a 3% rejection rate.",
+        "model_answer": "Rejected bottles waste glass, energy and furnace time already spent [k]. Dendron Glass produces 16,000 bottles a day and rejects 3% for bubbles, costing £1 each in materials [app]. Every smashed bottle loses its £1 material cost and the £2 contribution a good bottle earns [an].\n\nPoor quality also risks losing drink company contracts [k]. A drinks company has already rejected a Dendron shipment for bubbles [app]. Loss of trust may prompt buyers to order from rival bottle makers, cutting future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less waste and more good output save money",
-            "Sensors, training and slower line add costs"
+            "Rejected bottles waste glass, energy and furnace time",
+            "Poor quality risks losing drink company contracts"
           ],
           "application_max_2": [
-            "480 bottles and £480 a day",
-            "16,000-bottle line and the rejected shipment"
+            "16,000 bottles a day with 3% rejected for bubbles at £1 materials each",
+            "Drinks company rejected a shipment; £2 contribution per good bottle"
           ],
           "analysis_max_2": [
-            "Saved materials and sales raise profit",
-            "Slower monitoring reduces short-term output"
+            "Each smashed bottle loses £1 material and £2 contribution",
+            "Loss of trust may prompt buyers to order from rivals and cut sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "480",
-            "£480",
+            "Dendron Glass Ltd",
+            "16,000 bottles",
+            "3%",
+            "bubbles",
+            "£1",
             "£2",
-            "drinks company",
-            "16,000",
-            "Dendron Glass Ltd"
+            "Sunderland",
+            "drinks company"
           ]
         }
       },
@@ -4782,30 +4787,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Okehampton Wind Ltd in deciding whether it should install the £140,000 resin-recovery unit.",
-        "model_answer": "Point 1: [k] Saving £270 a month plus reducing waste improves costs [app], and councils favour greener suppliers when awarding contracts [an].\n\nPoint 2: [k] The £140,000 unit is costly compared with the £3,240 annual disposal saving [app], and recovered resin must be reused to save money [an].\n\nConclusion: Okehampton should install it only if recovered resin is reused and council contracts follow, because disposal savings alone are small. In this case, It uses 25 tonnes of resin a month and wastes 12% during curing, disposing of it at £90 a tonne.",
+        "question_text": "Explain two benefits for Okehampton Wind Ltd of roof solar.",
+        "model_answer": "Solar panels generate electricity on site, reducing the need to buy grid power for production [k]. Okehampton Wind currently spends £30,000 a year on grid electricity to make turbine blade sections [app]. Roof solar could lower that energy bill and cut exposure to rising electricity prices [an].\n\nRenewable energy also improves a manufacturer's environmental reputation with buyers [k]. Okehampton Wind supplies turbine blades while local councils favour suppliers with strong environmental records [app]. Lower emissions and green credentials may help it win or keep council-linked contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Waste savings and green image support investment",
-            "High cost and small savings are drawbacks"
+            "Solar panels generate on-site electricity and reduce grid purchases",
+            "Renewable energy improves environmental reputation with buyers"
           ],
           "application_max_2": [
-            "£270 a month and £3,240 a year",
-            "£140,000 unit and local councils"
+            "£30,000 a year spent on grid electricity for turbine blade sections",
+            "Local councils favour suppliers with strong environmental records"
           ],
           "analysis_max_2": [
-            "Extra contracts could justify the cost",
-            "Disposal saving alone cannot repay it"
+            "Roof solar lowers energy bills and exposure to price rises",
+            "Lower emissions and green credentials may win or keep contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3 tonnes",
-            "£270",
+            "Okehampton Wind Ltd",
+            "roof solar",
             "£30,000",
+            "grid electricity",
+            "turbine blade sections",
             "local councils",
-            "25 tonnes",
-            "Okehampton Wind Ltd"
+            "Devon"
           ]
         }
       },
@@ -5890,30 +5896,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors in Aberdare Cartons Ltd's decision whether to move nearer its food producer customers.",
-        "model_answer": "Point 1: Being 90 kilometres closer could cut the £88,000 delivery cost [k] [app], lowering prices to food producers [an].\n\nPoint 2: Rent would rise by £120,000 a year [k] [app], which exceeds the delivery saving for a firm with 140 workers [an].",
+        "question_text": "Explain two consequences for Aberdare Cartons Ltd of employing 140 workers.",
+        "model_answer": "A large workforce creates a significant wage bill that must be covered by sales [k]. Aberdare Cartons employs 140 workers making cardboard cartons in Wales [app]. High labour costs raise expenses, so steady production and sales are needed [an].\n\nManaging 140 people also needs effective supervision and communication [k]. The workers make cartons for food producers from a factory 120 kilometres from customers [app]. Poor coordination could cause delays or mistakes, harming service and raising costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Transport cost influences location",
-            "Rent is a major fixed cost"
+            "A large workforce creates a significant wage bill covered by sales",
+            "Managing many workers needs effective supervision and communication"
           ],
           "application_max_2": [
-            "120 to 30 kilometres; £88,000 delivery",
-            "£120,000 extra rent; 140 workers"
+            "140 workers making cardboard cartons in Wales",
+            "Factory 120 kilometres from customers"
           ],
           "analysis_max_2": [
-            "Shorter distance lowers delivery costs",
-            "Higher rent can cancel the saving"
+            "High labour costs raise expenses so steady production and sales are needed",
+            "Poor coordination could cause delays or mistakes, harming service and raising costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "90 kilometres",
-            "£88,000",
-            "£120,000",
+            "Aberdare Cartons Ltd",
             "140 workers",
+            "cardboard cartons",
             "Wales",
-            "Aberdare Cartons Ltd"
+            "120 kilometres",
+            "£88,000",
+            "food producers"
           ]
         }
       },
@@ -7856,30 +7863,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sittingbourne Papers Ltd in deciding whether it should buy the dryer.",
-        "model_answer": "Point 1: [k] Higher contribution and capacity increase profit at high output [app] at 16,000 reels the £13 contribution gives £208,000 against £135,000 fixed costs at Sittingbourne Papers Ltd [an] so profit would be higher than at 12,000 reels with the old dryer.\n\nPoint 2: [k] Higher fixed costs raise break-even and risk [app] break-even rises from 9,000 to about 10,385 reels in Kent [an] so the firm must sell more reels to cover costs, leaving it exposed if demand falls.\n\nConclusion: Sittingbourne Papers Ltd should invest only with firm orders for the extra 4,000 reels, because higher fixed costs need volume without those orders the extra cost is too risky.",
+        "question_text": "Explain why Sittingbourne Papers Ltd has a margin of safety at 12,000 reels.",
+        "model_answer": "Break-even output is fixed costs divided by contribution per unit [k]. Sittingbourne Papers has £108,000 fixed costs and £12 contribution from each £18 reel costing £6 variable [app]. It must sell 9,000 reels to cover fixed costs [an].\n\nSelling above break-even gives the business a margin of safety [k]. Sittingbourne produces 12,000 reels a year in Kent [app]. Output is 3,000 reels above break-even, so sales can fall that far before a loss occurs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher contribution raises profit at high output",
-            "Higher fixed costs increase break-even and risk"
+            "Break-even output is fixed costs divided by contribution per unit",
+            "Selling above break-even gives a margin of safety"
           ],
           "application_max_2": [
-            "£13 contribution on 16,000 reels vs £135,000 fixed costs",
-            "Break-even rising from 9,000 to about 10,385 reels"
+            "£108,000 fixed costs and £12 contribution from each £18 reel",
+            "12,000 reels a year in Kent"
           ],
           "analysis_max_2": [
-            "Greater profit than 12,000 reels",
-            "Must sell 16,000 reels, raising exposure"
+            "9,000 reels are needed to cover fixed costs",
+            "Output is 3,000 reels above break-even before a loss occurs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£135,000",
-            "£5",
-            "£13",
-            "16,000 reels",
+            "Sittingbourne Papers Ltd",
+            "12,000 reels",
+            "£18",
+            "£6",
             "£108,000",
-            "Sittingbourne Papers Ltd"
+            "Kent",
+            "tissue reels"
           ]
         }
       },
@@ -11212,30 +11220,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarmouth Nets Ltd in deciding whether it should introduce batches of three standard sizes.",
-        "model_answer": "Point 1: [k] Higher output and lower unit cost increase profit [app], so at £120 contribution about 417 nets would cover the £50,000 fixed costs [an] and three standard sizes could lift output above the present 250 nets.\n\nPoint 2: [k] Bespoke work can build reputation and loyalty that standardisation may lose [app], so Yarmouth's nets sized for a particular vessel may be less attractive to owners if only standard sizes are offered [an].\n\nConclusion: Yarmouth should add three batch sizes while keeping custom nets, balancing higher volume with the tailored service that wins vessel owners.",
+        "question_text": "Explain why Yarmouth Nets Ltd might be making a loss from 250 nets a year.",
+        "model_answer": "Profit depends on total contribution covering fixed costs [k]. Yarmouth Nets sells 250 nets a year at £260 with variable cost £140 and fixed costs £50,000 [app]. Each net contributes £120, giving £30,000 total, which is £20,000 short of fixed costs [an].\n\nA business can reduce a loss by raising contribution per unit or increasing sales volume [k]. The 12 net-makers currently complete 250 custom nets a year [app]. More nets or a higher price would shrink the loss, while unchanged output leaves it exposed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output and lower unit cost can increase profit",
-            "Bespoke orders build reputation that standardisation can weaken"
+            "Profit depends on total contribution covering fixed costs",
+            "A loss can be reduced by raising contribution per unit or sales volume"
           ],
           "application_max_2": [
-            "At £120 contribution about 417 nets would cover £50,000 fixed costs",
-            "Yarmouth Nets Ltd makes nets sized for a particular vessel"
+            "250 nets a year at £260 with variable cost £140",
+            "Fixed costs of £50,000 and 12 net-makers"
           ],
           "analysis_max_2": [
-            "More sales at £120 contribution help cover fixed costs and add profit",
-            "Losing tailored service could reduce demand from vessel owners"
+            "£120 contribution per net gives £30,000, £20,000 short of fixed costs",
+            "More nets or a higher price would shrink the loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Yarmouth Nets Ltd",
             "250 nets",
-            "three standard sizes",
+            "£260",
             "£140",
-            "£120",
             "£50,000",
-            "Yarmouth Nets Ltd"
+            "12 net-makers",
+            "Norfolk",
+            "fishing nets"
           ]
         }
       },

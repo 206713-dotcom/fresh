@@ -2027,28 +2027,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inkwell Bay Books Ltd in deciding whether it should arrange a short-term overdraft for October.",
-        "model_answer": "Point 1: [k] An overdraft covers a temporary deficit. [app] The £5,000 October gap can be paid while November's £18,000 net inflow repays it. [an] Unpaid bills would otherwise disrupt the three bookshops before the seasonal rush.\n\nPoint 2: [k] Borrowing has a cost. [app] Interest and fees on the £5,000 would reduce profit. [an] The directors could instead delay non-urgent spending from the £81,000 of outflows.\n\nConclusion: The overdraft is sensible because £5,000 is small and temporary. Repay it as soon as November inflows arrive.",
+        "question_text": "Explain why Inkwell Bay Books Ltd's October cash shortfall reverses in November.",
+        "model_answer": "A cash shortfall can be temporary when later receipts exceed payments [k]. Inkwell Bay Books forecasts £64,000 inflows and £81,000 outflows in October, then £88,000 inflows and £70,000 outflows in November [app]. The November surplus of £18,000 reverses October's deficit and rebuilds the cash balance [an].\n\nSeasonal demand can make timing, not profitability, the main cash problem [k]. The three bookshops start October with £12,000 and a £17,000 net outflow [app]. Cash is tight before the seasonal rush, so the business must manage the gap until November [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft finances a short-term cash gap",
-            "Interest and fees are costs of borrowing"
+            "A cash shortfall can be temporary when later receipts exceed payments",
+            "Seasonal demand can make timing the main cash problem"
           ],
           "application_max_2": [
-            "£5,000 October shortfall and November £88,000 inflows",
-            "Interest on the overdraft for the three bookshops"
+            "October inflows £64,000 and outflows £81,000; November inflows £88,000 and outflows £70,000",
+            "Three bookshops starting October with £12,000"
           ],
           "analysis_max_2": [
-            "Avoids unpaid bills during the seasonal rush",
-            "Delaying spending could avoid borrowing costs"
+            "November surplus of £18,000 reverses the deficit and rebuilds cash",
+            "£17,000 October net outflow must be managed until November receipts arrive"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Inkwell Bay",
+            "Inkwell Bay Books Ltd",
+            "£12,000",
             "£64,000",
             "£81,000",
-            "£88,000"
+            "£88,000",
+            "£70,000",
+            "October",
+            "November",
+            "three bookshops"
           ]
         }
       },
@@ -8344,28 +8349,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowford Candle Company in deciding whether the owner should open a second workshop.",
-        "model_answer": "Point 1: [k] More capacity raises revenue. [app] The owner already works 60 hours a week, so a second workshop could lift revenue above £180,000. [an] The £54,000 of operating expenses would be spread over more candles.\n\nPoint 2: [k] Profit is low and costs are rising. [app] Profit is only £25,400, wax is up 15% and rivals have cut prices 8%. [an] Extra rent and another loan on top of £1,600 of interest could exceed the extra sales.\n\nConclusion: Do not open a second workshop yet. £25,400 of profit cannot absorb higher wax costs, a price war and new fixed costs.",
+        "question_text": "Explain how Stowford Candle Company's profit for the year is calculated from its figures.",
+        "model_answer": "Gross profit is revenue minus cost of sales; profit for the year also deducts expenses and interest [k]. Stowford earns £180,000 revenue with cost of sales £99,000, operating expenses £54,000 and loan interest £1,600 [app]. Gross profit is £81,000, operating profit £27,000 and profit for the year £25,400 [an].\n\nA rising cost of sales reduces gross margin before operating expenses [k]. Wax costs have risen 15% while two rivals cut prices by 8% [app]. Selling candles at craft fairs leaves £25,400 profit, which could shrink if wax costs rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity can raise revenue",
-            "Low profit limits expansion"
+            "Gross profit is revenue minus cost of sales, and profit for the year also deducts expenses and interest",
+            "A rising cost of sales reduces the gross margin before operating expenses are paid"
           ],
           "application_max_2": [
-            "60 hours a week and £180,000 of revenue",
-            "£25,400 profit with wax up 15% and rivals down 8%"
+            "£180,000 revenue, £99,000 cost of sales, £54,000 operating expenses and £1,600 interest",
+            "Wax costs risen 15% and two rivals cut prices by 8%"
           ],
           "analysis_max_2": [
-            "Fixed costs could be spread over more candles",
-            "New rent and loan costs may exceed extra sales"
+            "Gross profit £81,000, operating profit £27,000 and profit for the year £25,400",
+            "Competitive selling leaves £25,400 profit which could shrink if wax costs rise further"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£99,000",
-            "£25,400",
+            "Stowford Candle Company",
             "£180,000",
-            "8%"
+            "£99,000",
+            "£54,000",
+            "£1,600",
+            "£20,000",
+            "15%",
+            "8%",
+            "craft fairs"
           ]
         }
       },

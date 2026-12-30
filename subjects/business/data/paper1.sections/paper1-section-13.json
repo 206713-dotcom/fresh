@@ -4082,29 +4082,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollowdean Builders in deciding whether it should raise £120,000 by issuing shares rather than borrowing.",
-        "model_answer": "Point 1: [k] Share capital needs no interest [app] £120,000 of new shares keeps all £64,000 profit in the business [an] and the cash can also cover the short January and February months.\n\nPoint 2: [k] Issuing shares dilutes ownership [app] the two owners must each find £60,000 or admit outsiders who expect dividends [an] while a loan costs only £10,800 interest a year on £120,000, a sum the business could repay.\n\nConclusion: Use the five-year loan rather than issue shares £10,800 of interest is affordable and the owners keep control of the £860,000 business.",
+        "question_text": "Explain why Hollowdean Builders' cash flow weakens in January and February.",
+        "model_answer": "Seasonal building work reduces inflows in winter when customers postpone projects [k]. Hollowdean fits bathrooms, earning £860,000 revenue and £64,000 profit, but work is seasonal [app]. With little new work in January and February, cash receipts fall below the wages and material payments still due [an].\n\nFixed outgoings drain cash even when sales are quiet, so a buffer is needed [k]. The company needs £120,000 for vans and tools while cash is short [app]. Without enough cash, Hollowdean could miss payments or rely on costly short-term borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares avoid interest payments",
-            "Shares dilute control and profit"
+            "Seasonal building work lowers cash receipts in winter",
+            "Fixed outgoings continue when sales are quiet"
           ],
           "application_max_2": [
-            "£120,000 shares with £64,000 profit retained",
-            "Two owners at £60,000 each or a £10,800 loan"
+            "Work is seasonal with cash short in January and February",
+            "£860,000 revenue, £64,000 profit and £120,000 needed for vans and tools"
           ],
           "analysis_max_2": [
-            "Cash covers the seasonal shortfall",
-            "Outsiders demand dividends while the loan is affordable"
+            "Fewer receipts leave wages and material payments uncovered",
+            "Cash shortage risks missed payments or costly short-term borrowing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hollowdean Builders",
-            "9%",
-            "14%",
+            "January",
+            "February",
+            "£860,000",
+            "£64,000",
             "£120,000",
-            "five-year"
+            "vans",
+            "tools",
+            "seasonal"
           ]
         }
       },
@@ -10993,30 +10997,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nantwich Nurseries Ltd in deciding whether it should open on Sundays.",
-        "model_answer": "Point 1: [k] The extra revenue exceeds the extra cost [app]. An 8% rise on £4.5 million adds £360,000 against £95,000 of double pay, so profit could rise well above £310,000 [an]. Weekend opening also attracts gardening customers who cannot visit during the week, lifting sales of bedding plants.\n\nPoint 2: [k] Staff may resist and costs are fixed [app]. Only 20 of 64 staff are needed, but if they refuse Sunday shifts the plan fails, and £95,000 must still be paid if sales rise by less than 8% [an]. That would eat into a profit that is modest against £4.5 million of revenue.",
+        "question_text": "Explain two ways Nantwich Nurseries Ltd could improve its profit margin.",
+        "model_answer": "Raising prices can increase revenue and profit if customers continue buying [k]. Nantwich earns £4.5 million revenue with £310,000 profit from bedding plants [app]. A modest price increase across sales could lift profit without adding staff costs, provided rival growers do not undercut it [an].\n\nLowering operating costs lets more of each sale become profit [k]. The company employs 64 staff and must control wages and growing costs to protect its margin [app]. Reducing waste or overtime could raise the £310,000 profit without needing more revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra sales can exceed the wage cost.",
-            "Staff resistance and fixed costs create risk."
+            "Higher prices raise revenue and profit if customers keep buying",
+            "Lower operating costs turn more of each sale into profit"
           ],
           "application_max_2": [
-            "£360,000 extra revenue versus £95,000 pay on £4.5 million.",
-            "20 of 64 staff and £310,000 profit."
+            "£4.5 million revenue and £310,000 profit from bedding plants",
+            "64 staff and wages or growing costs"
           ],
           "analysis_max_2": [
-            "Higher profit and access to weekend shoppers.",
-            "Failed shifts or lower sales squeeze profit."
+            "Price increase lifts profit without added staff costs if rivals do not undercut",
+            "Cutting waste or overtime raises profit without extra revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Nantwich Nurseries Ltd",
+            "£4.5 million",
+            "£310,000",
             "64 staff",
-            "20 staff",
-            "£95,000",
-            "8%",
-            "£360,000",
-            "Nantwich Nurseries Ltd"
+            "bedding plants",
+            "growing costs"
           ]
         }
       },

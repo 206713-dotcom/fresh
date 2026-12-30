@@ -671,28 +671,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redclay Roof Tiles in deciding whether it should introduce specialisation next season.",
-        "model_answer": "Point 1: [k] Specialisation raises efficiency. [app] Faster, more consistent work could lift output beyond the 20-worker level and raise £37,000 added value. [an] More tiles could be sold to local builders.\n\nPoint 2: [k] Repetition can bore workers. [app] If one moulder is absent in Guadalajara, the line may slow. [an] Dependence on one task could disrupt the £52,000 sales.\n\nConclusion: Introduce specialisation with job rotation. Efficiency gains outweigh the risk while demand stays strong. In this case, Clay costs £15,000 a month and tile sales reach £52,000.",
+        "question_text": "Explain two consequences for Redclay Roof Tiles of rising clay costs.",
+        "model_answer": "Clay is a direct cost of making roof tiles, so any price rise reduces gross profit [k]. Redclay spends £15,000 a month on clay and sells £52,000 of tiles [app]. Higher clay costs squeeze the margin unless the partnership raises prices or finds cheaper clay [an].\n\nA price cut reduces profit margin when costs stay unchanged [k]. Twenty workers mould, fire and pack tiles for local builders each month [app]. If builders resist higher prices, Redclay must absorb the cost and earn less profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialisation raises efficiency",
-            "Repetition can bore workers"
+            "Clay is a direct cost so its price affects gross profit",
+            "A price rise reduces profit margin when costs stay unchanged"
           ],
           "application_max_2": [
-            "£37,000 added value and 20 workers at Redclay Roof Tiles",
-            "One moulder absent in Guadalajara"
+            "£15,000 a month spent on clay and £52,000 monthly tile sales",
+            "Twenty workers and local builder customers"
           ],
           "analysis_max_2": [
-            "More tiles sold to local builders",
-            "Absence could disrupt tile sales"
+            "Margin falls unless prices rise or cheaper clay is found",
+            "Builders may resist price rises so profit falls or orders are lost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20 workers",
+            "Redclay Roof Tiles",
+            "clay",
+            "£15,000",
             "£52,000",
-            "£37,000",
-            "Guadalajara"
+            "20 workers",
+            "local builders"
           ]
         }
       },
@@ -2158,28 +2160,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nile Crystal Bottlers Ltd in deciding whether it should add a new line to raise exports to 30% within two years.",
-        "model_answer": "Point 1: [k] New capacity can lift exports. [app] Only 18 workers link to export output now, so a new line could push exports toward 30%. [an] More exports would raise the £4.2 million revenue.\n\nPoint 2: [k] Machinery needs capital. [app] The other 120 workers rely on domestic orders and new equipment in Egypt costs money. [an] Unused capacity would waste cash.\n\nConclusion: Add the line only if export orders are contracted. Growth funded by real demand is safer. In this case, Revenue reached £4.2 million last year and it employs 120 workers.",
+        "question_text": "Explain why supermarket customers value reliable bottled water supply from Nile Crystal Bottlers Ltd.",
+        "model_answer": "Supermarkets need continuous stock because empty shelves lose sales and frustrate shoppers [k]. Nile Crystal Bottlers supplies mineral water to supermarkets from £4.2 million revenue and 120 workers [app]. A late or short delivery could force a store to order from a rival and reconsider its contract with Nile [an].\n\nReliable supply reassures buyers that a producer can meet repeat orders [k]. Nile sends 15% of output to nearby export markets while serving supermarkets [app]. A supply failure could lose shelf space to rivals as volumes grow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New capacity can lift exports",
-            "Machinery needs capital"
+            "Supermarkets need continuous stock to avoid empty shelves and lost sales",
+            "Reliable supply shows a producer can meet repeat orders consistently"
           ],
           "application_max_2": [
-            "18 workers on export output at Nile Crystal Bottlers Ltd",
-            "£4.2 million revenue and 120 workers in Egypt"
+            "Mineral water supplied to supermarkets, £4.2 million revenue",
+            "120 workers and 15% of output to export markets"
           ],
           "analysis_max_2": [
-            "More exports raise revenue",
-            "Unused capacity wastes cash"
+            "Late delivery prompts a store to buy from a rival and review its contract",
+            "Supply failure risks losing shelf space as volumes grow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
-            "30%",
+            "Nile Crystal Bottlers Ltd",
+            "supermarkets",
+            "mineral water",
             "£4.2 million",
-            "Cairo"
+            "120 workers",
+            "15%",
+            "export markets"
           ]
         }
       },
@@ -2404,28 +2409,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zenith Cycle Works Ltd in deciding whether it should switch to the cheaper brakes.",
-        "model_answer": "Point 1: [k] Cheaper parts raise profit. [app] A margin above 20% on £2.8 million would help the profit objective. [an] Savings could fund growth for regional shops.\n\nPoint 2: [k] Cutting quality risks customers. [app] Complaints about braking quality in Chiang Mai suggest riders value safety. [an] Faulty brakes could lose sales and harm the brand.\n\nConclusion: Do not switch unless brakes pass safety tests. Protecting riders preserves sales better than margin gains. In this case, Profit on £2.8 million revenue is £560,000 and the board's main objective is profit maximisation.",
+        "question_text": "Explain two ways Zenith Cycle Works Ltd could judge whether profit is being maximised.",
+        "model_answer": "A business judges profit maximisation by comparing profit with sales revenue and attainable returns [k]. Zenith Cycle Works earns £560,000 profit on £2.8 million revenue from regional bicycle shops [app]. The board can track whether its profit margin grows or another price or output would earn more [an].\n\nProfit also needs comparing with the returns available from alternative uses of resources [k]. Zenith's £560,000 profit comes from selling bicycles to regional shops [app]. Comparing returns shows whether current choices maximise profit or leave gains unexploited [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper parts raise profit",
-            "Cutting quality risks customers"
+            "Profit maximisation is judged against revenue and attainable returns",
+            "Profit must be compared with returns from alternative uses of resources"
           ],
           "application_max_2": [
-            "Margin above 20% on £2.8 million at Zenith Cycle Works Ltd",
-            "Braking complaints in Chiang Mai"
+            "£560,000 profit on £2.8 million revenue",
+            "Bicycles sold to regional shops"
           ],
           "analysis_max_2": [
-            "Savings could fund growth",
-            "Faulty brakes could lose sales and harm brand"
+            "Tracking margin growth shows if another price or output earns more",
+            "Comparison reveals whether current choices leave gains unexploited"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "customer complaints",
-            "braking quality",
+            "Zenith Cycle Works Ltd",
             "£560,000",
-            "supplier"
+            "£2.8 million",
+            "regional shops",
+            "bicycles",
+            "profit maximisation"
           ]
         }
       },
@@ -8360,28 +8367,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunseeker Travel in deciding whether it should renew the franchise or become independent.",
-        "model_answer": "Point 1: Renewing keeps an established brand [k]. Sunseeker's well-known name supports the £1.8 million sales in Cape Town [app]. Renewal avoids the cost and risk of building a new reputation for the 20 staff [an].\n\nPoint 2: Independence avoids franchise fees [k]. An independent agency would not pay the £108,000 annual fee and could keep all profit [app]. With four years left on the agreement, the owner could build a local brand in Cape Town [an].\n\nConclusion: The owner should renew the franchise. Keeping the brand and support is safer than starting recognition from scratch, provided the fee stays worthwhile.",
+        "question_text": "Explain how the 6% franchise fee affects Sunseeker Travel's finances.",
+        "model_answer": "A royalty fee is a regular expense based on sales, so it reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales to the franchisor [app]. The charge leaves less income after 20 staff and costs are paid, reducing reinvestment funds [an].\n\nThe fee also requires enough sales to cover it before a profit is earned [k]. Sunseeker sells holidays under a well-known brand with four years left on the agreement [app]. Weaker demand hits the owner's income more sharply because the 6% charge still applies [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Renewal keeps an established brand",
-            "Independence avoids franchise fees"
+            "A royalty fee is a regular expense charged as a share of sales",
+            "The fee must be covered by sufficient sales before profit is earned"
           ],
           "application_max_2": [
-            "Sunseeker's name supports £1.8 million sales in Cape Town",
-            "Going independent saves the £108,000 annual fee"
+            "6% fee on £1.8 million sales",
+            "20 staff and four years left on the franchise agreement"
           ],
           "analysis_max_2": [
-            "Renewal avoids rebuilding a reputation for 20 staff",
-            "A local brand could be built in the remaining four years"
+            "Fee reduces income left after costs for reinvestment",
+            "Weak demand hurts owner income more because the charge still applies"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "well-known brand",
-            "four years left",
+            "Sunseeker Travel",
+            "6%",
             "£1.8 million",
-            "South Africa"
+            "20 staff",
+            "franchise",
+            "Cape Town",
+            "well-known brand"
           ]
         }
       },
@@ -8483,28 +8493,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lumen Cinema Group Ltd in deciding whether it should open a fourth cinema.",
-        "model_answer": "Point 1: Growth can raise revenue [k]. Each of the three cinemas earns about £1.87 million, so a fourth could add sales in Warsaw [app]. That would support the stated growth objective [an].\n\nPoint 2: Ignoring existing stakeholders can weaken a business [k]. Customers want cheaper tickets and the 70 staff want steadier hours at the three cinemas [app]. Opening a fourth site while they are unhappy could reduce revenue from the £5.6 million base [an].\n\nConclusion: Managers should improve the three cinemas before expanding. Growth built on dissatisfied customers and staff is fragile, so raising revenue per cinema should come first.",
+        "question_text": "Explain two problems Lumen Cinema Group Ltd might face from offering cheaper tickets to customers.",
+        "model_answer": "Cutting ticket prices reduces revenue per customer unless attendance rises enough to compensate [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Lower takings per seat would require many more visits to protect revenue [an].\n\nLower prices can squeeze profit and pressure staff hours at a cinema group [k]. Lumen employs 70 staff who want steadier hours while pursuing growth [app]. Falling ticket income may force shorter shifts or less spending on screens, harming service and staff relations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Growth can raise revenue",
-            "Unhappy stakeholders can weaken revenue"
+            "Cutting ticket prices lowers revenue per customer unless attendance rises enough",
+            "Lower prices can squeeze profit and pressure staff hours"
           ],
           "application_max_2": [
-            "A fourth cinema could add to the £1.87 million per cinema in Warsaw",
-            "Customers and 70 staff are dissatisfied at three cinemas"
+            "Three cinemas, £5.6 million revenue, customers wanting cheaper tickets",
+            "70 staff wanting steadier hours"
           ],
           "analysis_max_2": [
-            "Extra cinema revenue could support the growth objective",
-            "Neglected cinemas could lose part of the £5.6 million revenue"
+            "Lower takings per seat need many more visits to protect revenue",
+            "Falling income may cut shifts or screen spending, harming service"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Lumen Cinema Group Ltd",
+            "three cinemas",
+            "£5.6 million",
             "cheaper tickets",
             "70 staff",
-            "£5.6 million",
-            "Poland"
+            "steadier hours"
           ]
         }
       },
@@ -8729,28 +8741,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Atlas Cold Chain Ltd in deciding whether it should buy four more refrigerated trucks.",
-        "model_answer": "Point 1: Extra capacity can raise revenue [k]. Each of the 18 trucks earns about £394,444, so four more could serve rural vaccine deliveries [app]. Government demand in Nigeria could add to the £7.1 million revenue [an].\n\nPoint 2: Refrigerated trucks are expensive [k]. Buying and running four trucks would cost capital and need drivers beyond the 75 staff [app]. Without government contracts, the £7.1 million revenue would have to cover idle capacity [an].\n\nConclusion: The directors should buy the trucks only if government contracts are confirmed. Guaranteed vaccine work justifies the cost; otherwise the existing 18 trucks should be used first.",
+        "question_text": "Explain why accurate temperature control matters to Atlas Cold Chain Ltd's customers.",
+        "model_answer": "Refrigerated transport must keep vaccines and food within safe temperatures to prevent spoilage [k]. Atlas runs 18 refrigerated trucks with 75 staff and earns £7.1 million revenue [app]. A temperature failure could ruin a vaccine batch or food consignment, leading to rejection and compensation claims [an].\n\nReliable cold storage also protects the carrier's reputation for handling essential goods [k]. The government wants more vaccine deliveries to rural areas from Atlas [app]. Any spoilage on a long rural route could damage confidence and put future delivery contracts at risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity can raise revenue",
-            "Refrigerated trucks are expensive to buy and run"
+            "Refrigerated transport must hold vaccines and food at safe temperatures",
+            "Reliable cold storage protects a carrier's reputation for essential goods"
           ],
           "application_max_2": [
-            "Eighteen trucks earn about £394,444 each in Lagos",
-            "Four new trucks need drivers beyond the 75 staff"
+            "18 refrigerated trucks, 75 staff and £7.1 million revenue",
+            "Government demand for more rural vaccine deliveries"
           ],
           "analysis_max_2": [
-            "Rural vaccine demand could grow the £7.1 million revenue",
-            "Idle trucks would add costs without contracts"
+            "Temperature failure causes rejection and compensation claims",
+            "Spoilage on rural routes damages confidence and threatens contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "four more refrigerated trucks",
+            "Atlas Cold Chain Ltd",
+            "18 trucks",
+            "75 staff",
             "£7.1 million",
+            "vaccines",
+            "food",
             "government",
-            "Nigeria"
+            "rural areas"
           ]
         }
       },

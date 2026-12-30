@@ -2132,29 +2132,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penhallow Fish Processors Ltd in deciding whether it should move inland to save £55,000 a year in distribution.",
-        "model_answer": "Point 1: Saving £55,000 a year would add directly to the £92,000 profit [k]. An inland site near a motorway could reach supermarkets quickly and may have cheaper rent than the quay lease [app]. It may also widen the £2.30 contribution per pack [an].\n\nPoint 2: Moving away from the harbour delays chilling [k], risking the freshness that justifies £5.50 a pack [app]. Hauling raw fish inland would raise the £3.20 variable cost and lose the quay location [an].\n\nConclusion: Overall, Penhallow should stay at the harbour, because the £55,000 saving is smaller than the risk to freshness and the £5.50 price.",
+        "question_text": "Explain how Penhallow Fish Processors Ltd's profit is affected by 240,000 packs a year.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Penhallow sells 240,000 packs at £5.50 with variable cost £3.20 and fixed costs £460,000 [app]. Each pack contributes £2.30, giving £552,000 total contribution and £92,000 annual profit [an].\n\nFixed costs create a clear break-even level that output must exceed [k]. Penhallow processes fish beside a harbour in Ravelle [app]. Break-even is 200,000 packs, so its 240,000-pack output leaves a 40,000-pack safety margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower distribution costs can raise profit",
-            "Distance from raw materials can harm freshness and raise costs"
+            "Profit equals total contribution minus fixed costs",
+            "Fixed costs create a clear break-even level that output must exceed"
           ],
           "application_max_2": [
-            "£55,000 saving against £92,000 profit",
-            "£5.50 price and £3.20 variable cost on 240,000 packs"
+            "240,000 packs at £5.50 with variable cost £3.20",
+            "Fixed costs £460,000 for fish processing in Ravelle"
           ],
           "analysis_max_2": [
-            "A motorway site may help deliveries",
-            "Extra haulage could erode the saving"
+            "£2.30 contribution gives £552,000 total and £92,000 profit",
+            "200,000-pack break-even leaves a 40,000-pack safety margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Penhallow",
-            "harbour",
-            "£3.20",
+            "Penhallow Fish Processors Ltd",
+            "240,000 units",
             "£5.50",
-            "240,000 units"
+            "£3.20",
+            "£460,000",
+            "Ravelle",
+            "harbour",
+            "supermarkets"
           ]
         }
       },

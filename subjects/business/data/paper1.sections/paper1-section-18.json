@@ -5807,28 +5807,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gildersome Glass in deciding whether it should train existing staff for the 15 vacancies instead of hiring.",
-        "model_answer": "Point 1: Existing staff know the factory and safety rules [k]. Training them for 15 vacancies avoids the £10,800 cost of inducting new recruits [app]. Promotion could motivate 108 staff and reduce 23% turnover while filling posts without new payroll [an].\n\nPoint 2: Moving staff leaves their old jobs empty and needs more training [k]. Orders are already delayed and 6 days' absence is high [app]. External hires may bring precision glassblowing skills that internal staff lack [an].\n\nConclusion: Train internally where skills allow and recruit for specialist glassblowing. A mixed approach fills 15 posts without lowering quality.",
+        "question_text": "Explain how Gildersome Glass is affected by 23% labour turnover and six days' absence per employee.",
+        "model_answer": "High labour turnover removes experienced staff and forces the business to recruit and train replacements [k]. Gildersome employs 108 staff and has 15 vacancies, with labour turnover at 23% [app]. Constant departures interrupt glassware production and add recruitment and training costs, making order delays more likely [an].\n\nAbsence also reduces the working days available and disrupts production schedules [k]. Absence averages six days per employee while orders are already delayed [app]. Managers must arrange cover or accept lower output, raising costs and harming delivery reliability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal training uses known staff and saves induction cost",
-            "Internal moves create new gaps and may lack specialist skill"
+            "High turnover removes experienced staff and requires replacement training",
+            "Absence reduces working days and disrupts production schedules"
           ],
           "application_max_2": [
-            "15 vacancies and £10,800 induction cost at Gildersome Glass",
-            "23% turnover with delayed orders and 6 days' absence"
+            "108 staff, 15 vacancies and 23% labour turnover",
+            "Six days' absence per employee and delayed orders"
           ],
           "analysis_max_2": [
-            "Promotion could cut turnover and recruitment spending",
-            "Specialist laboratory glassware may need outside expertise"
+            "Constant departures interrupt glassware output and add costs",
+            "Cover or lower output raises costs and harms delivery reliability"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Gildersome Glass",
+            "108 staff",
             "15 vacancies",
-            "£10,800",
-            "3 days"
+            "23%",
+            "six days",
+            "glassware",
+            "orders delayed"
           ]
         }
       },
@@ -11329,29 +11332,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Arcadia Games Ltd in deciding whether it should introduce job enlargement rather than job enrichment.",
-        "model_answer": "Point 1: Job enlargement is quick to introduce [k]. At Arcadia Games Ltd, giving the 72 staff more tasks of a similar level needs no major reorganisation and may help after the 5-month launch delay [app]. Staff get some variety [an].\n\nPoint 2: Job enrichment adds responsibility and challenge [k]. At Arcadia, 60% of exit interviews mention lack of challenge and 21 staff left [app]. More tasks at the same level will not provide the responsibility of owning a whole game [an].",
+        "question_text": "Explain two consequences for Arcadia Games Ltd of 21 staff leaving last year.",
+        "model_answer": "High turnover removes experienced developers and forces recruitment and training costs [k]. Twenty-one of 72 Arcadia Games staff left last year with games already five months late [app]. Replacing them takes time and slows progress on the unfinished game [an].\n\nExit interviews show why staff leave, pointing to motivational problems managers can fix [k]. Sixty percent of leavers mentioned lack of challenge while salaries and flexible hours were competitive [app]. Ignoring the cause risks more departures, lost ideas and poorer game quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job enlargement is quick to introduce",
-            "Job enrichment adds responsibility and challenge"
+            "High turnover removes experienced staff and adds recruitment and training costs",
+            "Exit interviews reveal motivational causes of staff departures"
           ],
           "application_max_2": [
-            "Seventy-two staff and a five-month launch delay at Arcadia",
-            "Sixty per cent of exit interviews and 21 leavers"
+            "21 of 72 staff left; latest game five months late",
+            "60% of exit interviews mentioned lack of challenge despite competitive pay"
           ],
           "analysis_max_2": [
-            "Enlargement gives variety but no real challenge",
-            "Enrichment would address the stated cause of leaving"
+            "Replacing leavers takes time and slows progress on the game",
+            "Ignoring the cause risks more departures and poorer quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5",
-            "21",
+            "Arcadia Games Ltd",
+            "72 staff",
+            "21 staff",
+            "five months",
             "60%",
-            "staff",
-            "Arcadia Games"
+            "exit interviews",
+            "competitive salaries",
+            "flexible hours"
           ]
         }
       },
@@ -11704,29 +11710,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinecrest Timber Ltd in deciding whether it should replace the Friday notice with shift handover briefings.",
-        "model_answer": "Point 1: Shift briefings reach staff on every shift [k]. At Pinecrest Timber Ltd, a 5-minute handover would reach the 15 operators who missed a target change on rotating shifts [app]. The 7 wrong-size batches should fall [an].\n\nPoint 2: Verbal messages can be misunderstood and leave no record [k]. The Friday notice at Pinecrest gives a written target for 58 staff to check [app]. Handovers may add time without removing errors [an].\n\nConclusion: Pinecrest should add handover briefings but keep the written notice. Rotating shifts need verbal contact and a permanent record.",
+        "question_text": "Explain how rotating shifts affect communication at Pinecrest Timber Ltd.",
+        "model_answer": "Shift work splits the workforce across different hours, making updates harder to share [k]. Pinecrest Timber has 58 staff on rotating shifts and 15 say they missed a target change [app]. Operators starting later may work from old instructions, cutting batches to the wrong size [an].\n\nWritten notices give no immediate feedback to check understanding [k]. A Friday notice must cover the following week for operators not working every shift [app]. Without a chance to ask questions, mistakes reach production and lorries wait four hours for incorrect timber [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shift briefings reach every shift",
-            "Verbal messages can be misunderstood and leave no record"
+            "Shift work splits the workforce and makes sharing updates harder",
+            "Written notices give no immediate feedback to check understanding"
           ],
           "application_max_2": [
-            "Reaching the 15 operators who missed target changes",
-            "The Friday written notice for 58 staff at Pinecrest"
+            "58 staff on rotating shifts; 15 missed a target change",
+            "Friday notice covering the following week; 7 wrong batches and 3 lorries waiting 4 hours"
           ],
           "analysis_max_2": [
-            "More staff hearing changes should cut wrong-size batches",
-            "Loss of a written record may create new errors"
+            "Operators work from old instructions and cut batches wrongly",
+            "Without questions mistakes reach production and lorries wait"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15",
-            "7",
-            "3",
-            "4",
-            "5"
+            "Pinecrest Timber Ltd",
+            "58 staff",
+            "rotating shifts",
+            "15 staff",
+            "target change",
+            "Friday notice",
+            "seven batches",
+            "three lorries"
           ]
         }
       },

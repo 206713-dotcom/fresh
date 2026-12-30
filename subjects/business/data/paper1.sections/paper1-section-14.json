@@ -9344,28 +9344,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coldharbour Kitchens in deciding whether it should introduce an assembly line.",
-        "model_answer": "Point 1: [k] Division of labour can raise output and revenue [app], so a 20% increase could lift revenue from £1,150,000 to £1,380,000, adding £230,000 of sales, far above the £92,000 profit [an].\n\nPoint 2: [k] Repetitive work can reduce motivation and quality [app], and developers may value the craftsmanship of complete cabinets, so boredom and resignations among the 30 staff could erase the gain [an].\n\nConclusion: The assembly line should be introduced gradually because the extra £230,000 of potential revenue is attractive. Quality checks and task rotation are needed to limit boredom and protect the craftsmanship developers value.",
+        "question_text": "Explain why consistent cabinet quality matters to Coldharbour Kitchens' housing developer customers.",
+        "model_answer": "Housing developers need every cabinet in a site to meet the same fit and finish [k]. Coldharbour Kitchens supplies fitted cabinets to developers from £1,150,000 of revenue with 30 staff [app]. A poorly fitted batch can delay handovers and force costly rework [an].\n\nConsistent quality protects the repeat orders that keep a specialist supplier profitable [k]. Coldharbour earns £92,000 profit from cabinets that 30 staff currently build one at a time [app]. If developers lose confidence, they can switch suppliers and leave capacity idle [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Division of labour can increase output and revenue",
-            "Repetitive work can lower motivation and quality"
+            "Housing developers need consistent fit and finish across every unit",
+            "Repeat orders depend on a supplier's reputation for quality"
           ],
           "application_max_2": [
-            "revenue could rise from £1.15m to £1.38m, adding £230,000",
-            "30 staff building complete cabinets for developers"
+            "Fitted cabinets supplied to housing developers by 30 staff",
+            "£1,150,000 revenue and £92,000 profit"
           ],
           "analysis_max_2": [
-            "higher output spreads costs and raises sales well above £92,000 profit",
-            "boredom, turnover and lost craftsmanship could reduce sales"
+            "Poor batches delay handovers and cause costly rework",
+            "Lost developer confidence lets rivals win contracts and leaves capacity idle"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30 staff",
-            "five separate tasks",
+            "Coldharbour Kitchens",
+            "fitted cabinets",
+            "housing developers",
             "£1,150,000",
-            "output"
+            "£92,000",
+            "30 staff"
           ]
         }
       },
@@ -11889,28 +11891,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wraybrook Trout Farm in deciding whether the partners should spend £75,000 on smoking equipment.",
-        "model_answer": "Point 1: [k] Processing can create a higher-value product [app], so smoked trout could avoid the supermarket's 15% price cut and earn more per fish from restaurants and delis [an].\n\nPoint 2: [k] New processing needs approval and buyers [app], and £75,000 is nearly twice the £42,000 profit, so debt could build if demand for smoked trout is small [an].\n\nConclusion: The equipment is too risky at £75,000 unless orders are secured first. The cost is almost twice annual profit and the supermarket may still refuse to pay more.",
+        "question_text": "Explain how a 15% price cut for the supermarket would affect Wraybrook Trout Farm.",
+        "model_answer": "A price cut lowers sales revenue per trout unless the farm sells enough extra volume to compensate [k]. Wraybrook earns £280,000 revenue from supplying fishmongers and restaurants, with £42,000 profit [app]. Cutting prices by 15% for the supermarket would reduce the cash coming in and squeeze that thin profit margin [an].\n\nA price cut reduces profit margin when costs stay unchanged [k]. The partnership employs eight staff while the supermarket seeks a 15% cut [app]. If costs do not fall, reduced receipts may not cover wages and pond maintenance [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processing can raise the value of the product",
-            "Approval, packaging and a large outlay create risk"
+            "Lower price reduces revenue per unit unless volume rises enough",
+            "A price cut reduces profit margin when costs are unchanged"
           ],
           "application_max_2": [
-            "£75,000 vs £42,000 profit",
-            "supermarket asks for a 15% price cut on £280,000 revenue"
+            "£280,000 revenue and £42,000 profit",
+            "15% price cut request, eight staff, fishmongers and restaurants"
           ],
           "analysis_max_2": [
-            "higher-value smoked trout reduces reliance on discounting",
-            "debt and food-safety costs if demand is weak"
+            "Receipts fall and the thin profit margin is squeezed",
+            "Reduced receipts may not cover wages and pond maintenance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wraybrook Trout Farm",
-            "eight staff",
+            "supermarket",
+            "15%",
             "£280,000",
-            "Ferrona"
+            "£42,000",
+            "eight staff",
+            "fishmongers",
+            "restaurants"
           ]
         }
       },

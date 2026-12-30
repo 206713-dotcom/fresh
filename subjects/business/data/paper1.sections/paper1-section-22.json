@@ -7945,29 +7945,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brimscombe Farm Shop in deciding how Brimscombe Farm Shop should research demand for a coffee corner.",
-        "model_answer": "Point 1: A questionnaire can ask directly about coffee preferences and prices [k]. A random sample of 300 from the email list represents the 7,200 customers a year, so results can estimate demand for particular drinks [app]. Observation cannot explain why shoppers behave as they do [an].\n\nPoint 2: The questionnaire costs £1,650 and answers may be unreliable because customers imagine a visit rather than make one [k]. Observing 500 shoppers over four weekends gives free evidence of real behaviour at the proposed coffee spot [app]. That money could instead buy coffee equipment for the shop [an].",
+        "question_text": "Explain two reasons why Brimscombe Farm Shop should research demand before opening a coffee corner.",
+        "model_answer": "Market research reduces the risk of investing in a service customers do not want [k]. Brimscombe Farm Shop serves 7,200 customers a year and is considering a coffee corner [app]. Gathering evidence before opening helps avoid spending on equipment and stock that few shoppers use [an].\n\nResearch helps a business estimate demand and the price customers will pay [k]. The partnership wants to know whether its shoppers would buy coffee during visits [app]. Findings on buying habits let partners plan staffing, prices and space more accurately [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A questionnaire can ask about preferences and prices",
-            "Observation is free and records real behaviour"
+            "Market research reduces the risk of investing in unwanted services",
+            "Research helps estimate demand and the price customers will pay"
           ],
           "application_max_2": [
-            "A random sample of 300 from the email list",
-            "500 shoppers watched over four weekends"
+            "Serves 7,200 customers a year and considers a coffee corner",
+            "Shoppers' buying habits during visits"
           ],
           "analysis_max_2": [
-            "A survey explains reasons but may be imagined",
-            "Observation gives evidence without spending the budget"
+            "Evidence before opening avoids spending on equipment and stock few use",
+            "Findings on buying habits help plan staffing, prices and space"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brimscombe Farm Shop",
-            "500 shoppers",
-            "£1,650",
-            "300 customers",
-            "four weekends"
+            "7,200 customers",
+            "coffee corner",
+            "partnership",
+            "Norland",
+            "shoppers"
           ]
         }
       },
@@ -10999,29 +11000,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingsmoor Deli in deciding how Kingsmoor Deli should expand.",
-        "model_answer": "Point 1: The counter puts platters in front of shoppers who are already buying [k]. Expected sales of 1,200 platters add £45,600, more than covering the £18,000 rent [app]. The kitchen gains scale and the brand gets a second visible location [an].\n\nPoint 2: The van costs £11,000 once and reaches offices that may order regularly [k]. It avoids a long rent commitment and can serve several business parks from one kitchen [app]. Office orders may be larger and more predictable than garden-centre shoppers [an].",
+        "question_text": "Explain two reasons why Kingsmoor Deli's partnership needs to agree before expanding.",
+        "model_answer": "A partnership requires all partners to agree on major spending decisions [k]. Kingsmoor Deli's partners must choose between £18,000 garden-centre rent or an £11,000 delivery van [app]. Disagreement among partners could delay expansion and leave the chosen plan underfunded [an].\n\nPartners share profits, risks and unlimited liability for the business [k]. Kingsmoor Deli operates as a partnership selling 4,800 platters a year at £38 from one shop [app]. A costly expansion could reduce each partner's return and expose personal finances if sales disappoint [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A second counter adds proven footfall",
-            "A van has lower upfront cost"
+            "A partnership requires all partners to agree major spending decisions",
+            "Partners share profits, risks and unlimited liability"
           ],
           "application_max_2": [
-            "£45,600 extra revenue against £18,000 rent",
-            "£11,000 van and 4,800 platters at £38"
+            "Choice between £18,000 garden-centre rent or an £11,000 delivery van",
+            "Partnership selling 4,800 platters a year at £38 from one shop"
           ],
           "analysis_max_2": [
-            "Scale lowers costs in the existing kitchen",
-            "Office demand is uncertain and needs staffing"
+            "Disagreement could delay expansion and leave the plan underfunded",
+            "Costly expansion could cut partner returns and expose personal finances"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Kingsmoor Deli",
+            "partnership",
+            "4,800 platters",
+            "£38",
+            "£18,000",
+            "£11,000",
             "garden centre",
-            "1,200",
-            "£45,600",
-            "£18,000"
+            "delivery van"
           ]
         }
       },
@@ -11607,29 +11611,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ullswater Outdoor Centre in deciding how Ullswater Outdoor Centre should spend its £32,000 marketing budget.",
-        "model_answer": "Point 1: Corporate days fill quiet weekdays that currently earn nothing [k]. At £145 a person, one company booking can match many family places, and firms often return each year [app]. The £32,000 therefore buys revenue in the centre's weakest period [an].\n\nPoint 2: Family weekends earn £210 for four people and families book repeatedly in holidays [k]. They bring children who may return for camps, building long-term loyalty [app]. Corporate demand may fall in a recession when training budgets are cut [an].",
+        "question_text": "Explain two consequences for Ullswater Outdoor Centre of full weekends and quiet weekdays.",
+        "model_answer": "Uneven demand leaves staff and equipment underused during quiet periods [k]. Ullswater Outdoor Centre sells 9,800 activity days a year at £52 with weekends full and weekdays quiet [app]. Instructors still cost money on quiet weekdays, raising the average cost per activity day [an].\n\nFull weekends can also stretch capacity and reduce service quality [k]. The centre has £32,000 to market corporate or family visits using the same instructors [app]. Overcrowded weekend sessions risk poor experiences, so spreading demand would improve utilisation and cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Corporate days fill spare weekdays",
-            "Family weekends build long-term loyalty"
+            "Uneven demand leaves staff and equipment underused in quiet periods",
+            "Full weekends stretch capacity and reduce service quality"
           ],
           "application_max_2": [
-            "£145 a person on quiet weekdays",
-            "9,800 activity days at £52 and £210 for four"
+            "9,800 activity days a year at £52; weekends full and weekdays quiet",
+            "£32,000 marketing budget using the same instructors"
           ],
           "analysis_max_2": [
-            "Corporate bookings can repeat annually",
-            "Corporate demand may fall in a downturn"
+            "Instructors still cost money on quiet weekdays, raising average cost",
+            "Overcrowded weekends risk poor experiences while spreading demand improves cash flow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ullswater Outdoor Centre",
-            "corporate team days",
-            "£145",
+            "9,800 activity days",
             "£52",
-            "9,800 activity days"
+            "weekdays",
+            "weekends",
+            "£32,000",
+            "instructors",
+            "Rhostav"
           ]
         }
       },

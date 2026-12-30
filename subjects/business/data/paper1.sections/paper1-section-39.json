@@ -8995,28 +8995,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saffron Segway Tours in deciding whether it should borrow £70,000 to double tours.",
-        "model_answer": "Point 1: Doubling to 8,000 tours could add £180,000 of revenue at £45 each [k], in Jaipur, India [app], spreading the £70,000 cost over more customers and raising profit [an].\n\nPoint 2: Tourism in Jaipur, India is seasonal [k], and 11 staff may struggle to run twice the tours in peak months [app], so the loan could be hard to repay in quiet periods [an].\n\nConclusion: Riya should expand gradually with a small loan, because the £70,000 is large relative to £180,000 revenue and seasonal demand makes heavy debt risky.",
+        "question_text": "Explain how seasonality affects Saffron Segway Tours' cash flow.",
+        "model_answer": "Tourism demand changes with seasons, making cash inflows uneven [k]. Saffron runs 4,000 tours a year at £45 each for £180,000 revenue [app]. Quiet months bring less cash in while staff and other costs continue, creating shortages [an].\n\nUneven cash flow complicates planning for Saffron's 11 staff through seasonal peaks and troughs [k]. The private limited company operates in Jaipur and sells seasonal tours [app]. It may need to build reserves in busy months to pay wages when demand falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Doubling tours adds revenue and spreads costs",
-            "Seasonal demand and staffing make debt risky"
+            "Seasonal demand makes cash inflows uneven across the year",
+            "Uneven cash flow complicates wage and cost planning"
           ],
           "application_max_2": [
-            "8,000 tours at £45 adding £180,000 in Jaipur, India",
-            "11 staff and seasonal tourism with a £70,000 loan"
+            "4,000 tours a year at £45 for £180,000 revenue",
+            "11 staff and seasonal tourism in Jaipur"
           ],
           "analysis_max_2": [
-            "More customers raise profit",
-            "Quiet seasons strain loan repayment"
+            "Quiet months bring less cash while costs continue",
+            "Reserves built in busy months cover wages in low season"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£180,000",
-            "£70,000",
+            "Saffron Segway Tours",
             "4,000 tours",
-            "Jaipur, India"
+            "£45",
+            "£180,000",
+            "11 staff",
+            "Jaipur",
+            "seasonal"
           ]
         }
       },
@@ -9989,28 +9992,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willow Weir Fishing in deciding whether Declan Moore should build the £40,000 smokehouse.",
-        "model_answer": "Point 1: Smoking fish creates additional value added [k], so the 120 tonnes could sell for more than the current £3,000 a tonne [app], lifting the £240,000 value added earned by the sole trader [an].\n\nPoint 2: The £40,000 smokehouse is a large cost for a sole trader [k], and in Waterford, Ireland Declan would need new smoking skills and steady demand [app], so the extra processed fish might not sell [an].\n\nConclusion: Declan should test demand for smoked fish before committing, because the £40,000 is only worthwhile if buyers will pay a price high enough to cover it.",
+        "question_text": "Explain two consequences for Willow Weir Fishing if fuel and ice prices rise.",
+        "model_answer": "Fuel and ice are operating costs, so higher prices reduce Willow Weir's profit [k]. The boat spends £120,000 on fuel, nets and ice to land 120 tonnes at £3,000 each [app]. Cost rises shrink the surplus from £360,000 revenue unless Declan raises prices or cuts trips [an].\n\nAs a sole trader, Declan bears any profit fall personally, so cost control is urgent [k]. Willow Weir is owned and run by Declan alone in Waterford [app]. Sustained increases could force him to use personal savings or cut trips [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Smoking fish can raise the price and value added",
-            "A £40,000 outlay is costly and needs new skills"
+            "Fuel and ice are operating costs that reduce profit when prices rise",
+            "A sole trader bears business losses personally"
           ],
           "application_max_2": [
-            "120 tonnes currently sold at £3,000 a tonne",
-            "The £40,000 smokehouse in Waterford, Ireland"
+            "£120,000 spent on fuel, nets and ice; 120 tonnes at £3,000 a tonne",
+            "£360,000 revenue and Declan Moore as sole trader in Waterford"
           ],
           "analysis_max_2": [
-            "Higher price would raise the £240,000 value added",
-            "Without steady demand the extra output may go unsold"
+            "Cost rises shrink the surplus unless prices rise or trips are cut",
+            "Sustained increases may force use of personal savings or fewer trips"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£3,000",
-            "Waterford, Ireland",
+            "Willow Weir Fishing",
+            "Declan Moore",
             "£120,000",
-            "120 tonnes"
+            "£360,000",
+            "120 tonnes",
+            "£3,000",
+            "Waterford"
           ]
         }
       },
@@ -10731,28 +10737,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lotus Lanterns in deciding whether it should export its lanterns.",
-        "model_answer": "Point 1: Exporting opens new markets and spreads workshop costs [k], so sales could rise beyond the current 20,000 lanterns and the £180,000 revenue [app], lowering the average cost of each lantern [an].\n\nPoint 2: Shipping fragile lanterns from Luang Prabang, Laos raises costs and breakage risk [k], and the private limited company has no export experience [app], so orders could arrive damaged or payments could be delayed [an].\n\nConclusion: Nok should export through a distributor first, because extra demand helps but an intermediary reduces the risk of damage and unpaid orders.",
+        "question_text": "Explain two effects on Lotus Lanterns of selling through hotels and gift shops.",
+        "model_answer": "Intermediaries such as hotels and gift shops give a small producer access to ready customers [k]. Lotus Lanterns makes 20,000 silk lanterns a year sold at £9 each through these outlets [app]. The channel reduces the need to find tourists directly, spreading sales across many buyers [an].\n\nSelling through retailers can reduce the margin and control a producer keeps [k]. Lotus earns £180,000 revenue from lanterns resold by hotels and gift shops [app]. Outlets may demand lower prices or display stock poorly, weakening Nok's control over sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Exports open new markets and spread costs",
-            "Shipping fragile goods raises costs and risk"
+            "Intermediaries give a small producer access to ready customers",
+            "Retail intermediaries reduce a producer's margin and control over presentation"
           ],
           "application_max_2": [
-            "Sales beyond 20,000 lanterns and the £180,000 revenue",
-            "No export experience in Luang Prabang, Laos"
+            "20,000 silk lanterns a year at £9 each",
+            "£180,000 revenue through hotels and gift shops"
           ],
           "analysis_max_2": [
-            "Average cost per lantern falls",
-            "Damaged goods or late payments reduce earnings"
+            "Sales spread across many buyers without finding tourists directly",
+            "Outlets may press for lower prices or present stock poorly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Lotus Lanterns",
+            "hotels",
+            "gift shops",
+            "20,000",
+            "£9",
             "£180,000",
-            "20,000 silk lanterns",
-            "Luang Prabang, Laos",
-            "gift shops"
+            "silk lanterns",
+            "Nok Sounthavong"
           ]
         }
       },

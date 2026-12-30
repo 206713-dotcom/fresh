@@ -5863,28 +5863,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kandy Rubber Ltd in deciding whether it should introduce a punctuality bonus.",
-        "model_answer": "Point 1: A punctuality bonus rewards good attendance [k]. At Kandy Rubber Ltd it could cut the 11% absence among the 118 workers on fixed shifts and raise output from the £9 hourly wage [app]. More reliable staffing would keep rubber sheet processing steady and improve productivity [an].\n\nPoint 2: A punctuality bonus can reward the wrong behaviour [k]. Workers at the Sri Lankan rubber firm might arrive on time but work less carefully, affecting the quality of rubber sheets [app]. Staff may also come to work while ill simply to keep the bonus, which can lower effort and cause problems later [an].",
+        "question_text": "Explain two consequences for Kandy Rubber Ltd of its 11% absence rate.",
+        "model_answer": "High absence reduces the workforce available and disrupts production schedules [k]. Kandy Rubber employs 118 workers processing rubber sheets with absence at 11% [app]. Teams must cover missing colleagues or slow output, adding overtime costs [an].\n\nAbsence also burdens loyal workers and can lower their motivation [k]. Staff earn £9 an hour on fixed shifts and absence is 11% [app]. Those covering extra duties may feel unfairness, raising turnover and further absence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A punctuality bonus rewards good attendance",
-            "A punctuality bonus can reward the wrong behaviour"
+            "High absence reduces available workers and disrupts schedules",
+            "Absence burdens loyal workers and can lower motivation"
           ],
           "application_max_2": [
-            "A bonus could cut 11% absence among 118 workers on £9 an hour",
-            "Workers may attend but lower rubber sheet quality"
+            "118 workers processing rubber sheets with 11% absence",
+            "£9 an hour on fixed shifts"
           ],
           "analysis_max_2": [
-            "Reliable staffing raises output and productivity",
-            "Working while ill or rushing can reduce quality"
+            "Teams cover missing colleagues or slow output, adding overtime costs",
+            "Covering extra duties feels unfair and may raise turnover and absence"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11%",
-            "three ideas",
+            "Kandy Rubber Ltd",
             "118 workers",
-            "fixed shifts"
+            "rubber sheets",
+            "11%",
+            "£9",
+            "fixed shifts",
+            "absence"
           ]
         }
       },
@@ -6592,28 +6595,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maputo Seafood Ltd in deciding whether it should use structured interviews.",
-        "model_answer": "Point 1: A structured interview asks every candidate the same questions [k]. Used with the realistic job preview, it would give fair comparison of the 20 applicants for eight packing posts at Maputo Seafood Ltd and may stop the three hires who left in training [app]. Better choices save the £240 training cost for each failed hire [an].\n\nPoint 2: Structured interviews use manager time [k]. Questioning 20 applicants among only 62 staff at the Mozambique seafood firm takes time away from freezing prawns [app]. Rigid questions may also miss practical packing ability, so the three training exits could continue [an].",
+        "question_text": "Explain two consequences for Maputo Seafood Ltd of the three hires who left during training.",
+        "model_answer": "Early leavers during training waste the money invested in each recruit [k]. Three hires left Maputo Seafood during training last year at £240 per trainee [app]. That spending produces no productive staff, so packing vacancies remain open and the training cost is lost [an].\n\nHigh labour turnover also forces managers to repeat recruitment instead of running production [k]. Maputo has 62 staff, eight packing vacancies and 20 applicants [app]. Covering the posts again uses management time and may leave production short-staffed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A structured interview asks all candidates the same questions",
-            "Structured interviews use manager time"
+            "Early leavers waste the money invested in training each recruit",
+            "High labour turnover forces managers to repeat recruitment"
           ],
           "application_max_2": [
-            "Fair comparison of 20 applicants for eight posts at Maputo Seafood Ltd",
-            "Interviewing takes manager time among 62 staff freezing prawns"
+            "Three hires left during training at £240 per trainee",
+            "62 staff, eight packing vacancies and 20 applicants"
           ],
           "analysis_max_2": [
-            "Better choices save £240 per failed hire",
-            "Rigid questions may miss practical ability and repeat the three exits"
+            "Vacancies stay open and training cost is lost",
+            "Recruitment repeated uses management time and leaves production short-staffed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20",
+            "Maputo Seafood Ltd",
+            "three hires",
+            "£240",
+            "62 staff",
             "eight packing vacancies",
-            "three",
-            "realistic job preview"
+            "20 applicants",
+            "labour turnover"
           ]
         }
       },
@@ -8894,28 +8900,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bucharest Metals Ltd in deciding whether it should let supervisors approve pattern changes.",
-        "model_answer": "Point 1: Delegation speeds up decisions [k]. Supervisors at Bucharest Metals Ltd could end the four-day wait for a pattern change and cut the 11 orders delayed last month [app]. Consulting the design team keeps expert input while 200 employees keep casting steel parts [an].\n\nPoint 2: Local approval can cause technical errors [k]. Changes made without all six management layers reviewing may create casting faults at the Romanian steel firm [app]. Faulty parts would waste materials and could delay more than 11 orders [an].",
+        "question_text": "Explain two consequences for Bucharest Metals Ltd of the four-day wait for pattern changes.",
+        "model_answer": "Slow approval of pattern changes reduces a factory's ability to respond to customers [k]. A pattern change at Bucharest Metals currently takes four days with six management layers [app]. Customers waiting for cast steel parts may face late delivery and turn to faster rivals [an].\n\nDelayed changes also tie up work in progress and reduce machine utilisation [k]. Eleven orders were delayed last month while the foundry employs 200 people [app]. Extra chasing and rescheduling raise costs and may require overtime, squeezing profit on those orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds up decisions",
-            "Local approval can cause technical errors"
+            "Slow approval of pattern changes reduces responsiveness to customers",
+            "Delayed changes tie up work in progress and reduce machine use"
           ],
           "application_max_2": [
-            "Supervisors could end the four-day wait and cut 11 delays at Bucharest Metals Ltd",
-            "Skipping six layers may cause casting faults"
+            "Pattern change takes four days with six management layers",
+            "Eleven orders delayed and 200 employees"
           ],
           "analysis_max_2": [
-            "Design input keeps 200 employees casting",
-            "Faults could waste materials and raise delays"
+            "Customers face late delivery and may turn to faster rivals",
+            "Chasing and rescheduling raise costs and squeeze profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Six management layers",
+            "Bucharest Metals Ltd",
             "four days",
+            "six management layers",
             "11 orders",
-            "supervisors"
+            "200 employees",
+            "cast steel parts",
+            "pattern change"
           ]
         }
       },

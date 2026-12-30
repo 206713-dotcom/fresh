@@ -8231,28 +8231,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnside Timber in deciding whether it should spend £350,000 on new premises closer to buyers.",
-        "model_answer": "Point 1: [k] A closer site can cut delivery costs and raise sales [app] moving nearer builders could push the £11.00 delivery cost lower and add £8.00 contribution on sales above 66,000 planks at Tarnside Timber [an] with a margin of safety of 16,500 units, extra capacity could increase output and lift profit above £132,000 in Kestria.\n\nPoint 2: [k] New premises are a large fixed cost needing finance [app] £350,000 is about 2.7 times the £132,000 profit, so a loan and interest would be needed even if 66,000 planks still sell [an] if delivery savings are small, the outlay would not be recovered and the partnership would carry the risk.",
+        "question_text": "Explain why fixed builder contracts at £19 matter to Tarnside Timber.",
+        "model_answer": "A fixed contract price gives predictable contribution and revenue [k]. Tarnside Timber sells 66,000 planks at £19 with variable cost £11 and fixed costs £396,000 [app]. The £8 contribution per plank gives £528,000 total, covering fixed costs and earning £132,000 profit [an].\n\nFixed prices stop the partnership passing higher costs straight to buyers [k]. Tarnside's £19 price is agreed in builder contracts while logs and treatment cost £11 a plank [app]. If input costs rise, the £8 contribution falls and profit shrinks unless efficiency improves [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer site cuts delivery cost and may raise sales",
-            "Premises are a large fixed cost needing finance"
+            "A fixed contract price gives predictable contribution and revenue",
+            "Fixed prices stop the partnership passing higher costs directly to buyers"
           ],
           "application_max_2": [
-            "£11.00 cost and £8.00 contribution on 66,000 planks",
-            "£350,000 is 2.7 times £132,000 profit"
+            "66,000 planks at £19 with variable cost £11",
+            "Fixed costs £396,000 for sawn planks in Kestria"
           ],
           "analysis_max_2": [
-            "16,500 margin of safety allows output growth",
-            "Small savings leave £350,000 unrecovered"
+            "£8 contribution gives £528,000 total, covering fixed costs and £132,000 profit",
+            "If input costs rise the £8 contribution falls and profit shrinks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tarnside Timber",
-            "second site",
-            "£132,000",
-            "66,000 units"
+            "66,000 units",
+            "£19",
+            "£11",
+            "£396,000",
+            "Kestria",
+            "sawn planks",
+            "builder contracts"
           ]
         }
       },
@@ -8719,28 +8723,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Selworth Metals in deciding whether it should spend £295,000 on extra capacity.",
-        "model_answer": "Point 1: [k] Extra capacity spreads fixed costs and can raise profit [app] lifting output above 55,000 brackets spreads the £294,000 fixed costs and bulk buying could cut the £6.40 cost at Selworth Metals [an] with supply contracts fixing the price at £13.40, each extra bracket adds £7.00 contribution and profit could rise above £91,000.\n\nPoint 2: [k] Expansion needs finance and assumes more demand [app] £295,000 is about 3.2 times the £91,000 profit, so a loan and interest would be needed in Veltria even if 55,000 brackets still sell [an] without new orders, the extra capacity would be idle and interest would reduce the £91,000 profit.",
+        "question_text": "Explain why fixed supply contracts at £13.40 matter to Selworth Metals.",
+        "model_answer": "A fixed contract price gives predictable revenue and contribution per unit [k]. Selworth Metals sells 55,000 brackets at £13.40 with variable cost £6.40 and fixed costs £294,000 [app]. The £7 contribution gives £385,000 total, covering fixed costs and £91,000 profit [an].\n\nFixed prices limit a producer's ability to pass on higher costs to customers [k]. Selworth's £13.40 price is agreed in supply contracts while steel and cutting gas cost £6.40 a unit [app]. If input costs rise, the £7 contribution falls and profit shrinks unless efficiency improves [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and raises profit",
-            "Expansion needs finance and demand"
+            "A fixed contract price gives predictable revenue and contribution",
+            "Fixed prices limit a producer's ability to pass on higher costs"
           ],
           "application_max_2": [
-            "£294,000 fixed costs and £7.00 contribution at £13.40",
-            "£295,000 is 3.2 times £91,000 profit"
+            "55,000 brackets at £13.40 with variable cost £6.40",
+            "Fixed costs £294,000 on steel brackets in Veltria"
           ],
           "analysis_max_2": [
-            "Extra brackets lift profit above £91,000",
-            "Idle capacity and interest reduce profit"
+            "£7 contribution gives £385,000 total, covering fixed costs and £91,000 profit",
+            "If input costs rise the £7 contribution falls and profit shrinks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Selworth Metals",
-            "expansion",
             "55,000 units",
-            "55,000 units"
+            "£13.40",
+            "£6.40",
+            "£294,000",
+            "steel brackets",
+            "Veltria",
+            "supply contracts"
           ]
         }
       },

@@ -12006,28 +12006,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trevone Trunks Ltd in deciding whether it should sponsor the travel programme.",
-        "model_answer": "Point 1: Sponsorship puts the brand beside travel content and builds recognition over two years [k]. A known name can support 18 luggage shops and a £96 price [app]. Long-term awareness may outlast a short campaign [an].\n\nPoint 2: 62% of sales happen online, where Trevone is unknown [k]. The £30,000 needs 858 extra suitcases at £35 contribution to cover its cost [app]. Online advertising can be measured while sponsorship cannot [an].\n\nConclusion: Overall, Trevone should run the online campaign. It targets the channel where 62% of sales occur and can be judged by orders.",
+        "question_text": "Explain how the cost of £61 per suitcase affects Trevone Trunks Ltd's profit.",
+        "model_answer": "The difference between selling price and variable cost is the contribution each suitcase makes [k]. Trevone Trunks sells suitcases for £96 and each costs £61 to make [app]. Each sale contributes £35 towards fixed costs [an].\n\nLower production costs raise the margin and make extra selling costs easier to recover [k]. The company makes 4,600 suitcases a year sold through 18 luggage shops [app]. Selling more suitcases would add £35 contribution per extra sale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sponsorship builds long-term recognition",
-            "Most sales now happen online"
+            "Selling price minus variable cost is the contribution each sale makes",
+            "Lower production costs raise the margin and make selling costs easier to recover"
           ],
           "application_max_2": [
-            "18 shops and a £96 suitcase",
-            "£30,000 and £35 contribution per case"
+            "Suitcases sold for £96 each costing £61 to make",
+            "4,600 suitcases a year through 18 luggage shops"
           ],
           "analysis_max_2": [
-            "A known brand supports shop sales",
-            "The budget needs 858 extra suitcases"
+            "Each sale contributes £35 towards fixed costs",
+            "Each extra suitcase adds £35 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£30,000",
-            "62%",
+            "Trevone Trunks Ltd",
             "£96",
-            "18 luggage shops"
+            "£61",
+            "4,600 suitcases",
+            "18 luggage shops",
+            "£35",
+            "£30,000"
           ]
         }
       },

@@ -11426,28 +11426,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kumasi Cocoa plc in deciding whether it should accept the private group's offer to take the firm private.",
-        "model_answer": "Point 1: [k] Private ownership reduces outside pressure. [app] Directors of Kumasi Cocoa plc could plan for the long term without shareholder pressure. [an] This may suit steady cocoa butter processing for £6m of assets.\n\nPoint 2: [k] Private firms lose access to public share issues. [app] Going private would limit funding beyond the £6m capital for 1,800 employees. [an] Expansion could be slowed without new share capital.\n\nConclusion: Remain public unless the buyer commits long-term investment. Share capital supports growth for the 1,800 employees. In this case, It has 1,800 employees and £6m of share capital, with shares traded publicly.",
+        "question_text": "Explain two problems Kumasi Cocoa plc might face from managing 1,800 employees.",
+        "model_answer": "Large workforces make supervision and communication harder as directions pass through many layers [k]. Kumasi employs 1,800 people processing cocoa beans into butter across its operations [app]. Messages about production or safety may be delayed or distorted, leading to mistakes that waste beans and reduce output [an].\n\nPaying a large workforce raises labour costs and can weaken motivation [k]. The public limited company has 1,800 employees and £6m of share capital [app]. If staff concerns go unanswered, absenteeism or lower effort may raise costs per tonne of butter [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Private ownership reduces outside pressure",
-            "Private firms lose access to public share issues"
+            "Large workforces complicate supervision and communication through layers",
+            "A large payroll raises labour costs and can weaken motivation"
           ],
           "application_max_2": [
-            "Shareholder pressure at Kumasi Cocoa plc",
-            "£6m share capital for 1,800 employees"
+            "1,800 employees processing cocoa beans into butter",
+            "£6m share capital and publicly traded shares"
           ],
           "analysis_max_2": [
-            "Long-term planning suits steady processing",
-            "Expansion slows without new capital"
+            "Delayed messages cause production mistakes and waste",
+            "Unanswered concerns raise absenteeism and cost per tonne"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6m",
+            "Kumasi Cocoa plc",
             "1,800 employees",
-            "shares",
-            "cocoa butter"
+            "£6m",
+            "cocoa beans",
+            "butter",
+            "Ghana",
+            "share capital"
           ]
         }
       },

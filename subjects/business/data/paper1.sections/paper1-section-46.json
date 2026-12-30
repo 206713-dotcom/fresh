@@ -8668,29 +8668,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Patan Metal Crafts in deciding whether it should spend £5,400 on new tools.",
-        "model_answer": "Point 1: [k] Investing in new tools could help Patan Metal Crafts compete with the workshop rather than rely on price alone. [app] It sells 720 pieces a year at £60 to customers in Patan, while the workshop charges £45 and 80 fewer pieces were bought. [an] A stronger offer could justify the £60 price, win back some lost sales and protect the £4,800 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 80 fewer pieces represent £4,800 of lost revenue a year, and spending £5,400 on new tools is a large sum for Patan Metal Crafts. [an] A cut to £52 would be a cheaper first step and could recover sales sooner, whereas £5,400 would need many extra pieces to pay for itself.",
+        "question_text": "Explain two reasons why galleries might value bronze figures made by Patan Metal Crafts.",
+        "model_answer": "Hand-cast bronze figures offer craftsmanship that mass producers find hard to match [k]. Patan Metal Crafts casts figures in Nepal and sells 720 pieces a year at £60 to galleries [app]. Galleries can sell distinctive pieces to collectors, supporting higher prices and repeat orders [an].\n\nConsistent quality protects a gallery's reputation for authentic art [k]. Patan's figures come from a named workshop in Patan and cost galleries £60 each [app]. Reliable finish and authenticity encourage buyers to return and commission more figures [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Hand-cast bronze figures offer craftsmanship mass producers cannot match",
+            "Consistent quality protects a gallery's reputation for authentic art"
           ],
           "application_max_2": [
-            "Patan Metal Crafts sells 720 pieces a year at £60 against the workshop's £45, having lost 80 pieces",
-            "The 80 fewer pieces cost £4,800 a year, while spending £5,400 on new tools is large"
+            "720 bronze figures a year sold at £60 to galleries",
+            "Figures cast by Patan Metal Crafts in Patan, Nepal"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £60 and recover 80 pieces, protecting £4,800",
-            "Cutting to £52 is cheaper and faster, but £5,400 needs many extra pieces to be repaid"
+            "Distinctive pieces attract collectors and support higher prices and repeat orders",
+            "Reliable finish and authenticity encourage buyers to return and commission more"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£45",
+            "Patan Metal Crafts",
+            "720 pieces",
             "£60",
-            "80",
-            "£5,400",
-            "720 pieces"
+            "bronze figures",
+            "galleries",
+            "Patan",
+            "Nepal"
           ]
         }
       },
@@ -10266,29 +10268,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yangon Lacquer Ware in deciding whether it should spend £4,200 on a drying room.",
-        "model_answer": "Point 1: [k] Investing in a drying room could help Yangon Lacquer Ware compete with the import firm rather than rely on price alone. [app] It sells 830 bowls a month at £30 to customers in Yangon, while the import firm charges £22 and 95 fewer bowls were bought. [an] A stronger offer could justify the £30 price, win back some lost sales and protect the £2,850 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 95 fewer bowls represent £2,850 of lost revenue a month, and spending £4,200 on a drying room is a large sum for Yangon Lacquer Ware. [an] A cut to £26 would be a cheaper first step and could recover sales sooner, whereas £4,200 would need many extra bowls to pay for itself.",
+        "question_text": "Explain two consequences for Yangon Lacquer Ware of an importer selling bowls at £22.",
+        "model_answer": "A cheaper importer can attract price-sensitive shop buyers away [k]. Yangon Lacquer Ware sells 830 bowls a month at £30 while an importer sells at £22 [app]. Ninety-five fewer bowls were bought this month, cutting sales revenue and leaving more stock unsold [an].\n\nPrice undercutting also squeezes the margin a producer earns on each bowl [k]. Yangon's wooden bowls cost £30 from 830 sales a month before the importer arrived [app]. If the company matches lower prices without cutting costs, profit per bowl falls, and lost volume harms scale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "A cheaper importer can attract price-sensitive buyers away",
+            "Price undercutting squeezes the margin earned on each bowl"
           ],
           "application_max_2": [
-            "Yangon Lacquer Ware sells 830 bowls a month at £30 against the import firm's £22, having lost 95 bowls",
-            "The 95 fewer bowls cost £2,850 a month, while spending £4,200 on a drying room is large"
+            "830 bowls a month at £30 while importer sells at £22",
+            "95 fewer bowls bought this month"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £30 and recover 95 bowls, protecting £2,850",
-            "Cutting to £26 is cheaper and faster, but £4,200 needs many extra bowls to be repaid"
+            "Fewer bowls bought cuts sales revenue and leaves stock unsold",
+            "Matching lower prices without cutting costs reduces profit per bowl"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
-            "400 buyers",
-            "95",
+            "Yangon Lacquer Ware",
+            "830 bowls",
             "£30",
-            "£22"
+            "£22",
+            "95 fewer",
+            "importer",
+            "Myanmar",
+            "wooden bowls"
           ]
         }
       },

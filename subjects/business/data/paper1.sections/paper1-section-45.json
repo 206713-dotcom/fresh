@@ -684,29 +684,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quillow Stationery in deciding whether it should spend £800 on student interviews rather than £400 on the industry report.",
-        "model_answer": "Point 1: Interviews give first-hand student views [k], so 40 students can react directly to the recycled-paper idea, something a report cannot do [app]; real reactions reduce the risk of launching a product students dislike [an].\n\nPoint 2: The £400 report covers broader paper trends [k], and with only 20 mail replies the firm lacks a reliable base [app]; wider data may guide the launch better than 40 local opinions [an].\n\nConclusion: Interviews are better, because a recycled-paper line needs genuine customer reactions and £20 a student is good value for primary insight.",
+        "question_text": "Explain two problems Quillow Stationery might face from relying on only 20 replies to its mail survey.",
+        "model_answer": "A small number of replies is unlikely to represent all student buyers accurately [k]. Only 20 people answered Quillow Stationery's mail survey about its planned recycled-paper line [app]. Launching based on such limited views could misjudge demand and lead to unsold notebooks [an].\n\nMail surveys often suffer bias because only interested customers reply [k]. Quillow knows little about student demand and received just 20 responses in Kraków [app]. The results may overstate enthusiasm, causing wrong choices about prices, design and stock levels [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews provide first-hand customer reactions",
-            "Secondary reports cover wider market trends"
+            "A small number of replies is unlikely to represent all buyers accurately",
+            "Mail surveys suffer bias because only interested customers reply"
           ],
           "application_max_2": [
-            "40 students reacting to the recycled-paper idea versus a £400 report",
-            "Only 20 mail survey replies as a weak evidence base"
+            "Only 20 replies to the mail survey about a recycled-paper line",
+            "Little knowledge of student demand in Kraków"
           ],
           "analysis_max_2": [
-            "Direct reactions lower the risk of a failed launch",
-            "Broader trends may be more useful than 40 local views"
+            "Limited views could misjudge demand and leave notebooks unsold",
+            "Bias may overstate enthusiasm and cause wrong price and stock choices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kraków",
+            "Quillow Stationery",
             "20 people",
-            "£800",
-            "£400",
-            "recycled-paper"
+            "mail survey",
+            "recycled-paper",
+            "student demand",
+            "Kraków",
+            "notebooks"
           ]
         }
       },
@@ -1569,29 +1571,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenfield Honey in deciding whether it should target gift buyers with the £14 jar rather than cut to £8.",
-        "model_answer": "Point 1: A £14 gift jar serves buyers seeking quality [k], so revenue per jar rises above £9 and avoids the supermarket price war [app]; local raw honey gives the jar a story cheap honey lacks [an].\n\nPoint 2: Cutting to £8 could keep the 600 regulars [k], but a gift niche in Galway is small [app], so the artisanal jar may not sell enough to replace lost regulars [an].\n\nConclusion: The gift jar is better, because a small producer cannot undercut a supermarket and a quality niche protects the raw honey brand.",
+        "question_text": "Explain two consequences for Brackenfield Honey of a supermarket stocking cheaper honey.",
+        "model_answer": "A cheaper rival product can pull price-sensitive customers away from a small seller [k]. Brackenfield sells about 600 jars of raw honey a month at £9 while the supermarket stocks cheaper honey [app]. Losing regular buyers would cut monthly revenue and leave stock unsold [an].\n\nAs a sole trader, the owner bears any fall in income personally [k]. Brackenfield is run by one owner in Galway selling jars at £9 [app]. Reduced sales may force the owner to cut costs or work longer hours to protect earnings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A quality niche can command a higher price",
-            "Cutting price can retain existing customers"
+            "A cheaper rival can pull price-sensitive customers away",
+            "A sole trader bears any fall in business income personally"
           ],
           "application_max_2": [
-            "A £14 jar versus £9 and the supermarket's cheap honey",
-            "600 regulars and a small Galway gift niche"
+            "About 600 jars a month at £9 while supermarket stocks cheaper honey",
+            "Sole trader selling raw honey in Galway"
           ],
           "analysis_max_2": [
-            "Avoiding a price war while raising revenue per jar",
-            "A small niche may not replace 600 regular buyers"
+            "Losing regular buyers cuts monthly revenue and leaves stock unsold",
+            "Reduced sales force owner to cut costs or work longer hours"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Galway",
-            "£9",
+            "Brackenfield Honey",
             "600 jars",
+            "£9",
             "supermarket",
-            "£14"
+            "cheaper honey",
+            "Galway",
+            "sole trader"
           ]
         }
       },
@@ -2961,29 +2965,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Bakers in deciding whether it should supply Montreal cafes rather than run a loyalty card.",
-        "model_answer": "Point 1: Montreal cafes bring new customers [k], which could grow the £260,000 sales beyond what local repeat buyers can [app]; new outlets widen distribution for the £5 loaf [an].\n\nPoint 2: The £11,000 budget is limited [k], and a loyalty card deepens Toronto demand for the £5 loaf [app], so it is safer and simpler [an].\n\nConclusion: The loyalty card is better first, because a partnership should secure local demand before stretching baking and delivery into another city. In this case, Annual sales are £260,000.",
+        "question_text": "Explain two consequences for Wrenfield Bakers of operating as a partnership.",
+        "model_answer": "A partnership allows owners to share the investment and workload of expansion [k]. Wrenfield Bakers is a partnership in Toronto with £11,000 to invest [app]. Shared funds and tasks could make growth easier than one owner managing everything alone [an].\n\nPartners also share unlimited liability and must agree major decisions [k]. Wrenfield earns £260,000 annual sales from sourdough loaves while considering its options [app]. Disagreement or losses could delay plans and expose partners' personal finances [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New outlets can bring in new customers",
-            "A loyalty card deepens demand among existing buyers"
+            "A partnership lets owners share investment and workload",
+            "Partners share unlimited liability and must agree major decisions"
           ],
           "application_max_2": [
-            "Montreal cafes versus the £260,000 sales",
-            "The £11,000 budget and Toronto demand for the £5 loaf"
+            "Partnership in Toronto with £11,000 to invest",
+            "£260,000 annual sales from sourdough loaves at £5"
           ],
           "analysis_max_2": [
-            "Wider distribution could lift sales faster",
-            "Avoiding the strain of a second city lowers risk"
+            "Shared funds and tasks make growth easier than one owner managing alone",
+            "Disagreement or losses delay plans and expose personal finances"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Wrenfield Bakers",
+            "partnership",
             "Toronto",
-            "£5",
-            "£260,000",
             "£11,000",
-            "Montreal"
+            "£260,000",
+            "sourdough loaves",
+            "£5"
           ]
         }
       },
@@ -4354,29 +4360,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lundy Gemstones in deciding whether it should spend £8 a pendant on packaging rather than £500 on magazine adverts.",
-        "model_answer": "Point 1: Fine packaging adds gift appeal to all 200 pendants [k], so the £90 price stays justified beside the rival [app]; a premium box supports the product's premium image [an].\n\nPoint 2: Packaging costs £1,600 a month, more than £500 once [k], and adverts reach new Cape Town buyers [app]; promotion may grow sales faster [an].\n\nConclusion: Magazine adverts are better, because £500 reaches new customers while £1,600 of boxes mainly changes how existing buyers see the pendant. In this case, The owner is choosing between £8 a pendant on premium packaging and £500 on local magazine adverts, keeping the £90 price.",
+        "question_text": "Explain two consequences for Lundy Gemstones of a rival launching a new pendant range.",
+        "model_answer": "A rival's new range gives customers more choice and can pull sales away [k]. Lundy Gemstones sells 200 gemstone pendants a month at £90 in Cape Town [app]. If shoppers prefer the new designs, the owner's monthly sales income could fall [an].\n\nRival innovation also forces a small seller to defend its market position [k]. The owner sells pendants for £90 while the rival offers a new range [app]. Without a clear difference, customers may switch and the sole trader's income suffers directly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Premium packaging supports a gift or premium image",
-            "Advertising can reach new customers"
+            "A rival's new range gives customers more choice and can pull sales away",
+            "Rival innovation forces a small seller to defend its market position"
           ],
           "application_max_2": [
-            "£8 a pendant on 200 pendants versus £500 magazine adverts",
-            "The £1,600 monthly packaging cost in Cape Town"
+            "200 gemstone pendants a month at £90 in Cape Town",
+            "Rival's new pendant range while price stays at £90"
           ],
           "analysis_max_2": [
-            "A fine box justifies the £90 price",
-            "New buyers may grow sales faster than packaging changes"
+            "If shoppers prefer new designs, monthly sales income could fall",
+            "Without a clear difference customers may switch and owner income suffers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cape Town",
-            "£90",
+            "Lundy Gemstones",
             "200 pendants",
-            "£8",
-            "£500"
+            "£90",
+            "Cape Town",
+            "rival",
+            "pendant range",
+            "sole trader"
           ]
         }
       },
@@ -7625,29 +7633,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanhope Books in deciding whether it should target students with the £20 three-book bundle rather than cut the price to £10.",
-        "model_answer": "Point 1: A £20 bundle raises spend per sale [k], so the 8% cheaper rival matters less to students seeking value packs in Oxford [app]. Bundling can increase revenue from the same 700 monthly buyers [an].\n\nPoint 2: A cut to £10 could keep the 700 monthly buyers [k], but students are price-sensitive [app]. A £20 bundle may not sell if students switch to the cheaper rival [an].\n\nConclusion: Target students with the £20 bundle. A cut to £10 halves revenue per sale, while a bundle serves a known group at a higher value.",
+        "question_text": "Explain two problems Stanhope Books might face in keeping 700 second-hand books a month in stock.",
+        "model_answer": "Second-hand books arrive in unpredictable condition and titles, making steady supply difficult [k]. Stanhope sells 700 books a month at £12 as a sole trader in Oxford [app]. Popular titles may run out while unwanted copies remain, reducing sales and tying up cash [an].\n\nA sole trader has limited time and funds to collect stock [k]. The owner must source enough second-hand books each month to keep 700 available [app]. Time spent buying stock reduces selling time, and buying too many reduces cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bundling can raise spend per sale",
-            "Price-sensitive buyers may respond better to a cut"
+            "Second-hand books arrive in unpredictable condition and titles",
+            "A sole trader has limited time and funds to collect stock"
           ],
           "application_max_2": [
-            "£20 three-book bundle for Oxford students",
-            "700 monthly buyers paying £12 vs a £10 cut"
+            "Selling 700 second-hand books a month at £12",
+            "Sole trader in Oxford"
           ],
           "analysis_max_2": [
-            "A bundle can raise revenue from existing buyers",
-            "Students may switch to the 8% cheaper rival"
+            "Popular titles run out while unwanted copies tie up cash",
+            "Buying stock takes selling time and excessive buying weakens cash flow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Oxford",
-            "£12",
+            "Stanhope Books",
             "700 books",
-            "8%",
-            "£20"
+            "£12",
+            "second-hand books",
+            "Oxford",
+            "sole trader"
           ]
         }
       },
@@ -7752,29 +7761,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornefield Bakery in deciding whether it should spend £560 on a panel of 28 local people rather than a £220 survey.",
-        "model_answer": "Point 1: A panel can taste the new filling [k], so £560 buys structured feedback that beats 17 thin forms for a food launch [app]. Tasting gives direct reactions that guide the spicy empanada recipe [an].\n\nPoint 2: The £220 survey reaches more people [k], and with flat sales breadth may reveal wider tastes [app]. More responses could identify demand a small panel misses [an].\n\nConclusion: Choose the £560 panel. A new empanada needs real taste feedback, and £20 per person is fair value for guiding the recipe.",
+        "question_text": "Explain two consequences for Thornefield Bakery of sales being flat this year.",
+        "model_answer": "Flat sales mean the business earns no extra revenue from its existing empanada range [k]. Thornefield Bakery is a partnership in Buenos Aires whose sales have been flat this year [app]. Costs may still rise, so profit could fall and partners receive lower returns [an].\n\nStagnant demand can also signal that customers want change or new rivals are attracting buyers [k]. The bakery sells empanadas and is considering a new spicy filling [app]. Without new appeal, customers may drift to competitors and sales may decline further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Panels give direct product tasting",
-            "Surveys can reach a wider audience"
+            "Flat sales mean no extra revenue from the existing product range",
+            "Stagnant demand can signal customers want change or rivals are attracting buyers"
           ],
           "application_max_2": [
-            "£560 panel of 28 local people in Buenos Aires",
-            "£220 survey reaching more buyers"
+            "Partnership in Buenos Aires with sales flat this year",
+            "Empanadas and a planned new spicy filling"
           ],
           "analysis_max_2": [
-            "Tasting reactions guide the filling recipe",
-            "More responses may reveal wider tastes"
+            "Costs may rise so profit and partners' returns could fall",
+            "Without new appeal customers may drift to competitors and sales decline"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Thornefield Bakery",
             "Buenos Aires",
-            "17 replies",
-            "£560",
-            "28 local people",
-            "£220"
+            "empanadas",
+            "spicy filling",
+            "sales flat",
+            "partnership"
           ]
         }
       },
@@ -9394,29 +9404,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harbour & Hill in deciding whether it should spend £1.20 a mug on engraving rather than £420 on social media ads.",
-        "model_answer": "Point 1: Engraving strengthens identity on all 500 mugs [k], so the £24 price stays distinctive against the rival's new design [app]. Personalised mugs may build loyalty and repeat purchases [an].\n\nPoint 2: Engraving costs £600 a month, more than £420 once [k], and ads can reach new Queenstown buyers [app]. New customers may grow sales faster than changing existing mugs [an].\n\nConclusion: Spend £420 on social media ads. The ads reach new customers, while £600 of engraving mainly changes existing mugs.",
+        "question_text": "Explain why product quality matters to Harbour & Hill's mug customers.",
+        "model_answer": "A travel mug must keep drinks hot without leaking during trips [k]. Harbour & Hill sells mugs for £24 with 500 sold a month in Queenstown [app]. Leaks or poor insulation would frustrate buyers and lead to complaints or returns [an].\n\nGood quality supports the higher price and encourages repeat purchases [k]. Harbour & Hill charges £24 a mug as a sole trader facing a rival's new design [app]. Durable mugs protect its reputation and help it stand out, while faults would push customers to the rival [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Engraving can strengthen brand identity",
-            "Advertising can reach new customers"
+            "A travel mug must keep drinks hot without leaking during trips",
+            "Good quality supports a higher price and repeat purchases"
           ],
           "application_max_2": [
-            "£1.20 engraving on 500 mugs (£600 a month)",
-            "£420 social media ads reaching new Queenstown buyers"
+            "Mugs sold at £24 with 500 sold a month in Queenstown",
+            "Sole trader facing a rival's new design"
           ],
           "analysis_max_2": [
-            "Personalised mugs may build loyalty",
-            "New buyers may grow sales faster"
+            "Leaks or poor insulation cause complaints or returns",
+            "Durable mugs protect reputation and stand out while faults push buyers to rival"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Queenstown",
+            "Harbour & Hill",
+            "travel mugs",
             "£24",
             "500 mugs",
-            "£1.20",
-            "£420"
+            "Queenstown",
+            "engraving",
+            "rival"
           ]
         }
       },

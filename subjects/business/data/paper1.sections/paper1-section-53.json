@@ -1811,29 +1811,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Johannesburg Fitness Studios in deciding whether it should open a third gym given its ratios.",
-        "model_answer": "Point 1: A 1.5:1 current ratio and £42,000 operating profit suggest the business can support more borrowing [k], and a third gym could raise the £240,000 revenue [app], adding to profit [an].\n\nPoint 2: New equipment raises costs before members join [k], and with only £36,000 current assets the 1.5:1 ratio could weaken [app], straining the £24,000 liabilities [an].\n\nConclusion: Proceed only after a membership survey, because the 1.5:1 ratio offers limited cushion if the new gym fills slowly. In this case, Last year revenue was £240,000, gross profit £150,000 and operating profit £42,000.",
+        "question_text": "Explain how Johannesburg Fitness Studios' current ratio and operating margin are calculated.",
+        "model_answer": "The current ratio divides current assets by current liabilities to show short-term liquidity [k]. Johannesburg Fitness Studios has current assets of £36,000 and current liabilities of £24,000 [app]. Its current ratio is 1.5:1, meaning assets cover liabilities once and a half [an].\n\nOperating profit margin is operating profit as a percentage of revenue [k]. The studios earn £240,000 revenue and £42,000 operating profit across two gyms [app]. The 17.5% operating margin shows how much profit remains from every pound of sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Strong profit and liquidity can support borrowing",
-            "New equipment adds costs before revenue is received"
+            "The current ratio divides current assets by current liabilities to show liquidity",
+            "Operating profit margin is operating profit as a percentage of revenue"
           ],
           "application_max_2": [
-            "The £42,000 operating profit and 1.5:1 ratio against £36,000 current assets",
-            "A third gym would add to the £240,000 revenue"
+            "Current assets £36,000 and current liabilities £24,000",
+            "£240,000 revenue and £42,000 operating profit across two gyms"
           ],
           "analysis_max_2": [
-            "More members would increase profit",
-            "Early costs could weaken the 1.5:1 ratio and strain £24,000 liabilities"
+            "Current ratio is 1.5:1, so assets cover liabilities once and a half",
+            "17.5% operating margin shows how much profit remains from every pound of sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.5:1",
-            "£150,000",
-            "£240,000",
             "Johannesburg Fitness Studios",
-            "operating profit"
+            "£36,000",
+            "£24,000",
+            "£240,000",
+            "£42,000",
+            "£150,000",
+            "two gyms",
+            "Johannesburg"
           ]
         }
       },
@@ -2061,29 +2064,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chiang Mai Tea House in deciding whether it should spend its forecast surplus on a new sign.",
-        "model_answer": "Point 1: The £16,200 closing balance suggests room to advertise [k], and a sign could attract more tourists [app], lifting the £29,000 cash sales [an].\n\nPoint 2: Tourist trade is seasonal [k], and the £8,000 staff cost is fixed [app], so a quiet month could erase the £14,300 net cash flow [an].\n\nConclusion: Wait until two or more months confirm the surplus, since one £16,200 balance does not justify extra spending for a sole trader. In this case, It will pay staff £8,000, tea suppliers £6,400, rent £2,800 and utilities £1,000.",
+        "question_text": "Explain why Chiang Mai Tea House's July cash position ends with a positive balance.",
+        "model_answer": "A positive closing balance results when opening cash plus inflows exceeds outflows [k]. Chiang Mai Tea House starts July with £1,900 and expects £32,500 inflows against £18,200 outflows [app]. The forecast closing balance is £16,200, giving the owner cash for July [an].\n\nRegular cash sales and a catering payment provide inflows that cover expenses for the month [k]. Staff, tea suppliers, rent and utilities total £18,200 in July [app]. Because inflows are £14,300 higher than outflows, the business adds to its opening cash rather than borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising can raise customer numbers and sales",
-            "Seasonal demand and fixed costs create risk"
+            "A positive closing balance results when opening cash plus inflows exceeds outflows",
+            "Cash sales and catering payment provide inflows covering expenses"
           ],
           "application_max_2": [
-            "The £16,200 balance and £29,000 cash sales from tourists",
-            "The £8,000 fixed staff cost in a quiet month"
+            "Opening cash £1,900 with £32,500 inflows in July",
+            "Outflows of £18,200 for staff, tea suppliers, rent and utilities"
           ],
           "analysis_max_2": [
-            "More tourists could increase tea and meal sales",
-            "A quiet month could wipe out the £14,300 net cash flow"
+            "Forecast closing balance is £16,200",
+            "Inflows £14,300 higher than outflows add to opening cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6,400",
-            "£3,500",
-            "£2,800",
             "Chiang Mai Tea House",
-            "sole trader"
+            "£1,900",
+            "£29,000",
+            "£3,500",
+            "£18,200",
+            "£16,200",
+            "£14,300",
+            "July",
+            "Chiang Mai"
           ]
         }
       },
@@ -2563,29 +2570,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belfast Linen Crafts in deciding whether it should borrow at 6% rather than lease the delivery van.",
-        "model_answer": "Point 1: Borrowing keeps ownership and £1,620 interest may be cheaper than lease payments [k], and steady hotel orders can fund repayments [app], building a £36,000 asset [an].\n\nPoint 2: Leasing needs no large deposit [k], preserving the £9,000 reserve [app], and maintenance may be included in the payments [an].\n\nConclusion: Borrow if the partners can afford £1,620 yearly, because ownership after three years is worth more than the flexibility of leasing. In this case, It needs a £36,000 delivery van and has £9,000 of retained profit.",
+        "question_text": "Explain two consequences for Belfast Linen Crafts of having only £9,000 retained profit towards a £36,000 van.",
+        "model_answer": "A funding gap forces a business to raise external finance, which usually adds cost [k]. Belfast Linen Crafts needs £36,000 for a delivery van but has only £9,000 retained profit [app]. It must find £27,000 elsewhere, and interest or lease payments will reduce cash and profit [an].\n\nExternal finance also creates obligations that continue even when orders are steady [k]. Belfast Linen Crafts is a partnership weaving linen tableware for hotels [app]. If trade slows, fixed repayments still fall due, increasing financial risk for the partners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing gives ownership and may be cheaper",
-            "Leasing preserves cash and may include maintenance"
+            "A funding gap forces a business to raise external finance at added cost",
+            "External finance creates continuing payment obligations"
           ],
           "application_max_2": [
-            "The £1,620 interest on £27,000 borrowed for the van",
-            "The £9,000 reserve preserved by leasing"
+            "£36,000 van needed with only £9,000 retained profit",
+            "Partnership weaving linen tableware for hotels in Belfast"
           ],
           "analysis_max_2": [
-            "Steady linen orders service the loan and build a £36,000 asset",
-            "Leasing avoids a deposit and reduces repair costs"
+            "Must find £27,000 elsewhere and interest or lease payments reduce cash and profit",
+            "Fixed repayments fall due even if trade slows, increasing financial risk"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,620",
-            "£36,000",
             "Belfast Linen Crafts",
-            "leasing",
-            "partnership"
+            "£36,000",
+            "£9,000",
+            "£27,000",
+            "retained profit",
+            "delivery van",
+            "partnership",
+            "Belfast"
           ]
         }
       },

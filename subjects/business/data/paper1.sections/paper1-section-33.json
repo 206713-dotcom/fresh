@@ -2219,29 +2219,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosemullion Hotels Ltd in deciding whether it should raise its pound room rate by 10%.",
-        "model_answer": "Point 1: Demand from overseas visitors is strong while the yen is 18% weaker, and a 10% rise lifts the £120 rate to £132 [k]. The extra pounds convert at 150 yen, adding revenue without losing Japan's price advantage [app]. Yield per room rises [an].\n\nPoint 2: Competitors in Seoul and Bangkok target the same travellers [k]. A 10% rise may fill fewer of the 6,000 room-nights, and empty rooms cannot be stored, so occupancy matters more than rate [app]. Lost bookings hurt reputation with tour operators [an].",
+        "question_text": "Explain how Rosemullion Hotels Ltd's annual room revenue is calculated from 6,000 room-nights.",
+        "model_answer": "Room revenue equals room-nights sold multiplied by the room rate [k]. Rosemullion Hotels sells 6,000 room-nights a year at £120 a night [app]. That gives £720,000 annual room revenue from overseas visitors [an].\n\nA hotel's income depends on filling available rooms [k]. The Japanese business hotels sell 6,000 room-nights to overseas visitors [app]. Filling these rooms sustains £720,000 annual revenue, while empty rooms cannot be stored [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rate rise increases revenue per occupied room",
-            "Higher rates may reduce occupancy in a competitive market"
+            "Room revenue equals room-nights sold multiplied by the room rate",
+            "A hotel's income depends on filling available rooms"
           ],
           "application_max_2": [
-            "£120 to £132; 18% weaker yen; 150 yen conversion",
-            "Seoul and Bangkok rivals; 6,000 room-nights; 108,000,000 yen"
+            "6,000 room-nights a year at £120 a night",
+            "Business hotels in Japan selling to overseas visitors"
           ],
           "analysis_max_2": [
-            "Extra pounds convert at a favourable 150 yen",
-            "Empty rooms cannot be stored, so occupancy matters more"
+            "Annual room revenue is £720,000",
+            "Filling rooms sustains revenue while empty rooms cannot be stored"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "150 yen",
-            "127",
+            "Rosemullion Hotels Ltd",
+            "6,000 room-nights",
             "£120",
-            "108,000,000 yen",
-            "6,000"
+            "£720,000",
+            "Japan",
+            "18%",
+            "3.1%",
+            "business hotels"
           ]
         }
       },
@@ -2346,29 +2349,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnbrook Catering Ltd in deciding whether it should accept the fixed-price deal at £2.10 a meal.",
-        "model_answer": "Point 1: At £2.10 the margin over the £1.92 food cost is £0.18 a meal, or £720,000 across 4,000,000 meals [k]. A fixed price gives certainty and may win the contract against rivals demanding indexation [app]. Budget certainty is valuable [an].\n\nPoint 2: Food inflation of 6.7% compounds over three years, so costs could pass £2.10 before the deal ends [k]. An index-linked £1.95 protects the margin even though the starting price is lower [app]. A fixed margin will shrink each year [an].",
+        "question_text": "Explain how the 6.5% bank rate might affect Tarnbrook Catering Ltd.",
+        "model_answer": "A higher bank rate increases the cost of borrowing and can reduce demand [k]. Tarnbrook Catering faces a bank rate of 6.5% while supplying 4,000,000 school meals a year [app]. Borrowing to cover rising food costs would carry higher interest, reducing profit [an].\n\nHigher interest rates also affect clients and household spending [k]. Tarnbrook's current contract fixes its meal price for three years in India [app]. With its meal price fixed for three years, added finance charges would squeeze the margin further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fixed £2.10 gives a £0.18 margin now and certainty",
-            "Indexation protects against compounding food inflation"
+            "A higher bank rate increases the cost of borrowing",
+            "Higher interest rates also affect clients and household spending"
           ],
           "application_max_2": [
-            "£2.10 - £1.92 = £0.18 x 4,000,000 = £720,000",
-            "6.7% inflation over three years; index-linked £1.95"
+            "Bank rate of 6.5% while supplying 4,000,000 school meals a year",
+            "Current contract fixes meal price for three years in India"
           ],
           "analysis_max_2": [
-            "Budget certainty helps win and run the contract",
-            "A fixed margin erodes as food costs keep rising"
+            "Borrowing to cover rising food costs carries higher interest, reducing profit",
+            "Fixed meal price plus added finance charges squeeze the margin further"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Tarnbrook Catering Ltd",
+            "6.5%",
             "6.7%",
-            "£1.80",
             "4,000,000",
-            "three years",
-            "Tarnbrook Catering Ltd"
+            "£1.80",
+            "£2.10",
+            "£1.95",
+            "India"
           ]
         }
       },
@@ -2854,29 +2860,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Greyfriars Publishing Ltd in deciding whether it should switch to recycled paper at 15% more.",
-        "model_answer": "Point 1: Switching ends the campaign's central claim and protects sales to schools [k]. The extra £1,080,000 a year is 15% of a £7,200,000 paper bill, and recycled paper supports the educational image of a textbook publisher [app]. Protecting school contracts preserves revenue [an].\n\nPoint 2: Recycled paper adds £1,080,000 while school budgets are fixed, so prices must rise or margins fall [k]. The pressure group may move to another demand even after the switch [app]. Costs rise without guaranteed protection [an].",
+        "question_text": "Explain why a reliable paper supply is important for Greyfriars Publishing Ltd.",
+        "model_answer": "A printer needs a steady supply of paper to keep production running [k]. Greyfriars Publishing uses 12,000 tonnes of paper a year in the Philippines [app]. At £600 a tonne this costs £7,200,000 annually and any shortage could halt textbook printing [an].\n\nConsistent paper quality also affects print clarity and book durability [k]. Greyfriars prints school textbooks for buyers who need reliable copies [app]. Poor quality or late deliveries could delay orders and upset schools [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Switching removes the campaign's claim and protects school sales",
-            "Costs rise £1,080,000 with fixed school budgets"
+            "A printer needs a steady supply of paper to keep production running",
+            "Consistent paper quality affects print clarity and durability"
           ],
           "application_max_2": [
-            "£1,080,000 = 15% of £7,200,000 paper bill",
-            "12,000 tonnes; Philippine schools; pressure group's claims"
+            "12,000 tonnes of paper a year at £600 a tonne",
+            "School textbooks printed in the Philippines"
           ],
           "analysis_max_2": [
-            "Protecting school contracts preserves textbook revenue",
-            "Costs rise with no guarantee the campaign ends"
+            "Paper costs £7,200,000 annually and shortages could halt printing",
+            "Poor quality or late deliveries could delay orders and upset schools"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Greyfriars Publishing Ltd",
             "12,000 tonnes",
             "£600",
-            "schools",
-            "Greyfriars Publishing Ltd",
-            "rainforest"
+            "£7,200,000",
+            "15%",
+            "Philippines",
+            "school textbooks",
+            "recycled paper"
           ]
         }
       },
@@ -3234,29 +3243,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Eastgate Clinics Ltd in deciding whether it should install the compliant records system now.",
-        "model_answer": "Point 1: The system costs 1,800,000 dirhams, exactly the maximum fine at 4% of revenue, so compliance is no more expensive than the worst penalty [k]. It also protects patients and avoids the disruption of an investigation across 22 clinics [app]. Trust supports repeat visits [an].\n\nPoint 2: A fine only follows a breach, so the expected cost may be far below 1,800,000 dirhams [k]. Spending now uses cash that could improve dental equipment or open new clinics [app]. The money has alternative uses [an].",
+        "question_text": "Explain how running 22 dental clinics creates management challenges for Eastgate Clinics Ltd.",
+        "model_answer": "Managing many outlets requires standard procedures so patients receive consistent care [k]. Eastgate Clinics runs 22 dental clinics across Morocco [app]. Without clear standards, treatment quality and costs may vary between clinics [an].\n\nA larger clinic network also needs effective communication and supervision [k]. Eastgate Clinics earns 45,000,000 dirhams revenue from its 22 clinics [app]. Managers must share instructions and monitor performance across sites to keep service consistent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "System cost equals the maximum possible fine",
-            "A fine is only paid if a breach occurs"
+            "Managing many outlets requires standard procedures for consistent care",
+            "A larger clinic network needs effective communication and supervision"
           ],
           "application_max_2": [
-            "1,800,000 dirhams; 4% of 45,000,000; 22 clinics",
-            "Cash could fund dental equipment or new clinics in Morocco"
+            "22 dental clinics across Morocco",
+            "Revenue of 45,000,000 dirhams"
           ],
           "analysis_max_2": [
-            "Compliance also avoids investigation disruption and builds trust",
-            "The expected fine cost may be lower than the outlay"
+            "Without clear standards treatment quality and costs may vary",
+            "Managers must share instructions and monitor performance across sites"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4%",
+            "Eastgate Clinics Ltd",
+            "22 dental clinics",
             "45,000,000 dirhams",
             "1,800,000 dirhams",
-            "22 dental clinics",
-            "Eastgate Clinics Ltd"
+            "4%",
+            "Morocco"
           ]
         }
       },
@@ -3615,29 +3625,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Calderstone Construction plc in deciding whether it should fit panels on all 180 homes now.",
-        "model_answer": "Point 1: Fitting all 180 homes meets the rule immediately and adds £1,170,000 of value to a £26,100,000 development [k]. Buyers benefit from lower bills, supporting sales at £145,000 and avoiding penalties [app]. Compliance protects the whole development [an].\n\nPoint 2: Delaying 40 homes cuts the immediate outlay by £260,000 and spreads the cash demand [k]. With borrowing at 6.5%, Calderstone may prefer to sell the first 140 homes before committing further [app]. Cash is preserved [an].\n\nConclusion: Fit all 180 now. The rule applies to every home and £6,500 per house is small against the £145,000 price, so delay only creates compliance risk.",
+        "question_text": "Explain how Calderstone Construction plc's annual revenue is generated from 180 homes.",
+        "model_answer": "Revenue from house building equals completed homes sold multiplied by the selling price [k]. Calderstone Construction builds 180 homes a year at £145,000 each [app]. Selling all 180 would generate £26,100,000 annual revenue [an].\n\nHouse builders depend on buyer demand, which interest rates can influence [k]. Calderstone builds homes in Hungary while the central bank rate is 6.5% [app]. Higher mortgage costs could slow sales and leave completed homes unsold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fitting all homes ensures full compliance now",
-            "Delaying 40 homes eases cash flow"
+            "Revenue from house building equals homes sold multiplied by selling price",
+            "House builders depend on buyer demand, which interest rates influence"
           ],
           "application_max_2": [
-            "£1,170,000 on 180 homes; £26,100,000 development",
-            "40 homes = £260,000; 6.5% borrowing; 140 homes"
+            "180 homes a year at £145,000 each",
+            "Homes built in Hungary with a 6.5% central bank rate"
           ],
           "analysis_max_2": [
-            "Lower bills support sales and avoid penalties",
-            "Spreading cost preserves cash at a high borrowing rate"
+            "Selling all 180 would generate £26,100,000 annual revenue",
+            "Higher mortgage costs could slow sales and leave homes unsold"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6,500",
+            "Calderstone Construction plc",
             "180 homes",
             "£145,000",
+            "£26,100,000",
+            "£6,500",
             "6.5%",
-            "Calderstone Construction plc"
+            "Hungary",
+            "solar panels"
           ]
         }
       },
@@ -6507,29 +6520,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inglewood Recyclers Ltd in deciding whether it should invest £2,600,000 in an extra sorting line.",
-        "model_answer": "Point 1: A rising landfill tax makes recycling capacity more valuable [k]. The tax rises from £105 to £140, adding £315,000 a year on 9,000 tonnes for Inglewood Recyclers Ltd [app], and the 60% target by 2030 guarantees rising volumes to use the new line [an].\n\nPoint 2: New equipment adds running costs and needs finance [k]. Energy is up 22% and the £2,600,000 line must be financed in Sweden [app], so costs could exceed the tax saving [an].\n\nConclusion: Invest, because the landfill tax will keep rising. The 2030 recycling target makes extra capacity essential rather than optional.",
+        "question_text": "Explain how a 22% rise in energy costs affects Inglewood Recyclers Ltd's operating costs.",
+        "model_answer": "Energy is an operating cost for recycling plants that sort and process waste [k]. Inglewood Recyclers processes 42,000 tonnes a year in Sweden while energy costs have risen 22% [app]. Higher energy bills raise operating expenses and reduce profit unless customers pay more [an].\n\nRising energy costs can make fixed-price council contracts less profitable [k]. Inglewood serves 14 councils and still sends 9,000 tonnes to landfill [app]. If contract fees are fixed, the firm must absorb higher energy charges from its margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rising landfill tax makes recycling capacity valuable.",
-            "New equipment adds running costs and finance needs."
+            "Energy is an operating cost for recycling plants that sort waste",
+            "Rising energy costs can make fixed-price contracts less profitable"
           ],
           "application_max_2": [
-            "Tax rises from £105 to £140, adding £315,000 on 9,000 tonnes.",
-            "Energy up 22% and a £2,600,000 line in Sweden."
+            "42,000 tonnes a year processed in Sweden with energy costs up 22%",
+            "Serves 14 councils and sends 9,000 tonnes to landfill"
           ],
           "analysis_max_2": [
-            "The 60% by 2030 target guarantees volumes for the line.",
-            "Energy and finance costs could outweigh the saving."
+            "Higher energy bills raise operating expenses and reduce profit",
+            "If contract fees are fixed the firm absorbs higher energy charges"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Inglewood Recyclers Ltd",
-            "60%",
             "42,000 tonnes",
+            "22%",
+            "14 councils",
             "9,000 tonnes",
-            "2030"
+            "Sweden",
+            "landfill tax",
+            "£2,600,000"
           ]
         }
       },
@@ -8494,29 +8510,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartsmere Marine Ltd in deciding whether it should cut its price to £3,652 per tonne.",
-        "model_answer": "Point 1: Cutting price can keep the landed price competitive [k]. At £3,652 the border price stays £4,200 for Spanish buyers despite the 15% tariff [app], and the 12% depreciation means the lower pound price still yields workable krónur [an].\n\nPoint 2: A large price cut gives up revenue on every tonne [k]. The cut loses £548 a tonne, over £23,000,000 across 42,000 tonnes [app], and fuel at 25% of £150,000,000 leaves little margin to give away [an].\n\nConclusion: Do not cut the full £548. Partially absorb the tariff using the depreciation gain to keep Spanish buyers.",
+        "question_text": "Explain how Hartsmere Marine Ltd's exports to Spain contribute to its revenue.",
+        "model_answer": "Export volume is the share of total output sold to overseas buyers [k]. Hartsmere Marine catches 60,000 tonnes of cod a year and exports 70% to Spain [app]. It sends 42,000 tonnes to Spain, which at £4,200 a tonne earn £176,400,000 [an].\n\nSelling most output to one export market creates dependence on that buyer country [k]. Hartsmere's Spanish sales represent 70% of its 60,000-tonne catch [app]. Changes in Spanish demand or trade rules could strongly affect revenue and profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting price can keep the landed price competitive.",
-            "A large cut gives up revenue on every tonne."
+            "Export volume is the share of total output sold overseas",
+            "Selling most output to one export market creates dependence"
           ],
           "application_max_2": [
-            "£3,652 keeps the border price at £4,200 despite the 15% tariff.",
-            "£548 a tonne lost equals over £23,000,000 on 42,000 tonnes."
+            "60,000 tonnes of cod a year with 70% exported to Spain",
+            "£4,200 per tonne"
           ],
           "analysis_max_2": [
-            "The depreciation keeps the lower price workable in krónur.",
-            "High fuel costs leave little margin to absorb the cut."
+            "42,000 tonnes earn £176,400,000 at £4,200 a tonne",
+            "Changes in Spanish demand or trade rules could strongly affect revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
+            "Hartsmere Marine Ltd",
+            "60,000 tonnes",
+            "70%",
             "£4,200",
-            "25%",
-            "£150,000,000",
-            "60,000 tonnes"
+            "42,000 tonnes",
+            "£176,400,000",
+            "Iceland",
+            "Spain",
+            "15%"
           ]
         }
       },

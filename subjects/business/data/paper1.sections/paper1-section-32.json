@@ -1646,29 +1646,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elverton Boatyard in deciding whether it should use its £18,000 cash to repay part of the £120,000 long-term loan.",
-        "model_answer": "Point 1: Repaying part of the £120,000 loan would reduce interest charges [k]. The yard could pay £18,000 while still holding £130,000 of current assets [app]. Lower debt would help during a 9% fall in repair bookings [an].\n\nPoint 2: The £18,000 cash is less than the £20,000 owed by one debtor, who may not pay [k]. Using it would cut the buffer needed for £75,000 of current liabilities [app]. Write-offs would leave even less cash for the £260,000 of equipment and the remaining loan [an].",
+        "question_text": "Explain why a 9% fall in repair bookings matters to Elverton Boatyard.",
+        "model_answer": "Fewer repair bookings reduce cash inflows while costs and obligations remain [k]. Elverton Boatyard's repair bookings are down 9% [app]. Lower income makes it harder to cover current liabilities of £75,000 and maintain cash of £18,000 [an].\n\nA fall in demand can also leave stock and equipment underused [k]. Elverton holds inventories of £64,000 and equipment worth £260,000 for building and repairing dinghies [app]. Idle capacity and unsold stock tie up funds, weakening the partnership's working capital position [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repaying debt saves interest",
-            "Cash is needed for near-term liabilities"
+            "Fewer repair bookings reduce cash inflows while costs remain",
+            "A fall in demand can leave stock and equipment underused"
           ],
           "application_max_2": [
-            "£18,000 cash against £120,000 loan and £20,000 owed by one debtor",
-            "£130,000 current assets and £75,000 current liabilities with bookings down 9%"
+            "Repair bookings down 9%",
+            "Current liabilities £75,000, cash £18,000 and inventories £64,000"
           ],
           "analysis_max_2": [
-            "Lower debt eases the long-term burden",
-            "Losing the £18,000 buffer risks bills if the debtor defaults"
+            "Lower income makes it harder to cover current liabilities and maintain cash",
+            "Idle capacity and unsold stock tie up funds and weaken working capital"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,000",
-            "£48,000",
+            "Elverton Boatyard",
+            "9%",
             "£75,000",
+            "£18,000",
+            "£64,000",
+            "£260,000",
             "£120,000",
-            "9%"
+            "sailing dinghies",
+            "partnership"
           ]
         }
       },

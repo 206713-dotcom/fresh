@@ -948,30 +948,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brno Engineering s.r.o. in deciding whether it should buy the CNC machines.",
-        "model_answer": "Point 1: [k] CNC precision could cut the 6% rejects and the 720 wasted parts a month [app] lifting output beyond 12,000 parts [an] lowering material cost per part.\n\nPoint 2: [k] The £650,000 price plus retraining 35 operators is costly [app] and demand may not justify it [an] so the investment could remain unused for a time.\n\nConclusion: Brno Engineering s.r.o. should invest only if savings on 720 rejected parts cover the £650,000 within a few years and retraining costs stay controlled. In this case, It uses older drills and employs 35 operators to make 12,000 parts a month, with a 6% rejection rate.",
+        "question_text": "Explain two consequences for Brno Engineering s.r.o. of a 6% rejection rate.",
+        "model_answer": "Rejected parts waste metal and the operator time spent machining them [k]. Brno Engineering makes 12,000 parts a month with 35 operators and a 6% rejection rate [app]. Every rejected part requires new material and another run, raising cost per good part [an].\n\nHigh rejection also slows deliveries to bicycle makers [k]. The company machines metal parts on older drills and rejects 6% of monthly output [app]. Customers may receive short shipments late and seek other suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Precision cuts rejects and material waste",
-            "High capital and retraining cost with uncertain demand"
+            "Rejected parts waste metal and operator time spent machining",
+            "High rejection slows deliveries to customers"
           ],
           "application_max_2": [
-            "£650,000 machines cutting 720 rejects a month",
-            "Retraining 35 operators on 12,000 parts"
+            "12,000 parts a month, 35 operators and 6% rejection rate",
+            "Metal parts machined for bicycles on older drills"
           ],
           "analysis_max_2": [
-            "Fewer rejects lower unit cost",
-            "High fixed cost and training may not pay off"
+            "Each rejected part needs new material and another run, raising unit cost",
+            "Customers may receive short deliveries late and seek other suppliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "brno",
-            "czechia",
-            "£650,000",
-            "12,000",
+            "Brno Engineering s.r.o.",
+            "12,000 parts",
+            "35 operators",
             "6%",
-            "cnc"
+            "older drills",
+            "bicycles",
+            "Brno",
+            "rejection rate"
           ]
         }
       },
@@ -1076,30 +1078,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nelson Eco Packaging Ltd in deciding whether it should buy the recycling equipment rather than change supplier.",
-        "model_answer": "Point 1: [k] The £340,000 equipment would cut the 18% virgin fibre share [app] across 500,000 cartons a year [an] keeping the green brand intact and lowering input costs.\n\nPoint 2: [k] The cheaper supplier saves £60,000 a year immediately [app] but its paper comes from uncertified forests [an] risking reputational damage that could cost eco-conscious customers.\n\nConclusion: Nelson Eco Packaging Ltd should avoid uncertified paper and buy the equipment if green customers value the brand enough to sustain sales of 500,000 cartons. In this case, Managers are comparing a £340,000 investment in better recycling equipment that would cut virgin fibre use with switching to a cheaper supplier whose paper comes from uncertified forests, a move that could save £60,000 a year.",
+        "question_text": "Explain two consequences for Nelson Eco Packaging Ltd of supply shortages in recycled paper.",
+        "model_answer": "A shortage of recycled paper forces a manufacturer to buy costlier or less sustainable raw material [k]. Nelson Eco Packaging makes 500,000 cartons a year and uses 18% virgin fibre due to supply shortages [app]. Buying extra virgin fibre raises environmental impact and may lift material costs [an].\n\nSupply uncertainty also threatens production continuity for a large carton maker [k]. Nelson produces cartons from recycled paper in New Zealand [app]. If recycled paper runs short, output could slow and customers might wait or switch suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment cuts virgin fibre and protects brand",
-            "Cheaper supplier saves cash but risks reputation"
+            "A shortage of recycled paper forces the use of costlier or less sustainable material",
+            "Supply uncertainty threatens production continuity"
           ],
           "application_max_2": [
-            "£340,000 equipment vs £60,000 a year supplier saving",
-            "18% virgin fibre; 500,000 cartons; uncertified forests"
+            "500,000 cartons a year and 18% virgin fibre due to shortages",
+            "Cardboard cartons made from recycled paper in New Zealand"
           ],
           "analysis_max_2": [
-            "Lower input cost and stronger brand support sales",
-            "Reputational damage may lose customers"
+            "Extra virgin fibre raises environmental impact and may lift material costs",
+            "If recycled paper runs short, output slows and customers may switch"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "nelson",
-            "new zealand",
-            "£340,000",
-            "£60,000",
+            "Nelson Eco Packaging Ltd",
+            "500,000 cartons",
             "18%",
-            "recycling"
+            "virgin fibre",
+            "recycled paper",
+            "Nelson",
+            "New Zealand",
+            "supply shortages"
           ]
         }
       },
@@ -1203,30 +1207,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Porto Footwear Ltd in deciding whether it should accept the special 5,000-pair order.",
-        "model_answer": "Point 1: [k] The order adds £75,000 of contribution at £15 a pair [app] on 5,000 leather shoes while fixed costs stay at £640,000 [an] raising profit if there is spare capacity.\n\nPoint 2: [k] The £60 price undercuts the normal £85 [app] and could annoy other retailers or strain capacity above 20,000 pairs [an] risking regular sales.\n\nConclusion: Porto Footwear Ltd should accept while there is spare capacity because the £15 contribution per pair improves profit without extra fixed cost. In this case, Each pair sells for £85, variable cost is £45 a pair, and annual fixed costs are £640,000.",
+        "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Porto Footwear sells 20,000 pairs at £85 with variable cost £45 and fixed costs £640,000 [app]. Each pair contributes £40, giving £800,000 total contribution and £160,000 annual profit [an].\n\nFixed costs require enough sales volume to reach break-even [k]. Porto makes leather shoes in Portugal on a £640,000 fixed cost base [app]. Break-even is 16,000 pairs, so current output provides a 4,000-pair buffer before losses begin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Special order adds contribution",
-            "Lower price may disrupt regular sales and capacity"
+            "Profit equals total contribution minus fixed costs",
+            "Fixed costs require enough sales volume to reach break-even"
           ],
           "application_max_2": [
-            "£60 order vs £85 normal price on 5,000 pairs",
-            "£640,000 fixed costs and 20,000 pairs capacity"
+            "20,000 pairs at £85 with variable cost £45",
+            "Fixed costs £640,000 for leather shoes in Portugal"
           ],
           "analysis_max_2": [
-            "Extra contribution raises profit",
-            "Discounts and strain may hurt regular sales"
+            "£40 contribution gives £800,000 total and £160,000 profit",
+            "16,000-pair break-even leaves a 4,000-pair buffer before losses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "porto",
-            "portugal",
+            "Porto Footwear Ltd",
+            "20,000 pairs",
             "£85",
             "£45",
             "£640,000",
-            "£60"
+            "Porto",
+            "Portugal",
+            "leather shoes"
           ]
         }
       },
@@ -2350,30 +2356,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chittagong Garments Ltd in deciding whether it should use batch teams for the new order.",
-        "model_answer": "Point 1: [k] Batches let the 10,000 coloured shirts be made [app] without disrupting the 60,000 export shirts on the three flow lines [an] protecting the main order.\n\nPoint 2: [k] Output per machine could fall below 400 [app] reducing efficiency across 150 sewing machines [an] and raising unit costs on the new order.\n\nConclusion: Chittagong Garments Ltd should use a separate batch team for the 10,000 shirts protecting mass output while accepting the variety order. In this case, It runs three flow lines with 150 sewing machines and produces 60,000 shirts a month.",
+        "question_text": "Explain how Chittagong Garments Ltd benefits from running three flow lines.",
+        "model_answer": "Flow production spreads fixed costs over large volumes and raises output per machine [k]. Chittagong Garments runs three flow lines with 150 sewing machines producing 60,000 shirts a month [app]. High output supports export orders and can lower average cost per T-shirt [an].\n\nMass production also depends on consistent products and reliable scheduling [k]. The factory makes cotton T-shirts for export using specialised flow lines [app]. Disruptions or varied designs slow the line, so stable orders protect output and delivery dates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches protect the main export order",
-            "Changeovers reduce efficiency"
+            "Flow production spreads fixed costs over volume and raises output per machine",
+            "Mass production depends on consistent products and reliable scheduling"
           ],
           "application_max_2": [
-            "10,000 shirts vs 60,000 export shirts on three lines",
-            "Output below 400 across 150 machines"
+            "Three flow lines with 150 sewing machines",
+            "60,000 cotton T-shirts a month for export"
           ],
           "analysis_max_2": [
-            "Main flow order stays on schedule",
-            "Lower productivity raises unit cost"
+            "High output supports export orders and lowers average cost per T-shirt",
+            "Disruptions or varied designs slow the line, so stable orders protect delivery"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "chittagong",
-            "bangladesh",
-            "150",
-            "60,000",
-            "10,000",
-            "batch"
+            "Chittagong Garments Ltd",
+            "three flow lines",
+            "150 sewing machines",
+            "60,000 shirts",
+            "cotton T-shirts",
+            "Chittagong",
+            "Bangladesh"
           ]
         }
       },

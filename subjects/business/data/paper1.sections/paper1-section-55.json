@@ -6730,28 +6730,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Easingwold Drainage Ltd in deciding whether it should pay the £30,000 supplier bill early.",
-        "model_answer": "Point 1: Early payment can improve supplier relationships [k], and with liquidity improved from 1.3 : 1 to 1.5 : 1 there is more capacity to pay [app], which may secure better terms on future drainage work in Brisbane [an].\n\nPoint 2: Paying early reduces cash and the current ratio [k], so £30,000 paid now lowers the 1.5 : 1 figure [app] and could leave too little buffer for unexpected costs [an].\n\nConclusion: Pay early only if the supplier offers a discount worth more than the cash cost; otherwise keep the cash until the due date.",
+        "question_text": "Explain how Easingwold Drainage Ltd's current ratio has changed since last year.",
+        "model_answer": "The current ratio compares current assets with current liabilities to assess liquidity [k]. Easingwold Drainage has current assets of £165,000 and current liabilities of £110,000 this year [app]. The ratio is 1.5:1, up from last year's 1.3:1, so liquidity has improved [an].\n\nA higher current ratio means more current assets cover each pound of short-term debt [k]. The Brisbane company installs drainage systems and holds £165,000 of current assets [app]. Better coverage reduces pressure to find cash quickly, provided assets can be converted [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early payment can improve supplier relationships",
-            "Paying early reduces cash and the current ratio"
+            "The current ratio compares current assets with current liabilities",
+            "A higher current ratio means more current assets cover short-term debt"
           ],
           "application_max_2": [
-            "The £30,000 bill and the rise from 1.3 : 1 to 1.5 : 1",
-            "Current assets of £165,000 and liabilities of £110,000"
+            "Current assets £165,000 and current liabilities £110,000",
+            "Last year's current ratio of 1.3:1 and drainage work in Brisbane"
           ],
           "analysis_max_2": [
-            "Better relations may help future drainage projects in Brisbane",
-            "A lower ratio reduces the buffer against surprises"
+            "Ratio is 1.5:1, up from 1.3:1 so liquidity has improved",
+            "Better coverage reduces pressure to find cash quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.5",
-            "1.3",
+            "Easingwold Drainage Ltd",
             "£165,000",
-            "current ratio"
+            "£110,000",
+            "1.3:1",
+            "1.5:1",
+            "Brisbane",
+            "Australia",
+            "drainage systems"
           ]
         }
       },
@@ -7221,28 +7225,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ickleton Bricks Ltd in deciding whether it should borrow £130,000 for the conveyor.",
-        "model_answer": "Point 1: Borrowing can fund growth in output [k], and the £610,000 non-current asset base supports borrowing for the £130,000 conveyor [app], so more facing bricks can be produced in Reading without waiting [an].\n\nPoint 2: An existing deficit makes new debt risky [k], so the £18,000 working capital deficit [app] means repayments could deepen the liquidity problem and risk late payment to suppliers [an].\n\nConclusion: Fix the working capital deficit before borrowing, then take a long-term loan only if brick orders justify the conveyor.",
+        "question_text": "Explain how a £130,000 conveyor would be recorded in Ickleton Bricks Ltd's accounts.",
+        "model_answer": "A machine lasting several years is recorded as a non-current asset on the statement of financial position [k]. Ickleton Bricks would add the £130,000 conveyor to existing non-current assets of £610,000 [app]. Its cost is spread through annual depreciation rather than deducted from profit in one year [an].\n\nDepreciation reduces profit each year while the asset is used [k]. The conveyor helps make facing bricks in Reading over several years [app]. Annual depreciation would lower reported profit, but the conveyor can raise output and efficiency [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing can fund growth in output",
-            "An existing deficit makes new debt risky"
+            "A machine lasting several years is recorded as a non-current asset",
+            "Depreciation reduces profit each year while the asset is used"
           ],
           "application_max_2": [
-            "The £130,000 conveyor and £610,000 of non-current assets",
-            "The £18,000 working capital deficit in Reading"
+            "£130,000 conveyor added to existing non-current assets of £610,000",
+            "Conveyor used to make facing bricks in Reading"
           ],
           "analysis_max_2": [
-            "More facing bricks could be produced and sold",
-            "Repayments could worsen cash shortages with suppliers"
+            "Cost is spread through annual depreciation rather than deducted from one year's profit",
+            "Annual depreciation lowers profit but conveyor can raise output and efficiency"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
-            "£610,000",
+            "Ickleton Bricks Ltd",
             "£130,000",
-            "current liabilities"
+            "£610,000",
+            "£180,000",
+            "Reading",
+            "conveyor",
+            "facing bricks"
           ]
         }
       },

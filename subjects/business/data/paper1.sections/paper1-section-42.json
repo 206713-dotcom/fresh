@@ -4036,29 +4036,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Melrose Printing in deciding whether it should use a piece-rate payment system rather than a recognition award.",
-        "model_answer": "Point 1: [k] Piece-rate pay rewards extra output immediately. [app] At Melrose Printing it could raise the volume of brochures behind £3.5 million of sales among the 43 operators. [an] Faster work may increase short-term output and earnings.\n\nPoint 2: [k] Recognition addresses feedback and quality rather than speed. [app] Four customers returned jobs because quality slipped at Melrose Printing, so piece rates could worsen errors. [an] Awards encourage care and set standards that reduce wasted prints.\n\nConclusion: A recognition award is the better choice because the problem is quality, not low output. Melrose Printing should rebuild quality with awards first and only consider piece rates once the four returns stop and standards are stable.",
+        "question_text": "Explain two consequences for Melrose Printing of four customers returning jobs.",
+        "model_answer": "Returned work creates rework costs and uses press capacity again [k]. Four customers returned printing jobs from 43 press operators producing £3.5 million sales [app]. Reprinting wastes paper and machine time that could earn revenue from new orders [an].\n\nQuality failures damage customer confidence and threaten repeat business [k]. Melrose's printers currently receive no feedback while quality has slipped [app]. Unhappy customers may move to rivals, cutting future sales and requiring more spending to win work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Piece-rate rewards extra output immediately",
-            "Recognition addresses feedback and quality"
+            "Returned work creates rework costs and uses capacity again",
+            "Quality failures damage customer confidence and repeat business"
           ],
           "application_max_2": [
-            "Raising brochure volume behind £3.5 million at Melrose Printing",
-            "Four returned jobs showing quality slip at Melrose Printing"
+            "Four customers returned printing jobs from 43 press operators",
+            "£3.5 million annual sales and no feedback to operators"
           ],
           "analysis_max_2": [
-            "Faster work raises short-term output",
-            "Awards encourage care and cut waste"
+            "Reprinting wastes paper and machine time that could earn revenue",
+            "Unhappy customers may move to rivals, cutting future sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Melrose Printing",
-            "£3.5 million",
             "four customers",
-            "piece-rate payment system",
-            "recognition award"
+            "43 press operators",
+            "£3.5 million",
+            "brochures",
+            "Dundee",
+            "returned jobs"
           ]
         }
       },
@@ -8858,29 +8860,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tewkesbury Alloys in deciding whether it should use face-to-face briefings instead of translated notices.",
-        "model_answer": "Point 1: [k] Face-to-face briefings allow questions and checks that everyone understood [app] supervisors at Tewkesbury Alloys could explain safety rules to the 53 workers and address the two injuries [an] immediate clarification reduces misunderstanding of complex safety information.\n\nPoint 2: [k] Briefings are time-consuming and may still rely on a shared language [app] some workers cannot read English, so a spoken briefing alone may not overcome the barrier for all 53 [an] translated notices remain permanently accessible and protect £5.0 million of sales by making rules clear at any time.",
+        "question_text": "Explain two consequences for Tewkesbury Alloys of the two minor injuries.",
+        "model_answer": "Workplace injuries create direct costs from lost time, repairs and compensation [k]. Two minor injuries occurred at Tewkesbury Alloys after safety updates were posted only in English [app]. Managers must investigate, cover absent workers and pay any claims, adding cost to a business earning £5 million sales [an].\n\nInjuries also damage morale and invite scrutiny from regulators and customers [k]. Tewkesbury employs 53 workers recycling metal in Gloucester [app]. Staff who feel unsafe may leave or reduce effort, while poor safety publicity could deter clients and raise insurance premiums [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Briefings allow questions and understanding checks",
-            "Briefings are time-consuming and may rely on a shared language"
+            "Workplace injuries create lost time, repair and compensation costs",
+            "Injuries damage morale and invite regulator and customer scrutiny"
           ],
           "application_max_2": [
-            "Supervisors could explain rules to 53 workers after two injuries",
-            "Some workers cannot read English, so notices need translation"
+            "Two minor injuries after safety updates were posted only in English",
+            "53 workers recycling metal and £5.0 million annual sales"
           ],
           "analysis_max_2": [
-            "Immediate clarification reduces misunderstanding of safety information",
-            "Translated notices stay accessible and protect £5.0 million of sales"
+            "Investigation, cover and claims add cost against £5 million sales",
+            "Unsafe staff may leave while publicity deters clients and raises premiums"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tewkesbury Alloys",
-            "£5.0 million",
             "two minor injuries",
-            "translated notices",
-            "face-to-face briefings"
+            "English",
+            "53 workers",
+            "£5.0 million",
+            "Gloucester",
+            "recycles metal"
           ]
         }
       },
@@ -8983,29 +8987,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Rail in deciding whether it should use job rotation instead of a recognition scheme.",
-        "model_answer": "Point 1: [k] Job rotation adds variety by moving staff between different tasks [app] the 88 engineers at Larkspur Rail could rotate between carriage maintenance tasks [an] variety may reduce repetitive work, which recognition alone does not fix.\n\nPoint 2: [k] Recognition directly addresses low morale caused by lack of praise and is cheap [app] surveys cite low morale from no praise among the 88 engineers [an] rotation does not provide the recognition the surveys identify, so the main cause of dissatisfaction remains.\n\nConclusion: The survey evidence points to lack of praise as the primary issue Larkspur Rail should introduce recognition first to lift morale, then rotate tasks to add variety, protecting £10.2 million of contracts.",
+        "question_text": "Explain two consequences for Larkspur Rail of three engineers leaving last month.",
+        "model_answer": "Losing engineers removes skills needed to maintain train carriages safely [k]. Three of Larkspur Rail's 88 engineers left last month amid low morale and no praise [app]. Remaining staff face heavier workloads and maintenance may be delayed, risking contract penalties [an].\n\nEach departure creates recruitment and training costs for a specialist role [k]. Larkspur holds £10.2 million of annual maintenance contracts [app]. Finding replacements takes time and money, while repeated exits could interrupt work on the carriages [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job rotation adds variety between tasks",
-            "Recognition directly addresses low morale from lack of praise"
+            "Losing engineers removes skills needed to maintain carriages safely",
+            "Each departure creates recruitment and training costs"
           ],
           "application_max_2": [
-            "The 88 engineers could rotate between carriage maintenance tasks",
-            "Surveys cite low morale from no praise"
+            "Three of 88 engineers left last month with low morale and no praise",
+            "£10.2 million of annual maintenance contracts"
           ],
           "analysis_max_2": [
-            "Variety reduces repetitive work that recognition does not fix",
-            "Rotation leaves the surveyed cause of dissatisfaction unchanged"
+            "Remaining staff carry heavier workloads and maintenance may be delayed",
+            "Finding replacements takes time and money while exits interrupt work"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Larkspur Rail",
+            "three engineers",
+            "88 engineers",
             "£10.2 million",
-            "three left last month",
-            "recognition scheme",
-            "job rotation"
+            "train carriages",
+            "low morale",
+            "Derby"
           ]
         }
       },
@@ -10611,29 +10617,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinevale Water in deciding whether it should maintain central control rather than delegate.",
-        "model_answer": "Point 1: [k] Central control keeps quality standards consistent [app] the plant manager could protect quality across £4.2 million of bottled spring water [an] consistent decisions reduce the risk of mistakes in production.\n\nPoint 2: [k] Keeping all decisions with one manager leaves staff without authority [app] two supervisors left citing no authority, and the 50 workers need faster decisions [an] delegation to shift leaders motivates staff and solves problems before they escalate.\n\nConclusion: Consistency matters, but losing supervisors shows control has gone too far Pinevale Water should delegate routine decisions to shift leaders while keeping quality standards central, gaining motivation without losing control.",
+        "question_text": "Explain two consequences for Pinevale Water of the two supervisors leaving.",
+        "model_answer": "Losing supervisors removes people who direct shifts and enforce standards [k]. Two supervisors left Pinevale Water citing no authority while the plant manager decides everything alone [app]. Remaining staff may lack clear guidance, increasing mistakes and delays in bottling spring water [an].\n\nSupervisors who leave must be replaced, adding recruitment and training costs [k]. Pinevale employs 50 workers and earns £4.2 million annual sales [app]. Managers must cover the gap, and repeated departures could raise costs and disrupt production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Central control keeps quality standards consistent",
-            "One manager making all decisions leaves staff without authority"
+            "Losing supervisors removes people who direct shifts and enforce standards",
+            "Departed supervisors must be replaced at recruitment and training cost"
           ],
           "application_max_2": [
-            "The manager protects quality across £4.2 million of sales",
-            "Two supervisors left citing no authority among 50 workers"
+            "Two supervisors left citing no authority while the manager decides alone",
+            "50 workers, £4.2 million annual sales and bottled spring water"
           ],
           "analysis_max_2": [
-            "Consistent decisions reduce production mistakes",
-            "Delegation motivates staff and solves problems early"
+            "Remaining staff lack guidance, raising mistakes and delays",
+            "Managers cover the gap while repeated departures raise costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Pinevale Water",
+            "two supervisors",
+            "no authority",
+            "50 workers",
             "£4.2 million",
-            "two supervisors left",
-            "delegating decisions",
-            "central control"
+            "Exeter",
+            "spring water"
           ]
         }
       },
@@ -10736,29 +10744,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yeovil Glazing in deciding whether it should use mentors rather than an induction checklist.",
-        "model_answer": "Point 1: [k] Mentors give personal guidance on real jobs and can answer questions [app] two new fitters at Yeovil Glazing could learn from experienced colleagues during their first month [an] practical support builds confidence and covers issues a written list cannot anticipate.\n\nPoint 2: [k] Mentors may forget to cover key safety points [app] two fitters were not told safety procedures and caused a minor accident [an] a checklist guarantees every rule is covered for all 40 installers, reducing the risk of another accident on £3.6 million of projects.",
+        "question_text": "Explain two consequences for Yeovil Glazing of the minor accident caused by untrained fitters.",
+        "model_answer": "A workplace accident creates costs from injury, damaged equipment and lost time [k]. Two new fitters at Yeovil Glazing caused a minor accident because they were not told safety procedures [app]. The business faces repairs, compensation and disruption to £3.6 million of installation projects [an].\n\nAccidents also damage a contractor's reputation and invite legal scrutiny [k]. Yeovil employs 40 installers fitting windows for customers expecting safe work [app]. A poor safety record could lose future contracts and raise insurance premiums [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Mentors give personal, practical guidance on real jobs",
-            "Mentors may omit key safety points"
+            "A workplace accident creates injury, equipment and lost-time costs",
+            "Accidents damage a contractor's reputation and invite legal scrutiny"
           ],
           "application_max_2": [
-            "Two fitters could learn from experienced colleagues in their first month",
-            "Two fitters missed safety procedures and caused an accident"
+            "Two new fitters not told safety procedures caused a minor accident",
+            "40 installers and £3.6 million of annual projects"
           ],
           "analysis_max_2": [
-            "Practical support builds confidence beyond a written list",
-            "A checklist covers every rule for all 40 installers"
+            "Repairs, compensation and disruption affect installation projects",
+            "Poor safety record risks lost contracts and higher insurance premiums"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Yeovil Glazing",
-            "£3.6 million",
+            "two new fitters",
             "minor accident",
-            "induction checklist",
-            "mentors"
+            "40 installers",
+            "£3.6 million",
+            "windows",
+            "safety procedures"
           ]
         }
       },
