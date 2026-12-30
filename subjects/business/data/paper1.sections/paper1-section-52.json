@@ -2744,7 +2744,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the supermarket order on Medellin Coffee Ltd.",
-        "model_answer": "Point 1: At £11 a bag the order adds £5 contribution over the £6 variable cost [k][app]. On 8,000 bags that is £40,000 towards fixed costs [an].\n\nPoint 2: Current 32,000 bags already exceed the 25,000 break-even [app], so fixed costs are covered [an]. The extra order therefore adds profit rather than just covering costs [k].",
+        "model_answer": "Point 1: At £11 a bag the order adds £5 contribution over the £6 variable cost [k][app]. On 8,000 bags that is £40,000 towards fixed costs [an].\n\nPoint 2: Current 32,000 bags already exceed the 25,000 break-even [app], so fixed costs are covered [k]. The extra order therefore adds profit rather than just covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price above variable cost adds contribution",
@@ -3131,7 +3131,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of moving to batch stages at Fez Leatherworks SARL.",
-        "model_answer": "Point 1: Splitting work into stages lets 18 artisans specialise on 30-bag batches [app], raising output above 540 bags [an]. Repetition builds speed [k].\n\nPoint 2: Each worker doing only one task may reduce the hand-stitched craft appeal [k][an]. Customers paying for unique bags may switch away [app].",
+        "model_answer": "Point 1: Splitting work into stages lets 18 artisans specialise on 30-bag batches [app], raising output above 540 bags [an]. Repetition builds speed [k].\n\nPoint 2: Each worker doing only one task may reduce the hand-stitched craft appeal [k][app]. Customers paying for unique bags may switch away [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Specialisation can raise output",
@@ -4429,7 +4429,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of automated brining tanks at Cork Seafood Ltd.",
-        "model_answer": "Point 1: Tanks brine evenly [k], cutting the 4% failures and 640 rejected packs [app]. Consistent flavour protects the retailer order for 16,000 packs [an].\n\nPoint 2: Reliable quality avoids delisting and strengthens the brand [k][an]. Fewer failures help justify the £110,000 cost [app].",
+        "model_answer": "Point 1: Tanks brine evenly [k], cutting the 4% failures and 640 rejected packs [app]. Consistent flavour protects the retailer order for 16,000 packs [an].\n\nPoint 2: Reliable quality avoids delisting and strengthens the brand [k]. Fewer failures help justify the £110,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Even brining reduces failures",
@@ -8280,7 +8280,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of climate-controlled rooms at Aarhus Dairy A/S.",
-        "model_answer": "Point 1: Even temperatures cut the 4% failures and 1,440 rejected wheels [k], improving quality across 36,000 wheels [app]. Waste falls. Waste is lower [an], with clear effects on Aarhus Dairy A/S's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Consistent maturity satisfies the complaining supermarket [k]. Fewer failures help justify the £260,000 cost [app]. This links quality to investment recovery [an], which is why it deserves real weight in Aarhus Dairy A/S's decision-making alongside the other pressures and constraints described in the case.",
+        "model_answer": "Point 1: Even temperatures reduce failures [k]. Climate control would cut the 4% failure rate across 36,000 wheels a month [app], so waste is lower [an].\n\nPoint 2: Consistency protects the customer [k]. Reliable quality would satisfy the complaining supermarket and help justify the £260,000 investment compared with £34,000 training for 28 workers [app], so quality is linked to recovering the investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Even temperatures reduce failures",
@@ -10562,7 +10562,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of automated smokehouses at Klaipeda Seafood UAB.",
-        "model_answer": "Point 1: Even smoking cuts the 4% rejects and 480 faulty packs [k][app], improving quality on 12,000 packs. Waste falls. Waste is lower [an], so managers at Klaipeda Seafood UAB need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Consistent flavour satisfies the complaining supermarket [k]. Fewer faults help justify the £120,000 cost [app]. This links quality to investment recovery [an], so it affects Klaipeda Seafood UAB's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
+        "model_answer": "Point 1: Even smoking reduces rejects [k]. Automated smokehouses would cut the 4% rejection rate across 12,000 packs a month [app], so waste is lower [an].\n\nPoint 2: Consistency protects the customer [k]. Reliable flavour would satisfy the complaining supermarket and help justify the £120,000 cost compared with £20,000 training for 18 workers [app], so quality is linked to recovering the investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Even smoking reduces rejects",
@@ -11826,7 +11826,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of the de-inking line for Kampala Paper Ltd.",
-        "model_answer": "Point 1: De-inking cuts the 20% virgin fibre share [k][app], reducing harm to forests from 500,000 notebooks [an]. More recycled paper is used.\n\nPoint 2: The line avoids the £216,000 annual cost of certified pulp [k][app]. A greener brand can support notebook sales [an].",
+        "model_answer": "Point 1: De-inking cuts the 20% virgin fibre share in 500,000 notebooks a year [k], replacing uncertified fibre with recycled paper [app]. This reduces harm to forests [an].\n\nPoint 2: The line avoids the £216,000 annual cost of certified pulp [k][app]. A greener brand can support sales of 500,000 notebooks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Less virgin fibre protects forests",
@@ -12080,7 +12080,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of automated joining machines at Poznan Furniture Sp. z o.o.",
-        "model_answer": "Point 1: Machines make stronger joints [k], cutting the 7% returns and 630 faulty chairs [an]. This reduces £40,000 of monthly credits [app].\n\nPoint 2: Consistent quality protects the brand and customer trust [k][an]. Fewer returns help justify the £200,000 cost [app].",
+        "model_answer": "Point 1: Machines make stronger joints [k], cutting the 7% returns and 630 faulty chairs [app]. This reduces the £40,000 of monthly credits [an].\n\nPoint 2: Consistent quality protects the brand and customer trust [k], while fewer returns help justify the £200,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Joining machines reduce defects",
@@ -12587,7 +12587,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of the spinning line for Thika Eco Fibres Ltd.",
-        "model_answer": "Point 1: The line turns 10.8 tonnes of short fibre into twine [k], adding saleable output from 120 tonnes [app][an]. Waste is reduced.\n\nPoint 2: On-site spinning avoids 150 kilometres of transport to the mat maker [k][app]. This cuts the £22,000 cost and emissions [an].",
+        "model_answer": "Point 1: The line turns 10.8 tonnes of short fibre into twine [k], adding saleable output from the 120 tonnes processed monthly [app], so less waste is discarded [an].\n\nPoint 2: On-site spinning avoids 150 kilometres of transport to the mat maker [k][app]. This cuts the £22,000 cost and emissions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Short fibre becomes twine",
