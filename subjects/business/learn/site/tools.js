@@ -945,8 +945,8 @@
   }).catch(() => ({}));
   const p1Pos = id => { const m = /^P1_(?:U(\d)_)?SET_(\d+)$/.exec(String(id)); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
   const p1UnitOf = s => (/Unit\s+(\d)/.exec(s.unit || '') || [])[1] || '';
-  /* Paper 2: the old machine-made cases are left out (paper2-index.json left_out). The 300 written cases sit in the
-     chunks flagged handWritten (one per syllabus section), which every Paper 2 mock loads: the only cases a paper is
+  /* Paper 2: every Paper 2 mock is built only from the cases the site offers (paper2-index.json left_out is
+     empty for the 3,000 cases, so all 55 chunks are available).
      built from are the ones the site offers. */
   const P2_LEFT_OUT = new Set();
   const P2_NEW_CHUNKS = [];
@@ -967,7 +967,7 @@
   });
   const p2Sec = n => P2_CHUNKS.then(nums => {
     const k = Math.max(1, Number(n) || 1);
-    /* Written cases first: section k of a Paper 2 mock takes its own chunk of new cases (50 of them). */
+    /* If chunks are flagged handWritten, section k of a Paper 2 mock takes its own written chunk first. */
     if (P2_NEW_CHUNKS.length) {
       const pick = P2_NEW_CHUNKS.length >= k ? [P2_NEW_CHUNKS[k - 1]] : P2_NEW_CHUNKS.slice();
       return Promise.all(pick.map(c => chunkJSON(`paper2.sections/paper2-section-${c}.json`))).then(parts => [].concat(...parts));
@@ -1033,7 +1033,7 @@
     function poolFor(c, src) {
       const load = (paper, n, unit) => (paper === 1 ? p1Sec(n, unit) : p2Sec(n));
       if (src && Array.isArray(src.secs) && src.secs.length) return Promise.all(src.secs.map(n => load(c.paper, n, String(n)))).then(a => [].concat(...a));
-      /* Paper 2 mocks are built from all six written-case chunks (one per syllabus section), so the pool is the full set of 300 offered cases. */
+      /* Paper 2 mocks draw from six pools covering the 55 chunks (3,000 offered cases). */
       let secs; if (c.paper === 2) secs = [1, 2, 3, 4, 5, 6]; else if (p1Unit !== 'mixed') secs = [+p1Unit]; else secs = c.id === 'paper1_full_exam' ? pick([1, 2, 3, 4, 5, 6], 2) : [1 + Math.floor(Math.random() * 6)];
       return Promise.all(secs.map(n => load(c.paper, n, String(n)))).then(a => { const pool = [].concat(...a); pool._secs = secs; return pool; });
     }

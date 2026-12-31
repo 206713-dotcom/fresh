@@ -1,7 +1,7 @@
 /* Calibration table for the Business instant marker (rules-only path).
  *
- * One real 8-mark question and one real 12-mark question from the written
- * Paper 2 bank (P2_SET_3001), each answered in 13 shapes. Every shape has an
+ * One real 8-mark question and one real 12-mark question from the rebuilt
+ * Paper 2 bank (P2_SET_07), each answered in 13 shapes. Every shape has an
  * expected score stated here BEFORE it is run; the test fails if any answer is
  * more than one mark away. This guards against both under-crediting strong
  * prose and over-crediting thin, keyword-stuffed or copied answers.
@@ -12,10 +12,13 @@ import { runInNewContext } from 'node:vm';
 const dataDir = new URL('../../data/', import.meta.url);
 const markerPath = new URL('../../js/views/ai-marker.js', import.meta.url);
 
-function loadSection56() {
-  return JSON.parse(readFileSync(new URL('paper2.sections/paper2-section-56.json', dataDir), 'utf8'));
+function loadCase() {
+  const arr = JSON.parse(readFileSync(new URL('paper2.sections/paper2-section-1.json', dataDir), 'utf8'));
+  const c = arr.find(x => x.scenario_id === 'P2_SET_07');
+  if (!c) throw new Error('P2_SET_07 not found in paper2-section-1.json');
+  return c;
 }
-const CASE = loadSection56()[0];
+const CASE = loadCase();
 const Q8 = CASE.questions.find(q => q.number === '1(a)');
 const Q12 = CASE.questions.find(q => q.number === '1(b)');
 
@@ -44,43 +47,43 @@ const CASE_COPY = String(CASE.case_study_insert.main_stem);
 
 const EIGHT = {
   model: Q8.model_answer,
-  threeQuarter: "NB adds value by baking fresh bread and cakes on the premises in Leeds, so customers get products that are fresher than those from a large supermarket and are willing to pay more for them. It also sells filled sandwiches and runs a loyalty card with 3,200 members, giving customers convenience and rewards, which builds repeat visits and protects revenue.",
-  half: "NB adds value by baking fresh bread and cakes on the premises in Leeds, so customers enjoy products that are fresher than those from a large supermarket. This means customers are willing to pay more, which helps NB protect its revenue.",
-  onePoint: "Baking fresh bread and cakes on the premises in Leeds makes the products fresher than those from a supermarket, so customers are willing to pay more for them.",
-  twoThin: "NB bakes bread and cakes on the premises in Leeds, so they are fresh. It also has a loyalty card with 3,200 members, so customers return.",
-  keywordSoup: "freshness, convenience, loyalty card, sandwiches, 3,200 members, premium price, repeat visits, revenue, £520,000, £470,000, Leeds.",
-  soupConnectives: "Freshness is important because customers pay more. The loyalty card has 3,200 members so they return. Sandwiches therefore add value and revenue rises because customers like convenience.",
+  threeQuarter: "ALJU adds value by making its cold-pressed juice in small batches to its own recipe in Liverpool, so customers get a fresher drink than mass-produced rivals and are willing to pay £3.30 a bottle. It also sells 31% of orders through its online shop and social media and uses 100% recyclable packaging, which gives customers convenience and environmental credentials that encourage repeat orders.",
+  half: "ALJU adds value by making its cold-pressed juice in small batches to its own recipe in Liverpool, so customers can taste the difference from mass-produced juice and are willing to pay £3.30 a bottle. That higher price helps cover its £86,500 fixed costs.",
+  onePoint: "Making cold-pressed juice in small batches to its own recipe in Liverpool gives customers a fresher drink than mass-produced alternatives, so they are willing to pay £3.30 a bottle.",
+  twoThin: "ALJU makes its juice in small batches to its own recipe in Liverpool, so it tastes fresh. It also uses 100% recyclable packaging, so customers return.",
+  keywordSoup: "small batches, own recipe, freshness, £3.30 per bottle, 100% recyclable packaging, online shop, 31% of orders, convenience, loyalty, Liverpool.",
+  soupConnectives: "Freshness matters because customers pay more. The online shop helps customers. Packaging therefore adds value because customers like convenience.",
   caseCopy: CASE_COPY,
-  caseCopyPlusSentence: CASE_COPY + " This adds value because customers pay more.",
+  caseCopyPlusSentence: CASE_COPY + " This adds value because customers pay £3.30 a bottle.",
   blank: "",
-  proseFull: "The firm makes its loaves and pastries on site each morning, so shoppers get something fresher than a supermarket loaf and are happy to pay a premium for it; that premium lifts the money taken on each sale. It also offers ready-made sandwiches and a reward scheme with 3,200 card holders, which saves busy customers time and encourages them to come back, so repeat trade keeps sales steadier.",
-  proseHalf: "The firm makes its loaves and pastries on site each morning, so shoppers get something fresher than a supermarket loaf and are happy to pay a premium for it.",
-  proseOnePoint: "Making its loaves and pastries on site each morning gives shoppers something fresher than a supermarket loaf, so they will pay a premium for it."
+  proseFull: "The firm presses its drinks in small batches using its own recipe at its Liverpool site, so shoppers get something fresher than a mass-produced carton and are happy to pay more for it; that higher price lifts the money made on each bottle. It also runs an online shop and uses packaging that can be recycled completely, which saves customers time and gives them an ethical reason to come back, so repeat trade keeps sales steadier.",
+  proseHalf: "The firm presses its drinks in small batches using its own recipe at its Liverpool site, so shoppers get something fresher than a mass-produced carton and are happy to pay more for it.",
+  proseOnePoint: "Pressing its drinks in small batches using its own recipe gives shoppers something fresher than a mass-produced carton, so they will pay more for it."
 };
 
 const TWELVE = {
   model: Q12.model_answer,
-  threeQuarter: "Opening a third shop at the retail park would increase NB's selling space and could lift revenue above the current £470,000. However, the retail park unit would cost £2,400 a month in rent, which is £28,800 a year, and NB's net profit has already fallen to £8,000 while a national chain has opened two stores nearby. Expanding online delivery is likely the better growth option because it uses the existing Leeds kitchen and taps demand shown by the 18% growth in online orders. On balance, NB should test online delivery first and delay the third shop until profit recovers.",
-  half: "Opening a third shop at the retail park would increase NB's selling space and could lift revenue above the current £470,000. However, the unit would cost £2,400 a month in rent, which adds £28,800 a year in fixed costs at a time when net profit has fallen to £8,000, so the extra shop looks risky.",
-  onePoint: "Opening a third shop would increase selling space and could lift revenue above the current £470,000, but the retail park unit costs £2,400 a month and NB's net profit is only £8,000.",
-  twoThin: "A new shop would give the bakery more selling space. Renting the retail park unit adds £2,400 a month of fixed costs. Home delivery would use the kitchen the bakery already has, and online orders are rising.",
-  keywordSoup: "growth, revenue, retail park, rent, £2,400 a month, £28,800 a year, net profit £8,000, national chain, online delivery, 18% growth, retained profit, competition.",
-  soupConnectives: "A new shop increases revenue because it has more selling space. The rent is £2,400 a month so fixed costs rise. Online delivery is better because orders grew 18% and the kitchen already exists.",
+  threeQuarter: "Launching a new variety could attract new customers in Liverpool and spread the risk beyond the existing cold-pressed juice range worth £248,820 a year. With 31% of orders already online, a new flavour could be tested cheaply before a full launch. However, development adds cost when fixed costs are already £86,500, the variable cost is £1.45 a bottle and a rival has cut prices by 14%. Focusing on the existing juice uses the proven £1.85 contribution and the £5,000 marketing budget to win more of the £2,488,200 market. On balance, ALJU should focus on selling more of its existing cold-pressed juice now and test a new variety on a small scale.",
+  half: "Launching a new variety could attract new customers in Liverpool and reduce reliance on the existing cold-pressed juice range worth £248,820 a year. However, development adds cost when fixed costs are already £86,500, the variable cost is £1.45 a bottle and a rival has cut prices by 14%, so the risk is high.",
+  onePoint: "Launching a new variety could attract new customers in Liverpool, but it adds cost when fixed costs are already £86,500 and a rival has cut prices by 14%.",
+  twoThin: "A new variety could bring in new customers and increase revenue. Development costs money and fixed costs are already £86,500. Focusing on the existing juice uses the £1.85 contribution per bottle and the 31% of orders already online, so it could raise profit.",
+  keywordSoup: "new variety, product development, revenue, fixed costs, contribution, online orders, price cut, marketing, equipment, Liverpool.",
+  soupConnectives: "A new variety increases revenue because it attracts new customers. Development costs money so fixed costs of £86,500 matter. Focusing on the existing juice is better because the contribution is £1.85 and orders online are 31%.",
   caseCopy: CASE_COPY,
-  caseCopyPlusSentence: CASE_COPY + " Opening a new shop is better because revenue would rise.",
+  caseCopyPlusSentence: CASE_COPY + " Launching a new variety is better because revenue would rise.",
   blank: "",
-  proseFull: "The firm could add a third outlet at the retail park, which would give it more counter space and could push turnover above the current £470,000, but the new unit carries rent of £2,400 every month, or £28,800 over a year. With net profit already down to £8,000 and a national rival having opened two nearby stores, the extra fixed cost is risky. Growing through home delivery looks stronger because demand there has risen 18% and the existing kitchen can supply it after an £18,000 conversion, so the firm should expand delivery first and wait before committing to another shop.",
-  proseHalf: "The firm could add a third outlet at the retail park, which would give it more counter space and could push turnover above the current £470,000, but the new unit carries rent of £2,400 every month, or £28,800 over a year. With net profit already down to £8,000 and a national rival having opened two nearby stores, the extra fixed cost is risky.",
-  proseOnePoint: "Adding a third outlet at the retail park would give the firm more counter space and could push turnover above the current £470,000, but the new unit carries rent of £2,400 every month."
+  proseFull: "The firm could introduce another flavour of its drink, which would bring in new shoppers in Liverpool and reduce its dependence on one range that brings in £248,820 a year. Because almost a third of buying happens online, it could trial the flavour cheaply and attract customers who currently buy from rivals. However, developing a recipe costs money when fixed costs are already £86,500 and a nearby rival has cut prices by 14%, and a new drink could waste ingredients and complicate production in a site able to make 90,500 bottles, so the risk to the £52,990 profit is high. Growing sales of the existing drink looks stronger because it already earns £1.85 per bottle and the firm could use its £5,000 marketing budget to take more of the £2,488,200 market. On balance, the firm should focus on selling more of the current range and test a new flavour on a small scale, while a full new-variety launch should be rejected because it risks the existing profit and wastes scarce capacity.",
+  proseHalf: "The firm could introduce another flavour of its drink, which would bring in new shoppers in Liverpool and reduce its dependence on one range that brings in £248,820 a year. However, developing a recipe costs money when fixed costs are already £86,500 and a nearby rival has cut prices by 14%, so the risk is high.",
+  proseOnePoint: "Adding another flavour would bring in new shoppers in Liverpool, but developing a recipe costs money when fixed costs are already £86,500 and a nearby rival has cut prices by 14%."
 };
 
 export const TABLE = [
   ...Object.entries(EIGHT).map(([shape, answer]) => ({
-    id: 'P2_SET_3001:1(a)/' + shape, mark: 8, shape, answer,
+    id: 'P2_SET_07:1(a)/' + shape, mark: 8, shape, answer,
     expected: { model: 8, threeQuarter: 6, half: 4, onePoint: 3, twoThin: 4, keywordSoup: 1, soupConnectives: 1, caseCopy: 0, caseCopyPlusSentence: 1, blank: 0, proseFull: 7, proseHalf: 4, proseOnePoint: 3 }[shape]
   })),
   ...Object.entries(TWELVE).map(([shape, answer]) => ({
-    id: 'P2_SET_3001:1(b)/' + shape, mark: 12, shape, answer,
+    id: 'P2_SET_07:1(b)/' + shape, mark: 12, shape, answer,
     expected: { model: 12, threeQuarter: 9, half: 6, onePoint: 4, twoThin: 5, keywordSoup: 1, soupConnectives: 2, caseCopy: 0, caseCopyPlusSentence: 1, blank: 0, proseFull: 10, proseHalf: 6, proseOnePoint: 4 }[shape]
   }))
 ];

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* Checks the Paper 2 cases (the 300 hand-written chunks 56..61, or the whole bank).
-   node tools/check-paper2.mjs                       checks all six written chunks (must be 50 each, 300 in all)
-   node tools/check-paper2.mjs --all                 checks every chunk in the bank (3,300 cases)
-   node tools/check-paper2.mjs --old                 checks the 3,000 rebuilt old cases (chunks 1..55)
+/* Checks the Paper 2 cases (all 55 chunks, 3,000 cases).
+   node tools/check-paper2.mjs                       checks every chunk in the bank (3,000 cases)
+   node tools/check-paper2.mjs --all                 checks every chunk in the bank (3,000 cases)
+   node tools/check-paper2.mjs --old                 checks the 3,000 rebuilt cases (chunks 1..55)
    node tools/check-paper2.mjs --file <path>         checks one file (50 cases unless --partial)
    node tools/check-paper2.mjs --file <path> --partial  checks one file while it is being written
    Exports checkPaper2(cases, opts) for the test suite. */
@@ -360,9 +360,9 @@ export function checkPaper2(cases, opts = {}) {
       if (cases.length !== 50) errs.push(`expected 50 cases in this section file, found ${cases.length}`);
       if (opts.section && (sectionCounts[String(opts.section)] || 0) !== cases.length) errs.push(`every case in this file should have syllabus_section ${opts.section}`);
     } else {
-      if (cases.length !== 300) errs.push(`expected 300 cases, found ${cases.length}`);
+      if (cases.length !== 3000) errs.push(`expected 3000 cases, found ${cases.length}`);
       for (const s of SECTIONS) {
-        if ((sectionCounts[s] || 0) !== 50) errs.push(`section ${s} should have 50 cases, found ${sectionCounts[s] || 0}`);
+        if (!(sectionCounts[s] > 0)) errs.push(`section ${s} has no cases`);
       }
     }
   }
@@ -387,16 +387,9 @@ function main() {
   const idx = JSON.parse(readFileSync(join(DATA, 'paper2-index.json'), 'utf8'));
   if (hasFile) {
     files = [args[fi + 1]];
-  } else if (allMode) {
-    files = (idx.sections || []).map(s => join(DATA, s.file));
-  } else if (oldMode) {
-    files = (idx.sections || []).filter(s => !s.handWritten).map(s => join(DATA, s.file));
   } else {
-    /* The 300 written cases are served as the chunks data/paper2.sections/paper2-section-56..61.json
-       (listed as handWritten in data/paper2-index.json), one chunk of 50 for each syllabus section. */
-    const hand = (idx.sections || []).filter(s => s.handWritten);
-    files = hand.map(s => join(DATA, s.file));
-    hand.forEach((s, i) => secOf.set(basename(s.file), String(i + 1)));
+    /* All 55 chunks in data/paper2-index.json, holding the 3,000 Paper 2 cases. */
+    files = (idx.sections || []).map(s => join(DATA, s.file));
   }
   if (!files.length) { console.error('No new-paper2-section-*.json files found'); process.exitCode = 1; return; }
   let all = [], missing = [];
@@ -419,20 +412,11 @@ function main() {
     }
   }
   if (missing.length) { console.error('Missing:', missing.join(', ')); process.exitCode = 1; }
-  if (!hasFile && (allMode || oldMode) && !missing.length) {
-    const res = checkPaper2(all, { partial: true });
+  if (!hasFile && !missing.length) {
+    const res = checkPaper2(all, { partial: partial });
     console.log(`\nALL: ${all.length} cases, ${res.errors.length} errors`);
     for (const e of res.errors.slice(0, 80)) console.log('  ERROR', e);
     if (res.errors.length > 80) console.log(`  ... ${res.errors.length - 80} more`);
-    if (res.errors.length) process.exitCode = 1;
-  } else if (!hasFile && !partial && !missing.length) {
-    const res = checkPaper2(all, { partial: false });
-    console.log(`\nALL: ${all.length} cases, ${res.errors.length} errors`);
-    for (const e of res.errors.slice(0, 80)) console.log('  ERROR', e);
-    if (res.errors.length > 80) console.log(`  ... ${res.errors.length - 80} more`);
-    if (res.errors.length) process.exitCode = 1;
-  } else if (all.length && !hasFile) {
-    const res = checkPaper2(all, { partial: true });
     if (res.errors.length) process.exitCode = 1;
   }
 }

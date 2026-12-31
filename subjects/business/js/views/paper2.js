@@ -24,7 +24,7 @@
     index: 0,                // local index inside that section (set numbers stay global)
     section: 1,
     sections: [],            // section metadata from paper2-index.json
-    totalCases: 300,         // cases on offer: the bank minus left_out (300 written cases)
+    totalCases: 3000,        // cases on offer: the bank minus left_out
     bankTotal: 0,            // all places in the bank, including the hidden left_out ones
     leftOut: {},             // 1-based bank place -> true (paper2-index.json left_out)
     offeredGlobals: [],      // 0-based bank places of the cases on offer, in order
@@ -138,10 +138,10 @@
   function sectionCount() { return state.sections.length || 1; }
   /* The visible set is the bank minus the places listed in left_out, the same
      rule the study site uses for Paper 1 and Paper 2. Set numbers stay their
-     global places (P2_SET_3001 is place 3001); left_out only hides them from
+     global places (P2_SET_3000 is place 3000); left_out only hides them from
      the counter, navigation, picker and search. */
   function totalCases() { return state.totalCases || 300; }
-  function bankTotal() { return state.bankTotal || 3300; }
+  function bankTotal() { return state.bankTotal || 3000; }
   function isOfferedGlobal(g) {
     return g >= 0 && g < bankTotal() && !state.leftOut[g + 1];
   }
@@ -1862,7 +1862,7 @@
         '<label class="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400"><input type="checkbox" id="p2-onlysaved"' + (state.onlySaved ? ' checked' : '') + '> Bookmarked only</label>' +
       '</div>' +
       '<div class="flex flex-wrap items-center gap-2 p-4 border-b border-neutral-200 dark:border-neutral-800">' +
-        '<input type="number" id="p2-jump" min="1" max="9999" placeholder="Jump to set number (e.g. 3001)" value="' + esc(state.jumpValue) + '" class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">' +
+        '<input type="number" id="p2-jump" min="1" max="9999" placeholder="Jump to set number (e.g. 3000)" value="' + esc(state.jumpValue) + '" class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">' +
         '<button type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer" data-act="jump-go">Jump</button>' +
         '<span class="text-xs text-neutral-500" id="p2-picker-count"></span>' +
         '<span class="text-[11px] text-neutral-500 dark:text-neutral-400" role="status" data-p2-inline-status hidden></span>' +
@@ -2254,7 +2254,7 @@
         var num = parseInt(raw ? raw.value : '', 10);
         if (!isNaN(num)) {
           /* A number up to the visible count jumps by position; a set number
-             from the written bank (e.g. 3001) opens that exact case. */
+             from the bank (e.g. 3000) opens that exact case. */
           var jumpG = -1;
           if (num >= 1 && num <= totalCases()) jumpG = globalForRank(num - 1);
           else if (num >= 1 && num <= bankTotal() && isOfferedGlobal(num - 1)) jumpG = num - 1;

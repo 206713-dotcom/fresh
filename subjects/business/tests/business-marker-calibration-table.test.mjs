@@ -25,15 +25,15 @@ test('calibration table: all 26 answers score within one mark of expected (rules
 test('calibration table: model answers score near full and thin answers stay low', () => {
   const rows = scoreTable(loadMarkerRulesOnly());
   const byId = Object.fromEntries(rows.map(r => [r.id, r]));
-  assert.ok(byId['P2_SET_3001:1(a)/model'].actual >= 7, '8-mark model answer is near full');
-  assert.ok(byId['P2_SET_3001:1(b)/model'].actual >= 11, '12-mark model answer is near full');
-  assert.ok(byId['P2_SET_3001:1(a)/keywordSoup'].actual <= 2, 'keyword soup earns at most 2/8');
-  assert.ok(byId['P2_SET_3001:1(a)/soupConnectives'].actual <= 2, 'keyword soup with connectives earns at most 2/8');
-  assert.equal(byId['P2_SET_3001:1(a)/caseCopy'].actual, 0, 'case copy earns 0');
-  assert.equal(byId['P2_SET_3001:1(a)/blank'].actual, 0, 'blank earns 0');
-  assert.equal(byId['P2_SET_3001:1(b)/caseCopy'].actual, 0, '12-mark case copy earns 0');
-  assert.equal(byId['P2_SET_3001:1(b)/blank'].actual, 0, '12-mark blank earns 0');
+  assert.ok(byId['P2_SET_07:1(a)/model'].actual >= 7, '8-mark model answer is near full');
+  assert.ok(byId['P2_SET_07:1(b)/model'].actual >= 11, '12-mark model answer is near full');
+  assert.ok(byId['P2_SET_07:1(a)/keywordSoup'].actual <= 2, 'keyword soup earns at most 2/8');
+  assert.ok(byId['P2_SET_07:1(a)/soupConnectives'].actual <= 2, 'keyword soup with connectives earns at most 2/8');
+  assert.equal(byId['P2_SET_07:1(a)/caseCopy'].actual, 0, 'case copy earns 0');
+  assert.equal(byId['P2_SET_07:1(a)/blank'].actual, 0, 'blank earns 0');
+  assert.equal(byId['P2_SET_07:1(b)/caseCopy'].actual, 0, '12-mark case copy earns 0');
+  assert.equal(byId['P2_SET_07:1(b)/blank'].actual, 0, '12-mark blank earns 0');
   /* Prose written without the case's exact words must still be recognised. */
-  assert.ok(byId['P2_SET_3001:1(a)/proseFull'].actual >= 6, '8-mark prose answer is recognised');
-  assert.ok(byId['P2_SET_3001:1(b)/proseFull'].actual >= 9, '12-mark prose answer is recognised');
+  assert.ok(byId['P2_SET_07:1(a)/proseFull'].actual >= 6, '8-mark prose answer is recognised');
+  assert.ok(byId['P2_SET_07:1(b)/proseFull'].actual >= 9, '12-mark prose answer is recognised');
 });
