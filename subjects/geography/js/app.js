@@ -12,7 +12,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '11', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
+  const FRESH_HOME = '../../', V = '12', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.GeoKw, GEO = window.GEO;
   const qBox = $('#q'), fitQ = () => { const w = qBox.clientWidth; qBox.placeholder = w > 290 ? 'Search lessons, terms and places' : w > 205 ? 'Search lessons and terms' : 'Search'; };
@@ -173,7 +173,7 @@
     const last = BY[store.get('geo.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
     picShow();
     FreshStart.cards([
-      ['#cases', pic('mine', ''), 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`],
+      ['#cases', pic('mine', ''), 'Case studies', `At least ${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`],
       ['#mocks', pic('mocks', ''), 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.'],
       ['../key-notes/#geography', pic('gloss', ''), 'Key notes', 'The points to know for every part.'],
       ['#diagrams', pic('figs', ''), 'Diagrams', `${FIGL.length} to label, move and test yourself on.`]]);
@@ -200,7 +200,7 @@
   function myCases() {
     const my = mine(), n = GEO.dse.filter(d => my[d.ref]).length;
     return `<header><h2>${n ? `${n} of ${GEO.dse.length} case studies chosen` : 'Choose your case studies'}</h2></header>
-      <p class="hm-note">The syllabus asks for ${GEO.dse.length} detailed specific examples. There are ${GEO.dse[0].options.length} to choose from for each, every fact with its source. Pick the one your teacher uses, or the one you remember best.</p>
+      <p class="hm-note">The syllabus asks for ${GEO.dse.length} detailed specific examples. There are at least ${GEO.dse[0].options.length} to choose from for each, every fact with its source. Pick the one your teacher uses, or the one you remember best.</p>
       ${meter(n, GEO.dse.length)}<div class="hm-row"><a class="btn small" href="#cases">See them all ${ARROW}</a>${n ? '<a class="chip" href="#mine">My case studies</a>' : ''}</div>`;
   }
   const TRY = () => `<section id="hmTry" class="hm-sec hm-two">
@@ -244,7 +244,7 @@
     view.innerHTML = pageOf('home', hero('home', `<p class="kicker">Cambridge IGCSE 0460</p><h1>IGCSE Geography</h1><p>Pick a topic, then a lesson. The case studies for each topic sit inside its lessons.</p><div class="hm-row"><a class="chip" href="../key-notes/#geography">Key notes ${ARROW}</a><a class="chip" href="#a-level">A Level ${ARROW}</a></div><div class="way">${meter(d, ALL.length)}<small>${d} of ${ALL.length} lessons done</small></div>`), `
       ${resume()}
       ${IDX.stages.map(S => `<section class="paper" style="${hue(S)}" aria-label="${S.label}"><header><h2><a href="#${S.hash}">${S.label}: ${esc(S.name)} ${ARROW}</a></h2>${way(S.all)}</header><div class="strips">${S.topics.map(strip).join('')}</div></section>`).join('')}
-      <div class="ps-cta">${tool('#cases', 'mine', 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`)}${tool('#mocks', 'mocks', 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.')}${tool('#diagrams', 'figs', 'Diagrams', `${FIGL.length} to label, move and test yourself on.`)}${tool('#flashcards', 'cards', 'Flashcards', 'See the term, say what it means, flip.')}</div>${TRY()}`, 'pg-home');
+      <div class="ps-cta">${tool('#cases', 'mine', 'Case studies', `At least ${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`)}${tool('#mocks', 'mocks', 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.')}${tool('#diagrams', 'figs', 'Diagrams', `${FIGL.length} to label, move and test yourself on.`)}${tool('#flashcards', 'cards', 'Flashcards', 'See the term, say what it means, flip.')}</div>${TRY()}`, 'pg-home');
     tryIt();
   }
 
@@ -351,7 +351,7 @@
   async function vCases() {
     document.title = 'Case studies · Geography | Fresh';
     const my = mine(), chosen = () => GEO.dse.filter(d => my[d.ref]).length;
-    const draw = () => { view.innerHTML = pageOf('cases', hero('cases', `<h1>${Object.keys(GEO.meta).length} case studies</h1><p>The syllabus asks for ${GEO.dse.length} detailed specific examples, and there are ${GEO.dse[0].options.length} to choose from for each. Pick the one your teacher uses, or the one you find easiest to remember.</p><div class="hm-row"><a class="chip" href="#mine">My case studies ${ARROW}</a></div>${choices(chosen())}`, { cls: 'has-map', art: ' ', side: `<div class="gc-bigmap">${world(Object.keys(GEO.meta))}<p class="gc-maphint"><span class="k phys"></span>Paper 1 <span class="k hum"></span>Paper 2. Tap a dot to open it.</p></div>`, crumbs: crumbs([['#geography', 'Geography'], ['', 'Case studies']]) }), `<div class="block-list">
+    const draw = () => { view.innerHTML = pageOf('cases', hero('cases', `<h1>${Object.keys(GEO.meta).length} case studies</h1><p>The syllabus asks for ${GEO.dse.length} detailed specific examples, and there are at least ${GEO.dse[0].options.length} to choose from for each. Pick the one your teacher uses, or the one you find easiest to remember.</p><div class="hm-row"><a class="chip" href="#mine">My case studies ${ARROW}</a></div>${choices(chosen())}`, { cls: 'has-map', art: ' ', side: `<div class="gc-bigmap">${world(Object.keys(GEO.meta))}<p class="gc-maphint"><span class="k phys"></span>Paper 1 <span class="k hum"></span>Paper 2. Tap a dot to open it.</p></div>`, crumbs: crumbs([['#geography', 'Geography'], ['', 'Case studies']]) }), `<div class="block-list">
       ${IDX.stages.filter(S => S.id === 'p1' || S.id === 'p2').map(S => `<h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${S.topics.filter(T => GEO.dse.some(d => String(d.topic) === T.n)).map(T => `
         <section class="topic panel" style="${hue(T)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(artOf(T))}${pin(T.n)}</a><div class="topic-main"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3>
           ${GEO.dse.filter(d => String(d.topic) === T.n).map(d => `<div class="gc-row" id="row-${d.ref}"><p><span class="gc-ref">${d.ref}</span>${esc(d.title)}</p><div class="gc-grid">${d.options.map(id => caseCard(id, my[d.ref] === id)).join('')}</div></div>`).join('')}
