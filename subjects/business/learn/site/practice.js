@@ -940,7 +940,7 @@
       indexP: null, bankP: null, active: null
     },
     2: {
-      paper: 2, indexFile: 'paper2-index.json', total: 3300,
+      paper: 2, indexFile: 'paper2-index.json', total: 3000,
       raw: n => DATA + 'paper2.sections/paper2-section-' + n + '.json',
       cache: Object.create(null), pending: Object.create(null),
       indexP: null, bankP: null, active: null
@@ -991,15 +991,15 @@
     this.all = [];
     this.loading = null;
     this.full = false;
-    /* left_out: 1-based places in the bank that the site does not offer (Paper 1's check, and the old
-       machine-made Paper 2 cases). They stay in the bank so saved answers and bookmarks still open. */
+    /* left_out: 1-based places in the bank that the site does not offer (Paper 1's check; Paper 2's
+       index has no left_out now). They stay in the bank so saved answers and bookmarks still open. */
     this.leftOut = new Set(((index && index.left_out) || []).map(Number));
   }
   /* How many cases the bank offers: everything except left_out. */
   LazyBank.prototype.offered = function () {
     return Math.max(0, (Number(this.total) || 0) - this.leftOut.size);
   };
-  /* A chunk is only fetched when it holds at least one offered case (the 55 old Paper 2 chunks hold none). */
+  /* A chunk is only fetched when it holds at least one offered case. */
   LazyBank.prototype.chunkHasOffered = function (n) {
     if (!this.leftOut.size) return true;
     const m = this.meta(n), a = +m.start || 0, b = +m.end || 0;
@@ -1148,7 +1148,7 @@
   }
   function initialSection(cfg, index, at) {
     let g = globalPosition(cfg, index, savedUnit(), at);
-    /* Paper 2: the old machine-made cases are left out (left_out), so a fresh visitor (or an old saved place)
+    /* Paper 2: if any places are listed in left_out, a fresh visitor (or an old saved place)
        starts on the first case the site offers instead of downloading a chunk that is never shown. */
     if (cfg.paper === 2) {
       const out = new Set(((index && index.left_out) || []).map(Number));

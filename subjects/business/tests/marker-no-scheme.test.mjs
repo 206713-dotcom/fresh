@@ -149,8 +149,8 @@ const P2_EXPLAIN = FIRST_CASE.questions.find(q => q.number === '2(a)');
 test('the compact Paper 2 index covers the sections and other cases without shipping case text', () => {
   const p2 = index.paper2;
   assert.ok(p2 && p2.cases, 'index has Paper 2 cases');
-  assert.ok(Object.keys(p2.cases).length >= 3300, 'all Paper 2 case stems indexed (3,000 old + 300 written)');
-  assert.equal(p2.total, 26402, '3,300 section cases x 8 questions = 26,400, plus 2 other-case questions');
+  assert.ok(Object.keys(p2.cases).length >= 3000, 'all Paper 2 case stems indexed (3,000 section cases)');
+  assert.equal(p2.total, 24002, '3,000 section cases x 8 questions = 24,000, plus 2 other-case questions');
   assert.ok(p2.cases[hash(CASE_STEM)], 'first case stem hashes to a section entry');
   assert.match(read('data/marker-question-index.json').length.toString(), /\d+/);
   assert.ok(read('data/marker-question-index.json').length < 1e6, 'index stays compact');
