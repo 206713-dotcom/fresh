@@ -174,7 +174,7 @@ S: A bank promises everyone their money back today, and lends it out for twenty 
 ## The trick
 !def Maturity transformation | Deposits can be taken out today; loans come back over years. The bank earns the gap, and carries the risk that both happen at once.
 ### Worked example 1: where the profit is
-Deposits 1000 at 1%, loans 900 at 5%, 100 in cash. Costs 25. Capital 50.
+Deposits 1000 at 1%, loans 900 at 5%, 150 in cash. Costs 25. Capital 50.
 Step 1. Income $45$, paid out $10$, costs 25: profit 10.
 Step 2. On capital of 50: $20$% return.
 Step 3. That return comes from being thin. With capital of 200 the same profit is 5%. Hence every banker's wish for less capital, and every regulator's for more, and the whole argument between them in one line.
@@ -183,10 +183,10 @@ Loans 900. Of them 6% go bad and are worth nothing.
 Step 1. Loss 54. Capital was 50.
 Step 2. The bank is insolvent: what it owns is worth less than it owes. Depositors are short 4.
 Step 3. With capital of 150 it would have survived easily. Before 2008 the big banks ran at about 2 to 3% capital against assets. The rules now ask for about three times that, which is still thin compared with any other business.
-!fig {"t":"draw","h":240,"e":["box 60 45 170 130 green","text 145 62 green |loans 900","text 145 100 green |cash 100","box 260 45 170 100 blue","text 345 62 blue |deposits 1000","box 260 150 170 25 red","text 345 164 red |capital 50","text 145 196 dim |what it owns","text 345 196 dim |what it owes","text 240 224 ink |a 6% loss on the loans wipes out the red strip"]} | The whole of the bank's own money is the thin strip at the bottom right. Everything above it belongs to somebody else.
+!fig {"t":"draw","h":240,"e":["box 60 45 170 130 green","text 145 62 green |loans 900","text 145 100 green |cash 150","box 260 45 170 100 blue","text 345 62 blue |deposits 1000","box 260 150 170 25 red","text 345 164 red |capital 50","text 145 196 dim |what it owns","text 345 196 dim |what it owes","text 240 224 ink |a 6% loss on the loans wipes out the red strip"]} | The whole of the bank's own money is the thin strip at the bottom right. Everything above it belongs to somebody else.
 ### Worked example 3: the run
-1000 of deposits, 100 in cash. 15% of depositors ask for their money.
-Step 1. 150 wanted, 100 there. The bank must sell loans, quickly, at perhaps 80 cents.
+1000 of deposits, 150 in cash. 20% of depositors ask for their money.
+Step 1. 200 wanted, 150 there. The bank must sell loans, quickly, at perhaps 80 cents.
 Step 2. Selling 62 of loans to raise 50: it loses 12. Now it looks weaker, so more people come.
 Step 3. A run is self-fulfilling: it is rational to join one if you think others will. Which means a healthy bank can fail. In 2007 a British bank, Northern Rock, had queues round the block; it was not insolvent that morning.
 ## The cures, and their prices
@@ -261,7 +261,7 @@ S: Tulip bulbs, railway shares, houses. Each time people said this one was diffe
 Railway shares in Britain, 1840s. Which stage is which?
 Step 1. Displacement: the railway really worked, and early lines paid 10%.
 Step 2. Boom: 272 Acts of Parliament in 1846; a third of the country's investment went into track. Shares could be bought with 10% down.
-Step 3. Panic: the Bank raised rates, the calls on those shares came due, people could not pay. Prices fell by 85% from the peak. And yet the railways got built: by 1855 the network was essentially what Britain has now. Bubbles can leave something behind, which does not make them cheap.
+Step 3. Panic: the Bank raised rates, the calls on those shares came due, people could not pay. Prices fell by about two thirds from the peak. And yet the railways got built: by 1855 the network was essentially what Britain has now. Bubbles can leave something behind, which does not make them cheap.
 ### Worked example 2: paying with borrowed money
 Shares bought with 10% down. The price falls 15%.
 Step 1. Your 10 is gone and you owe 5 more. A **call** arrives.
@@ -277,7 +277,7 @@ Step 3. This is the only honest test there is: not "is it too high" but "what wo
 ### Worked example 4: betting against it
 A share is clearly worth 20 and trades at 60. You short it. It goes to 90.
 Step 1. You owe the difference now, in cash. Your fund's investors see a loss and ask for their money.
-Step 2. "The market can stay irrational longer than you can stay solvent," said Keynes, who nearly went bankrupt proving it in 1920.
+Step 2. "The market can stay irrational longer than you can stay solvent," goes the saying. It is often given to Keynes, who nearly went bankrupt proving it in 1920.
 Step 3. So the people who see it most clearly are precisely the ones who get carried out first. This is why prices can stay wrong: being right is not the same as being able to wait.
 ### Worked example 5: whose money
 A manager who matches the market keeps their job. One who stays out and is wrong for two years does not.
