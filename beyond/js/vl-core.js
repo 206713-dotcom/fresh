@@ -30,7 +30,7 @@
           (x.steps || []).forEach((p, i) => scenes.push(Object.assign({}, x, { ch: ci, ei: en, si: i, n: p.n || p.why || '' })));
         } else if (x.k === 'xq') {   // an exam-style structured question: all of it, a long pause, then the mark scheme part by part
           xn++; const tot = x.parts.reduce((a, p) => a + (p.m || 1), 0);
-          scenes.push(Object.assign({}, x, { ch: ci, xi: xn, tot, phase: 0, pause: 1, min: x.min || 14, n: `Exam-style question${xn > 1 ? ' ' + xn : ''}, ${tot} marks. ${x.ctxn || x.ctx} ${x.parts.map((p, i) => `Part ${LETTER[i]}, ${p.m || 1} mark${(p.m || 1) > 1 ? 's' : ''}. ${p.qn || p.q}`).join(' ')} Pause the video and write full answers, as you would in the exam.` }));
+          scenes.push(Object.assign({}, x, { ch: ci, xi: xn, tot, phase: 0, pause: 1, min: x.min || 14, n: `${v.challenge ? 'Challenge' : 'Exam-style question'}${xn > 1 ? ' ' + xn : ''}, ${tot} marks. ${x.ctxn || x.ctx} ${x.parts.map((p, i) => `Part ${LETTER[i]}, ${p.m || 1} mark${(p.m || 1) > 1 ? 's' : ''}. ${p.qn || p.q}`).join(' ')} Pause the video and write full answers${v.challenge ? '' : ', as you would in the exam'}.` }));
           x.parts.forEach((p, i) => scenes.push(Object.assign({}, x, { ch: ci, xi: xn, tot, phase: 1, pi: i, n: `Part ${LETTER[i]}. ${p.an || ''}` })));
         } else scenes.push(Object.assign({ ch: ci }, x));
       });
