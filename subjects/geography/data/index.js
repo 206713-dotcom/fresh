@@ -29,9 +29,9 @@ window.GEO = {
 
   dse: [
     { ref: '1.3.8', topic: 1, title: 'A river flood', need: ['The causes and impacts of a flood for a named river', 'The strategies and techniques used to manage the flooding of the river; including sustainable'],
-      options: ['flood-indus-2022', 'flood-ahr-2021', 'flood-kelantan-2014', 'flood-somerset-2014'] },
+      options: ['flood-bangladesh-1998', 'flood-indus-2022', 'flood-ahr-2021', 'flood-kelantan-2014', 'flood-somerset-2014'] },
     { ref: '1.3.9', topic: 1, title: 'A polluted river', need: ['The causes and impacts of pollution in a named river', 'The strategies and techniques used to manage pollution levels in the river; including sustainable'],
-      options: ['pollution-ganges', 'pollution-citarum', 'pollution-klang', 'pollution-rhine'] },
+      options: ['pollution-yangtze', 'pollution-ganges', 'pollution-citarum', 'pollution-klang', 'pollution-rhine'] },
     { ref: '2.3.7', topic: 2, title: 'Coastal erosion and tropical storms', need: ['The causes and impacts of coastal erosion', 'The strategies and techniques used to protect the coast from tropical storms and manage erosion; including sustainable'],
       options: ['coast-bangladesh', 'coast-philippines', 'coast-louisiana', 'coast-odisha'] },
     { ref: '2.3.8', topic: 2, title: 'A coral reef', need: ['Why the coral reef is important', 'Threats to the coral reef', 'The strategies and techniques used to protect and manage the coral reef; including sustainable'],
@@ -63,6 +63,8 @@ window.GEO = {
   ],
 
   meta: {
+    'flood-bangladesh-1998': { dse: '1.3.8', title: 'The Brahmaputra (Jamuna) floods', place: 'Bangladesh', when: '1998', lat: 24.6, lon: 89.7 },
+    'pollution-yangtze': { dse: '1.3.9', title: 'The Yangtze River (Yangzi)', place: 'China', when: '2014 to today', lat: 30.7, lon: 111.3 },
     'flood-indus-2022': { dse: '1.3.8', title: 'The Indus floods', place: 'Pakistan', when: '2022', lat: 26.5, lon: 68.4 },
     'flood-ahr-2021': { dse: '1.3.8', title: 'The Ahr valley floods', place: 'Germany', when: 'July 2021', lat: 50.53, lon: 7.1 },
     'flood-kelantan-2014': { dse: '1.3.8', title: 'The Kelantan River floods', place: 'Malaysia', when: 'December 2014', lat: 5.9, lon: 102.2 },
