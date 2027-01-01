@@ -197,8 +197,8 @@ Step 2. Notice: this is true for every way of talking, also for ways nobody has 
 ### Worked example 3: thirty letters
 Alice reads her file as a number, $x<2^n$. She chooses a prime $p$ at random among the first $t$ and sends $p$ and $x\bmod p$. When is Bob fooled?
 Step 1. Only if $p$ divides $x-y$. This has at most $n$ different prime factors (each is $\ge2$).
-Step 2. With $t=n\cdot10^{9}$: mistake $\le10^{-9}$. Primes up to there have about $\log_2(n\cdot10^9)+6$ bits: for $n=8\cdot10^9$: $\log_2(8\cdot10^{18})=62.8$, so 63 bits are enough.
-Step 3. Two numbers of 63 bits: $126$ bits, 16 letters, instead of a thousand million. Chance makes it exponentially cheaper. (For running time nobody knows whether chance helps at all.)
+Step 2. With $t=n\cdot10^{9}$: mistake $\le10^{-9}$. Primes up to there have about $\log_2(n\cdot10^9)+6$ bits: for $n=8\cdot10^9$: $\log_2(8\cdot10^{18})=62.8$, so primes of 69 bits are enough.
+Step 3. Two numbers of 69 bits: $138$ bits, 18 letters, instead of a thousand million. Chance makes it exponentially cheaper. (For running time nobody knows whether chance helps at all.)
 ### Worked example 4: a common coin
 If both can see the same random numbers: for a random string $r$ each sends the parity of $x\cdot r$. How likely is it that different ones give the same bit?
 Step 1. Where they differ, a random half of the places is counted: exactly $\frac12$.
@@ -269,7 +269,7 @@ S: A child sees five dogs, and recognises the sixth. How can one know anything a
 !thm Finitely many rules | If $h$ fits all $m$ examples and comes from a set of $|H|$ rules, then it is enough that $m\ge\frac1\varepsilon\left(\ln|H|+\ln\frac1\delta\right)$.
 ### Proof
 A bad rule (wrong in more than $\varepsilon$) fits one example with probability at most $1-\varepsilon$, all $m$ with at most $(1-\varepsilon)^m\le e^{-\varepsilon m}$. That one of the at most $|H|$ bad ones does so has probability at most $|H|e^{-\varepsilon m}$. Make this $\le\delta$ and solve for $m$. $\blacksquare$
-Step 1. A million rules, $\varepsilon=5\%$, $\delta=1\%$: $m\ge20(13.8+4.6)=368$ examples.
+Step 1. A million rules, $\varepsilon=5\%$, $\delta=1\%$: $m\ge20(13.8+4.6)=368.4$, so 369 examples.
 Step 2. A thousand million times as many rules: only 414 more. The number of rules comes in through the **logarithm**: that is, through the length of its description in bits.
 Step 3. Hume's question answered? Only in part: "from the same source" has been smuggled in. If the world changes tomorrow, the theorem says nothing.
 ### Worked example 2: Occam with numbers
@@ -302,7 +302,7 @@ Step 1. $\frac12$ wrong, whatever it does: averaged over all worlds every learne
 Step 2. So whoever learns must **assume** something beforehand: near things are alike, short is better, a cat stays a cat when moved.
 Step 3. "Without prejudice" nothing can be learnt. The art lies in having the right prejudices, and in knowing which they are.
 ### Worked example 7: the riddle of the large networks
-A network has 60 million numbers, 1.2 million pictures. In 2017 people gave the pictures **random** names: it learnt them all by heart, error 0. What follows?
+A network has 60 million numbers, 1.2 million pictures. In 2017 people gave the pictures **random** names: it learnt more than nine in ten of them by heart. What follows?
 Step 1. So its VC dimension lies above a million: the theorem promises nothing.
 Step 2. And yet, with true names, it recognises new pictures. Of all the rules that fit, the way of learning seems to find simple ones.
 Step 3. Why? That is an open question, one of the largest there are now. First pieces: small steps like flat valleys; weights stay small; the world is simpler than all possible worlds.
