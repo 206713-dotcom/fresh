@@ -11,8 +11,8 @@
   const Core = window.BVLCore;
   // lessons that are ready, with their length in minutes (the hub shows it before anything is loaded)
   // (<lecture id>: a lecture's own; <course>-t<n>: one for a whole topic; written by node scripts/vl.mjs list)
-  const READY = { 'ofm-13-1': 13, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 13, 'ofm-16-2': 13, 'ofm-17-1': 13, 'ofm-17-2': 13, 'ofm-18-1': 13, 'ofm-19-1': 13, 'ofm-19-2': 13 };
-  const V = 'v5';
+  const READY = { 'ofm-13-1': 13, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 13, 'ofm-16-2': 13, 'ofm-17-1': 13, 'ofm-17-2': 13, 'ofm-18-1': 13, 'ofm-19-1': 13, 'ofm-19-2': 13, 'ofm-t1': 17, 'ofm-t2': 17, 'ofm-t3': 17, 'ofm-t4': 16, 'ofm-t5': 17, 'ofm-t6': 17, 'ofm-t7': 17, 'ofm-t8': 16, 'ofm-t9': 17, 'ofm-t10': 16, 'ofm-t11': 17, 'ofm-t12': 17, 'ofm-t20': 17, 'ofm-t21': 17, 'ofm-t22': 17, 'ofm-t23': 17 };
+  const V = 'v6';
   // the recordings live in the fresh-media repo (same paths as here), served beside the site; a local copy is used while testing
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
@@ -481,8 +481,10 @@
   }
   const topicBanner = T => within(T).filter(id => id === T.hash).map(id => `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>The whole topic in one video lesson</b><small>${READY[id]} minutes at the board, with examples to try and questions</small></span></a>`).join('');
   const banner = id => READY[id] ? `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>${READY[id]} minutes, narrated, with worked examples, questions and an exam-style question</small></span></a>` : '';
-  if (window.LA) Object.assign(KIT, LA.ITEMS);   // planes, space, matrices, networks (js/la-kit.js)
+  // two kits have a "graph": this one draws curves on axes (it has xr), the other dots joined by lines (js/ps-kit.js)
+  const curves = KIT.graph;
+  if (window.LA) { Object.assign(KIT, LA.ITEMS); const dots = LA.ITEMS.graph; KIT.graph = (g, it, k, t) => (it.xr || !dots ? curves : dots)(g, it, k, t); }   // planes, space, matrices, networks (js/la-kit.js)
   if (window.VLKit) { XK = window.VLKit({ C, col, line, arrow, poly, ease, cl, lerp, num, txt: () => TXT }); Object.assign(KIT, XK.ITEMS); }   // pictures for any subject (js/vl-kit.js)
-  const itemTime = (s, it) => { if (XK && XK.ITEMS[it.t]) XK.timing(it, k => Core.uAt(s, k) * s.d); else if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d); };   // moves inside an item
+  const itemTime = (s, it) => { if (it.t === 'graph' && it.xr) return; if (XK && XK.ITEMS[it.t]) XK.timing(it, k => Core.uAt(s, k) * s.d); else if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d); };   // moves inside an item
   window.BVL = { time: itemTime, audio: (id, v, json, mp3) => withRec(v, json, mp3), cur: () => current, add, load, page, stop, banner, topicBanner, within, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
 })();
