@@ -233,6 +233,21 @@ appeared, e.g. `'480+90*sin(1.2*t)'` (functions: sin cos tan exp ln sqrt abs sig
   mₑ = 9.11 × 10⁻³¹ kg, g = 9.81 m s⁻²), answers to sensible significant figures; every number computed, not guessed.
 - Original words and problems: never copy textbooks, past papers, OFM papers or Khan Academy.
 
+**One lesson for a whole topic** (asked for by Linze, 1 January 2027: the Semester 2 lessons' style "in every topic"). The file is
+`beyond/vl/<course id>-t<topic number>.js` (`calc1-t3`, `lw-t2`; the topic's address on the site), and it teaches the heart of all the topic's
+lectures in 12 to 16 minutes. It shows on the topic page and in each of its lectures, under the 3D film. What differs from the above:
+- At the board in any subject. `js/vl-kit.js` has `art` (any shape, as SVG paths), `boxes` (flow charts, causes and effects), `chart`, `cells`,
+  `people`, `years`, `person` and `say`; the maths kits of section 8 (`plane`, `space3`, `tree`, `hist`, `st`, `geo`…) work here too, with their own
+  fields. The fields are at the top of each file.
+- Words on the board are for that course's student: a discover course has no exam, so give the lesson `challenge: true` (its last question is then
+  called "Challenge", with marks for each point) and use `tip` with `more: true` ("Going further") where a physics lesson has its Olympiad corner.
+- A worked example is anything reasoned step by step: a sum, a proof, a case decided by the rules, a source weighed up, a plan chosen.
+  Three in maths and physics, two or more elsewhere.
+- Check with `node .beyond-narration/vl-check.mjs <id>`, and look at every board: `node scripts/vl.mjs stills <id> <folder>` (add `phone` for a phone).
+  When it is finished: `node scripts/vl.mjs list`, and raise `V` in js/video-lessons.js and its `?v=`.
+- Recorded in the voice Linze chose (December 2026), with the 3D films: `node .beyond-narration/plan.mjs <fresh-media>/.beyond-voice/cine.json --long <ids>`.
+  Those MP3s are in `beyond/audio/vl3/`.
+
 ## 8. Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, Complex Numbers and Symmetry, The Proof Toolkit and Olympiad Problem Solving
 Courses `linalg` (`src/la*.txt`), `prob` (`src/pr*.txt`), `de` (`src/de*.txt`), `rq` (`src/rq*.txt`), `cx` (`src/cx*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
 - **Matrix answers**: `M: [marks] question = [[1],[2]]` (rows first; a column is a list of one-number rows). The student fills in a

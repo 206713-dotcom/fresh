@@ -9,15 +9,17 @@ const require = createRequire(import.meta.url);
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const katex = require(ROOT + 'beyond/js/katex.min.js');
 const BMath = require(ROOT + 'beyond/js/mathexpr.js');
-const win = { BMath, katex, BVL_DEBUG: [] };
+const win = { BMath, katex, BVL_DEBUG: [], Path2D: class { constructor(d) { if (!/^\s*[Mm]/.test(d || '') || /NaN|undefined/.test(d)) throw Error('not an SVG path: ' + String(d).slice(0, 40)); } } };
 const ctx = vm.createContext(Object.assign(win, { window: win, location: { hostname: 'localhost' }, console, Math, JSON, Object, Array, String, Number, Map, Set, WeakMap, isFinite, parseFloat, parseInt, Infinity, NaN, Promise, setTimeout }));
-for (const f of ['beyond/js/vl-core.js', 'beyond/js/video-lessons.js']) vm.runInContext(readFileSync(ROOT + f, 'utf8'), ctx, { filename: f });
+for (const f of ['la', 'ps', 'geo', 'pr', 'de', 'rq', 'cx', 'vl'].map(k => `beyond/js/${k}-kit.js`).concat('beyond/js/vl-core.js', 'beyond/js/video-lessons.js')) vm.runInContext(readFileSync(ROOT + f, 'utf8'), ctx, { filename: f });
 const Core = win.BVLCore, BVL = win.BVL;
 const LIB = {}; BVL.add = (id, v) => { LIB[id] = v; };
 
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(ROOT + 'beyond/vl').filter(f => /^ofm-.*\.js$/.test(f)).map(f => f.slice(0, -3));
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(ROOT + 'beyond/vl').filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3));
 const KINDS = new Set(['pts', 'def', 'eq', 'draw', 'fx', 'calc', 'q', 'xq', 'tip', 'tbl', 'sum']);
 const ITEMS = { line: ['x1', 'y1', 'x2', 'y2'], arrow: ['x1', 'y1', 'x2', 'y2'], path: ['pts'], circle: ['x', 'y', 'r'], rect: ['x', 'y', 'w', 'h'], text: ['x', 'y', 's'], tex: ['x', 'y', 's'], charge: ['x', 'y'], field: ['charges'], equip: ['charges'], plates: ['x', 'y', 'w', 'h'], bfield: ['x', 'y', 'w', 'h'], sym: ['x', 'y'], wirefield: ['x', 'y'], solenoid: ['x', 'y', 'w', 'h'], circuit: ['parts'], flow: ['pts'], graph: ['x', 'y', 'w', 'h', 'xr', 'yr'], phasor: ['x', 'y', 'r'], particle: ['x', 'y', 'r'], mover: ['x', 'y'], magnet: ['x', 'y'], coil: ['x', 'y', 'w', 'h'], meter: ['x', 'y'], drift: ['x', 'y', 'w', 'h'], hl: ['x', 'y', 'w', 'h'], strike: ['x1', 'y1', 'x2', 'y2'], brace: ['x1', 'y1', 'x2', 'y2'], angle: ['x', 'y', 'a0', 'a1'] };
+Object.assign(ITEMS, { art: ['x', 'y', 'paths'], boxes: ['list'], chart: ['x', 'y', 'w', 'h', 'vals'], cells: ['x', 'y', 'rows'], people: ['x', 'y', 'n'], years: ['x', 'y', 'w', 'from', 'to', 'ev'], person: ['x', 'y'], say: ['x', 'y', 's'] });
+const LAI = new Set(Object.keys(win.LA.ITEMS).filter(k => !ITEMS[k]));
 const PARTS = new Set(['wire', 'cell', 'battery', 'res', 'var', 'lamp', 'cap', 'switch', 'A', 'V', 'G', 'ind', 'ac', 'diode', 'fuse', 'node']);
 const WPS = 2.75;   // the recorded voice reads about 165 words a minute
 
@@ -60,7 +62,7 @@ for (const id of ids) {
       if (s.k === 'tbl') (s.rows || []).forEach((r, i) => r.forEach((x, j) => inlineOk(x, errs, `${at}.rows[${i}][${j}]`)));
       if (s.k === 'pts' || s.k === 'sum') { if (!Array.isArray(s.p) || !s.p.length) errs.push(`${at}: no points`); else if (s.p.length > 6) warn.push(`${at}: ${s.p.length} points (6 at most fit well)`); }
       if (s.k === 'def' && (!s.term || !s.text)) errs.push(`${at}: needs term and text`);
-      if (s.k === 'tip') { if (!s.h || !s.p) errs.push(`${at}: needs h and p`); if (s.warn) n.warn++; else if (s.oly) n.oly++; else n.exam++; }
+      if (s.k === 'tip') { if (!s.h || !s.p) errs.push(`${at}: needs h and p`); if (s.warn) n.warn++; else if (s.oly || s.more) n.oly++; else n.exam++; }
       if (['pts', 'def', 'eq', 'draw', 'fx', 'tip', 'tbl', 'sum'].includes(s.k)) { if (!s.n) errs.push(`${at}: no narration n`); sayOk(s.n, errs, at); }
       if (s.k === 'draw' || s.k === 'fx') n.draw++; if (s.k === 'sum') n.sum++;
       if (s.k === 'q') {
@@ -84,7 +86,7 @@ for (const id of ids) {
       const items = s.k === 'draw' || s.k === 'fx' ? s.items : s.fig;
       if ((s.k === 'draw') && (!Array.isArray(items) || !items.length)) errs.push(`${at}: a draw scene needs items`);
       if (items) items.forEach((it, i) => {
-        const ia = `${at}.items[${i}] (${it.t})`; if (!ITEMS[it.t]) { errs.push(`${ia}: unknown item`); return; }
+        const ia = `${at}.items[${i}] (${it.t})`; if (LAI.has(it.t)) return; if (!ITEMS[it.t]) { errs.push(`${ia}: unknown item`); return; }
         ITEMS[it.t].forEach(k => { if (it[k] == null) errs.push(`${ia}: needs ${k}`); });
         ['x', 'y', 'x1', 'y1', 'x2', 'y2', 'r', 'f'].forEach(k => { if (typeof it[k] === 'string') { try { BMath.fn(it[k], ['t']); } catch (e) { errs.push(`${ia}.${k}: "${it[k]}" is not an expression in t (${e.message})`); } } });
         if (it.t === 'text' || it.t === 'tex') { if (it.t === 'tex') texOk(it.s, false, errs, ia); else inlineOk(it.s, errs, ia); }
@@ -109,12 +111,12 @@ for (const id of ids) {
       if (w > 95 && !(s.k === 'xq' && !s.phase)) warn.push(`scene ${i + 1} (${s.k}): ${w} words in one scene (aim for 15 to 80; split it)`);
       if (s.k !== 'title' && w < 5) warn.push(`scene ${i + 1} (${s.k}): only ${w} words of narration`);
       const items = s.k === 'draw' || s.k === 'fx' ? s.items : s.fig;
-      if (items) { const g = mockCanvas(errs, `scene ${i + 1} (${s.k})`); items.forEach((it, j) => { it._t0 = s.k === 'draw' ? Core.uAt(s, it.at != null ? it.at : j * s.sen.length / items.length) * s.d : 0; it._t1 = it.until != null ? Core.uAt(s, it.until) * s.d : null; }); for (let t = 0; t <= s.d + 0.01; t += 0.37) { win.BVL_DEBUG.length = 0; BVL._paint(g, s, items, t); win.BVL_DEBUG.forEach(e => errs.push(`scene ${i + 1}: ${e[0]} failed: ${e[1]}`)); } }
+      if (items) { const g = mockCanvas(errs, `scene ${i + 1} (${s.k})`); items.forEach((it, j) => { it._t0 = s.k === 'draw' ? Core.uAt(s, it.at != null ? it.at : j * s.sen.length / items.length) * s.d : 0; it._t1 = it.until != null ? Core.uAt(s, it.until) * s.d : null; BVL.time(s, it); }); for (let t = 0; t <= s.d + 0.01; t += 0.37) { win.BVL_DEBUG.length = 0; BVL._paint(g, s, items, t); win.BVL_DEBUG.forEach(e => errs.push(`scene ${i + 1}: ${e[0]} failed: ${e[1]}`)); } }
     });
     const mins = secs / 60;
     if (mins < 10.5) errs.push(`about ${mins.toFixed(1)} minutes: it must run 10.5 minutes or more (add teaching, not padding)`);
-    if (n.calc < 3) errs.push(`${n.calc} worked examples (3 or more)`); if (n.q < 5) errs.push(`${n.q} questions (5 or more)`); if (n.mcq < 3) errs.push(`${n.mcq} multiple-choice questions (3 or more, OFM style)`);
-    if (n.xq < 1) errs.push('no exam-style question (xq)'); if (n.warn < 1) errs.push('no common mistake (tip with warn: true)'); if (n.oly < 1) errs.push('no Olympiad corner (tip with oly: true)'); if (n.sum < 1) errs.push('no summary (sum)'); if (n.draw < 5) errs.push(`${n.draw} drawn scenes (5 or more: show the physics)`);
+    const least = /^(ofm|calc|linalg|prob|de|rq|cx|oly)/.test(id) ? 3 : 2; if (n.calc < least) errs.push(`${n.calc} worked examples (${least} or more)`); if (n.q < 5) errs.push(`${n.q} questions (5 or more)`); if (n.mcq < 3) errs.push(`${n.mcq} multiple-choice questions (3 or more, OFM style)`);
+    if (n.xq < 1) errs.push('no exam-style question (xq)'); if (n.warn < 1) errs.push('no common mistake (tip with warn: true)'); if (n.oly < 1) errs.push('no Olympiad corner (tip with oly: true) or Going further (more: true)'); if (n.sum < 1) errs.push('no summary (sum)'); if (n.draw < 5) errs.push(`${n.draw} drawn scenes (5 or more: show the physics)`);
     const last = raw.chapters[raw.chapters.length - 1], ls = last.s[last.s.length - 1]; if (ls.k !== 'sum') errs.push('the lesson must end with the sum scene');
     console.log(`${id}: about ${mins.toFixed(1)} min · ${n.words} words · ${v.chapters.length} chapters · ${v.scenes.length} scenes · ${n.draw} drawn · ${n.calc} worked examples · ${n.q} questions (${n.mcq} MCQ) · ${n.xq} exam-style · tips ${n.warn}/${n.exam}/${n.oly}`);
   }
