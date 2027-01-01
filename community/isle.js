@@ -200,7 +200,7 @@ c+=(r(gl_FragCoord.xy*.13+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`;
   // Fresh's own dusk is written out in full: horizon, low, middle, high, top, sun, the light round it; then the clouds and how many stars.
   const DUSK = { sky: ['#f0b27c', '#9e9e78', '#306657', '#12342e', '#091a17', '#ffe6a8', '#ffa85c'], puff: '#d9a27c', under: '#7d5a4c', stars: .8 };
   const look = (n) => { const c = (v) => new T.Color(v), vec = (k) => new T.Vector3(k.r, k.g, k.b); let s = DUSK;
-    if (Array.isArray(n)) { const [h, m, t, d] = n.map(c); s = { sky: [h, h.clone().lerp(m, .52), m, m.clone().lerp(t, .62), t, d || c('#ffe9b8'), h.clone().lerp(m, .2)], puff: h.clone().lerp(m, .1), under: m.clone().lerp(h, .35), stars: .8 }; }
+    if (Array.isArray(n)) { const [h, m, t, d] = n.slice(0, 4).map(c); s = { sky: [h, h.clone().lerp(m, .52), m, m.clone().lerp(t, .62), t, d || c('#ffe9b8'), h.clone().lerp(m, .2)], puff: h.clone().lerp(m, .1), under: m.clone().lerp(h, .35), stars: n[4] || .8 }; }
     return { p: s.sky.map((v) => vec(c(v))), puff: c(s.puff), under: c(s.under), stars: s.stars }; };
   function stage(canvas, o = {}) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
@@ -220,7 +220,7 @@ c+=(r(gl_FragCoord.xy*.13+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`;
     const api = { R, scene, camera, sun, sky, still, touch, frame: null, size: null, w: 1, h: 1 };
     function clouds(t) { if (!puffs) return; puffs.at.forEach((p, i) => { const x = ((p.x + t * p.v + 75) % 150 + 150) % 150 - 75; M.compose(P.set(x, p.y, p.z), Q.set(0, 0, 0, 1), S.set(p.s * 1.35, p.s * .85, p.s)); puffs.m.setMatrixAt(i, M); }); puffs.m.instanceMatrix.needsUpdate = true; }
     function paint(t) { washM.uniforms.t.value = t; R.setRenderTarget(wash); R.render(small, eye); R.setRenderTarget(null); }
-    // api.look([horizon, middle, top, sun]) turns the sky to other colours, a little at a time (at once with `now`)
+    // api.look([horizon, middle, top, sun, how few stars]) turns the sky to other colours, a little at a time (at once with `now`)
     let want = first, away = 1;
     function tint(dt) { if (away < .002) return false; const e = dt ? 1 - Math.exp(-dt * 3) : 1, u = washM.uniforms.p.value, m = puffs && puffs.m.material; away *= 1 - e; want.p.forEach((v, i) => u[i].lerp(v, e)); sky.material.uniforms.stars.value += (want.stars - sky.material.uniforms.stars.value) * e; if (m) { m.emissive.lerp(want.puff, e); m.color.lerp(want.under, e); } if (want !== first || o.look) scene.fog.color.setRGB(u[2].x, u[2].y, u[2].z).lerp(K.setRGB(u[1].x, u[1].y, u[1].z), .55); return true; }
     api.look = (n, now) => { want = look(n); away = 1; if (now || still) { tint(0); api.draw && api.draw(); } }; tint(0);
@@ -228,15 +228,17 @@ c+=(r(gl_FragCoord.xy*.13+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`;
     let on = false, raf = 0, last = 0, time = o.start || 6, slow = 0, n = 0;
     // shadows: api.shadows = n redraws them every n-th frame (2 unless a page asks for something else; 0 only when api.shade() is called)
     api.shadows = 2; api.shade = () => { R.shadowMap.needsUpdate = true; }; R.shadowMap.autoUpdate = false;
-    function draw() { sky.material.uniforms.t.value = time; clouds(time); api.frame && api.frame(time, 0); api.shade(); paint(time); R.render(scene, camera); }
+    // another picture in place of the islands: api.view = { scene, camera } (null for the islands), and api.over is a sheet drawn on top of either
+    api.view = api.over = null; const shot = () => { const v = api.view; R.render(v ? v.scene : scene, v ? v.camera : camera); if (api.over && api.over.visible) { R.autoClear = false; R.render(api.over, eye); R.autoClear = true; } };
+    function draw() { sky.material.uniforms.t.value = time; api.frame && api.frame(time, 0); if (!api.view) { clouds(time); api.shade(); paint(time); } shot(); }
     function loop(now) { raf = requestAnimationFrame(loop); const gap = now - last; if (gap < 14) return; last = now; const dt = Math.min(.05, gap / 1000); time += dt; n++; sky.material.uniforms.t.value = time;
-      if (n % 2) clouds(time); if (tint(dt) || n % 8 === 0) paint(time); api.frame && api.frame(time, dt); if (api.shadows && n % api.shadows === 0) R.shadowMap.needsUpdate = true; R.render(scene, camera);
-      if (n > 20) { slow = slow * .95 + Math.min(gap, 100) * .05; if (n % 45 === 0 && slow > 21) { if (dpr > .8) { dpr = Math.max(.8, dpr * .82); R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); } else if (api.shadows === 2) api.shadows = 4; slow = 17; } } }
+      api.frame && api.frame(time, dt); if (!api.view) { if (n % 2) clouds(time); if (tint(dt) || n % 8 === 0) paint(time); if (api.shadows && n % api.shadows === 0) R.shadowMap.needsUpdate = true; } shot();
+      if (n > 20) { slow = slow * .95 + Math.min(gap, 100) * .05; if (n % 45 === 0 && slow > 21) { if (dpr > .8) { dpr = Math.max(.8, dpr * .82); R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); shot(); } else if (api.shadows === 2) api.shadows = 4; slow = 17; } } }
     const go = (v) => { if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { last = performance.now(); n = 0; slow = 17; raf = requestAnimationFrame(loop); } };
     let seen = true; const ask = () => go(seen && !document.hidden && !still);
     new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; ask(); }).observe(canvas); document.addEventListener('visibilitychange', ask); new ResizeObserver(fit).observe(canvas);
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); go(false); canvas.dispatchEvent(new Event('isle-lost', { bubbles: true })); });
-    Object.assign(api, { fit, draw, pause: () => go(false), get time() { return time; }, set time(v) { time = v; } });
+    Object.assign(api, { fit, draw, pause: () => go(false) }); Object.defineProperty(api, 'time', { get: () => time, set: (v) => { time = v; } });
     return api;
   }
   window.FreshIsle = { C, kit, make, stage, part, put, seed };

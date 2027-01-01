@@ -22,7 +22,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-23'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-25'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -740,7 +740,7 @@
   /* Mark it myself (../../../self-mark.js): one part per assessment objective, with its points to tick or, where the
      scheme only describes them, the marks to choose. A levels scheme is shown as it is, with one mark for the answer.
      Cambridge past papers (pastpapers.js) hold no scheme here, so the student opens the official one. */
-  const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis' };
+  const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis', points: 'Points identified', identification: 'Identification', explanation: 'Explanation', working: 'Method and working', answer: 'Result / answer' };
   function schemeName(k) {
     const m = /^(.*)_max_(\d+)$/.exec(k);
     if (m) return (PART[m[1]] || m[1].replace(/_/g, ' ')) + ' (up to ' + m[2] + (m[2] === '1' ? ' mark)' : ' marks)');
@@ -761,7 +761,7 @@
   }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
-    return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: questionText(q), question_text: questionText(q), caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
+    return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: questionText(q), question_text: questionText(q), caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: ((q.mark_scheme || {}).points_max_2 || (q.mark_scheme || {}).identification_max_4 || (q.mark_scheme || {}).identification_max_2 || (q.mark_scheme || {}).knowledge_max_2 || []) };
   }
   // wire the questions inside root; find(id) returns [scenario, question, paper]
   function wire(root, find, onMarked) {
@@ -991,7 +991,25 @@
     this.all = [];
     this.loading = null;
     this.full = false;
+    /* left_out: 1-based places in the bank that the site does not offer (Paper 1's check; Paper 2's
+       index has no left_out now). They stay in the bank so saved answers and bookmarks still open. */
+    this.leftOut = new Set(((index && index.left_out) || []).map(Number));
   }
+  /* How many cases the bank offers: everything except left_out. */
+  LazyBank.prototype.offered = function () {
+    return Math.max(0, (Number(this.total) || 0) - this.leftOut.size);
+  };
+  /* A chunk is only fetched when it holds at least one offered case. */
+  LazyBank.prototype.chunkHasOffered = function (n) {
+    if (!this.leftOut.size) return true;
+    const m = this.meta(n), a = +m.start || 0, b = +m.end || 0;
+    for (let g = a; g <= b; g++) if (!this.leftOut.has(g)) return true;
+    return false;
+  };
+  LazyBank.prototype.needed = function () {
+    if (!this.neededList) this.neededList = this.sections.filter(sec => this.chunkHasOffered(+sec.n));
+    return this.neededList;
+  };
   LazyBank.prototype.meta = function (n) {
     for (let i = 0; i < this.sections.length; i++) if (+this.sections[i].n === n) return this.sections[i];
     return { n: n, start: (n - 1) * this.sectionSize + 1, end: n * this.sectionSize };
@@ -1066,12 +1084,13 @@
   };
   LazyBank.prototype.rebuild = function () {
     const cfg = this.cfg, out = [];
-    this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr) out.push.apply(out, arr); });
+    this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr && this.chunkHasOffered(+sec.n)) out.push.apply(out, arr); });
     this.all = out;
-    this.full = this.sections.length > 0 && this.sections.every(sec => !!cfg.cache[sec.n]);
+    const need = this.needed();
+    this.full = need.length > 0 && need.every(sec => !!cfg.cache[sec.n]);
   };
   LazyBank.prototype.filter = function (fn) {
-    this.prefetch(); if (this.cfg.paper === 1) this.kept('1');
+    this.prefetch(); this.kept('1');
     const out = this.leftOut || new Set();
     return Array.prototype.filter.call(this.all, sc => !out.has(placeOf(sc.scenario_id)) && fn(sc));
   };
@@ -1082,9 +1101,9 @@
   LazyBank.prototype.loadAll = function () {
     if (this.loading) return this.loading;
     if (this.full) return Promise.resolve(this);
-    const cfg = this.cfg, missing = this.sections.map(sec => sec.n).filter(n => !cfg.cache[n]);
+    const cfg = this.cfg, missing = this.needed().map(sec => sec.n).filter(n => !cfg.cache[n]);
     if (!missing.length) { this.rebuild(); return Promise.resolve(this); }
-    status(cfg.paper, 'Searching all ' + Number(this.total).toLocaleString('en-GB') + ' case studies…');
+    status(cfg.paper, 'Searching all ' + this.offered().toLocaleString('en-GB') + ' case studies…');
     this.loading = Promise.all(missing.map(n => loadChunk(cfg, n))).then(() => {
       this.loading = null; this.rebuild(); status(cfg.paper, ''); return this;
     }, () => {
@@ -1128,7 +1147,16 @@
     return globalCase;
   }
   function initialSection(cfg, index, at) {
-    const g = globalPosition(cfg, index, savedUnit(), at);
+    let g = globalPosition(cfg, index, savedUnit(), at);
+    /* Paper 2: if any places are listed in left_out, a fresh visitor (or an old saved place)
+       starts on the first case the site offers instead of downloading a chunk that is never shown. */
+    if (cfg.paper === 2) {
+      const out = new Set(((index && index.left_out) || []).map(Number));
+      if (out.has(g)) {
+        const total = Number(index && index.total) || 0;
+        for (let k = 1; k <= total; k++) if (!out.has(k)) { g = k; break; }
+      }
+    }
     for (let i = 0; i < index.sections.length; i++) {
       const sec = index.sections[i];
       if (g >= +sec.start && g <= +sec.end) return +sec.n;

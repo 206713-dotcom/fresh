@@ -11,19 +11,22 @@ import { runInNewContext } from 'node:vm';
 const rootUrl = new URL('../', import.meta.url);
 const readRel = (rel) => readFileSync(new URL(rel, rootUrl), 'utf8');
 
-function loadModules() {
+function loadModules(extra) {
   const store = new Map();
+  const listeners = {};
   const windowObj = {
     location: { protocol: 'https:', hash: '' },
     addEventListener() {}, removeEventListener() {},
-    matchMedia: () => ({ matches: false, addEventListener() {} })
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    scrollY: 0, scrollTo() {}
   };
   const noopEl = () => ({ style: {}, setAttribute() {}, appendChild() {} });
   const documentObj = {
     querySelector: () => null,
     querySelectorAll: () => [],
     createElement: noopEl,
-    addEventListener() {}, removeEventListener() {},
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+    removeEventListener() {},
     head: { appendChild() {} },
     documentElement: { classList: { contains: () => false, add() {} } }
   };
@@ -32,19 +35,19 @@ function loadModules() {
     setItem: (k, v) => store.set(k, String(v)),
     removeItem: (k) => store.delete(k)
   };
-  const sandbox = {
+  const sandbox = Object.assign({
     window: windowObj, document: documentObj, navigator: { userAgent: 'test' },
     localStorage: localStorageObj, caches: undefined,
     setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {},
     console, Date, JSON, Math, Promise, Object, Array, String, Number, RegExp, Map, Set, WeakMap,
     CustomEvent: function (type, init) { return { type, detail: init && init.detail }; },
     Event: function (type) { return { type }; }
-  };
+  }, extra || {});
   windowObj.window = windowObj;
   runInNewContext(readRel('learn/site/marking-view.js'), sandbox, { filename: 'marking-view.js' });
   runInNewContext(readRel('learn/site/practice.js'), sandbox, { filename: 'practice.js' });
   sandbox.EC = windowObj.EC;
-  return { MV: windowObj.BizMarkingView, P: windowObj.BizPractice, windowObj, sandbox };
+  return { MV: windowObj.BizMarkingView, P: windowObj.BizPractice, windowObj, sandbox, listeners };
 }
 
 function loadMarker() {
@@ -121,7 +124,12 @@ test('2, 4, 6 and 8-mark ladders come from each question own mark_scheme tiers',
 });
 
 test('P2 8-mark application_analysis tiers only show rungs the scheme states, verbatim', () => {
-  const { q } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme && x.mark_scheme.application_analysis_max_6);
+  /* The rebuilt Paper 2 schemes use points/identification/working + explanation
+     keys, so build a scheme with the application_analysis tier key on a real
+     P2 question to keep the ladder's tier handling covered. */
+  const { q: base } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme);
+  const tierTexts = ['Band 1: application and analysis of the case facts in context.', 'Band 2: developed causal analysis applied to the case facts.'];
+  const q = Object.assign({}, base, { mark_scheme: { points_max_2: ['Award 1 mark for each valid point.'], application_analysis_max_6: tierTexts } });
   const ladder = MV.buildBandLadder(q);
   assert.ok(ladder);
   assert.deepEqual(Array.from(ladder.rungs, (r) => r.bandMark), [2, 8]);
@@ -138,7 +146,9 @@ test('explicit level band schemes use their own level wording and highlight by l
   assert.ok(ladder && ladder.kind === 'level');
   assert.equal(ladder.rungs.length, 3);
   const html = MV.bandLadderHtml(q, { totalScore: 6 });
-  assert.ok(html.includes(escapeHtml(q.mark_scheme.level_2_5_to_8)));
+  const level2 = [].concat(q.mark_scheme.level_2_5_to_8);
+  assert.equal(level2.length, 3, 'level 2 carries its three Cambridge parts');
+  for (const t of level2) assert.ok(html.includes(escapeHtml(t)), 'level 2 wording appears: ' + t);
   // score 6 is inside level_2_5_to_8 (index 1)
   const highlighted = MV.bandLadderHtml(q, { totalScore: 6 });
   assert.match(highlighted, /data-bm-band-rung data-band-mark="Level 2[^>]*data-reached="true"/);
@@ -146,7 +156,7 @@ test('explicit level band schemes use their own level wording and highlight by l
 });
 
 test('questions with no band wording show no ladder and no fallback general band', () => {
-  const { q: workingQ } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme && x.mark_scheme.working_marks);
+  const { q: workingQ } = findP2((x) => Number(x.mark_value) === 8 && x.mark_scheme && (x.mark_scheme.working_max_4 || x.mark_scheme.working_max_2));
   assert.equal(MV.buildBandLadder(workingQ), null);
   assert.equal(MV.bandLadderHtml(workingQ, null), '');
   assert.equal(MV.bandLadderHtml(workingQ, { totalScore: 5 }), '');
@@ -266,4 +276,47 @@ test('wording rule between rungs, on a rung, and below the first rung (highlight
   assert.ok(v06.line.startsWith('Not at the 2 band yet'));
   assert.ok(v06.line.includes('For the 2 band'));
   assert.ok(!MV.bandLadderHtml(q6, mk(0, 6, aoRows(0, 0, 0))).includes('data-reached="true"'));
+});
+
+test('mark band panel is a one-line dropdown, collapsed by default and remembered for the session', () => {
+  const session = new Map();
+  const sessionStorage = {
+    getItem: (k) => (session.has(k) ? session.get(k) : null),
+    setItem: (k, v) => session.set(k, String(v)),
+    removeItem: (k) => session.delete(k)
+  };
+  const { MV, listeners } = loadModules({ sessionStorage });
+  const { q } = findP1(4);
+
+  const closed = MV.bandLadderHtml(q, null);
+  assert.match(closed, /<button type="button" class="bm-ladder-toggle" data-bm-band-toggle aria-expanded="false" aria-controls="bm-bands-\d+">/);
+  assert.ok(closed.includes('<span>What each band needs</span><span class="bm-band-chev" aria-hidden="true"></span></button>'), 'one-line label and chevron only');
+  assert.match(closed, /data-bm-band-body hidden/);
+  assert.ok(closed.includes('data-bm-band-rung'), 'band content is still in the DOM for when it opens');
+
+  /* Fake just enough DOM for the delegated click handler */
+  const body = { hidden: true };
+  const section = { querySelector: (sel) => (sel === '[data-bm-band-body]' ? body : null), closest: () => section };
+  const toggle = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, closest: () => section, scrollIntoView() {} };
+  const click = () => listeners.click.forEach((fn) => fn({ target: { closest: (sel) => (sel === '[data-bm-band-toggle]' ? toggle : null) } }));
+
+  click(); /* open */
+  assert.equal(body.hidden, false);
+  assert.equal(toggle.attrs['aria-expanded'], 'true');
+  assert.equal(sessionStorage.getItem('biz.band_ladder_open'), '1');
+  const nextQuestionOpen = MV.bandLadderHtml(q, null);
+  assert.match(nextQuestionOpen, /aria-expanded="true" aria-controls="bm-bands-\d+"/);
+  assert.doesNotMatch(nextQuestionOpen, /data-bm-band-body hidden/);
+
+  click(); /* close */
+  assert.equal(body.hidden, true);
+  assert.equal(toggle.attrs['aria-expanded'], 'false');
+  assert.equal(sessionStorage.getItem('biz.band_ladder_open'), '0');
+  const nextQuestionClosed = MV.bandLadderHtml(q, null);
+  assert.match(nextQuestionClosed, /aria-expanded="false" aria-controls="bm-bands-\d+"/);
+  assert.match(nextQuestionClosed, /data-bm-band-body hidden/);
+
+  const indexHtml = readRel('learn/index.html');
+  assert.match(indexHtml, /site\/marking-view\.js\?v=biz-7/);
+  assert.match(indexHtml, /site\/practice\.css\?v=biz-14/);
 });

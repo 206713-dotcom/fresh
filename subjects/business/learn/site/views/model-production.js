@@ -28,6 +28,7 @@
   const f1 = x => (Math.round(x * 10) / 10).toFixed(1);
   /* Productivity to one decimal only when it is not a whole number of chairs. */
   const pf = x => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? f0(r) : f1(r); };
+  const workerWord = n => n === 1 ? 'worker' : 'workers';
   let C = C_DAY;
 
   function cv(canvas, h) {
@@ -144,7 +145,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
 
     body.innerHTML = `<div class="fig-split"><canvas role="img" aria-label="Chairs per worker against number of workers, with current labour productivity marked, plus illustrative bars comparing production methods and stock systems"></canvas><div class="ctl">
         ${slider('Total output (chairs per month)', 0, 20000, 500, S.output, 'output')}
-        ${slider('Workers', 1, 100, 1, S.workers, 'workers')}
+        ${slider('Number of workers', 1, 100, 1, S.workers, 'workers')}
         ${pick('Production method', [['job', 'Job'], ['batch', 'Batch'], ['flow', 'Flow']], S.method, 'method')}
         ${pick('Stock system', [['hold', 'Hold inventory'], ['jit', 'Just-in-time']], S.stock, 'stock')}
         <div class="read"></div>
@@ -157,7 +158,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
       const pad = small ? { l: 50, r: 16, t: 28, b: 36 } : { l: 62, r: 24, t: 30, b: 40 };
       const output = S.output, wk = S.workers, prod = output / wk;
       const yMax = niceMax(Math.max(prod, 300) * 1.3);
-      const P = plot(g, w, h1, 'Workers', 'Chairs per worker', pad), X = P.X, Y = P.Y;
+      const P = plot(g, w, h1, 'Number of workers', 'Chairs per worker', pad), X = P.X, Y = P.Y;
 
       /* y ticks and guides at half and full height */
       [0.5, 1].forEach(u => { g.save(); g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(X(0), Y(u)); g.lineTo(X(1), Y(u)); g.stroke(); g.restore(); });
@@ -314,7 +315,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
       read.innerHTML = `<div class="prd-sec">
           <span><b>Labour productivity</b> = total output ÷ number of workers (or worker-hours)</span>
           <span class="big">${pf(prod)} chairs per worker</span>
-          <span class="eqn">${f0(S.output)} chairs ÷ ${f0(S.workers)} workers = ${pf(prod)}</span>
+          <span class="eqn">${f0(S.output)} chairs ÷ ${f0(S.workers)} ${workerWord(S.workers)} = ${pf(prod)}</span>
           <span>${pNote}</span>
           <span style="font-size:13.5px"><b>Efficiency:</b> producing more from the same resources. If output rises without adding workers, productivity increases; automation, better training, improved layout and reduced waste can all help.</span>
           <span class="prd-case">${caseHtml}</span>

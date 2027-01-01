@@ -96,6 +96,7 @@ p { text-wrap: pretty; }
 .topbar { display: flex; align-items: center; gap: .25rem; min-height: var(--header-h); }
 .brand {
   display: inline-flex;
+  flex: none;   /* on phones the links scroll; the name never shrinks under them */
   align-items: center;
   gap: .6rem;
   min-height: 44px;

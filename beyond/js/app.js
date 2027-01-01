@@ -485,8 +485,9 @@
 
   /* ---------- clicks inside the view ---------- */
   view.addEventListener('click', e => {
-    const sec = e.target.closest('[data-sec]');
-    if (sec) { e.preventDefault(); jumpTo($('#sec-' + sec.dataset.sec)); closeToc(); return; }
+    const sec = e.target.closest('[data-sec]');                     // only the lesson's own contents, whose data-sec is a section number: elsewhere data-sec names a subject
+    const secTo = sec && /^\d+$/.test(sec.dataset.sec) ? $('#sec-' + sec.dataset.sec) : null;
+    if (secTo) { e.preventDefault(); jumpTo(secTo); closeToc(); return; }
     const tw = e.target.closest('[data-to-wex]'); if (tw) { e.preventDefault(); jumpTo($('.notes .wex')); return; }
     const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); jumpTo(document.getElementById(jump.dataset.jump)); closeToc(); return; }
     const qEl = e.target.closest('.q');

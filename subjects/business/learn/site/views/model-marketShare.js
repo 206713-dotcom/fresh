@@ -65,24 +65,24 @@
           <canvas role="img" aria-label="Doughnut chart: the business's share of total market sales revenue compared with the rest of the market"></canvas>
           <div class="ctl">
             ${slider('Business sales revenue', 0.1, 10, 0.1, 2.4, 'biz')}
-            ${slider('Total market sales revenue', 1, 50, 0.5, 12, 'total')}
+            ${slider('Total market sales revenue', 0.1, 50, 0.1, 12, 'total')}
             ${pick('Market type', [['mass', 'Mass'], ['niche', 'Niche']], 'mass', 'market')}
             ${pick('Segmentation base', [['age', 'Age'], ['income', 'Income'], ['location', 'Location'], ['gender', 'Gender'], ['lifestyle', 'Lifestyle']], 'age', 'base')}
             <div class="read"></div>
           </div>
         </div>
       </div>
-      <p class="fig-note">Market share = sales revenue of the business ÷ total market sales revenue × 100. The sliders start at the lesson’s PureFlow case (£2.4m of £12m = 20%); any other setting is illustrative figures. Market share shows competitive strength, but not necessarily profitability.</p>`;
+      <p class="fig-note">Market share = sales revenue of the business ÷ total market sales revenue × 100. Total market sales revenue cannot be smaller than the business’s own sales revenue (the slider stops at that value). The sliders start at the lesson’s PureFlow case (£2.4m of £12m = 20%); any other setting is illustrative figures. Market share shows competitive strength, but not necessarily profitability.</p>`;
 
     const S = { biz: 2.4, total: 12, market: 'mass', base: 'age' };
     const body = root.querySelector('.fig-body'), c = body.querySelector('canvas'), read = body.querySelector('.read');
     const { g, w, h } = cv(c, 300);
 
-    /* Market share is based on sales revenue. If the total market is set below the business's own revenue the
-       figure would exceed 100%, so the total is held at the business's revenue and ui() explains why. */
+    /* Market share is based on sales revenue. The total-market slider's minimum is kept at the business's
+       own revenue, so the displayed input and this calculation always agree and share never exceeds 100%. */
     function calc() {
-      const biz = S.biz, total = S.total, clamped = total < biz - 1e-9, eff = clamped ? biz : total;
-      return { biz, total, eff, clamped, share: biz / eff * 100, rest: eff - biz };
+      const biz = S.biz, total = Math.max(biz, S.total);
+      return { biz, total, eff: total, share: biz / total * 100, rest: total - biz };
     }
     const isCase = () => Math.abs(S.biz - 2.4) < 1e-9 && Math.abs(S.total - 12) < 1e-9;
 
@@ -129,8 +129,13 @@
 
     /* ---------- read-out and chart, rebuilt from S on every change ---------- */
     function ui() {
+      /* Total market revenue cannot be less than this business's own revenue: cap the slider so the label,
+         slider position and calculation always show the same figure. */
+      const totalInput = body.querySelector('input[data-k="total"]');
+      if (totalInput) totalInput.min = String(S.biz);
+      if (S.total < S.biz - 1e-9) S.total = S.biz;
       const v = calc(), mt = MARKET[S.market], sb = SEG[S.base], kase = isCase();
-      out(body, 'biz', fmtM(S.biz)); out(body, 'total', fmtM(S.total));
+      out(body, 'biz', fmtM(S.biz)); out(body, 'total', fmtM(v.total));
       body.querySelectorAll('[data-seg]').forEach(group => {
         const val = S[group.dataset.seg];
         [...group.querySelectorAll('button')].forEach(b => b.classList.toggle('is-on', String(b.dataset.v) === String(val)));
@@ -139,8 +144,8 @@
         <span class="big">${pct(v.share)}</span>
         <span class="eqn">${fmtM(v.biz)} ÷ ${fmtM(v.eff)} × 100 = ${pct(v.share)}</span>
         <span><b>Market share</b> = sales revenue of the business ÷ total market sales revenue × 100</span>
-        ${v.clamped
-          ? `<span style="font-size:13.5px"><b>Check the figures:</b> total market sales revenue cannot be smaller than the business’s own sales revenue. The calculation uses ${fmtM(v.biz)} for the whole market and shows 100%. Raise total market revenue or lower the business’s revenue.</span>`
+        ${Math.abs(v.total - v.biz) < 1e-9
+          ? `<span style="font-size:13.5px"><b>100% share:</b> total market sales revenue equals the business’s own sales revenue (${fmtM(v.biz)}). Raise total market revenue or lower the business’s revenue to see a share below 100%.</span>`
           : kase
             ? `<span style="font-size:13.5px"><b>Lesson case — PureFlow:</b> sales revenue of £2.4m in a market worth £12m gives £2.4m ÷ £12m × 100 = 20%.</span>`
             : `<span style="font-size:13.5px"><b>Illustrative figures.</b> The lesson case is PureFlow: £2.4m ÷ £12m × 100 = 20%.</span>`}

@@ -207,14 +207,14 @@
   };
 
   /* ---------- 8. exchange rates ---------- */
-  const FX = { none: ['No change', 0, 0], rates: ['Interest rates rise', 1, 0], exports: ['Demand for exports rises', 1, 0], imports: ['People buy more imports', 0, 1], spec: ['Speculators sell the currency', -1, 0] };
+  const FX = { none: ['No change', 0, 0], rates: ['Interest rates rise', 1, 0], exports: ['Demand for exports rises', 1, 0], imports: ['People buy more imports', 0, 1, 'people swap it for dollars to pay for imports'], spec: ['Speculators sell the currency', 0, 1, 'speculators sell it, expecting its value to fall'] };
   M.forex = function (root) {
     const body = frame(root, 'Floating exchange rates', 'The exchange rate is the price of a currency, set by its demand and supply on the foreign exchange market. Shown for a currency called the ringgit (RM) against the US dollar.');
     const S = { cause: 'none' };
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${seg(Object.keys(FX).map(k => [k, FX[k][0]]), 'none', 'cause')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 320), read = body.querySelector('.read'), sh = { d: 0, s: 0 };
-    function ui() { const [, dd, ss] = FX[S.cause], e = eqm(0.9 + dd * 0.15, 1, 0.1 - ss * 0.15, 1), ch = e.p - 0.5, up = ch > 0.005, dn = ch < -0.005;
-      read.innerHTML = `<span>The ringgit</span><span class="big">${up ? 'appreciates' : dn ? 'depreciates' : 'stays the same'}</span><span>${S.cause === 'none' ? 'Pick a change.' : dd ? `Demand for ringgit ${dd > 0 ? 'rises' : 'falls'}.` : 'Supply of ringgit rises as people swap it for dollars to pay for imports.'}</span>${up ? '<span>Exports become dearer abroad and imports cheaper at home.</span>' : dn ? '<span>Exports become cheaper abroad and imports dearer at home.</span>' : ''}`; }
+    function ui() { const [, dd, ss, why] = FX[S.cause], e = eqm(0.9 + dd * 0.15, 1, 0.1 - ss * 0.15, 1), ch = e.p - 0.5, up = ch > 0.005, dn = ch < -0.005;
+      read.innerHTML = `<span>The ringgit</span><span class="big">${up ? 'appreciates' : dn ? 'depreciates' : 'stays the same'}</span><span>${S.cause === 'none' ? 'Pick a change.' : dd ? `Demand for ringgit ${dd > 0 ? 'rises' : 'falls'}.` : `Supply of ringgit rises as ${why}.`}</span>${up ? '<span>Exports become dearer abroad and imports cheaper at home.</span>' : dn ? '<span>Exports become cheaper abroad and imports dearer at home.</span>' : ''}`; }
     const L = loop(c, dt => { const [, dd, ss] = FX[S.cause]; ease(sh, 'd', dd * 0.15, dt); ease(sh, 's', ss * 0.15, dt); const P = plot(g, w, h, 'Quantity of RM', 'US$ per RM'), a = 0.9 + sh.d, cc = 0.1 - sh.s, e = eqm(a, 1, cc, 1);
       if (Math.abs(sh.d) > 0.004) ln(g, P, 0, 0.9, 0.9, 0, C.ink3, 2, [6, 5]); if (Math.abs(sh.s) > 0.004) ln(g, P, 0, 0.1, 0.9, 1, C.ink3, 2, [6, 5]);
       ln(g, P, Math.max(0, a - 1), Math.min(1, a), Math.min(1, a), Math.max(0, a - 1), C.d); ln(g, P, 0, cc, Math.min(1, 1 - cc), Math.min(1, 1 + cc), C.s);

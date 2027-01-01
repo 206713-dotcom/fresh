@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 
 const CH = path.join(path.dirname(fileURLToPath(import.meta.url)), '../subjects/chemistry');
 const require = createRequire(import.meta.url);
-const read = p => fs.readFileSync(path.join(CH, p), 'utf8');
+const read = p => fs.readFileSync(path.join(CH, p), 'utf8').replace(/\r\n/g, '\n');   // Windows checkouts use CRLF
 const Guide = require(path.join(CH, 'js/parse.js')), { parse } = require(path.join(CH, 'js/exam-questions.js'));
 const warn = [], QS = parse(read('data/exam-igcse.txt'), Guide, warn);
 const parts = QS.flatMap(q => q.parts.map(p => ({ ...p, id: q.id + p.l })));

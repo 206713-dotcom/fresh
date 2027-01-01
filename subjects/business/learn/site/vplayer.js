@@ -1673,7 +1673,7 @@
     "VID_U1_02:5": { curve: { yl: "Share of jobs", xl: "Time", bands: [{ x0: 0, x1: .4, l: "Industrialisation", c: "warn" }, { x0: .4, x1: 1, l: "De-industrialisation", c: "accent2" }], curves: [{ c: "good", f: function (u) { return .55 - .4 * ease(u * 1.2); }, l: "Primary", lx: .9, ly: 20 }, { c: "warn", delay: .3, f: function (u) { return .15 + .32 * Math.sin(Math.min(1, u * 1.2) * 3.0); }, l: "Secondary", lx: .5, ly: -22 }, { c: "accent", delay: .5, f: function (u) { return .2 + .5 * ease(u); }, l: "Tertiary (services)", lx: .88, ly: -20 }] } },
     "VID_U1_03:2": { hub: { center: "Business size", items: [{ l: "Employees", s: "number of staff", i: "people", c: "accent" }, { l: "Output / sales", s: "value or volume", i: "chartF", c: "good" }, { l: "Capital employed", s: "money invested", i: "coinF", c: "warn" }] } },
     "VID_U1_03:3": { pairs: { la: "Launch", lb: "Later", pairs: [{ l: "Staff", a: 40, b: 120 }, { l: "Sales", a: 1.2, b: 3.8, pre: "£", suf: "m" }, { l: "Capital employed", a: 0.4, b: 1.1, pre: "£", suf: "m" }] } },
-    "VID_U1_04:0": { hub: { center: "Business forms", items: [{ l: "Sole trader", i: "person", c: "accent" }, { l: "Partnership", i: "people", c: "warn" }, { l: "Private Ltd", i: "shop", c: "good" }, { l: "Public Plc", i: "bankF", c: "accent2" }, { l: "Franchise", i: "cartF", c: "bad" }, { l: "Joint venture", i: "globeF", c: "accent" }, { l: "Public corporation", i: "factory", c: "warn" }] } },
+    "VID_U1_04:0": { hub: { center: "Business forms", items: [{ l: "Sole trader", i: "person", c: "accent" }, { l: "Partnership", i: "people", c: "warn" }, { l: "Private Ltd", i: "shop", c: "good" }, { l: "Public Plc", i: "bankF", c: "accent2" }, { l: "Franchise", i: "cartF", c: "bad" }, { l: "Joint venture", i: "globeF", c: "accent" }, { l: "Social enterprise", i: "factory", c: "warn" }] } },
     "VID_U1_05:0": { hub: { center: "Objectives", items: [{ l: "Survival", i: "shieldF", c: "accent" }, { l: "Profit", i: "coinF", c: "warn" }, { l: "Growth", i: "chartF", c: "good" }, { l: "Market share", i: "globeF", c: "accent2" }, { l: "CSR", i: "people", c: "bad" }] } },
     "VID_U1_05:1": { smart: [{ k: "S", h: "Specific", t: "patient meal rating" }, { k: "M", h: "Measurable", t: "70% to 85%" }, { k: "A", h: "Achievable", t: "train the team, two menus" }, { k: "T", h: "Time-bound", t: "twelve months" }] },
     "VID_U1_05:5": { chain: { note: "Objectives change as the firm matures", items: [{ l: "Start: survival", i: "shieldF", c: "accent" }, { l: "Next: growth", i: "chartF", c: "good" }, { l: "Later: market share", i: "globeF", c: "warn" }] } },
@@ -1964,7 +1964,7 @@
   /* ---------- end-of-video 3 questions: topic filter from the MCQ bank ----------
      Pure functions over a video's chapter_code and its section's bank, so tests
      can check matching and the empty case without a canvas or audio. */
-  function vqCode(q) { return String((q && q.chapter) || "").trim().split(/\s+/)[0]; }
+  function vqCode(q) { return String((q && (q.subtopic || q.chapter)) || "").trim().split(/\s+/)[0]; }
   function videoSection(video) {
     if (!video) return "";
     var cc = String(video.chapter_code || "").trim(), s = String(video.unit_number || cc.split(".")[0] || "");
@@ -2110,8 +2110,8 @@
         (opts.onClose ? '<button type="button" class="bv-btn bv-icon bv-close" aria-label="Close video" title="Close">' + SVG.close + '</button>' : '') + '</div>' +
       '<div class="bv-stage"><canvas class="bv-canvas" aria-hidden="true"></canvas>' +
         '<button type="button" class="bv-big" aria-label="Play" hidden>' + SVG.play + '</button>' +
-        '<div class="bv-msg" role="status">Loading the video…</div></div>' +
-      '<p class="bv-cap" aria-live="off"></p>' +
+        '<div class="bv-msg" role="status">Loading the video…</div>' +
+        '<p class="bv-cap" aria-live="off"></p></div>' +
       '<div class="bv-bar">' +
         '<div class="bv-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">' +
           '<div class="bv-track"><div class="bv-fill"></div></div><div class="bv-marks"></div><div class="bv-thumb"></div><div class="bv-tip" hidden></div></div>' +

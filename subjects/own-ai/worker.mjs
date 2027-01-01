@@ -8,7 +8,7 @@
 //              { type: 'load' }                          -> { ready: true }
 //              { type: 'points', id, stem, rubric, answer } -> { id, scores } (above 0: the point is made)
 //              anything that fails                       -> { error } (with the id, when there is one)
-const VENDOR = new URL('../business/ocr-test/assets/vendor/', import.meta.url).href;
+const VENDOR = new URL('./vendor/', import.meta.url).href;
 const MAX = 384;
 let MODEL = '', CACHE = '', WHOLE = false;
 let session = null, tok = null, ort = null, loading = null, queue = Promise.resolve();

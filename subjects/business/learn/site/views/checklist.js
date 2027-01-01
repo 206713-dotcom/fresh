@@ -1290,7 +1290,7 @@
     html += '<div style="' + VIS.grid2 + '">' +
       '<div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:.75rem;padding:.75rem;">' +
         '<strong style="display:block;color:#1e3a8a;margin-bottom:.25rem;font-size:.8rem;">⏱️ Short-Term Finance Needs:</strong>' +
-        '<p style="' + VIS.smallText + ';margin:0;">Revenue expenditure: Day-to-day bills, inventory stock, staff wages, temporary cash-flow dips. Sources: Overdraft, Trade Credit, Debt Factoring.</p></div>' +
+        '<p style="' + VIS.smallText + ';margin:0;">Revenue expenditure: Day-to-day bills, inventory stock, staff wages, temporary cash-flow dips. Sources: Overdraft, Trade Credit.</p></div>' +
       '<div style="background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.3);border-radius:.75rem;padding:.75rem;">' +
         '<strong style="display:block;color:#065f46;margin-bottom:.25rem;font-size:.8rem;">🏗️ Long-Term Finance Needs:</strong>' +
         '<p style="' + VIS.smallText + ';margin:0;">Capital expenditure: Buying fixed non-current assets (factories, machines, acquisitions). Sources: Retained Profit, Share Capital, Long-Term Loans.</p></div>' +

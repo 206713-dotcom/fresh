@@ -38,7 +38,7 @@ function payload(sc, q, paper, answer) {
     markValue: q.mark_value, mark_value: q.mark_value, questionText: q.question_text, question_text: q.question_text,
     caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer,
     markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys,
-    modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
+    modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: ((q.mark_scheme || {}).points_max_2 || (q.mark_scheme || {}).identification_max_4 || (q.mark_scheme || {}).identification_max_2 || (q.mark_scheme || {}).knowledge_max_2 || []) };
 }
 
 export const HARROWFIELD = `Issuing ordinary shares provides permanent capital that does not need to be repaid, and dividends are not compulsory. Since Harrowfield Bakery only has $70,000 in cash and $300,000 in current liabilities, avoiding compulsory repayments would reduce cash flow pressure. However, as a private limited company, it cannot sell shares to the general public, so raising $600,000 from existing shareholders may be difficult.
@@ -67,16 +67,14 @@ I think the board should invest, but only if the savings from less waste pay bac
 However the course costs $800 per recruit, which is $9,600 in total, and the new staff cannot work during the course, so costs go up before the cafes open. Shadowing is free and they learn on real shifts, but the 35 existing baristas are already overwhelmed in the morning rush, so they would not have time to teach properly and mistakes would continue.
 
 Overall I would choose the academy because the chain's problem is inconsistent espresso, and $9,600 is small compared with $1.6m revenue. Shadowing would only work if the trainees were placed on quieter afternoon shifts.`,
-  'P2_SET_2418:1(a)': `One advantage is that retained profit has no interest. If ALR borrowed the extra $1,200,000 instead, at a 5.60% interest rate it would pay about $67,200 a year, which would add to its $1,500,000 fixed costs and reduce profit. Using retained profit avoids this, so more cash is left to run the terminal.
+  'P2_SET_2418:1(a)': `Stricter safety and environmental rules would raise Quarryfield Plastics Ltd's costs because the firm would have to buy new equipment and pay for inspections. Its fixed costs are already €618,825 a year, so extra spending on safer machinery or cleaner processes would push costs up and reduce the net profit of €699,975 unless the 439,600 units can be sold at a higher price than €7.
 
-A second advantage is that ALR keeps control. No new lender can put conditions on the business and there is no repayment date, which matters because ALR already has a $2,000,000 bank loan. This lowers the risk that it struggles to repay if the 11.4% missed-departure problem means customers leave.`,
-  'P2_SET_1244:1(b)': `The planned mix of a $1,600,000 loan and $1,200,000 of shares spreads the risk. At the 4.00% rate the loan interest would be about $64,000 a year, and since operating profit is $240,000 FCN can afford this. Issuing only $1,200,000 of shares also means the current owners lose less control.
+The regulations could also change working practices on the production line. Staff would need training and more careful checks, which might slow output below the current 90% capacity use, but better checks could cut the 16,142 rejected units that cost €64,568 last year and improve the firm's reputation with the 33 stockists.`,
+  'P2_SET_1244:1(b)': `Removing two supervisor posts would create a flatter structure and save their salaries, which matters because the firm has a short-term cash shortfall of €28,000. The 9 floor fitters would have more responsibility and could make decisions more quickly on the 117 floors completed in Year 2. However, the fitters might feel overloaded without close support, and mistakes on wooden flooring could damage the 74% of customers who would recommend IVFL and the quality rating of 4.9 out of 5.
 
-Issuing shares for the full $2,800,000 means FCN pays no interest at all, so cash flow is protected while 9.2% of chargers are offline. However the shareholders' ownership would be diluted a lot and they would expect dividends, so future profit is shared with more people.
+Keeping the two supervisors gives the 9 floor fitters closer support and quality checks. That protects the 73% of revenue that comes from repeat customers and recommendations, and it helps maintain the 20% target share of the Valencia market while timber board prices may rise by 9%. But the extra supervision adds wage costs, and the firm already faces a €28,000 cash shortfall even though it holds €177,500 of retained profit.
 
-Leasing the chargers means FCN does not need to find $2,800,000 now and the leasing company would repair them, which helps because there are 1.9 faults per charger each month. But FCN would never own the chargers and lease payments would carry on even if sales fall, which raises fixed costs.
-
-I recommend the planned loan and share issue. The $64,000 interest is easily covered by $240,000 operating profit, FCN owns the chargers and dilution is limited. A full share issue gives away too much control, and leasing is more expensive in the long run, so it is rejected, provided interest rates do not rise sharply.`
+On balance, Ivystone Flooring Ltd should keep closer supervision for now because quality and repeat customers are vital for its €456,300 revenue, and a flatter structure should be rejected until the cash position improves. Removing the posts could save €6,300 a year, but a fall in quality would cost far more than that, so the decision would change only if the €28,000 shortfall grew much larger.`
 };
 
 export const OFF_TOPIC = 'Photosynthesis in plants converts sunlight into glucose inside the leaves. Water boils at 100 degrees Celsius at sea level and ice melts once it is heated above zero degrees, which is why lakes freeze in winter.';
@@ -127,9 +125,17 @@ export function partial(text) {
   return words.slice(0, Math.ceil(words.length / 2)).join(' ').replace(/[,;:]$/, '') + '.';
 }
 
+/* Paper 2 cases students can actually open: positions listed in left_out are
+ * hidden (old machine-made cases), so calibration must not sample them. */
+function offeredPaper2() {
+  const idx = JSON.parse(readFileSync(new URL('paper2-index.json', dataDir), 'utf8'));
+  const left = new Set((idx.left_out || []).map(Number));
+  return loadData('paper2.json').filter((sc, i) => !left.has(i + 1));
+}
+
 /* ~40 questions: Paper 1 2m x6, 4m x8, 6m x8, 8m x8 (incl. Harrowfield), Paper 2 8m x5, 12m x5. */
 export function buildSet() {
-  const p1 = loadData('paper1.json'), p2 = loadData('paper2.json');
+  const p1 = loadData('paper1.json'), p2 = offeredPaper2();
   const pick = (src, mark, count, paper, offset = 0) => {
     const out = [], step = Math.floor(src.length / count);
     for (let i = offset; i < src.length && out.length < count; i += step) {

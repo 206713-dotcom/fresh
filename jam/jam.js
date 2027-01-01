@@ -88,7 +88,7 @@
     flat(['..kk......kk..', '.kkkk....kkkk.', 'kkwkkk..kkkkkk', 'kwwkkkkkkkkkkk', 'kkkkkkkkkkkkkk', 'kkkkkkkkkkkkkk', '.kkkkkkkkkkkk.', '..kkkkkkkkkk..', '...kkkkkkkk...', '....kkkkkk....', '.....kkkk.....', '......kk......'], 4, { w: 'k' }),
   ];
   async function sky() {
-    try { await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=2'); } catch { return; }
+    try { await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=3'); } catch { return; }
     const T = THREE, cv = $('sky'), hero = cv.parentNode, F = window.FreshIsle, st = F && F.stage(cv, { horizon: .13, sun: [.93, .4], shade: 6, light: [7, 11, 10] }); if (!st) return;
     const k = F.kit(); k.land(3.9, F.C.grass, { seed: 14 }); k.cyl(2.5, 2.6, .1, F.C.stone, 0, 0, 0, { n: 24 });
     [[-3.1, -.9, 1.1], [-2.6, -2, .9], [3, -1.2, 1.15], [2.2, -2.6, .95], [-.4, -3.3, 1]].forEach((t) => k.tree(...t)); k.bush(3.1, .9); k.bush(-3.3, .6); [[-2.7, 1.5], [2.6, 1.8]].forEach((p) => k.lamp(...p));

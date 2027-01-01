@@ -126,7 +126,7 @@ test('about: honest copy, attribution and the verbatim disclaimer', () => {
 
   /* Plain-language claims from the brief. */
   assert.match(infoPages, /25 topic videos and 61 syllabus-point videos/);
-  assert.match(infoPages, /12,000 multiple-choice questions/);
+  assert.match(infoPages, /11,965 multiple-choice questions/);
   assert.match(infoPages, /Qwen 3 0\.6B, about 650 MB/);
   assert.match(infoPages, /Marks are guidance, not official Cambridge marking/);
   assert.match(infoPages, /Nothing you write is uploaded/);

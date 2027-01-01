@@ -25,7 +25,7 @@
 .bv-stage { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--bv-bg); overflow: hidden; }
 .bv-canvas { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
 .bv-big {
-  position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding: 0; border: 0; border-radius: 50%;
+  position: absolute; z-index: 3; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding: 0; border: 0; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer; color: #132c27; background: var(--bv-lime);
   box-shadow: 0 0 0 8px rgba(228, 238, 178, .16), 0 14px 30px -10px rgba(0, 0, 0, .6); transition: transform .15s ease, box-shadow .15s ease;
 }
@@ -34,14 +34,18 @@
 .bv-big svg[fill="none"] { margin-left: 0; }
 .bv-started .bv-big { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: .88; }
 .bv-started .bv-big svg { width: 28px; height: 28px; }
-.bv-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--bv-lime); font-size: 15px; background: var(--bv-bg); }
+.bv-msg { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--bv-lime); font-size: 15px; background: var(--bv-bg); }
 
-/* captions sit under the picture, never over it */
-.bv-cap {
-  margin: 0; min-height: calc(2.9em + 20px); padding: 10px 20px; display: flex; align-items: center; justify-content: center; text-align: center;
-  font: 400 17px/1.45 var(--display, "Jost", sans-serif); color: #fff; background: rgba(0, 0, 0, .22); border-bottom: 1px solid var(--bv-line); text-wrap: balance;
+/* captions overlay the bottom of the video frame, so they stay visible while watching
+   at normal window heights and never push the controls off-screen */
+.bv .bv-stage .bv-cap {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; margin: 0; width: 100%;
+  padding: 22px 20px 12px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 500 16px/1.4 var(--display, "Jost", sans-serif); color: #fff;
+  background: linear-gradient(to top, rgba(5, 14, 11, .94) 0%, rgba(5, 14, 11, .82) 62%, rgba(5, 14, 11, 0) 100%);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .95); text-wrap: balance; pointer-events: none;
 }
-.bv-nocc .bv-cap, .bv-ended .bv-cap { display: none; }
+.bv .bv-stage .bv-cap:empty, .bv.bv-nocc .bv-stage .bv-cap, .bv.bv-ended .bv-stage .bv-cap { display: none; }
 
 /* seek bar with scene markers */
 .bv-bar { padding: 6px 14px 12px; display: grid; gap: 6px; }
@@ -116,7 +120,7 @@ html.bv-lock, html.bv-lock body { overflow: hidden !important; }
   .bv-head { padding: 10px 12px 9px; }
   .bv-title { font-size: 16px; }
   .bv-kicker { font-size: 10px; }
-  .bv-cap { font-size: 15px; padding: 8px 12px; min-height: calc(2.9em + 16px); }
+  .bv .bv-stage .bv-cap { font-size: 14px; padding: 18px 12px 9px; }
   .bv-bar { padding: 4px 10px 10px; }
   .bv-scene { display: none; }
   .bv-btn { height: 34px; min-width: 34px; padding: 0 10px; font-size: 13px; }
@@ -130,6 +134,7 @@ html.bv-lock, html.bv-lock body { overflow: hidden !important; }
   .bv-quiz h4 { font-size: 17px; }
 }
 @container bv (max-width: 400px) {
+  .bv .bv-stage .bv-cap { font-size: 13.5px; padding: 16px 10px 8px; }
   .bv-ctrl { gap: 8px 6px; }
   .bv-grp { gap: 4px; }
   .bv-grp-r { width: 100%; justify-content: space-between; }

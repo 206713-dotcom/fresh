@@ -91,6 +91,7 @@
     return `<p class="bt-muted">Marked by the Instant Examiner — local AI: ${esc(reason || '')}</p>`;
   };
   function resultHtml(r, max, model) {
+    if (r && r.unmarkable) return `<div class="call warn panel" data-bt-no-scheme><b>${esc(r.reason || "No mark scheme for this question, so it can't be marked")}.</b><p>Paste the official mark scheme or model answer above, or enter a question from the question bank.</p></div>`;
     max = r.maxMarks || max; const pct = Math.round(num(r.totalScore) / Math.max(1, max) * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
@@ -594,7 +595,7 @@
     } catch (e) { }
   })();
   const reviewMap = () => S.obj('mcq_review');
-  function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}; m[q.id] = { id: q.id, question: q.question, options: LETTERS.map(k => q.options[k]).filter(x => x != null), correctIndex: LETTERS.indexOf(q.correctOption), chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
+  function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}, ks = LETTERS.filter(k => q.options && q.options[k] != null); m[q.id] = { id: q.id, question: q.question, options: ks.map(k => q.options[k]), correctIndex: ks.indexOf(q.correctOption), correctOption: q.correctOption, optionKeys: ks, chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
   function bossMiss(q, difficulty) { const m = S.obj('boss_wrong_questions'), old = m[q.id] || {}; m[q.id] = { id: q.id, unit: q.section, chapter: q.chapter, difficulty, question: q.question, correctAnswer: q.correctAnswer || q.options[q.correctOption], missCount: num(old.missCount) + 1, lastMissedAt: Date.now() }; S.set('boss_wrong_questions', m); }
   function bossHit(id) { const m = S.obj('boss_wrong_questions'), e = m[id]; if (!e) return; if (num(e.missCount) <= 1) delete m[id]; else e.missCount = num(e.missCount) - 1; S.set('boss_wrong_questions', m); }
   /* one multiple-choice question, drawn the same way everywhere */
@@ -611,6 +612,38 @@
     const st = { tab: 'mistakes', view: 'list', ids: [], idx: 0, sel: null, fb: null, notice: '', active: null };
     const entries = () => { const m = reviewMap(); return Object.keys(m).map(id => { const e = m[id]; if (isObj(e) && !e.id) e.id = id; return e; }).filter(isObj).sort((a, b) => num(b.missedAt) - num(a.missedAt)); };
     const save = m => S.set('mcq_review', m);
+    /* A reviewed question must always show its own options. Older saved entries
+       (or entries written with a different option order) could mix options from
+       other questions; resolve every entry against the MCQ bank by its ID and
+       rebuild the option list in place whenever it does not match. */
+    function repairReviewEntries() {
+      const m = reviewMap(), list = Object.keys(m).map(id => m[id]).filter(isObj);
+      if (!list.length) return;
+      const bySec = {};
+      list.forEach(e => { const s = secOfId(e.id); if (s) (bySec[s] = bySec[s] || []).push(e); });
+      Promise.all(Object.keys(bySec).map(n => mcqSection(n).catch(() => []))).then(parts => {
+        if (!alive()) return;
+        const bank = {};
+        parts.forEach(p => p.forEach(q => { bank[q.id] = q; }));
+        let changed = false;
+        list.forEach(e => {
+          const q = bank[e.id]; if (!q || !q.options) return;
+          const ks = LETTERS.filter(k => q.options[k] != null);
+          const bankOpts = ks.map(k => q.options[k]);
+          const bankIdx = ks.indexOf(q.correctOption);
+          const mine = Array.isArray(e.options) ? e.options : [];
+          const sorted = a => a.slice().sort();
+          const sameSet = mine.length === bankOpts.length && sorted(mine).join('\u0001') === sorted(bankOpts).join('\u0001');
+          const sameKey = num(e.correctIndex) === bankIdx && mine[bankIdx] === bankOpts[bankIdx];
+          if (!sameSet || !sameKey || typeof e.question !== 'string') {
+            e.options = bankOpts; e.correctIndex = bankIdx; e.correctOption = q.correctOption; e.optionKeys = ks;
+            if (q.question) e.question = q.question;
+            changed = true;
+          }
+        });
+        if (changed) { save(m); draw(); }
+      }).catch(() => { });
+    }
     function moveToWrong(id) { const m = reviewMap(); if (!m[id]) return; delete m[id]; save(m); const w = readWrong(); w[id] = { id, correctDates: [], missedAt: Date.now() }; S.set('mcq_wrong', w); st.notice = `Moved to MCQ Wrong Only. Answer it correctly on ${MASTERY_DAYS} different days to clear it.`; }
     const optList = (e, practice) => `<div class="bt-opts">${(Array.isArray(e.options) ? e.options : []).map((o, i) => { const ok = i === num(e.correctIndex), me = st.sel === i; if (!practice) return `<div class="bt-opt${ok ? ' is-right' : ''}"><i>${ok ? TICK : LETTERS[i]}</i><span>${esc(o)}</span></div>`; const cls = st.fb ? (ok ? ' is-right' : me ? ' is-wrong' : ' is-dim') : ''; return `<button type="button" class="bt-opt${cls}" data-bt="ans" data-i="${i}"${st.fb ? ' disabled' : ''}><i>${st.fb && ok ? TICK : st.fb && me ? '✕' : LETTERS[i]}</i><span>${esc(o)}</span></button>`; }).join('')}</div>`;
     function mistakes() {
@@ -664,6 +697,7 @@
       else if (a === 'clear') { if (!confirm('Remove every question from your review list?')) return; save({}); st.notice = ''; draw(); }
     });
     draw();
+    repairReviewEntries();
   };
 
   /* ================================================================ */
@@ -864,7 +898,7 @@
     { id: 'paper2_full', paper: 2, label: 'Paper 2 · Full', title: 'Paper 2 full mock', secs: 60 * 60, dur: '1 hour', total: 40, mix: '2 × 8-mark · 2 × 12-mark', desc: 'A full Paper 2 case study insert with Appendices 1–3, two 8-mark questions and two 12-mark questions.' },
     { id: 'paper2_short', paper: 2, label: 'Paper 2 · Short', title: 'Paper 2 short mock', secs: 30 * 60, dur: '30 minutes', total: 20, mix: '1 × 8-mark · 1 × 12-mark', desc: 'A short Paper 2 case study insert with Appendices 1–3, one 8-mark question and one 12-mark question.' },
   ];
-  const MS_LABELS = { knowledge_max_1: 'Knowledge (AO1)', knowledge_max_2: 'Knowledge (AO1)', application_max_1: 'Application (AO2)', application_max_2: 'Application (AO2)', analysis_max_2: 'Analysis (AO3)', evaluation_max_2: 'Evaluation (AO4)', application_analysis_max_6: 'Application and analysis (AO2/AO3)', level_1_1_to_4: 'Level 1 (1–4 marks)', level_2_5_to_8: 'Level 2 (5–8 marks)', level_3_9_to_12: 'Level 3 (9–12 marks)', working_marks: 'Working and method' };
+  const MS_LABELS = { knowledge_max_1: 'Knowledge (AO1)', knowledge_max_2: 'Knowledge (AO1)', application_max_1: 'Application (AO2)', application_max_2: 'Application (AO2)', analysis_max_2: 'Analysis (AO3)', evaluation_max_2: 'Evaluation (AO4)', application_analysis_max_6: 'Application and analysis (AO2/AO3)', points_max_2: 'Points identified (AO1)', identification_max_2: 'Identification (AO1)', identification_max_4: 'Identification (AO1)', explanation_max_4: 'Explanation (AO2/AO3)', explanation_max_6: 'Explanation (AO2/AO3)', working_max_2: 'Method and working', working_max_4: 'Method and working', answer_max_2: 'Result / answer', level_1_1_to_4: 'Level 1 (1–4 marks)', level_2_5_to_8: 'Level 2 (5–8 marks)', level_3_9_to_12: 'Level 3 (9–12 marks)', working_marks: 'Working and method' };
   const flatScheme = sc => Object.keys(sc || {}).map(k => { const v = sc[k], pts = (Array.isArray(v) ? v : [v]).filter(x => x != null && String(x).trim()).map(String); return pts.length ? { label: MS_LABELS[k] || k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), points: pts } : null; }).filter(Boolean);
   const caseText = v => v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v, null, 2);
   function p2Context(sc) { const c = sc.case_study_insert || {}, fin = c.appendix_2_financial_data; let sum = ''; if (fin && fin.rows && fin.rows.length) sum = (fin.title || 'Financials') + ': ' + fin.rows.filter(r => r && r.length).map(r => r[0] + ' (£' + r[r.length - 1] + 'm)').join(', '); return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n'); }
@@ -911,18 +945,36 @@
   }).catch(() => ({}));
   const p1Pos = id => { const m = /^P1_(?:U(\d)_)?SET_(\d+)$/.exec(String(id)); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
   const p1UnitOf = s => (/Unit\s+(\d)/.exec(s.unit || '') || [])[1] || '';
+  /* Paper 2: every Paper 2 mock is built only from the cases the site offers (paper2-index.json left_out is
+     empty for the 3,000 cases, so all 55 chunks are available).
+     built from are the ones the site offers. */
+  const P2_LEFT_OUT = new Set();
+  const P2_NEW_CHUNKS = [];
   const P2_CHUNKS = chunkJSON('paper2-index.json').then(idx => {
+    (idx.left_out || []).forEach(pos => P2_LEFT_OUT.add(Number(pos)));
+    const secs = Array.isArray(idx.sections) && idx.sections.length ? idx.sections : [];
+    const hand = secs.filter(s => s.handWritten).map(s => +s.n);
+    hand.forEach(n => { if (P2_NEW_CHUNKS.indexOf(n) < 0) P2_NEW_CHUNKS.push(n); });
+    P2_NEW_CHUNKS.sort((a, b) => a - b);
+    if (secs.length) return secs.map(s => +s.n).filter(n => hand.indexOf(n) < 0);
     const size = idx.sectionSize || 55;
     return Array.from({ length: Math.ceil((idx.total || 3000) / size) }, (_, i) => i + 1);
   }).catch(() => [1, 2, 3, 4, 5, 6]);
+  const p2Pos = id => { const m = /^P2_SET_(\d+)$/.exec(String(id)); return m ? +m[1] : 0; };
   const p1Sec = (n, unit) => P1_CHUNKS.then(byUnit => {
     const nums = unit && byUnit[unit] && byUnit[unit].length ? byUnit[unit] : (byUnit[String(n)] || [n]);
     return Promise.all(nums.map(k => chunkJSON(`paper1.sections/paper1-section-${k}.json`))).then(parts => [].concat(...parts));
   });
   const p2Sec = n => P2_CHUNKS.then(nums => {
+    const k = Math.max(1, Number(n) || 1);
+    /* If chunks are flagged handWritten, section k of a Paper 2 mock takes its own written chunk first. */
+    if (P2_NEW_CHUNKS.length) {
+      const pick = P2_NEW_CHUNKS.length >= k ? [P2_NEW_CHUNKS[k - 1]] : P2_NEW_CHUNKS.slice();
+      return Promise.all(pick.map(c => chunkJSON(`paper2.sections/paper2-section-${c}.json`))).then(parts => [].concat(...parts));
+    }
     const per = Math.max(1, Math.ceil(nums.length / 6));
-    const from = (Math.max(1, Number(n) || 1) - 1) * per + 1;
-    return Promise.all(nums.slice(from - 1, from - 1 + per).map(k => chunkJSON(`paper2.sections/paper2-section-${k}.json`))).then(parts => [].concat(...parts));
+    const from = (k - 1) * per + 1;
+    return Promise.all(nums.slice(from - 1, from - 1 + per).map(c => chunkJSON(`paper2.sections/paper2-section-${c}.json`))).then(parts => [].concat(...parts));
   });
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));
@@ -958,6 +1010,7 @@
     function choose(c, pool) {
       /* the chunks hold every section, so keep the cases of the section the student chose */
       if (c.paper === 1) { const keep = pool.filter(s => !P1_LEFT_OUT.has(p1Pos(s.scenario_id)) && (p1Unit === 'mixed' || p1UnitOf(s) === p1Unit)); if (keep.length >= 4) pool = keep; }
+      if (c.paper === 2) { const keep = pool.filter(s => !P2_LEFT_OUT.has(p2Pos(s.scenario_id))); if (keep.length >= 4) pool = keep; }
       const done = doneIds(), isDone = (sid, q) => done.includes(c.paper === 1 ? sid + '_' + q.part : sid + '-' + q.number);
       if (c.id === 'paper1_full_exam') {
         const M = { a: 2, b: 4, c: 6, d: 8 }, full = s => ['a', 'b', 'c', 'd'].every(p => (s.questions || []).some(q => q.part === p && q.mark_value === M[p]));
@@ -980,7 +1033,8 @@
     function poolFor(c, src) {
       const load = (paper, n, unit) => (paper === 1 ? p1Sec(n, unit) : p2Sec(n));
       if (src && Array.isArray(src.secs) && src.secs.length) return Promise.all(src.secs.map(n => load(c.paper, n, String(n)))).then(a => [].concat(...a));
-      let secs; if (c.paper === 2) secs = [1 + Math.floor(Math.random() * 6)]; else if (p1Unit !== 'mixed') secs = [+p1Unit]; else secs = c.id === 'paper1_full_exam' ? pick([1, 2, 3, 4, 5, 6], 2) : [1 + Math.floor(Math.random() * 6)];
+      /* Paper 2 mocks draw from six pools covering the 55 chunks (3,000 offered cases). */
+      let secs; if (c.paper === 2) secs = [1, 2, 3, 4, 5, 6]; else if (p1Unit !== 'mixed') secs = [+p1Unit]; else secs = c.id === 'paper1_full_exam' ? pick([1, 2, 3, 4, 5, 6], 2) : [1 + Math.floor(Math.random() * 6)];
       return Promise.all(secs.map(n => load(c.paper, n, String(n)))).then(a => { const pool = [].concat(...a); pool._secs = secs; return pool; });
     }
     function start(id, draft) {
@@ -1024,7 +1078,7 @@
             <div class="bt-row-between"><button type="button" class="chip" data-bt="go" data-i="${cur - 1}"${cur === 0 ? ' disabled' : ''}>← Previous</button>${cur < exam.questions.length - 1 ? `<button type="button" class="btn small" data-bt="go" data-i="${cur + 1}">Next question ${ARROW}</button>` : '<button type="button" class="btn small" data-bt="submit">Finish and mark</button>'}</div></section></div>
         <p class="hm-note bt-center">The paper submits itself when the clock reaches zero. Your answers are saved as you type, so a reload carries on where you stopped.</p></div>`;
     }
-    function payload(q, p, answer) { const keys = q.raw.qwen_marking_keys || {}, stem = q.paper === 2 ? p2Context(q.sc) : q.sc.scenario_stem; return { questionId: q.sc.scenario_id + ':' + (q.raw.part || q.raw.number), scenarioId: q.sc.scenario_id, part: q.raw.part || q.raw.number, unit: q.sc.unit, paper: q.paper, markValue: p.marks, mark_value: p.marks, questionText: p.text, question_text: p.text, caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.raw.mark_scheme || {}, mark_scheme: q.raw.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: p.model, model_answer: p.model, indicativeKnowledgePoints: (q.raw.mark_scheme || {}).knowledge_max_2 || [] }; }
+    function payload(q, p, answer) { const keys = q.raw.qwen_marking_keys || {}, stem = q.paper === 2 ? p2Context(q.sc) : q.sc.scenario_stem; return { questionId: q.sc.scenario_id + ':' + (q.raw.part || q.raw.number), scenarioId: q.sc.scenario_id, part: q.raw.part || q.raw.number, unit: q.sc.unit, paper: q.paper, markValue: p.marks, mark_value: p.marks, questionText: p.text, question_text: p.text, caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.raw.mark_scheme || {}, mark_scheme: q.raw.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: p.model, model_answer: p.model, indicativeKnowledgePoints: ((q.raw.mark_scheme || {}).points_max_2 || (q.raw.mark_scheme || {}).identification_max_4 || (q.raw.mark_scheme || {}).identification_max_2 || (q.raw.mark_scheme || {}).knowledge_max_2 || []) }; }
     async function finish(auto) {
       if (stage !== 'active') return; clearInterval(timer); stage = 'marking'; out = !!auto; S.del('finance_exam_draft'); examMode(false); scrollTo(0, 0);
       const todo = []; exam.questions.forEach(q => q.parts.forEach(p => { if (String(answers[p.id] || '').trim()) todo.push([q, p]); }));
@@ -1187,6 +1241,79 @@
   /* marker — AI marker (the ai-marker.js page)                        */
   /* ================================================================ */
   const QTYPES = [['paper1_2m', 'Paper 1 · 2 marks (knowledge)', 2, 1], ['paper1_4m', 'Paper 1 · 4 marks', 4, 1], ['paper1_6m', 'Paper 1 · 6 marks', 6, 1], ['paper1_8m', 'Paper 1 · 8 marks', 8, 1], ['paper2_8m_a', 'Paper 2 (a) · 8 marks (levels)', 8, 2], ['paper2_12m_b', 'Paper 2 (b) · 12 marks (levels)', 12, 2]];
+
+  /* Bank lookup for the marker tool page. The compact index maps a hash of the
+     normalised question text to the paper1 section file(s) containing it, and
+     a hash of the normalised case stem to the paper2 section/scenario plus
+     short hashes of its questions. The exact strings are confirmed in that
+     section before its own scheme is used. Nothing is ever invented: if the
+     bank has no scheme, there is no match. */
+  const normQuestion = s => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const questionHash = s => {
+    const text = normQuestion(s);
+    let fnv = 0x811c9dc5, djb = 5381;
+    const bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(text)
+      : Array.from(unescape(encodeURIComponent(text)), c => c.charCodeAt(0));
+    for (let i = 0; i < bytes.length; i++) {
+      const b = bytes[i];
+      fnv = Math.imul(fnv ^ b, 0x01000193) >>> 0;
+      djb = (Math.imul(djb, 33) + b) >>> 0;
+    }
+    return (fnv >>> 0).toString(16).padStart(8, '0') + (djb >>> 0).toString(16).padStart(8, '0');
+  };
+  const schemeHasPoints = ms => isObj(ms) && Object.keys(ms).some(k => {
+    const v = ms[k];
+    return Array.isArray(v) ? v.some(x => String(x || '').trim()) : String(v || '').trim();
+  });
+  let bankIndexPromise = null; const bankSections = {};
+  const bankIndex = () => bankIndexPromise || (bankIndexPromise = getJSON('marker-question-index.json').catch(e => { bankIndexPromise = null; throw e; }));
+  const bankSection = path => bankSections[path] || (bankSections[path] = fetch(DATA + path).then(r => { if (!r.ok) throw new Error(path + ' did not load'); return r.json(); }).catch(e => { delete bankSections[path]; throw e; }));
+  const otherP2Stem = c => [c.backgroundStory, c.operationsAndWorkforce, c.marketAndStrategy]
+    .filter(Boolean).join('\n\n') || c.overviewSummary || '';
+  async function findBankQuestion(qtext, stem) {
+    const norm = normQuestion(qtext), normStem = normQuestion(stem);
+    if (!norm) return null;
+    const h = questionHash(norm);
+    let idx;
+    try { idx = await bankIndex(); } catch (e) { return null; }
+    /* Paper 1: the question text alone identifies the bank question. */
+    const list = idx && idx.questions && idx.questions[h];
+    if (Array.isArray(list) && list.length) {
+      for (const n of list) {
+        let sec;
+        try { sec = await bankSection((idx.sectionPath || 'paper1.sections/paper1-section-') + n + '.json'); } catch (e) { continue; }
+        if (!Array.isArray(sec)) continue;
+        for (const sc of sec) {
+          for (const q of (sc && sc.questions) || []) {
+            if (normQuestion(q && q.question_text) !== norm) continue;
+            if (!schemeHasPoints(q.mark_scheme)) continue;
+            return { question: q, scenario: sc, paper: 1 };
+          }
+        }
+      }
+    }
+    /* Paper 2: a question only means something with its case, so the exact
+       normalised case stem AND question text must both match. */
+    const p2 = idx && idx.paper2;
+    if (!normStem || !p2 || !p2.cases) return null;
+    const entry = p2.cases[questionHash(normStem)];
+    if (!Array.isArray(entry) || !Array.isArray(entry[2]) || entry[2].indexOf(h.slice(0, 8)) === -1) return null;
+    const path = entry[0] === 0 ? 'other-paper2-cases.json'
+      : (p2.sectionPath || 'paper2.sections/paper2-section-') + entry[0] + '.json';
+    let bank;
+    try { bank = await bankSection(path); } catch (e) { return null; }
+    const sc = Array.isArray(bank) ? bank[entry[1]] : null;
+    if (!sc) return null;
+    const p2Stem = entry[0] === 0 ? otherP2Stem(sc)
+      : ((sc.case_study_insert && sc.case_study_insert.main_stem) || '');
+    if (normQuestion(p2Stem) !== normStem) return null;
+    for (const q of (sc.questions || [])) {
+      if (normQuestion(q && (q.question_text || q.questionText)) !== norm) continue;
+      if (!schemeHasPoints(q.mark_scheme)) continue;
+      return { question: q, scenario: sc, stem: p2Stem, paper: 2 };
+    }
+    return null;
+  }
   PAGES.marker = ({ body, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f())); let scheme = {};
     const recent = () => S.arr('submissions').filter(s => isObj(s) && String(s.id || '').indexOf('marker-') === 0).slice(0, 8);
@@ -1215,11 +1342,42 @@
       if (b.dataset.bt !== 'mark') return;
       const ans = $b('[data-bt-answer]').value.trim(), st = $b('[data-bt-status]'); if (!ans) { st.textContent = 'Paste an answer first.'; $b('[data-bt-answer]').focus(); return; }
       const t = QTYPES.find(x => x[0] === $b('[data-bt-type]').value) || QTYPES[3], qtext = $b('[data-bt-qtext]').value.trim(), stem = $b('[data-bt-case]').value, model = $b('[data-bt-model]').value, app = $b('[data-bt-app]').value.split(',').map(x => x.trim()).filter(Boolean);
-      const p = { answer: ans, questionId: 'marker', questionType: t[0], paper: t[3], markValue: t[2], mark_value: t[2], questionText: qtext, question_text: qtext, caseStem: stem, caseMainStem: stem, scenario_stem: stem, model_answer: model, modelAnswer: model, mark_scheme: scheme, markScheme: scheme, qwen_marking_keys: { valid_app_words: app }, validAppWords: app };
-      b.disabled = true; st.textContent = aiBusyText();
-      try { const r = await mark(p); $b('[data-bt-result]').innerHTML = resultHtml(r, t[2], model); st.textContent = '';
-        const now = new Date().toISOString(); saveSubmission({ id: 'marker-' + Date.now(), questionId: 'marker', questionTitle: 'AI marker · ' + t[1] + (qtext ? ' · ' + qtext.slice(0, 80) : ''), questionText: qtext, marks: t[2], paper: t[3], syllabus: '0264', unit: '', studentAnswer: ans, wordCount: words(ans), timeSpentSeconds: 0, result: Object.assign({}, r, { maxMarks: r.maxMarks || t[2], percentage: r.percentage != null ? r.percentage : Math.round(num(r.totalScore) / t[2] * 100), evaluatedAt: now }), timestamp: now });
-        drawRecent(); $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      b.disabled = true;
+      let pScheme = scheme, pStem = stem, pApp = app, pModel = model, pMarks = t[2], pType = t[0], pPaper = t[3], note = '';
+      try {
+        const pasted = !!model.trim() || schemeHasPoints(scheme);
+        if (!pasted) {
+          st.textContent = 'Looking for this question in the bank…';
+          const found = await findBankQuestion(qtext, stem);
+          if (!found) {
+            $b('[data-bt-result]').innerHTML = resultHtml({ unmarkable: true, reason: "No mark scheme for this question, so it can't be marked" }, t[2], model);
+            st.textContent = '';
+            $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          const bq = found.question, sc = found.scenario;
+          pScheme = bq.mark_scheme; pModel = bq.model_answer || '';
+          pStem = found.paper === 2 ? found.stem : (sc.scenario_stem || stem);
+          pApp = ((bq.qwen_marking_keys || {}).valid_app_words || []).slice();
+          pMarks = num(bq.mark_value || bq.marks) || t[2];
+          pPaper = found.paper;
+          pType = pPaper === 2 ? (pMarks >= 12 ? 'paper2_12m_b' : 'paper2_8m_a') : ('paper1_' + pMarks + 'm');
+          const opt = QTYPES.find(x => x[0] === pType);
+          if (opt) $b('[data-bt-type]').value = pType;
+          /* Keep `scheme` as the user-pasted scheme only: a bank hit must not
+             leak its scheme into the next scheme-less question. */
+          note = `Matched a bank question (Paper ${pPaper}, ${pMarks} marks) — marking against its own mark scheme.`;
+        }
+        const p = { answer: ans, questionId: 'marker', questionType: pType, paper: pPaper, markValue: pMarks, mark_value: pMarks, questionText: qtext, question_text: qtext, caseStem: pStem, caseMainStem: pStem, scenario_stem: pStem, model_answer: pModel, modelAnswer: pModel, mark_scheme: pScheme, markScheme: pScheme, qwen_marking_keys: { valid_app_words: pApp }, validAppWords: pApp, requireScheme: true };
+        st.textContent = note || aiBusyText();
+        const r = await mark(p);
+        $b('[data-bt-result]').innerHTML = resultHtml(r, pMarks, pModel); st.textContent = note;
+        if (r && !r.unmarkable) {
+          const now = new Date().toISOString(), label = (QTYPES.find(x => x[0] === pType) || t)[1];
+          saveSubmission({ id: 'marker-' + Date.now(), questionId: 'marker', questionTitle: 'AI marker · ' + label + (qtext ? ' · ' + qtext.slice(0, 80) : ''), questionText: qtext, marks: pMarks, paper: pPaper, syllabus: '0264', unit: '', studentAnswer: ans, wordCount: words(ans), timeSpentSeconds: 0, result: Object.assign({}, r, { maxMarks: r.maxMarks || pMarks, percentage: r.percentage != null ? r.percentage : Math.round(num(r.totalScore) / pMarks * 100), evaluatedAt: now }), timestamp: now });
+          drawRecent();
+        }
+        $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (er) { st.textContent = (er && er.message) || 'The answer could not be marked. Try again.'; }
       finally { b.disabled = false; }
     });
@@ -1320,7 +1478,7 @@
     const pool = () => { const w = st.wrong ? new Set(wrongIds()) : null; return mFilter(items).filter(q => (st.chapter === 'all' || q.chapter === st.chapter) && (!w || w.has(q.id))); };
     function newSet() { clearDraft(); if (st.chapter !== 'all' && !chapters().includes(st.chapter)) st.chapter = 'all'; st.qs = pick(pool(), st.size); Object.assign(st, { i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' }); draw(); }
     function load(then) {
-      const my = ++token; body.querySelector('.bt-dr-main').innerHTML = `<p class="def-wait">Loading ${st.section === 'all' ? 'all 12,000 questions' : 'Section ' + st.section + ' questions'}…</p>`;
+      const my = ++token; body.querySelector('.bt-dr-main').innerHTML = `<p class="def-wait">Loading ${st.section === 'all' ? 'all 11,965 questions' : 'Section ' + st.section + ' questions'}…</p>`;
       const p = st.section !== 'all' ? mcqSection(st.section) : st.wrong ? Promise.all([...new Set(wrongIds().map(secOfId).filter(Boolean))].map(mcqSection)).then(a => [].concat(...a)) : mcqAll();
       p.then(a => { if (!alive() || my !== token) return; items = a; then ? then() : newSet(); }).catch(err => { if (alive()) body.querySelector('.bt-dr-main').innerHTML = `<div class="bt-empty"><p>The question bank did not load: ${esc(err.message)}</p></div>`; });
     }

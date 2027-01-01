@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 const B = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'beyond');
-const read = f => readFileSync(path.join(B, f), 'utf8');
+const read = f => readFileSync(path.join(B, f), 'utf8').replace(/\r\n/g, '\n');   // Windows checkouts use CRLF
 const box = vm.createContext({ console, Math }); box.globalThis = box;
 for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js', 'js/de-kit.js', 'js/rq-kit.js', 'js/cx-kit.js']) vm.runInContext(read(f), box, { filename: f });
 const LA = box.LA, near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);

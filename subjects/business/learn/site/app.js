@@ -220,7 +220,7 @@
   let bossJs = null;
   const loadBoss = () => bossJs || (bossJs = window.BizBossCanvas ? Promise.resolve() : loadScript('site/boss-canvas.js?v=biz-13').catch(e => { bossJs = null; throw e; }));
   let themeJs = null;
-  const loadThemeShop = () => themeJs || (themeJs = window.BizThemeShop ? Promise.resolve() : loadScript('site/theme-shop.js?v=biz-8').catch(e => { themeJs = null; throw e; }));
+  const loadThemeShop = () => themeJs || (themeJs = window.BizThemeShop ? Promise.resolve() : loadScript('site/theme-shop.js?v=biz-9').catch(e => { themeJs = null; throw e; }));
   let formulaJs = null;
   const loadFormulaExercise = () => formulaJs || (formulaJs = window.BizFormulaExercise ? Promise.resolve() : loadScript('site/formula-exercise.js?v=4').catch(e => { formulaJs = null; throw e; }));
   let extrasJs = null;
@@ -406,7 +406,8 @@
   const FEAT = {};
   const loadFeatured = n => FEAT[n] || (FEAT[n] = getJSON(`featured-p${n}.json`).then(d => (d && d.cases) || []).catch(e => { delete FEAT[n]; throw e; }));
   const isNew = s => /^P1_NEW_/.test((s && s.scenario_id) || ''), unitOf = s => (/Unit\s+(\d)/.exec((s && s.unit) || '') || [])[1] || '';
-  /* Paper 1 cases on offer: the bank without the ones its check left out (left_out in paper1-index.json). */
+  /* Cases on offer: the bank without the ones left out (left_out in paper1-index.json: the bank check's
+     faults; paper2-index.json lists all 3,000 Paper 2 cases with an empty left_out). */
   const offered1 = i => Number(i.total) - ((i.left_out || []).length);
   function writtenDone(id, r) { if (r && r.totalScore > 0) points(5, 'Written answer marked', 'biz-written:' + id); }
   function vPractice(paper, pin) {
@@ -420,7 +421,8 @@
        anything in this visit. Clear it so the first load always shows every
        case; the student can search again if they want. */
     P.q = '';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}${head(paper === 1 ? 'practice' : 'practice/p2', 'Cambridge IGCSE 0264', 'Exam practice', 'Read the case, write your answers, then have them marked here with the Cambridge rules and see how to reach full marks.')}
+    view.innerHTML = `<div class="page pr-paper-${paper}">${crumbs([['#business', 'Business'], ['', paper === 1 ? 'Paper 1 practice' : 'Paper 2 practice']])}${head(paper === 1 ? 'practice' : 'practice/p2', 'Cambridge IGCSE 0264 · Paper ' + paper, paper === 1 ? 'Paper 1: Exam practice' : 'Paper 2: Case study practice', paper === 1 ? 'Short-answer and structured questions on every syllabus topic. Read the case, write your answers, and have them marked here with the Cambridge rules.' : 'Extended case studies with 8- and 12-mark questions across four syllabus sections. Read the inserts, write your answers, and see how to reach full marks.')}
+      <div class="pr-paper-banner" role="note"><b>${paper === 1 ? 'Paper 1 · Structured questions' : 'Paper 2 · Case studies'}</b><span>${paper === 1 ? '2 hours · 50% of the qualification · short and structured answers' : '2 hours · 50% of the qualification · eight questions per case'}</span></div>
       <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1</a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2</a></span><span class="quiz-score" id="prCount"></span></div>
@@ -449,12 +451,12 @@
       let feat = [];
       /* Paper 1 sections step over the cases the bank check left out. P.at keeps the case's place among all of the
          section's cases, as it always has; what the student sees is its number among the cases that are offered. */
-      const kept = () => paper === 1 && !best() && !(P.q || '').trim() && ALL && typeof ALL.kept === 'function' ? ALL.kept(P.unit) : null;
+      const kept = () => !best() && !(P.q || '').trim() && ALL && typeof ALL.kept === 'function' ? ALL.kept(paper === 1 ? P.unit : '1') : null;
       const countFor = () => { const K = kept(); return K ? K.length : best() ? feat.length : (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0); };
       const rankOf = i => { const K = kept(); if (!K) return i; const r = K.findIndex(x => x >= i); return r < 0 ? K.length - 1 : r; };
       const placeAt = r => { const K = kept(); return K ? K[Math.max(0, Math.min(K.length - 1, r))] : r; };
       const caseAt = i => best() ? Promise.resolve(feat[i] || null) : ALL.caseAt(P.unit, i);
-      const note = () => { const el = $('#prNote'); if (!el) return; el.innerHTML = best() ? paper === 1 ? `<b>Hand-picked:</b> ${feat.length ? feat.filter(s => !isNew(s)).length + ' ' : ''}of the most realistic cases in the bank, six from each section. <b>New:</b> ${feat.length ? feat.filter(isNew).length + ' ' : ''}cases written for Fresh with AI, two for each section, not checked by a teacher. The sections hold ${(ALL && ALL.index ? offered1(ALL.index) : 4000).toLocaleString('en-GB')} machine-made cases.` : `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the most realistic cases, checked by hand. The full bank holds 3,000 machine-made practice cases.` : paper === 1 ? `Machine-made practice cases. A computer check has left out the ones that ask the same thing twice, copy another case or have a very short answer. For the best ones, choose <b>Hand-picked and new</b>.` : `Machine-made practice cases. For the most realistic ones, choose <b>Hand-picked</b>.`; };
+      const note = () => { const el = $('#prNote'); if (!el) return; const p2n = (ALL && ALL.index ? offered1(ALL.index) : 3000).toLocaleString('en-GB'); el.innerHTML = best() ? paper === 1 ? `<b>Hand-picked:</b> ${feat.length ? feat.filter(s => !isNew(s)).length + ' ' : ''}of the most realistic cases in the bank, six from each section. <b>New:</b> ${feat.length ? feat.filter(isNew).length + ' ' : ''}cases written for Fresh with AI, two for each section, not checked by a teacher. The sections hold ${(ALL && ALL.index ? offered1(ALL.index) : 4000).toLocaleString('en-GB')} machine-made cases.` : `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the ${p2n} case studies to start with. All ${p2n} were written for Fresh with AI and have not been checked by a teacher.` : paper === 1 ? `Machine-made practice cases. A computer check has left out the ones that ask the same thing twice, copy another case or have a very short answer. For the best ones, choose <b>Hand-picked and new</b>.` : `The ${p2n} case studies, written for Fresh with AI and not checked by a teacher.`; };
       /* A search still needs the whole bank; navigation by number does not. */
       let list = null;
       function searchList() {
@@ -855,7 +857,7 @@
   /* Tab-only scripts a route needs before it mounts. Rooms draws the pictures
      on almost every page; the rest load only for the tab that uses them. */
   function routeLoaders(h) {
-    const jobs = [loadRooms().catch(() => { })];
+    const jobs = [loadRooms().catch(() => { }), loadThemeShop().catch(() => { })];
     if (h === 'models') jobs.push(loadModels().catch(() => { }));
     else if (h === 'business' || h === 'start' || h === 'enter' || h === 'games' || !h) jobs.push(loadHq().catch(() => { }));
     else if (h.startsWith('video/')) jobs.push(loadVPlayer().catch(() => { }));
@@ -871,7 +873,21 @@
     if (h === 'diagrams' || h.startsWith('diagrams/')) jobs.push(loadModels().catch(() => { }), loadDiagramLabelling().catch(() => { }));
     return Promise.all(jobs);
   }
+  /* The shared Fresh Game overlay lives on document.body outside #view, so its
+     own X is the only thing that closes it. Ask it to close on every route change
+     by delivering the Escape key to the dialog inside its shadow root. */
+  function closeGameOverlay() {
+    try {
+      const hosts = document.querySelectorAll('body > div[style*="2147483000"]');
+      for (const h of hosts) {
+        const dlg = h.shadowRoot && h.shadowRoot.querySelector('.fc');
+        if (dlg) dlg.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+      }
+    } catch (e) { }
+  }
+
   async function route() {
+    closeGameOverlay();
     if (/^#a-level(\/|$)/.test(location.hash)) { FreshNav.page(); return; }   // the A Level pages draw these (../../a-level/embed.js)
     let h = decodeURIComponent(location.hash.slice(1));
     if (HASH_ALIAS[h]) { h = HASH_ALIAS[h]; replaceHash(h); }

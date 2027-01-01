@@ -198,16 +198,18 @@ test('B3: Paper 1 section counts come from unit_positions, not a literal', async
   assert.ok(P, 'practice.js exposes its API');
 });
 
-test('B3: Paper 2 and the MCQ claim are the real totals', () => {
+test('B3: Paper 2 offers all 3,000 cases and the MCQ claim is the real total', () => {
   const p2 = JSON.parse(read('data/paper2-index.json'));
-  assert.equal(p2.total, 3000);
-  assert.equal(p2.sections.reduce((a, s) => a + s.count, 0), 3000, 'the 55 chunks add up to 3,000');
+  assert.equal((p2.left_out || []).length, 0, 'the rebuilt old cases are no longer left out');
+  assert.equal(p2.total - (p2.left_out || []).length, 3000, 'the index offers all 3,000 Paper 2 cases');
+  assert.equal(p2.sections.filter(s => s.handWritten).length, 0,
+    'no hand-written chunks remain in the index');
   let mcq = 0;
   for (let i = 1; i <= 6; i++) {
     const arr = JSON.parse(read(`data/mcq-section${i}.json`));
     mcq += arr.length;
   }
-  assert.equal(mcq, 12000, 'the "12,000 multiple-choice questions" claim is exact');
+  assert.equal(mcq, 11965, 'the "11,965 multiple-choice questions" claim is exact');
 });
 
 test('B3: exam practice has no hard-coded case counts, and says how many the bank holds from its index', () => {

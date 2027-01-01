@@ -162,7 +162,11 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
   html:root body :is(input:not([type=range], [type=checkbox], [type=radio], [type=button], [type=submit], [type=reset], [type=color], [type=file], [type=image]), select, textarea),
   #q, #prFind, #tmFilter { font-size: 16px; }
   .search input, .filterbar input, .ctl select, .ctl input[type=text], .ctl input[type=number], .bt-input, .bb-select, .pr-select, .fcx-gallery input[type=search] { min-height: 44px; }
-  .seg button { min-width: 44px; }
+  .seg button, .seg a, .tabs a { min-height: 44px; }
+  .bm-ladder-toggle, #view summary, summary.chip { min-height: 44px; }
+  /* Keep key-term highlights inline in prose, but give them a 44px tap area. */
+  .kt { padding-block: 10px; margin-block: -10px; }
+  .kt-x { width: 44px; height: 44px; }
   .fcx-how summary { display: flex; align-items: center; min-height: 44px; }
 }
 @media (hover: none) {
@@ -172,7 +176,7 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
 }
 
 /* touch: the site title, the live-scene note and breadcrumbs up to finger size (final device audit) */
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 1180px) {
   html .fresh-subject-bar a.fresh-subject-title { display: inline-flex; align-items: center; min-height: 44px; }
 
   html nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }

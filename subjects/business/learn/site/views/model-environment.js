@@ -66,7 +66,7 @@ html.dark .read .big.env-e { color: #e59a63; }`;
     const tog = (key, label) => { const lid = id('l-' + key); return `<div class="env-tog"><span class="cf-flab" id="${lid}">${label}</span><div class="seg" role="group" aria-labelledby="${lid}" data-seg="${key}"><button type="button" data-v="0" class="is-on">Off</button><button type="button" data-v="1">On</button></div></div>`; };
 
     /* Default state is the lesson's practice case: no responses and no law, so untreated dye goes into
-       the river and the external cost is borne by residents while the firm pays nothing. */
+       the river and the external cost is borne by residents while the firm pays nothing for that damage. */
     const S = { prod: 60, renew: 0, waste: 0, recycle: 0, pack: 0, audit: 0, law: 'none' };
 
     root.className = 'fig';
@@ -85,7 +85,7 @@ html.dark .read .big.env-e { color: #e59a63; }`;
           <div class="read"></div>
         </div>
       </div></div>
-      <p class="fig-note">Illustrative figures only. Private costs are paid by the firm; external costs are borne by society. In the lesson’s case, untreated dye discharged into a river harms local residents while the business pays nothing — an external cost. Environmental law can impose fines or compliance costs, internalising the cost, with benefits of cleaner outcomes and a level playing field.</p>`;
+      <p class="fig-note">Illustrative figures only. Private costs are paid by the firm (including fixed costs such as rent, which remain even at zero output); external costs are borne by society. In the lesson’s case, untreated dye discharged into a river harms local residents while the business pays nothing for that damage — an external cost. Environmental law can impose fines or compliance costs, internalising the cost, with benefits of cleaner outcomes and a level playing field.</p>`;
 
     const body = root.querySelector('.fig-body'), c = body.querySelector('canvas'), read = body.querySelector('.read'), rail = body.querySelector('.ctl');
     /* Beside the chart the control rail is tall, so the chart grows to fill its column; stacked on a
@@ -95,16 +95,18 @@ html.dark .read .big.env-e { color: #e59a63; }`;
 
     const out = (k, val) => { const o = body.querySelector(`[data-out="${k}"]`); if (o) o.textContent = val; };
     const K = x => '£' + Math.round(x) + 'k';
+    /* Illustrative fixed costs (rent, equipment): paid by the firm even when output is 0%. */
+    const FIXED = 12;
 
     function calc() {
-      const p = S.prod, baseP = 0.60 * p, baseE = 0.55 * p;
+      const p = S.prod, varP = 0.60 * p, baseE = 0.55 * p;
       let fP = 1, fE = 1, save = 0; const on = [];
       RESP.forEach(([key, , up, sv, cut]) => { if (S[key]) { fP += up - sv; fE *= (1 - cut); save += sv; on.push(key); } });
-      const pvBase = baseP * fP, before = baseE * fE;
+      const pvBase = FIXED + varP * fP, before = baseE * fE;
       let ex = before, lawCost = 0;
       if (S.law === 'fines') lawCost = 0.45 * before;
       else if (S.law === 'compliance') { lawCost = 0.28 * p; ex = before * 0.55; }
-      return { p, baseE, pvBase, ex, lawCost, pv: pvBase + lawCost, saveAmt: baseP * save, on, count: on.length };
+      return { p, baseE, pvBase, ex, lawCost, pv: pvBase + lawCost, saveAmt: varP * save, on, count: on.length };
     }
 
     function draw() {
@@ -112,12 +114,12 @@ html.dark .read .big.env-e { color: #e59a63; }`;
       const { g, w, h } = cv(c, ch);
       const v = calc(), small = w < 460;
       const pad = { l: small ? 44 : 50, r: small ? 10 : 18, t: 36, b: 50 };
-      const base = h - pad.b, top = pad.t, MAX = 120;
+      const base = h - pad.b, top = pad.t, MAX = 150;
       const Y = val => base - cl(val, 0, MAX) / MAX * (base - top);
       const X = u => pad.l + u * (w - pad.l - pad.r);
       g.clearRect(0, 0, w, h);
 
-      [0, 30, 60, 90, 120].forEach(t => {
+      [0, 30, 60, 90, 120, 150].forEach(t => {
         const y = Y(t);
         g.save(); g.strokeStyle = t === 0 ? P.ink2 : P.line; g.lineWidth = t === 0 ? 1.5 : 1;
         g.beginPath(); g.moveTo(pad.l, y); g.lineTo(w - pad.r, y); g.stroke(); g.restore();
@@ -167,8 +169,8 @@ html.dark .read .big.env-e { color: #e59a63; }`;
       const v = calc();
       let eqn, say, rep = '';
       if (v.p === 0) {
-        eqn = 'No production, so no private or external costs are shown.';
-        say = 'At zero production the factory is idle: it causes no pollution and pays no costs. Raise production to see both bars grow.';
+        eqn = `Fixed costs ${K(FIXED)} still paid at zero output · no variable production costs or pollution`;
+        say = `At zero production the factory is idle and causes no pollution, so external costs are ${K(0)}. It still pays fixed costs of ${K(FIXED)} (such as rent and equipment) — fixed costs do not vanish when output falls to zero. Raise production to see variable private costs and external costs grow.`;
       } else {
         eqn = S.law === 'fines' ? `Private ${K(v.pvBase)} + fine ${K(v.lawCost)} = ${K(v.pv)} · External still ${K(v.ex)}`
           : S.law === 'compliance' ? `Private ${K(v.pvBase)} + compliance ${K(v.lawCost)} = ${K(v.pv)} · External ${K(v.ex)}`

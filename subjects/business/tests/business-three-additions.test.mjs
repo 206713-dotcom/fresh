@@ -244,5 +244,9 @@ test('mock result markup renders boundary grade or the no-grade notice with prox
   assert.ok(html.includes('site/grade-boundaries.js?v='));
   assert.ok(html.includes('site/case-of-day.js?v='));
   assert.match(html, /site\/app\.js\?v=inside-11/);
-  assert.match(read('sw.js'), /const CACHE_VERSION = 'v99';/);
+  const sw = read('sw.js');
+  const cacheVersion = /const CACHE_VERSION = '([^']+)';/.exec(sw)?.[1];
+  assert.ok(cacheVersion, 'sw.js declares CACHE_VERSION');
+  assert.match(sw, /const ASSETS_CACHE = PREFIX \+ CACHE_VERSION \+ '-assets';/);
+  assert.match(sw, /const DATA_CACHE = PREFIX \+ CACHE_VERSION \+ '-data';/);
 });

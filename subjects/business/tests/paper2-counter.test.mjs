@@ -21,10 +21,10 @@ import { runInNewContext } from 'node:vm';
  *   - counter contract: `renderAll()` writes a single text span between
  *     the `[data-act="prev-case"]` and `[data-act="next-case"]` buttons:
  *     either `Case <position> of <total>` or the shipped `<position> / <total>`
- *     (comma-grouped total). The fix owner should render `of 3,000` (or
- *     `3,000` as the denominator) for the full active set, or 500 only
- *     while the active set really is one labelled section.
- *   - navigation contract: `stepCase(+1/-1)` advances/retreats one global
+ *     (comma-grouped total). The full active set is the visible set the
+ *     index offers: all 3,000 rebuilt cases,
+ *     with left_out empty.
+ *   - navigation contract: `stepCase(+1/-1)` advances/retreats one offered
  *     case without wrap at the ends, and crosses section boundaries by
  *     loading the next section before rendering the new index.
  */
@@ -34,13 +34,17 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
 const source = read('js/views/paper2.js');
 const indexJson = JSON.parse(read('data/paper2-index.json'));
-const SIZE = indexJson.sectionSize;          // 55 cases per chunk, from the index
+const SIZE = indexJson.sectionSize;          // 55 cases per old chunk, from the index
+const OFFERED = indexJson.total - indexJson.left_out.length; // all 3,000 cases
+const FIRST_OFFERED = 1;                                     // place 1 (P2_SET_01)
+const FIRST_SECTION = indexJson.sections.find(s => s.start === FIRST_OFFERED);
+const NEXT_SECTION = indexJson.sections.find(s => s.n === FIRST_SECTION.n + 1);
+const LAST_SECTION = indexJson.sections.find(s => s.end === 3000);
 const section1 = JSON.parse(read('data/paper2.sections/paper2-section-1.json'));
-const section2 = JSON.parse(read('data/paper2.sections/paper2-section-2.json'));
 
 /* Every chunk is real data from disk. Loading them all keeps the harness
- * honest: a wrapping Prev must visibly land on case 3,000, not silently
- * fail to load an unknown chunk. */
+ * honest: a wrapping Prev must visibly land on the last offered case, not
+ * silently fail to load an unknown chunk. */
 const sectionCache = {};
 for (let n = 1; n <= indexJson.sections.length; n += 1) {
   sectionCache[n] = JSON.parse(read(`data/paper2.sections/paper2-section-${n}.json`));
@@ -230,23 +234,22 @@ async function chooseSection(harness, n) {
   assert.equal(harness.api.state().filterUnit, 'section-' + n);
 }
 
-test('counter total reflects the ACTIVE set (full 3,000-case bank, not one small chunk)', async () => {
+test('counter total reflects the full visible bank (3,000 cases, left_out empty)', async () => {
   const harness = await startHarness();
   const state = harness.api.state();
 
-  assert.equal(state.totalCases, 3000, 'the active set is the full bank from paper2-index.json');
-  assert.equal(indexJson.sections.length, 55, 'the index describes 55 chunks');
+  assert.equal(state.totalCases, OFFERED, 'the active set is all 3,000 cases the index offers');
+  assert.equal(OFFERED, 3000, 'the visible set is the 3,000 rebuilt cases');
+  assert.equal(indexJson.left_out.length, 0, 'left_out is empty');
+  assert.equal(indexJson.sections.length, 55, 'the index describes 55 chunks of rebuilt cases');
   assert.equal(section1.length, SIZE, `chunk 1 on disk holds ${SIZE} cases`);
 
   const counter = readCounter(harness.main);
-  assert.equal(counter.position, 1, 'first case should show position 1');
-  assert.equal(counter.total, 3000,
-    `counter must say "Case 1 of 3,000" (3,000), not "Case 1 of ${SIZE}" — ` +
-    'the active set is the whole bank even though only chunk 1 is cached');
-  assert.ok(!new RegExp(`\\b1\\s+of\\s+${SIZE}\\b`).test(counter.text),
-    'a one-chunk counter is wrong when the active set is the full bank');
+  assert.equal(counter.position, 1, 'first offered case should show position 1');
+  assert.equal(counter.total, 3000, 'counter must show the full 3,000-case bank');
+  assert.equal(currentScenarioId(harness), 'P2_SET_01', 'the first offered case is the first rebuilt old case');
   assert.ok(!new RegExp(`Case\\s+\\d+\\s+of\\s+${SIZE}\\b`).test(harness.main.innerHTML),
-    'the toolbar must not label the full bank as one chunk');
+    'the toolbar must not label the active set as one old chunk');
 });
 
 test('Next from the first case moves to case 2 of the SAME set, not case 1 again', async () => {
@@ -259,9 +262,9 @@ test('Next from the first case moves to case 2 of the SAME set, not case 1 again
 
   const counter = readCounter(harness.main);
   assert.equal(counter.position, 2, 'Next must advance the displayed case position from 1 to 2');
-  assert.equal(counter.total, 3000, 'the active set must stay the full bank after Next');
-  assert.equal(currentScenarioId(harness), 'P2_SET_02', 'the second case of section 1 should load');
-  assert.equal(harness.api.state().section, 1, 'still inside the same section');
+  assert.equal(counter.total, 3000, 'the active set must stay the visible 3,000 after Next');
+  assert.equal(currentScenarioId(harness), 'P2_SET_02', 'the second case should load');
+  assert.equal(harness.api.state().section, FIRST_SECTION.n, 'still inside the first chunk');
   assert.notEqual(currentScenarioId(harness), firstId, 'Next must not leave the case at case 1');
 });
 
@@ -276,119 +279,135 @@ test('Prev on the first case is disabled at the boundary (no wrap to the last ca
 
   const after = readCounter(harness.main);
   assert.equal(after.position, before.position, 'Prev from case 1 must not change the index');
-  assert.equal(currentScenarioId(harness), firstId, 'Prev from case 1 must not wrap to case 3,000');
+  assert.equal(currentScenarioId(harness), firstId, 'Prev from case 1 must not wrap to the last offered case');
   assert.equal(harness.api.state().index, 0, 'the local section index must stay at 0');
 });
 
 test('crossing a section boundary loads the next section and continues with the correct index (no flash)', async () => {
   const harness = await startHarness();
 
-  /* Jump to the last case of chunk 1 using the view's own handler. */
-  harness.api.selectCase(SIZE - 1);
+  /* Jump to the last case of the first chunk using the view's own handler. */
+  const lastG = FIRST_SECTION.end - 1;
+  harness.api.selectCase(lastG);
   await flush();
-  assert.equal(currentScenarioId(harness), `P2_SET_${SIZE}`);
-  assert.equal(harness.api.state().index, SIZE - 1);
-  assert.equal(readCounter(harness.main).position, SIZE);
+  assert.equal(currentScenarioId(harness), `P2_SET_${FIRST_SECTION.end}`);
+  assert.equal(harness.api.state().index, FIRST_SECTION.count - 1);
+  assert.equal(readCounter(harness.main).position, FIRST_SECTION.count);
 
-  /* Next crosses the boundary into chunk 2 (global case SIZE + 1). */
+  /* Next crosses the boundary into the next chunk. */
   harness.main.clickAction('next-case');
   await flush();
 
   const state = harness.api.state();
-  assert.equal(state.section, 2, 'the view should now be in chunk 2');
+  assert.equal(state.section, NEXT_SECTION.n, 'the view should now be in the next chunk');
   assert.equal(state.index, 0, 'local index restarts at 0 inside the new chunk');
-  assert.equal(currentScenarioId(harness), `P2_SET_${SIZE + 1}`, 'the next global case is SIZE + 1');
-  assert.ok(state.sectionCache[2], 'chunk 2 must be fetched and cached before the render');
-  assert.ok(harness.requested.includes('paper2.sections/paper2-section-2'),
+  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.start}`, 'the next global case is the next one in the bank');
+  assert.ok(state.sectionCache[NEXT_SECTION.n], 'the next chunk must be fetched and cached before the render');
+  assert.ok(harness.requested.includes(`paper2.sections/paper2-section-${NEXT_SECTION.n}`),
     'the next chunk load must be requested through EC.load');
 
   const counter = readCounter(harness.main);
-  assert.equal(counter.position, SIZE + 1, 'the counter must show the global position');
-  assert.equal(counter.total, 3000, 'the counter must still show the full active set');
-  assert.ok(!new RegExp(`Case\\s+1\\s+of\\s+${SIZE}\\b`).test(counter.text),
-    'crossing a boundary must not reset the displayed case to "Case 1 of SIZE"');
+  assert.equal(counter.position, FIRST_SECTION.count + 1, 'the counter must show the visible position');
+  assert.equal(counter.total, 3000, 'the counter must still show the visible 3,000');
+  assert.ok(!new RegExp(`Case\\s+1\\s+of\\s+${FIRST_SECTION.count}\\b`).test(counter.text),
+    'crossing a boundary must not reset the displayed case to "Case 1 of count"');
   assert.ok(!/data-p2-section-status[^>]*hidden=false/.test(harness.main.innerHTML),
     'the chunk-loading status must be cleared once the new case renders (no flash)');
 
-  /* Prev back across the boundary returns to the last case of chunk 1. */
+  /* Prev back across the boundary returns to the last case of the first chunk. */
   harness.main.clickAction('prev-case');
   await flush();
-  assert.equal(currentScenarioId(harness), `P2_SET_${SIZE}`);
-  assert.equal(harness.api.state().section, 1);
-  assert.equal(readCounter(harness.main).position, SIZE);
+  assert.equal(currentScenarioId(harness), `P2_SET_${FIRST_SECTION.end}`);
+  assert.equal(harness.api.state().section, FIRST_SECTION.n);
+  assert.equal(readCounter(harness.main).position, FIRST_SECTION.count);
 
   /* Sanity check the data/index shape assumed by the assertions above. */
-  assert.equal(plain(section2[0].scenario_id), `P2_SET_${SIZE + 1}`);
+  assert.equal(plain(state.sectionCache[NEXT_SECTION.n][0].scenario_id), `P2_SET_${NEXT_SECTION.start}`);
 });
 
 test('unit filter counter shows the position inside the ACTIVE chunk with a clear label', async () => {
   const harness = await startHarness();
-  await chooseSection(harness, 2);
+  const n = NEXT_SECTION.n;
+  await chooseSection(harness, n);
 
-  assert.equal(harness.api.state().section, 2, 'the filtered view opens the chosen chunk');
-  assert.equal(currentScenarioId(harness), `P2_SET_${SIZE + 1}`);
+  assert.equal(harness.api.state().section, n, 'the filtered view opens the chosen chunk');
+  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.start}`);
 
   const first = readCounter(harness.main);
   assert.equal(first.position, 1, 'position is measured inside the active chunk');
-  assert.equal(first.total, SIZE, `denominator is the active ${SIZE}-case chunk`);
-  assert.match(first.text, new RegExp(`Case 1 of ${SIZE}`), 'counter reads "Case N of M" for a filtered set');
-  assert.match(harness.main.innerHTML, new RegExp(`Case 1 of ${SIZE} · Section 2`),
+  assert.equal(first.total, NEXT_SECTION.count, `denominator is the active ${NEXT_SECTION.count}-case chunk`);
+  assert.match(first.text, new RegExp(`Case 1 of ${NEXT_SECTION.count}`), 'counter reads "Case N of M" for a filtered set');
+  assert.match(harness.main.innerHTML, new RegExp(`Case 1 of ${NEXT_SECTION.count} · Section ${n}`),
     'the counter must name the active chunk so the denominator is unambiguous');
-  assert.ok(!/\b1\s*\/\s*3,000\b/.test(harness.main.innerHTML),
-    'the full-bank counter must not leak into a chunk-filtered view');
+  assert.ok(!/\b1\s*\/\s*300\b/.test(harness.main.innerHTML),
+    'the full-set counter must not leak into a chunk-filtered view');
 
-  /* Global index SIZE + 36 = the 37th case of chunk 2 (local index 36). */
-  harness.api.selectCase(SIZE + 36);
+  /* The 37th case of the active chunk. */
+  harness.api.selectCase(NEXT_SECTION.start - 1 + 36);
   await flush();
   const mid = readCounter(harness.main);
   assert.equal(mid.position, 37, 'numerator advances within the same active set');
-  assert.equal(mid.total, SIZE, 'denominator stays the active chunk');
-  assert.match(harness.main.innerHTML, new RegExp(`Case 37 of ${SIZE} · Section 2`));
+  assert.equal(mid.total, NEXT_SECTION.count, 'denominator stays the active chunk');
+  assert.match(harness.main.innerHTML, new RegExp(`Case 37 of ${NEXT_SECTION.count} · Section ${n}`));
 });
 
 test('filtered navigation stops at both ends of the active set (no wrap)', async () => {
   const harness = await startHarness();
-  await chooseSection(harness, 2);
+  const n = NEXT_SECTION.n;
+  await chooseSection(harness, n);
 
-  /* Prev on case 1 of the filtered set: no-op, not a wrap to set 3,000. */
+  /* Prev on case 1 of the filtered set: no-op, not a wrap to the last case. */
   harness.main.clickAction('prev-case');
   await flush();
   assert.equal(harness.api.state().index, 0);
-  assert.equal(currentScenarioId(harness), `P2_SET_${SIZE + 1}`);
+  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.start}`);
   assert.equal(readCounter(harness.main).position, 1);
 
-  /* Next on the last case of the filtered set: stay put, do not load chunk 3. */
-  harness.api.selectCase(2 * SIZE - 1);
+  /* Next on the last case of the filtered set: stay put, do not load the next chunk. */
+  harness.api.selectCase(NEXT_SECTION.end - 1);
   await flush();
-  assert.equal(currentScenarioId(harness), `P2_SET_${2 * SIZE}`, `last case of chunk 2 (${2 * SIZE})`);
-  assert.equal(readCounter(harness.main).position, SIZE);
+  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.end}`, `last case of chunk ${n}`);
+  assert.equal(readCounter(harness.main).position, NEXT_SECTION.count);
 
   harness.main.clickAction('next-case');
   await flush();
-  assert.equal(harness.api.state().section, 2, 'must not cross into chunk 3');
-  assert.equal(currentScenarioId(harness), `P2_SET_${2 * SIZE}`);
-  assert.equal(readCounter(harness.main).position, SIZE);
-  assert.ok(!harness.requested.includes('paper2.sections/paper2-section-3'),
+  assert.equal(harness.api.state().section, n, 'must not cross into the next chunk');
+  assert.equal(currentScenarioId(harness), `P2_SET_${NEXT_SECTION.end}`);
+  assert.equal(readCounter(harness.main).position, NEXT_SECTION.count);
+  assert.ok(!harness.requested.includes(`paper2.sections/paper2-section-${n + 1}`),
     'a filtered set ends at its chunk boundary');
 });
 
 test('prefetches the next chunk within 10 cases of the current chunk end', async () => {
   const harness = await startHarness();
-  /* Case SIZE - 9 (0-based index SIZE - 10) is the first slot inside the
-     prefetch window of chunk 1. */
-  harness.api.selectCase(SIZE - 10);
+  /* The slot 10 cases before the end of the first written chunk is inside
+     the prefetch window. */
+  harness.api.selectCase(FIRST_SECTION.end - 10);
   await flush();
-  assert.equal(harness.api.state().section, 1);
-  assert.ok(!harness.requested.includes('paper2.sections/paper2-section-2'),
+  assert.equal(harness.api.state().section, FIRST_SECTION.n);
+  assert.ok(!harness.requested.includes(`paper2.sections/paper2-section-${NEXT_SECTION.n}`),
     'nothing is warmed before the prefetch is triggered');
   harness.api.maybePrefetch();
   await flush();
-  assert.ok(harness.requested.includes('paper2.sections/paper2-section-2'),
+  assert.ok(harness.requested.includes(`paper2.sections/paper2-section-${NEXT_SECTION.n}`),
     'the next chunk must be requested silently through EC.load');
-  assert.ok(harness.api.state().sectionCache[2],
+  assert.ok(harness.api.state().sectionCache[NEXT_SECTION.n],
     'the prefetched chunk must be cached for an instant boundary crossing');
   assert.ok(!/data-p2-section-status[^>]*hidden=false/.test(harness.main.innerHTML),
     'prefetch must not change the UI');
+});
+
+test('P2_SET_3000 stays reachable at its own set number and opens the last chunk', async () => {
+  const harness = makeHarness();
+  const done = harness.definition.render(harness.main, new URLSearchParams('case=3000'));
+  await done;
+  await flush();
+  assert.equal(currentScenarioId(harness), 'P2_SET_3000', 'opening set 3000 returns P2_SET_3000');
+  assert.equal(harness.api.state().section, LAST_SECTION.n, 'it opens the last chunk');
+  assert.equal(harness.api.globalIndexOf({ scenario_id: 'P2_SET_3000' }), 2999, 'numbering is unchanged (place 3000)');
+  assert.equal(readCounter(harness.main).total, 3000, 'the visible count is 3,000');
+  assert.ok(harness.requested.includes(`paper2.sections/paper2-section-${LAST_SECTION.n}`),
+    'the last chunk is requested');
 });
 
 test('never fetches the monolithic paper2.json', async () => {

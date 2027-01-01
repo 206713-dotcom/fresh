@@ -415,12 +415,15 @@
   const BAND_AO_SHORT = { ao1: 'knowledge', ao2: 'application', ao3: 'analysis', ao4: 'evaluation' };
   const BAND_PART_TITLES = {
     knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis',
-    evaluation: 'Evaluation', application_analysis: 'Application and analysis'
+    evaluation: 'Evaluation', application_analysis: 'Application and analysis',
+    points: 'Points identified', identification: 'Identification', explanation: 'Explanation'
   };
   const BAND_TIERS = [
     { re: /^knowledge_max_(\d+)$/, aoKeys: ['ao1'], order: 1 },
+    { re: /^(?:points|identification)_max_(\d+)$/, aoKeys: ['ao1'], order: 1 },
     { re: /^application_max_(\d+)$/, aoKeys: ['ao2'], order: 2 },
     { re: /^application_analysis_max_(\d+)$/, aoKeys: ['ao2', 'ao3'], order: 2.5 },
+    { re: /^explanation_max_(\d+)$/, aoKeys: ['ao2', 'ao3'], order: 2.5 },
     { re: /^analysis_max_(\d+)$/, aoKeys: ['ao3'], order: 3 },
     { re: /^evaluation_max_(\d+)$/, aoKeys: ['ao4'], order: 4 }
   ];
@@ -460,6 +463,9 @@
     if (!ms) return null;
     const markValue = num(q.mark_value != null ? q.mark_value : q.marks, 0);
     const keys = Object.keys(ms);
+    /* Calculation schemes carry working/answer marks rather than AO band
+       wording; they show the allocation panels, not a guessed AO ladder. */
+    if (keys.some(function (k) { return /^(?:working_max_|answer_max_)/.test(k); })) return null;
 
     const levelRungs = [];
     keys.forEach(function (key) {
@@ -664,13 +670,73 @@
       }).join('') + '</div>';
   }
 
+  /* Collapsible "What each band needs" dropdown. Open/closed is remembered for
+     the browser session (sessionStorage), so it stays as he left it from one
+     question to the next instead of springing open on every rerender. */
+  const BAND_OPEN_KEY = 'biz.band_ladder_open';
+  let bandBodySeq = 0;
+  let bandOpenScrollY = null;
+
+  function bandLadderIsOpen() {
+    try { return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(BAND_OPEN_KEY) === '1'; }
+    catch (e) { return false; }
+  }
+  function bandLadderSetOpen(open) {
+    try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(BAND_OPEN_KEY, open ? '1' : '0'); } catch (e) { }
+  }
+  function bandIsPhone() {
+    try {
+      if (typeof window === 'undefined') return false;
+      if (typeof window.matchMedia === 'function') return window.matchMedia('(max-width: 760px)').matches;
+      return (window.innerWidth || 0) <= 760;
+    } catch (e) { return false; }
+  }
+  function bandScrollY() {
+    try { return typeof window !== 'undefined' && window.scrollY != null ? window.scrollY : null; }
+    catch (e) { return null; }
+  }
+  function wireBandLadders() {
+    if (typeof document === 'undefined' || typeof document.addEventListener !== 'function' || document._bmBandLaddersWired) return;
+    document._bmBandLaddersWired = true;
+    document.addEventListener('click', function (e) {
+      const toggle = e.target && e.target.closest && e.target.closest('[data-bm-band-toggle]');
+      if (!toggle) return;
+      const section = toggle.closest('[data-bm-band-ladder]');
+      const body = section && section.querySelector('[data-bm-band-body]');
+      if (!body) return;
+      const open = body.hidden;
+      const phone = bandIsPhone();
+      const yBefore = bandScrollY();
+      body.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      bandLadderSetOpen(open);
+      if (open) {
+        if (phone) bandOpenScrollY = yBefore;
+        if (phone && typeof toggle.scrollIntoView === 'function') {
+          try { toggle.scrollIntoView({ block: 'start' }); } catch (err) { }
+        }
+      } else {
+        const restoreY = bandOpenScrollY != null ? bandOpenScrollY : yBefore;
+        bandOpenScrollY = null;
+        if (restoreY != null && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          try { window.scrollTo(0, restoreY); } catch (err) { }
+        }
+      }
+    });
+  }
+  wireBandLadders();
+
   function bandLadderHtml(q, result) {
     const ladder = buildBandLadder(q);
     if (!ladder) return '';
     const reachedIndex = reachedIndexInLadder(ladder, result);
     const hasResult = !!(result && result.totalScore != null);
-    let out = '<section class="bm-ladder" data-bm-band-ladder data-source="scheme" data-band-kind="' + esc(ladder.kind) + '" aria-label="Mark bands" style="margin:0;padding:12px 14px;display:grid;gap:8px">';
-    out += '<p class="kicker" style="margin:0">What each band needs · from this question\'s mark scheme</p>';
+    const open = bandLadderIsOpen();
+    const bodyId = 'bm-bands-' + (++bandBodySeq);
+    let out = '<section class="bm-ladder" data-bm-band-ladder data-source="scheme" data-band-kind="' + esc(ladder.kind) + '" aria-label="Mark bands" style="margin:0;padding:0;display:block">';
+    out += '<button type="button" class="bm-ladder-toggle" data-bm-band-toggle aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + esc(bodyId) + '"><span>What each band needs</span><span class="bm-band-chev" aria-hidden="true"></span></button>';
+    out += '<div id="' + esc(bodyId) + '" class="bm-ladder-body" data-bm-band-body' + (open ? '' : ' hidden') + ' style="display:grid;gap:8px;padding:0 14px 12px">';
+    out += '<p class="kicker" style="margin:0">Bands from this question\'s mark scheme</p>';
     out += '<div style="display:grid;gap:7px">';
     ladder.rungs.forEach(function (r, i) {
       const reached = hasResult && i === reachedIndex;
@@ -734,6 +800,8 @@
     reachedIndexInLadder: reachedIndexInLadder,
     bandVerdict: bandVerdict,
     bandLadderHtml: bandLadderHtml,
+    bandLadderIsOpen: bandLadderIsOpen,
+    wireBandLadders: wireBandLadders,
     bandFeedbackHtml: bandFeedbackHtml
   });
 }());

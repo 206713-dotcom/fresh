@@ -47,13 +47,14 @@
 
 /* Midnight: light-surfaced cards keep dark ink so text stays readable on
    the light surface (Daylight is untouched). */
-html[data-theme="midnight"] .kt { color: #132c27; }
+html[data-theme="midnight"] .kt { background: #dfe8b0; color: #132c27; }
 html[data-theme="midnight"] .ble-worddrop,
 html[data-theme="midnight"] .ble-worddrop h3,
 html[data-theme="midnight"] .ble-worddrop .ble-gap,
 html[data-theme="midnight"] .ble-worddrop .ble-word,
 html[data-theme="midnight"] .ble-worddrop .ble-gaps li strong,
 html[data-theme="midnight"] .ble-worddrop li { color: #132c27; }
+html[data-theme="midnight"] .ble-worddrop .hm-note { color: #3d5a4c; }
 /* Flashcards deck picker: readable in Midnight (theme-scoped). */
 html[data-theme="midnight"] .pr-select { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
 html[data-theme="midnight"] .pr-select option { background: var(--card); color: var(--ink); }
@@ -522,6 +523,22 @@ html.dark:root body .case-nav .chip { background: var(--card); color: var(--ink)
 html.dark:root body .case-nav .chip.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
 
 /* 7. .sheet-block header gradients and .sh-table heads that are near-white (covered above) */
+
+/* 8. Review mark scheme cards (.bt-scheme) and My progress saved-answer cards
+   (.bt-rec): follow the dark card surface instead of the daylight cream /
+   translucent white fills. Grade badges: A/A* keep the theme --good on dark. */
+html.dark:root body .bt-scheme { background: var(--card); color: var(--ink-2); }
+html.dark:root body .bt-scheme b { color: var(--ink); }
+html.dark:root body .bt-rec { background: var(--card); color: var(--ink); border-color: var(--line); }
+/* The practice answer card's mark scheme and result panel: same daylight cream / lime gradient, so they follow the dark card too. */
+html.dark:root body .wq-scheme { background: var(--card); }
+html.dark:root body .wr { background: var(--card); }
+html.dark:root body .bt-grade[data-g="A"],
+html.dark:root body .bt-grade[data-g="A*"] { color: var(--good); }
+
+/* Blueprint: links/tab labels that sit directly on the blue page wash. */
+html[data-theme="blueprint"] .bt-anchors a { color: var(--accent-2); }
+html[data-theme="blueprint"] .seg.bt-tabs button:not(.is-on) { color: var(--ink); }
 
 /* ---------- top bar: the Fresh subject strip (its own file is outside this folder) ---------- */
 html.dark:root body .fresh-subject-bar { background: var(--paper); border-bottom-color: var(--line); color: var(--ink); }

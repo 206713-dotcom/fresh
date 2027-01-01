@@ -15,7 +15,7 @@
   const tag = document.currentScript, key = tag.dataset.subject, ME = LIST[key];
   if (window.OwnAI || !window.FreshAIGate || !ME) return;
   const HERE = new URL('./', tag.src).href, FILES = window.OWN_AI_FILES || ME.files;   // OWN_AI_FILES: a local copy, for testing
-  const make = () => { const w = new Worker(HERE + 'worker.mjs?v=2', { type: 'module' }); w.postMessage({ type: 'who', id: key, files: FILES, whole: ME.whole }); return w; };
+  const make = () => { const w = new Worker(HERE + 'worker.mjs?v=3', { type: 'module' }); w.postMessage({ type: 'who', id: key, files: FILES, whole: ME.whole }); return w; };
   // one short job in a worker of its own (is it saved? · download it)
   let stop = null;
   const job = (type, key, report) => new Promise((yes, no) => {

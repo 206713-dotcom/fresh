@@ -1276,11 +1276,11 @@
                 (isCorrect ? "Senior Examiner Assessment: Full Marks (+" + bonus + " Coins)"
                            : "Senior Examiner Assessment &amp; Mark Scheme") + '</h4>' +
               '<p class="text-xs text-[var(--surface-muted)] mt-0.5">' +
-                (isCorrect ? "Flawless active recall under timed conditions. You matched the Cambridge mark scheme."
-                           : "Time expired or a distractor was selected. Study the official mark scheme phrasing below.") +
+                (isCorrect ? "Flawless active recall under timed conditions. You matched the mark scheme."
+                           : "Time expired or a distractor was selected. Study the answer below.") +
               '</p></div></div>' +
           '<div class="rounded-lg border border-[var(--surface-line)] bg-[var(--surface)] p-4 text-xs sm:text-sm leading-relaxed text-[var(--surface-text)]">' +
-            '<span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--surface-accent)] mb-1">Official Cambridge Mark Scheme</span>' +
+            '<span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--surface-accent)] mb-1">Model answer</span>' +
             esc(st.challengeQ.correctAnswer) + '</div>' +
           '<div class="flex flex-wrap items-center justify-between gap-3 pt-1">' +
             '<div class="flex flex-wrap items-center gap-2">' +

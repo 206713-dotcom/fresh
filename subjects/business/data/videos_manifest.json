@@ -954,7 +954,7 @@
               },
               {
                 "type": "public_panel",
-                "id": "public",
+                "id": "social",
                 "label": "Public services",
                 "color": "#2E8B57"
               },
@@ -1624,7 +1624,7 @@
       "learning_objectives": [
         "Compare sole traders, partnerships, Ltd companies and Plc companies",
         "Distinguish limited from unlimited liability using correct visual logic",
-        "Explain franchises, joint ventures and public corporations"
+        "Explain franchises, joint ventures and social enterprises"
       ],
       "scenes": [
         {
@@ -1637,7 +1637,7 @@
             "Sole trader and partnership",
             "Private Ltd and public Plc",
             "Franchise and joint venture",
-            "Public corporation"
+            "Social enterprise"
           ],
           "animation_directives": {
             "layout": "org_chart_morphing_through_seven_ownership_nodes",
@@ -1662,8 +1662,8 @@
               },
               {
                 "type": "org_node",
-                "id": "public",
-                "label": "Public corporation",
+                "id": "social",
+                "label": "Social enterprise",
                 "color": "#2E8B57"
               }
             ],
@@ -1679,11 +1679,11 @@
               },
               {
                 "at_sec": 16,
-                "directive": "Reveal franchise, joint venture and public corporation nodes"
+                "directive": "Reveal franchise, joint venture and social enterprise nodes"
               }
             ]
           },
-          "voiceover_script": "There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a public corporation is state-owned.",
+          "voiceover_script": "There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a social enterprise helps people.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "sole trader",
@@ -1692,7 +1692,7 @@
             "public limited company",
             "franchise",
             "joint venture",
-            "public corporation"
+            "social enterprise"
           ]
         },
         {
@@ -6196,7 +6196,7 @@
       "status": "APPROVED",
       "learning_objectives": [
         "Interpret a product life cycle diagram and recommend extension strategies",
-        "Distinguish cost-plus, competitive, penetration, skimming, dynamic and loss leader pricing",
+        "Distinguish cost-plus, competitive, penetration, skimming and dynamic pricing, and recognise loss leader as a promotional tactic",
         "Explain distribution channels and evaluate a coherent four Ps plan"
       ],
       "scenes": [
@@ -6512,7 +6512,7 @@
           "on_screen_labels": [
             "Cost plus: cost plus mark up",
             "Competitive: match rivals",
-            "Dynamic and loss leader"
+            "Dynamic pricing and loss leader (promotional tactic)"
           ],
           "animation_directives": {
             "layout": "four_price_tag_panels_with_revenue_lines",
@@ -6538,7 +6538,7 @@
               {
                 "type": "tag",
                 "id": "leader",
-                "label": "Loss leader tag",
+                "label": "Loss leader (promotional tactic) tag",
                 "color": "#D64550"
               }
             ],
@@ -6554,19 +6554,19 @@
               },
               {
                 "at_sec": 22,
-                "directive": "Loss leader tag dips and store traffic rises"
+                "directive": "Loss leader (promotional tactic) tag dips and store traffic rises"
               }
             ],
             "split_panels": [
               "cost plus and competitive",
-              "dynamic and loss leader"
+              "dynamic pricing and loss leader (promotional tactic)"
             ],
             "lines": [
               "revenue direction up",
               "revenue direction down"
             ]
           },
-          "voiceover_script": "Cost plus pricing is the cost of manufacturing the product plus a profit mark up. Competitive pricing sets the product in line with rivals to protect market share. Dynamic pricing changes the price online as demand shifts; the tag flickers with a demand meter. A loss leader sells one item cheaply to draw shoppers into the range. Revenue direction lines rise or dip with each method, and no formula is needed here.",
+          "voiceover_script": "Cost plus pricing is the cost of manufacturing the product plus a profit mark up. Competitive pricing sets the product in line with rivals to protect market share. Dynamic pricing changes the price online as demand shifts; the tag flickers with a demand meter. A loss leader is a promotional tactic, not one of 0264 pricing methods. Revenue direction lines rise or dip with each method, and no formula is needed here.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "cost-plus pricing",
@@ -6865,7 +6865,7 @@
         "options": [
           "Penetration pricing",
           "Price skimming",
-          "Loss leader",
+          "Loss leader (promotional tactic)",
           "Competitive pricing only"
         ],
         "correct_index": 1,
@@ -8542,7 +8542,7 @@
                 "tick": 100
               },
               "y": {
-                "label": "Costs and revenue ($)",
+                "label": "Costs and revenue (£)",
                 "min": 0,
                 "max": 6000,
                 "tick": 1000
@@ -12773,11 +12773,11 @@
               },
               {
                 "at_sec": 112,
-                "directive": "Answer card locks at forty point zero zero percent"
+                "directive": "Answer card locks at forty percent"
               }
             ]
           },
-          "voiceover_script": "Third ratio: Gross Profit Margin measures profitability. Formula: gross profit divided by revenue, times one hundred. Substitute eighty thousand over two hundred thousand, times one hundred. Eighty divided by two hundred is zero point four; the Gross Profit Margin is forty point zero zero percent. That means forty pence of every sales pound remains after direct costs, before overheads. Compare it with the profit margin to see what overheads take.",
+          "voiceover_script": "Third ratio: Gross Profit Margin measures profitability. Formula: gross profit divided by revenue, times one hundred. Substitute eighty thousand over two hundred thousand, times one hundred. Eighty divided by two hundred is zero point four; the Gross Profit Margin is forty percent of sales revenue. That means forty pence of every sales pound remains after direct costs, before overheads. Compare it with the profit margin to see what overheads take.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "Gross Profit Margin",
@@ -12841,11 +12841,11 @@
               },
               {
                 "at_sec": 140,
-                "directive": "Answer card reads fifteen point zero zero percent"
+                "directive": "Answer card reads fifteen percent"
               }
             ]
           },
-          "voiceover_script": "Fourth ratio: Profit Margin. Formula: profit divided by revenue, times one hundred. Substitute thirty thousand over two hundred thousand, times one hundred. Thirty divided by two hundred is zero point one five; Profit Margin is fifteen point zero zero percent. Gross Profit Margin was forty percent, so overheads consumed twenty-five percentage points of sales. Because expenses are large, therefore net profit is thin, so rising rent would hurt quickly.",
+          "voiceover_script": "Fourth ratio: Profit Margin. Formula: profit divided by revenue, times one hundred. Substitute thirty thousand over two hundred thousand, times one hundred. Thirty divided by two hundred is zero point one five; the Profit Margin is fifteen percent of sales. Gross Profit Margin was forty percent, so overheads consumed twenty-five percentage points of sales. Because expenses are large, therefore net profit is thin, so rising rent would hurt quickly.",
           "word_count": 69,
           "syllabus_concepts_tagged": [
             "Profit Margin",
@@ -13872,7 +13872,7 @@
               }
             ]
           },
-          "voiceover_script": "Meet Cocoa Grove Collective, a co operative that runs a cocoa processing plant. Thick arrows spill out of the factory: smoke, waste water and jobs. Some spillovers harm neighbours, others help them. These effects sit outside the firm's own accounts, yet they shape real decisions for everyone nearby.",
+          "voiceover_script": "Meet Cocoa Grove Collective, a social enterprise that runs a cocoa processing plant. Thick arrows spill out of the factory: smoke, waste water and jobs. Some spillovers harm neighbours, others help them. These effects sit outside the firm's own accounts, yet they shape real decisions for everyone nearby.",
           "word_count": 48,
           "syllabus_concepts_tagged": [
             "external costs",
@@ -14146,7 +14146,7 @@
               }
             ]
           },
-          "voiceover_script": "Ethical issues create conflicts. Wages here are eight pounds an hour; a fair wage is ten. For one hundred twenty workers on forty hour weeks across fifty working weeks, that adds four hundred eighty thousand pounds a year. Certified cocoa costs two thousand one hundred pounds a tonne instead of one thousand eight hundred, adding six hundred thousand pounds on two thousand tonnes. Cheaper inputs lift short term margin, but they may hide child labour and damage the co operative's reputation.",
+          "voiceover_script": "Ethical issues create conflicts. Wages here are eight pounds an hour; a fair wage is ten. For one hundred twenty workers on forty hour weeks across fifty working weeks, that adds four hundred eighty thousand pounds a year. Certified cocoa costs two thousand one hundred pounds a tonne instead of one thousand eight hundred, adding six hundred thousand pounds on two thousand tonnes. Cheaper inputs lift short term margin, but they may hide child labour and damage the social enterprise's reputation.",
           "word_count": 81,
           "syllabus_concepts_tagged": [
             "Ethical Issue",
@@ -14290,7 +14290,7 @@
               }
             ]
           },
-          "voiceover_script": "Two sides, one decision. Being ethical can improve reputation, attract customers and employees, and reduce legal risk. Loyal buyers may accept a higher price. Yet ethical sourcing raises costs, and a price disadvantage can lose price sensitive orders. Paying fair wages may force job cuts instead of fairer jobs. The balance depends on whether customers value the story enough to pay. In a downturn, cost cutting may win the argument; in a boom, brand trust can win it for this co operative and its buyers.",
+          "voiceover_script": "Two sides, one decision. Being ethical can improve reputation, attract customers and employees, and reduce legal risk. Loyal buyers may accept a higher price. Yet ethical sourcing raises costs, and a price disadvantage can lose price sensitive orders. Paying fair wages may force job cuts instead of fairer jobs. The balance depends on whether customers value the story enough to pay. In a downturn, cost cutting may win the argument; in a boom, brand trust can win it for this social enterprise and its buyers.",
           "word_count": 85,
           "syllabus_concepts_tagged": [
             "ethical objectives",

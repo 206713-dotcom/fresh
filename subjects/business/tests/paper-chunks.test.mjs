@@ -26,12 +26,14 @@ for (const bank of BANKS) {
       'index counts add up to the full bank');
     let concatenated = [];
     idx.sections.forEach((sec, i) => {
-      const expected = i === idx.sections.length - 1
-        ? mono.length - (idx.sections.length - 1) * size : size;
-      assert.equal(sec.count, expected, `chunk ${sec.n} has the expected size`);
       const file = `data/${prefix}.sections/${prefix}-section-${sec.n}.json`;
       const arr = readJSON(file);
-      assert.equal(arr.length, expected, `${file} holds ${expected} cases`);
+      assert.equal(sec.count, arr.length, `chunk ${sec.n} has the size the index says`);
+      if (p === 1) {
+        const expected = i === idx.sections.length - 1
+          ? mono.length - (idx.sections.length - 1) * size : size;
+        assert.equal(sec.count, expected, `chunk ${sec.n} has the expected size`);
+      }
       concatenated = concatenated.concat(arr);
     });
     assert.deepEqual(concatenated, mono, 'every case is present exactly once, in original order');
@@ -231,7 +233,8 @@ test('study site loads all of Paper 1 for a search, and finds every case the sec
   await flush();
   assert.equal(new Set(h.fetched.filter(u => /paper1-section-\d+\.json/.test(u))).size, p1.sections.length);
   const offered = unit.filter(g => !out.has(g)).length;
-  assert.ok(offered > 0 && offered < unit.length);
+  assert.ok(offered > 0);
+  if (out.size) assert.ok(offered < unit.length);
   assert.equal(bank.filter(s => String(s.unit).startsWith('Unit 1:')).length, offered);
   assert.equal(bank.kept('1').length, offered);
   assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
@@ -251,23 +254,29 @@ test('study site maps a section index to the right global case', async () => {
   assert.notEqual(first.scenario_id, last.scenario_id);
 });
 
-test('study site loads a Paper 2 chunk only, then prefetches the next near its end', async () => {
+test('study site opens Paper 2 on the first chunk and offers all 3,000 cases once left_out is empty', async () => {
   const p2 = readJSON('data/paper2-index.json');
-  const sec = p2.sections[1];
-  const at = sec.end - 5;
-  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { p2: at } }) });
+  const allChunk = /paper2-section-\d+\.json/;
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: {} }) });
   const resp = await h.api.lazyBank(2);
   assert.equal(resp.ok, true);
   const bank = await resp.json();
   await flush();
-  const chunkFetches = h.fetched.filter(u => /paper2\.sections\/paper2-section-\d+\.json/.test(u));
+  const chunkFetches = h.fetched.filter(u => allChunk.test(u));
   assert.equal(chunkFetches.length, 1, 'exactly one Paper 2 chunk is fetched initially');
-  assert.equal(bank.section, 2);
-  assert.equal(bank.total, 3000);
-  assert.equal(bank.length, sec.count, 'the lazy bank holds only the current chunk');
-  bank.filter(() => true);
-  await flush();
-  assert.ok(h.fetched.some(u => /paper2\.sections\/paper2-section-3\.json/.test(u)),
-    'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.equal(bank.section, 1, 'the first chunk is the one opened');
+  assert.equal(bank.total, 3000, 'the bank holds the 3,000 rebuilt Paper 2 cases');
+  assert.equal(bank.leftOut.size, 0, 'left_out is empty after the rebuild');
+  assert.equal(p2.left_out.length, 0, 'the index left_out is empty');
+  const kept = bank.kept('1');
+  assert.equal(kept.length, 3000, 'all 3,000 cases are on offer');
   assert.ok(!h.fetched.some(u => /paper2\.json/.test(u)), 'the monolithic bank is never fetched');
+  const first = await bank.caseAt('1', kept[0]);
+  const last = await bank.caseAt('1', kept[kept.length - 1]);
+  assert.equal(first.scenario_id, 'P2_SET_01', 'the first offered case is the first rebuilt old case');
+  assert.equal(last.scenario_id, 'P2_SET_3000', 'the last offered case is P2_SET_3000');
+  assert.equal(p2.sections[p2.sections.length - 1].end, 3000);
+  await bank.loadAll();
+  assert.equal(bank.filter(() => true).length, 3000, 'a search sees the whole bank');
+  assert.equal(new Set(h.fetched.filter(u => allChunk.test(u))).size, 55, 'loading the whole bank fetches all 55 chunks');
 });

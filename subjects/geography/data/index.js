@@ -1,7 +1,7 @@
 /* Fresh Geography: what the site holds. Cambridge IGCSE Geography 0460, for examination in 2027, 2028 and 2029.
    topics: the syllabus's ten topics and their sections (the lessons for them are text in src/t<n>.txt and src/p<n>.txt).
    dse: the sixteen "detailed specific examples" the syllabus asks for, with what each must include (in the syllabus's words).
-   meta: the case studies a student can choose from, three or four for each example (content in data/cases/<id>.js).
+   meta: the case studies a student can choose from, four or five for each example (content in data/cases/<id>.js).
    lat, lon place the dot on the locator map; to marks the destination of a migration. */
 window.GEO = {
   topics: [
@@ -43,7 +43,7 @@ window.GEO = {
     { ref: '4.4.4', topic: 4, title: 'A volcanic eruption', need: ['The causes and impacts of an eruption of a named volcano', 'The responses to the volcanic eruption', 'The strategies and techniques used to manage the impacts of volcanic eruptions'],
       options: ['volcano-merapi-2010', 'volcano-eyjafjallajokull-2010', 'volcano-fuego-2018', 'volcano-pinatubo-1991'] },
     { ref: '5.3.3', topic: 5, title: 'Climate change in a country or region', need: ['The impacts of climate change', 'The responses to climate change', 'The strategies and techniques being used to manage climate change; including sustainable'],
-      options: ['climate-maldives', 'climate-netherlands', 'climate-bangladesh', 'climate-australia'] },
+      options: ['climate-maldives', 'climate-netherlands', 'climate-bangladesh', 'climate-australia', 'climate-iceland'] },
     { ref: '6.2.3', topic: 6, title: 'A population policy', need: ['Reasons for population growth or decline', 'The impacts of a population policy (pro or anti-natalist)'],
       options: ['population-china', 'population-singapore', 'population-japan', 'population-south-korea'] },
     { ref: '6.3.5', topic: 6, title: 'An international migration', need: ['Push and pull factors of a named international migration (named to include the country of origin and destination country)', 'The impacts of the migration (on the migrants, their country of origin and the destination country)', 'How the migration is managed; including sustainable'],
@@ -119,6 +119,7 @@ window.GEO = {
     'quake-haiti-2010': { dse: '4.4.3', title: 'The Haiti earthquake', place: 'Haiti', when: '12 January 2010', lat: 18.46, lon: -72.53 },
     'volcano-pinatubo-1991': { dse: '4.4.4', title: 'Mount Pinatubo', place: 'Luzon, Philippines', when: 'June 1991', lat: 15.14, lon: 120.35 },
     'climate-australia': { dse: '5.3.3', title: 'Australia', place: 'Oceania', when: 'Today', lat: -25.3, lon: 133.8 },
+    'climate-iceland': { dse: '5.3.3', title: 'Iceland', place: 'North Atlantic', when: 'Today', lat: 64.4, lon: -16.8 },
     'population-south-korea': { dse: '6.2.3', title: 'South Korea: the world’s lowest birth rate', place: 'South Korea', when: '1960s to today', lat: 36.5, lon: 127.9 },
     'migration-poland-uk': { dse: '6.3.5', title: 'From Poland to the UK', place: 'Poland to the UK', when: '2004 to today', lat: 52.0, lon: 19.1, to: [52.5, -1.5] },
     'urban-jakarta': { dse: '7.3.2', title: 'Jakarta', place: 'Indonesia', when: '2000 to today', lat: -6.2, lon: 106.85 },
