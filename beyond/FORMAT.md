@@ -194,7 +194,7 @@ item can `until: k` (fade out at sentence k; with `dim: true` it stays faint) an
 **The kit** (`draw` items and `fig`; the frame is 960 × 540, keep y ≥ 100 under a heading; colours: ink, dim, gold, gold2,
 lime, blue, rose, green, red, violet). Any number marked (t) may be a string expression in `t`, the seconds since the item
 appeared, e.g. `'480+90*sin(1.2*t)'` (functions: sin cos tan exp ln sqrt abs sign floor ceil; no min or max).
-- shapes: `line` {x1,y1,x2,y2,col,w,dash} · `arrow` {x1,y1,x2,y2 (t),col,w} · `path` {pts:[[x,y]…],close,fill,col,dash} ·
+- shapes: `line` {x1,y1,x2,y2 (t),col,w,dash} · `arrow` {x1,y1,x2,y2 (t),col,w} · `path` {pts:[[x,y]…],close,fill,col,dash} ·
   `circle` {x,y,r (t),col,fill,dash} · `rect` {x,y,w,h,col,fill} · `hl` {x,y,w,h} (a gold box drawn round something) ·
   `strike` {x1,y1,x2,y2} (red) · `brace` {x1,y1,x2,y2} (a dimension arrow) · `angle` {x,y,r,a0,a1 (radians, anticlockwise)}
 - words: `text` {x,y,s ('$TeX$' or words),col,px (font size, default 20),al:'l'|'c'|'r'} · `tex` {x,y,s (TeX),px}; any item
