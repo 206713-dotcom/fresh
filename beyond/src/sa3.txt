@@ -23,7 +23,7 @@ Why is $E[W]=\frac{n_1(N+1)}2$? Under the null every one of the $N$ ranks is equ
 ### Worked example 3: the price of safety
 Data really are normal. How much do you lose by using ranks?
 Step 1. Hodges and Lehmann (1956): the rank-sum test against the t-test has efficiency $\frac3\pi=0.955$.
-Step 2. So 955 ranked observations do the work of 1000 t-tested ones: a loss of under 5 per cent.
+Step 2. So 1000 ranked observations do the work of 955 t-tested ones: a loss of under 5 per cent.
 Step 3. Now make the tails heavy, say a double exponential: the efficiency turns round to 1.5, and the rank test does the work of half as many again. You pay a few per cent as insurance against a disaster you cannot see.
 ### Worked example 4: one typing slip
 A set of readings: 2.0, 2.1, 2.2, 2.3, 2.4, and 21 where somebody meant 2.1.
