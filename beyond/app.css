@@ -530,7 +530,7 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .vt-tip h3 { font: 400 2.2em/1.15 var(--display); margin: 0 0 .5em; color: var(--text); }
 .vt-wrong { margin: 0 0 .6em; font-size: 1.45em; color: var(--text); }
 .vt-wrong span { transition: color .3s; text-decoration-line: none; text-decoration-color: #ff8a7a; text-decoration-thickness: .14em; }
-.vt-wrong span.is-struck { text-decoration-line: line-through; color: var(--text-3); }
+.vt-wrong span.is-struck { text-decoration-line: line-through; color: var(--text-3); } .vt-wrong .is-struck .katex { background: linear-gradient(#ff8a7a, #ff8a7a) center / 100% .12em no-repeat; }
 .vt-tipp { margin: 0; font-size: 1.5em; line-height: 1.45; color: var(--text); max-width: 34em; }
 .vt-tbl table { border-collapse: collapse; font-size: 1.25em; width: 100%; }
 .vt-tbl th, .vt-tbl td { text-align: left; padding: .38em .7em; border-bottom: 1px solid rgba(228, 238, 178, .16); vertical-align: top; }
