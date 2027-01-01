@@ -10,8 +10,9 @@
   'use strict';
   const Core = window.BVLCore;
   // lessons that are ready, with their length in minutes (the hub shows it before anything is loaded)
-  const READY = { 'ofm-13-1': 12, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 12, 'ofm-16-2': 13, 'ofm-17-1': 12, 'ofm-17-2': 12, 'ofm-18-1': 12, 'ofm-19-1': 13, 'ofm-19-2': 13 };
-  const V = 'v4';
+  // (<lecture id>: a lecture's own; <course>-t<n>: one for a whole topic; written by node scripts/vl.mjs list)
+  const READY = { 'ofm-13-1': 13, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 13, 'ofm-16-2': 13, 'ofm-17-1': 13, 'ofm-17-2': 13, 'ofm-18-1': 13, 'ofm-19-1': 13, 'ofm-19-2': 13 };
+  const V = 'v5';
   // the recordings live in the fresh-media repo (same paths as here), served beside the site; a local copy is used while testing
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
@@ -43,7 +44,7 @@
     try {
       const r = await fetch(`${json}?v=${V}`, { cache: 'no-cache' }); if (!r.ok) return v;
       const j = await r.json(), h = Core.sig(v);
-      if (j.sig === h && Array.isArray(j.d) && j.d.length === v.scenes.length && Array.isArray(j.s)) { Core.timeWith(v, j); v.audio = `${MEDIA}${mp3}?h=${h}`; }
+      if (j.sig === h && Array.isArray(j.d) && j.d.length === v.scenes.length && Array.isArray(j.s)) { Core.timeWith(v, j); v.audio = `${MEDIA}${/^Qwen/.test(j.voice) ? mp3.replace('/vl2/', '/vl3/') : mp3}?h=${h}`; }
     } catch (e) { }
     return v;
   }
@@ -64,7 +65,7 @@
   function head(g, x1, y1, x2, y2, c, s) { const a = Math.atan2(y2 - y1, x2 - x1), h = s || 11; g.save(); g.fillStyle = c; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - h * Math.cos(a - .42), y2 - h * Math.sin(a - .42)); g.lineTo(x2 - h * Math.cos(a + .42), y2 - h * Math.sin(a + .42)); g.closePath(); g.fill(); g.restore(); }
   function arrow(g, x1, y1, x2, y2, c, w, k, hs) { k = k == null ? 1 : k; const X = lerp(x1, x2, k), Y = lerp(y1, y2, k); line(g, x1, y1, X, Y, c, w || 2.6); if (k > .02 && Math.hypot(X - x1, Y - y1) > 4) head(g, x1, y1, X, Y, c, (hs || 12) * cl(k * 3)); }
   function dot(g, x, y, r, c, hollow) { g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); if (hollow) { g.fillStyle = C.bg1; g.fill(); g.lineWidth = 2.4; g.strokeStyle = c; g.stroke(); } else { g.fillStyle = c; g.fill(); } g.restore(); }
-  let TXT = 1;   // on a phone the labels are drawn larger than the picture's scale, so they stay readable
+  let TXT = 1, XK = null;   // on a phone the labels are drawn larger than the picture's scale, so they stay readable
   function label(g, s, x, y, c, px, al, wt) { g.save(); g.fillStyle = c || C.ink; g.font = `${wt || 'italic 500'} ${((px || 18) * TXT).toFixed(1)}px "Source Serif 4", Georgia, serif`; g.textAlign = al || 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
   // a polyline drawn on to a fraction k of its length (the pen moving along it)
   function lens(pts) { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; }
@@ -280,14 +281,14 @@
       case 'sum': return `<div class="vt-pts vt-sum vl-fit"><h4 class="vh"${A(0)}>${inl(s.h || 'Summary')}</h4><ul>${s.p.map((x, i) => `<li${A(atOf(s, s.p, i))}>${inl(x)}</li>`).join('')}</ul></div>`;
       case 'def': return `<div class="vt-def vl-fit"><p class="vk"${A(0)}>Definition</p><h3${A(0, 1)}>${inl(s.term)}</h3><p class="vt-deft"${A(s.at != null ? s.at : 0.6, 1)}>${inl(s.text)}</p></div>`;
       case 'eq': return `<div class="vt-eq vl-fit">${HEAD(s)}${s.lines.map((x, i) => `<div class="vt-line${s.box === i ? ' is-box' : ''}"${A(atOf(s, s.lines, i), 1)}>${tex(x, true)}</div>`).join('')}${s.note ? `<p class="vt-note"${A(s.noteAt != null ? s.noteAt : Math.max(0, (s.sen || []).length - 1))}>${inl(s.note)}</p>` : ''}</div>`;
-      case 'tip': { const kind = s.warn ? 'Common mistake' : s.oly ? 'Olympiad corner' : 'Exam tip'; return `<div class="vt-tip vl-fit ${s.warn ? 'is-warn' : s.oly ? 'is-oly' : ''}"><p class="vk"${A(0)}>${kind}</p><h3${A(0, 1)}>${inl(s.h)}</h3>${s.wrong ? `<p class="vt-wrong"${A(0.4)}><span data-strike="${s.strikeAt != null ? s.strikeAt : 1}">${inl(s.wrong)}</span></p>` : ''}<p class="vt-tipp"${A(s.pAt != null ? s.pAt : (s.wrong ? 1.5 : 0.8), 1)}>${inl(s.p)}</p></div>`; }
+      case 'tip': { const kind = s.warn ? 'Common mistake' : s.oly ? 'Olympiad corner' : s.more ? 'Going further' : 'Exam tip'; return `<div class="vt-tip vl-fit ${s.warn ? 'is-warn' : s.oly || s.more ? 'is-oly' : ''}"><p class="vk"${A(0)}>${kind}</p><h3${A(0, 1)}>${inl(s.h)}</h3>${s.wrong ? `<p class="vt-wrong"${A(0.4)}><span data-strike="${s.strikeAt != null ? s.strikeAt : 1}">${inl(s.wrong)}</span></p>` : ''}<p class="vt-tipp"${A(s.pAt != null ? s.pAt : (s.wrong ? 1.5 : 0.8), 1)}>${inl(s.p)}</p></div>`; }
       case 'tbl': return `<div class="vt-tbl vl-fit">${HEAD(s)}<table>${s.rows.map((r, i) => `<tr${A(atOf(s, s.rows, i))}>${r.map(c => i ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
       case 'draw': case 'fx': return `${s.h ? `<div class="vt-dh">${HEAD(s)}</div>` : ''}${labelsHtml(s, s.items, 0)}`;
       case 'q': {
         const opts = s.o ? `<ol class="vt-opts">${s.o.map((o, i) => `<li><button type="button" class="vl-opt${pick === i ? ' is-pick' : ''}${s.phase && i === s.c ? ' is-right' : ''}${s.phase && pick === i && i !== s.c ? ' is-wrong' : ''}" data-opt="${i}"${s.phase ? ' tabindex="-1"' : ''}><b>${LETTERS[i]}</b><span>${inl(o)}</span></button></li>`).join('')}</ol>` : '';
         if (!s.phase) return `<div class="vt-q vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-q"${A(0)}>Your turn${v.bare ? '' : ` · Question ${s.qi}`}${s.m && !v.bare ? ` · ${s.m} mark${s.m > 1 ? 's' : ''}` : ''}</p><div class="vt-qq"${A(0)}>${inl(s.q)}</div>${opts}</div>${labelsHtml(s, s.fig, 0)}`;
         const you = s.o && pick != null ? `<p class="vt-you ${pick === s.c ? 'ok' : 'no'}"${A(0)}>${pick === s.c ? '✓ You chose ' + LETTERS[pick] + ': right.' : 'You chose ' + LETTERS[pick] + '. The answer is ' + LETTERS[s.c] + '.'}</p>` : '';
-        return `<div class="vt-q is-ans vl-fit"><p class="vk is-a"${A(0)}>${v.bare ? 'The answer, and why' : `Question ${s.qi} · answer and why`}</p><div class="vt-qq is-dim"${A(0)}>${inl(s.q)}</div>${opts}${you}<p class="vt-a"${A(0, 1)}>${inl(s.a)}</p>${(s.w || []).length ? `<ul class="vt-why">${s.w.map((x, i) => `<li${A(atOf(s, s.w, i) + (s.w.length < (s.sen || []).length ? 1 : 0))}>${inl(x)}</li>`).join('')}</ul>` : ''}</div>`;
+        return `<div class="vt-q is-ans vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-a"${A(0)}>${v.bare ? 'The answer, and why' : `Question ${s.qi} · answer and why`}</p><div class="vt-qq is-dim"${A(0)}>${inl(s.q)}</div>${opts}${you}<p class="vt-a"${A(0, 1)}>${inl(s.a)}</p>${(s.w || []).length ? `<ul class="vt-why">${s.w.map((x, i) => `<li${A(atOf(s, s.w, i) + (s.w.length < (s.sen || []).length ? 1 : 0))}>${inl(x)}</li>`).join('')}</ul>` : ''}</div>${labelsHtml(s, s.fig, 0)}`;
       }
       case 'calc': {
         const fig = s.fig ? labelsHtml(s, s.fig, 0) : '';
@@ -296,9 +297,9 @@
         return `<div class="vt-calc is-steps vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-ex">Worked example ${s.ei} · step ${s.si + 1} of ${N}</p><i class="vt-prog" style="--p:${((s.si + 1) / N * 100).toFixed(1)}%"></i><div class="vt-qq is-dim">${inl(s.q)}</div><ol class="vt-board">${shown.map((p, i) => `<li class="${i === s.si ? 'is-cur' : ''}${i === N - 1 ? ' is-last' : ''}"${i === s.si ? A(0, 1) : ''}>${inl(p.s)}</li>`).join('')}</ol>${s.steps[s.si].why ? `<p class="vt-stepwhy"${A(Math.min(1, (s.sen || []).length - 1))}><b>Why</b> ${inl(s.steps[s.si].why)}</p>` : ''}</div>${fig}`;
       }
       case 'xq': {
-        if (!s.phase) return `<div class="vt-xq vl-fit"><p class="vk is-x"${A(0)}>Exam-style question · ${s.tot} marks</p><div class="vt-ctx"${A(0)}>${inl(s.ctx)}</div><ol class="vt-parts">${s.parts.map((p, i) => `<li${A(0)}><b>(${L[i]})</b> <span>${inl(p.q)}</span> <em>[${p.m || 1}]</em></li>`).join('')}</ol></div>${labelsHtml(s, s.fig, 0)}`;
+        if (!s.phase) return `<div class="vt-xq vl-fit"><p class="vk is-x"${A(0)}>${v.challenge ? 'Challenge' : 'Exam-style question'} · ${s.tot} marks</p><div class="vt-ctx"${A(0)}>${inl(s.ctx)}</div><ol class="vt-parts">${s.parts.map((p, i) => `<li${A(0)}><b>(${L[i]})</b> <span>${inl(p.q)}</span> <em>[${p.m || 1}]</em></li>`).join('')}</ol></div>${labelsHtml(s, s.fig, 0)}`;
         const p = s.parts[s.pi], pts = [].concat(p.a || []);
-        return `<div class="vt-xq is-ms vl-fit"><p class="vk is-x">Exam-style question · part (${L[s.pi]}) · mark scheme</p><div class="vt-qq is-dim"><b>(${L[s.pi]})</b> ${inl(p.q)} <em>[${p.m || 1}]</em></div><ul class="vt-ms">${pts.map((x, i) => { const m = /^([MAB]\d|C\d)\s+(.*)$/.exec(x); return `<li${A(atOf({ sen: s.sen }, pts, i) + .3)}>${m ? `<b>${m[1]}</b>` : '<b>✓</b>'}<span>${inl(m ? m[2] : x)}</span></li>`; }).join('')}</ul>${p.w ? `<p class="vt-stepwhy"${A(Math.max(0, (s.sen || []).length - 1))}><b>Examiner's note</b> ${inl(p.w)}</p>` : ''}</div>`;
+        return `<div class="vt-xq is-ms vl-fit"><p class="vk is-x">${v.challenge ? 'Challenge' : 'Exam-style question'} · part (${L[s.pi]}) · mark scheme</p><div class="vt-qq is-dim"><b>(${L[s.pi]})</b> ${inl(p.q)} <em>[${p.m || 1}]</em></div><ul class="vt-ms">${pts.map((x, i) => { const m = /^([MAB]\d|C\d)\s+(.*)$/.exec(x); return `<li${A(atOf({ sen: s.sen }, pts, i) + .3)}>${m ? `<b>${m[1]}</b>` : '<b>✓</b>'}<span>${inl(m ? m[2] : x)}</span></li>`; }).join('')}</ul>${p.w ? `<p class="vt-stepwhy"${A(Math.max(0, (s.sen || []).length - 1))}><b>Examiner's note</b> ${inl(p.w)}</p>` : ''}</div>`;
       }
     }
     return '';
@@ -341,7 +342,7 @@
         if (s.k === 'draw' || s.k === 'fx') it._t0 = Core.uAt(s, atOf(s, items, j)) * s.d;
         else if (it.step != null) it._t0 = s.si == null || it.step > s.si ? Infinity : it.step === s.si ? 0.3 : -100;
         else it._t0 = later ? -100 : (it.at != null ? Core.uAt(s, it.at) * s.d : 0.2 + j * 0.25);
-        if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d);   // moves inside an item (js/la-kit.js)
+        itemTime(s, it);
       });
       ov.className = 'fm-ov vl-ov vk-' + s.k + (v.bare ? ' is-film' : ''); ov.innerHTML = overlay(s, v, s.qi != null ? picks[s.qi] : null);
       revs = [...ov.querySelectorAll('[data-at]')].map(el => [el, Core.uAt(s, +el.dataset.at) * s.d, -1, el.dataset.w ? cl(el.textContent.length * 0.035, 0.5, 2.6) : 0, -1]);
@@ -429,25 +430,30 @@
   /* ---------- pages ---------- */
   let current = null;
   const crumbs = list => window.GC ? GC.crumbs(list) : '';
-  const lec = id => window.GC && GC.BY[id];
+  // a lecture, or a whole topic standing in for one
+  const lec = id => { if (!window.GC) return null; if (GC.BY[id]) return GC.BY[id]; const T = GC.TOPIC && GC.TOPIC[id]; return T ? { id, stage: T.stage, topic: T, title: T.title, code: 'Topic ' + T.n, whole: 1 } : null; };
+  const within = T => Object.keys(READY).filter(id => id === T.hash || T.lectures.some(l => l.id === id));   // the lessons that teach this topic
+  const order = ids => { const I = GC.IDX.stages, k = new Map(ids.map(id => { const L = lec(id); return [id, I.indexOf(L.stage) * 1e6 + L.stage.topics.indexOf(L.topic) * 1e3 + (L.whole ? 0 : L.topic.lectures.indexOf(L) + 1)]; })); return ids.slice().sort((a, b) => k.get(a) - k.get(b)); };
   function hub(view) {
     document.title = 'Video lessons · Fresh Beyond';
-    const ids = Object.keys(READY).filter(lec), seen = store.get('bx.vl.seen', {});
+    const ids = order(Object.keys(READY).filter(lec)), seen = store.get('bx.vl.seen', {});
     const by = []; ids.forEach(id => { const L = lec(id), S = L.stage; let b = by.find(x => x[0] === S); if (!b) by.push(b = [S, []]); b[1].push(L); });
-    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · learn · try it yourself</p><h1>Video lessons</h1><p>${ids.length ? 'Long narrated lessons, each over ten minutes, that build a whole lecture at the board: the physics drawn and animated as it is explained, equations written in line by line, worked examples you try before they are solved, questions to pause on with every reason given, and an exam-style question with its mark scheme. Chapters let you jump to the part you need.' : 'The video lessons are being made. They will appear here as soon as they are ready.'}</p></header>
-      ${by.map(([S, Ls]) => `<section class="film-sec"><h2>${esc(S.label)}</h2>${[...new Set(Ls.map(L => L.topic))].map(T => `<h3 class="vl-th">Topic ${esc(T.n)} · ${esc(T.title)}</h3><div class="film-list">${Ls.filter(L => L.topic === T).map(L => `<a class="film-card vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${esc(L.code)} · ${READY[L.id]} min${seen[L.id] ? ' · watched ' + Math.round(seen[L.id] * 100) + '%' : ''}</small><b>${esc(L.title)}</b></span></a>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
+    const card = (L, T) => `<a class="film-card vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${L.whole ? 'Topic ' + esc(T.n) : esc(L.code)} · ${READY[L.id]} min${seen[L.id] ? ' · watched ' + Math.round(seen[L.id] * 100) + '%' : ''}</small><b>${esc(L.title)}</b></span></a>`;
+    const last = (lec(store.get('bx.vl.last', '')) || {}).stage, open = by.length < 4 ? null : last || (by[0] || [])[0];
+    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · learn · try it yourself</p><h1>Video lessons</h1><p>${ids.length ? `${ids.length} long lessons, each over ten minutes, that teach a topic at the board: pictures drawn and moving as they are explained, examples you try before they are solved, questions to pause on, and a last big question with its marks.` : 'The video lessons are being made. They will appear here as soon as they are ready.'}</p></header>
+      ${by.map(([S, Ls]) => `<details class="film-sec vl-course"${!open || open === S ? ' open' : ''}><summary><h2>${esc(S.label)}</h2><small>${Ls.length} lesson${Ls.length > 1 ? 's' : ''}</small></summary><div class="film-list">${Ls.map(L => card(L, L.topic)).join('')}</div></details>`).join('')}</div>`;
   }
   async function lesson(view, id) {
-    const L = lec(id), S = L.stage, T = L.topic; document.title = `${L.title} · Video lesson · Fresh Beyond`;
+    const L = lec(id), S = L.stage, T = L.topic; store.set('bx.vl.last', id); document.title = `${L.title} · Video lesson · Fresh Beyond`;
     const cr = crumbs([['#videos', 'Video lessons'], ['#' + S.hash, S.short || S.label], ['', L.code]]);
     view.innerHTML = `<div class="page vl-page">${cr}<p class="cr-wait">Loading the video…</p></div>`;
     let v; try { v = await withAudio(id, await load(id)); } catch (e) { const w = view.querySelector('.cr-wait'); if (w) w.textContent = 'This video is not ready yet.'; return; }
     const page = view.querySelector('.vl-page'); if (!page || decodeURIComponent(location.hash.slice(1)) !== 'video/' + id) return;
-    const ids = Object.keys(READY).filter(lec), k = ids.indexOf(id), nxt = ids[k + 1], prv = ids[k - 1];
+    const ids = order(Object.keys(READY).filter(lec)), k = ids.indexOf(id), nxt = ids[k + 1], prv = ids[k - 1];
     const nQ = v.scenes.filter(s => s.k === 'q' && !s.phase).length, nE = v.scenes.filter(s => s.tryit).length, nX = v.scenes.filter(s => s.k === 'xq' && !s.phase).length;
-    page.innerHTML = `${cr}<header class="page-head vl-head"><p class="kicker">${esc(S.short || S.label)} · Topic ${esc(T.n)} · video lesson</p><h1>${esc(v.title || L.title)}</h1>${v.intro ? `<p>${esc(v.intro)}</p>` : ''}<p class="vl-meta">${mmss(v.dur)} · ${v.chapters.length} chapters · ${nE} worked examples · ${nQ} questions${nX ? ` · ${nX} exam-style question${nX > 1 ? 's' : ''}` : ''}${v.audio ? '' : ' · read by your device’s voice'}</p></header>
+    page.innerHTML = `${cr}<header class="page-head vl-head"><p class="kicker">${esc(S.short || S.label)} · Topic ${esc(T.n)} · video lesson</p><h1>${esc(v.title || L.title)}</h1>${v.intro ? `<p>${esc(v.intro)}</p>` : ''}<p class="vl-meta">${mmss(v.dur)} · ${v.chapters.length} chapters · ${nE} worked examples · ${nQ} questions${nX ? ` · ${nX} ${v.challenge ? 'challenge' : 'exam-style question'}${nX > 1 ? 's' : ''}` : ''}${v.audio ? '' : ' · read by your device’s voice'}</p></header>
       <div class="vl-wrap"><div class="vl-main"></div><aside class="vl-side panel"><h4>Chapters</h4><ol>${v.chapters.map((c, i) => `<li><button type="button" data-ch="${i}"><span>${esc(c.t)}</span><small>${mmss(c.t0)}</small></button></li>`).join('')}</ol></aside></div>
-      <nav class="lect-nav" aria-label="More"><a href="#${L.id}"><small>Then read</small><b>The full lecture notes and questions</b></a>${nxt ? `<a href="#video/${nxt}"><small>Next video</small><b>${esc(lec(nxt).code)} · ${esc(lec(nxt).title)}</b></a>` : prv ? `<a href="#video/${prv}"><small>Previous video</small><b>${esc(lec(prv).code)} · ${esc(lec(prv).title)}</b></a>` : `<a href="#videos"><small>More</small><b>All video lessons</b></a>`}</nav>`;
+      <nav class="lect-nav" aria-label="More"><a href="#${L.id}"><small>Then read</small><b>${L.whole ? `The ${T.lectures.length} lecture${T.lectures.length > 1 ? 's' : ''} of this topic` : 'The full lecture notes and questions'}</b></a>${nxt ? `<a href="#video/${nxt}"><small>Next video</small><b>${esc(lec(nxt).code)} · ${esc(lec(nxt).title)}</b></a>` : prv ? `<a href="#video/${prv}"><small>Previous video</small><b>${esc(lec(prv).code)} · ${esc(lec(prv).title)}</b></a>` : `<a href="#videos"><small>More</small><b>All video lessons</b></a>`}</nav>`;
     if (current) current.stop();
     const box = page.querySelector('.vl-main'); current = player(box, v, id);
     const btns = [...page.querySelectorAll('.vl-side [data-ch]')];
@@ -473,7 +479,10 @@
     }).catch(() => { if (!dead) host.innerHTML = banner(id); });
     return () => { dead = true; if (me) { me.stop(); if (current === me) current = null; } };
   }
+  const topicBanner = T => within(T).filter(id => id === T.hash).map(id => `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>The whole topic in one video lesson</b><small>${READY[id]} minutes at the board, with examples to try and questions</small></span></a>`).join('');
   const banner = id => READY[id] ? `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>${READY[id]} minutes, narrated, with worked examples, questions and an exam-style question</small></span></a>` : '';
   if (window.LA) Object.assign(KIT, LA.ITEMS);   // planes, space, matrices, networks (js/la-kit.js)
-  window.BVL = { audio: (id, v, json, mp3) => withRec(v, json, mp3), cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
+  if (window.VLKit) { XK = window.VLKit({ C, col, line, arrow, poly, ease, cl, lerp, num, txt: () => TXT }); Object.assign(KIT, XK.ITEMS); }   // pictures for any subject (js/vl-kit.js)
+  const itemTime = (s, it) => { if (XK && XK.ITEMS[it.t]) XK.timing(it, k => Core.uAt(s, k) * s.d); else if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d); };   // moves inside an item
+  window.BVL = { time: itemTime, audio: (id, v, json, mp3) => withRec(v, json, mp3), cur: () => current, add, load, page, stop, banner, topicBanner, within, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
 })();
