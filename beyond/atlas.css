@@ -102,7 +102,7 @@ body::before { background: radial-gradient(90vmax 60vmax at 80% -20%, rgba(70, 1
 .leaf .dot-film, .leaf .dot-lab { text-transform: none; letter-spacing: 0; font: 400 14px var(--ui); color: var(--p-ink-3); } .leaf .dot-film::before { background: #c68a12; } .leaf .dot-lab::before { background: var(--blue); }
 .leaf .lcard { background: #fffdf6; border: 1px solid var(--p-line); border-radius: 14px; } .leaf .lcard:hover { border-color: var(--tp); } .leaf .lcard-top b { color: var(--tp); font-weight: 400; } .leaf .lcard h3 { font-size: 25px; } .leaf .lcard p { font-size: 16.5px; } .leaf .lcard li { font-size: 15.5px; } .leaf .lcard li::before { background: var(--tp); } .leaf .lcard-foot { font-size: 15px; }
 .leaf .lect-nav a:hover { border-color: var(--tp); } .leaf .lect-nav small { text-transform: none; letter-spacing: 0; font-size: 15px; }
-.leaf .vl-banner { background: var(--p-ink); color: #fff; } .leaf .vl-banner small { color: #c3d0bf; } .leaf .note-soon { border-color: var(--p-line); }
+.leaf .vl-banner, .sheet div > a.vl-banner, .sheet div > a.vl-banner:hover { background: var(--p-ink); color: #fff; text-decoration: none; } .leaf .vl-banner small { color: #c3d0bf; } .leaf .note-soon { border-color: var(--p-line); }
 
 /* ---------- a lecture ---------- */
 .lecture { padding-top: 20px; } .rail a, .rail-box { font-size: 16px; } .rail h4 { text-transform: none; letter-spacing: 0; font: 500 15px var(--ui); }
