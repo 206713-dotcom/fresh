@@ -11,7 +11,7 @@
   const Core = window.BVLCore;
   // lessons that are ready, with their length in minutes (the hub shows it before anything is loaded)
   // (<lecture id>: a lecture's own; <course>-t<n>: one for a whole topic; written by node scripts/vl.mjs list)
-  const READY = { 'ofm-13-1': 13, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 13, 'ofm-16-2': 13, 'ofm-17-1': 13, 'ofm-17-2': 13, 'ofm-18-1': 13, 'ofm-19-1': 13, 'ofm-19-2': 13, 'ofm-t1': 17, 'ofm-t2': 17, 'ofm-t3': 17, 'ofm-t4': 16, 'ofm-t5': 17, 'ofm-t6': 17, 'ofm-t7': 17, 'ofm-t8': 16, 'ofm-t9': 17, 'ofm-t10': 16, 'ofm-t11': 17, 'ofm-t12': 17, 'ofm-t20': 17, 'ofm-t21': 17, 'ofm-t22': 17, 'ofm-t23': 17 };
+  const READY = { 'calc1-t1': 17, 'calc1-t2': 17, 'calc1-t3': 18, 'calc1-t4': 18, 'calc1-t5': 18, 'calc1-t6': 17, 'ofm-13-1': 13, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 13, 'ofm-16-2': 13, 'ofm-17-1': 13, 'ofm-17-2': 13, 'ofm-18-1': 13, 'ofm-19-1': 13, 'ofm-19-2': 13, 'ofm-t1': 17, 'ofm-t2': 17, 'ofm-t3': 17, 'ofm-t4': 16, 'ofm-t5': 17, 'ofm-t6': 17, 'ofm-t7': 17, 'ofm-t8': 16, 'ofm-t9': 17, 'ofm-t10': 16, 'ofm-t11': 17, 'ofm-t12': 17, 'ofm-t20': 17, 'ofm-t21': 17, 'ofm-t22': 17, 'ofm-t23': 17, 'ofm-t24': 18, 'ofm-t25': 18, 'ofm-t26': 17, 'ofm-t27': 17, 'ofm-t28': 17, 'ofm-t29': 17, 'ofm-t30': 18, 'ofm-t31': 17, 'ofm-t32': 17, 'ofm-t33': 17 };
   const V = 'v6';
   // the recordings live in the fresh-media repo (same paths as here), served beside the site; a local copy is used while testing
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
