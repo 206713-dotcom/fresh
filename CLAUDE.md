@@ -337,6 +337,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - After changing it run `node scripts/check-beyond.mjs` and `node --test tests/beyond*.test.mjs`, raise the file's `?v=` in beyond/index.html, and rebuild Freshly (`node scripts/build-freshly-index.mjs`, `node scripts/build-freshly-packs.mjs`).
 - 3D films (asked for by Linze, 25 December 2026: "insane videos"): beyond/cine/<lecture>.js, drawn by js/cine.js and js/cine-kit.js on three.js; how to write one is section 10 of beyond/FORMAT.md. Run `node --test tests/beyond-cine.test.mjs` after changing one.
 - Long board lessons (asked for by Linze, 1 January 2027: the OFM Semester 2 style "in every topic"): one of about 15 minutes for each topic, beyond/vl/<course>-t<n>.js, at `#video/<course>-t<n>`, beside the 3D films, not in their place. The format is section 7 of beyond/FORMAT.md. Run `node .beyond-narration/vl-check.mjs <id>` and `node scripts/vl.mjs stills <id> <folder>` after changing one, and `node scripts/vl.mjs list` after adding one. Changing what is said needs a new recording; until then the device's voice reads it.
+- British Physics Olympiad (asked for by Linze, 2 January 2027): a course for each of Rounds 0, 1 and 2 (`bp0`, `bp1`, `bp2`), every lesson with its own long board video; section 6b of beyond/FORMAT.md.
 - The Planner does not list it.
 
 ### Since 1958: Beyond

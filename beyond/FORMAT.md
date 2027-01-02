@@ -151,6 +151,17 @@ Rules for physics lectures (in place of the maths rules in section 1 where they 
   `param` (projectiles, orbits, charged-particle paths), `polar`, `field` (E and B fields), `equation`, `steps`, `compare`, `list`.
 - Never copy STPM textbooks, past papers, OFM papers or Kalda's notes: write your own explanations and your own problems.
 
+### 6b. British Physics Olympiad (`bp0`, `bp1`, `bp2`)
+Asked for by Linze, 2 January 2027: a course for each of Rounds 0, 1 and 2 of the BPhO "like OFM", with a long board video for every lesson.
+67 lessons: `src/bp<round>-<a|b>.txt`, `data/tree-bp<round>-<a|b>.json`, ids `b<round>-<topic>-<n>`. What differs from `ofm`:
+- Round 0 is 25 multiple-choice questions in an hour with no calculator, so every number works out by hand ($g = 10$), and its questions are mostly
+  `C:` with four options. It has no fields and no particle physics. Its three practice papers are `data/mocks/bp0-m<n>.json` (js/practice-sets.js).
+- Round 1 gives marks for working only, so its lessons teach setting out, and have at least six `Q:` questions with marking points.
+- Round 2 is by invitation to students who can be chosen for the UK team. The course says so, and follows the published syllabus (December 2023).
+- Each lesson's video is `vl/<lesson id>.js`, 14 to 16 minutes, in the style of the OFM Semester 2 lessons (section 7). There are no 3D films
+  (`films: false` in courses.json).
+- Never copy a BPhO paper: every problem is our own.
+
 ## 7. Video lessons — `beyond/vl/<lecture id>.js`
 A video lesson is one long narrated lesson (10 minutes or more, aim for 11–14) for a lecture, drawn live by
 `js/video-lessons.js` (scene expansion and timing in `js/vl-core.js`). It is listed in `READY` in `js/video-lessons.js`
