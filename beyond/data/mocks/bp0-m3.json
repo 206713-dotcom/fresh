@@ -1,0 +1,306 @@
+{
+ "id": "m3",
+ "title": "Round 0 mock 3",
+ "q": [
+  {
+   "l": "b0-2-1",
+   "q": "A student eats food worth about $10\\ \\text{MJ}$ a day, and nearly all of it leaves the body as heat in the end. About how much heating power does a class of $30$ students give to a room?",
+   "o": [
+    "$0.3\\ \\text{kW}$",
+    "$3\\ \\text{kW}$",
+    "$30\\ \\text{kW}$",
+    "$300\\ \\text{kW}$"
+   ],
+   "a": 1,
+   "y": "A day is $24\\times3600\\approx10^5\\ \\text{s}$, so one student gives about $10^7/10^5=100\\ \\text{W}$, like an old light bulb. Thirty give about $3\\ \\text{kW}$, as much as a strong electric heater or two. $0.3\\ \\text{kW}$ would make each student a $10\\ \\text{W}$ lamp. $30\\ \\text{kW}$ would make each one a $1\\ \\text{kW}$ heater, and $300\\ \\text{kW}$ is ten times worse: a power of ten lost in the seconds of a day is the usual slip."
+  },
+  {
+   "l": "b0-3-1",
+   "q": "Two trains, $100\\ \\text{m}$ and $150\\ \\text{m}$ long, run on parallel tracks at steady speeds. Going in opposite directions, they take $10\\ \\text{s}$ to pass each other completely. Going in the same direction, the faster takes $50\\ \\text{s}$ to pass the slower completely. What is the speed of the faster train?",
+   "o": [
+    "$10\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$12.5\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$15\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$20\\ \\text{m}\\,\\text{s}^{-1}$"
+   ],
+   "a": 2,
+   "y": "To pass completely the trains must cover both lengths, $250\\ \\text{m}$, relative to each other. In opposite directions the speeds add: $250/10=25$. In the same direction they subtract: $250/50=5$. Half the sum of these is the faster one, $\\tfrac12(25+5)=15\\ \\text{m}\\,\\text{s}^{-1}$, and the slower does $10\\ \\text{m}\\,\\text{s}^{-1}$. $12.5\\ \\text{m}\\,\\text{s}^{-1}$ shares the $25$ equally, and $20\\ \\text{m}\\,\\text{s}^{-1}$ takes $5$ from $25$ and forgets to halve."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A light ball is thrown straight up, and air resistance matters. J is the moment just after it leaves the hand, K the moment at its highest point and L the moment just before it is caught again. Put the sizes of its acceleration at these moments in order, largest first.",
+   "o": [
+    "J, K and L are all equal",
+    "J, L, K",
+    "L, K, J",
+    "J, K, L"
+   ],
+   "a": 3,
+   "y": "Weight always acts down. At J the ball moves up, so the drag is down and helps: the acceleration is more than $g$. At K it is not moving, there is no drag, and the acceleration is exactly $g$. At L it moves down, the drag is up, and the acceleration is less than $g$. \"J, L, K\" is the famous slip of giving the ball no acceleration at the top, where only its *velocity* is zero. \"All equal\" forgets the air, and \"L, K, J\" has the drag pointing along the motion."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A smooth wedge has a face that slopes at an angle $\\theta$ with $\\tan\\theta=0.75$. A small block is placed on the face, and the wedge is pushed along a level table. With what acceleration must the wedge move for the block to stay at the same place on the face? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$6.0\\ \\text{m}\\,\\text{s}^{-2}$",
+    "$7.5\\ \\text{m}\\,\\text{s}^{-2}$",
+    "$8.0\\ \\text{m}\\,\\text{s}^{-2}$",
+    "$13\\ \\text{m}\\,\\text{s}^{-2}$"
+   ],
+   "a": 1,
+   "y": "Only two forces act on the block: its weight and the push $N$ of the face, at right angles to it. The block does not rise or fall, so $N\\cos\\theta=mg$, and $N\\sin\\theta=ma$. Divide: $a=g\\tan\\theta=7.5\\ \\text{m}\\,\\text{s}^{-2}$. $6.0\\ \\text{m}\\,\\text{s}^{-2}$ is $g\\sin\\theta$, the acceleration *down* a slope that stands still. $8.0\\ \\text{m}\\,\\text{s}^{-2}$ is $g\\cos\\theta$, and $13\\ \\text{m}\\,\\text{s}^{-2}$ divides by the tangent, which would need a huge push on an almost flat wedge."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A box is given a push and slides along a level floor, slowed only by steady friction. After $3.0\\ \\text{m}$ its speed is half of what it was at first. How much further does it slide?",
+   "o": [
+    "$1.0\\ \\text{m}$",
+    "$1.5\\ \\text{m}$",
+    "$3.0\\ \\text{m}$",
+    "$4.0\\ \\text{m}$"
+   ],
+   "a": 0,
+   "y": "With a steady force the distance to stop goes as $v^2$. At half speed the box has a quarter of its kinetic energy, so a quarter of the whole distance is left. The $3.0\\ \\text{m}$ are the other three quarters, the whole is $4.0\\ \\text{m}$, and $1.0\\ \\text{m}$ remains. $4.0\\ \\text{m}$ is the total. $3.0\\ \\text{m}$ lets the speed fall evenly with *distance* when it falls evenly with time, and $1.5\\ \\text{m}$ takes half the speed to mean half the distance."
+  },
+  {
+   "l": "b0-3-4",
+   "q": "Two identical uniform rods are joined to make a letter T: the end of one is fixed at right angles to the middle of the other. The T hangs freely from a nail through one end of the crossbar. What is the tangent of the angle between the crossbar and the vertical?",
+   "o": [
+    "$0.25$",
+    "$0.50$",
+    "$1.0$",
+    "$2.0$"
+   ],
+   "a": 1,
+   "y": "Let each rod have length $L$. The crossbar balances at the joint and the stem $\\tfrac12L$ along itself, so the centre of mass of the T is $\\tfrac14L$ along the stem. It hangs straight below the nail. From the nail it is $\\tfrac12L$ along the crossbar and $\\tfrac14L$ to the side, so the tangent is $\\tfrac14\\div\\tfrac12=0.50$. $1.0$ uses the middle of the stem, $0.25$ uses the whole crossbar, and $2.0$ is the angle with the horizontal."
+  },
+  {
+   "l": "b0-4-1",
+   "q": "A cyclist and bicycle have a mass of $80\\ \\text{kg}$ together. Without pedalling, they roll down a hill at a steady $5.0\\ \\text{m}\\,\\text{s}^{-1}$. The road falls $1\\ \\text{m}$ for every $20\\ \\text{m}$ along it. What useful power must the cyclist give to ride *up* the same hill at the same steady speed? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$100\\ \\text{W}$",
+    "$200\\ \\text{W}$",
+    "$400\\ \\text{W}$",
+    "$800\\ \\text{W}$"
+   ],
+   "a": 2,
+   "y": "Along the road the weight has a part $800\\times\\tfrac1{20}=40\\ \\text{N}$. Rolling down steadily, it just balances the resistance, so the resistance is $40\\ \\text{N}$ too. Going up, both are against the cyclist: $80\\ \\text{N}$, and $P=Fv=80\\times5=400\\ \\text{W}$. $200\\ \\text{W}$ remembers only one of the two forces, either the slope or the air. $100\\ \\text{W}$ halves it again, and $800\\ \\text{W}$ doubles the right answer."
+  },
+  {
+   "l": "b0-4-1",
+   "q": "A uniform rope $3.0\\ \\text{m}$ long with a mass of $1.8\\ \\text{kg}$ lies on a smooth table, with one third of its length hanging straight down over the edge. What is the least work needed to pull it all back onto the table? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$3.0\\ \\text{J}$",
+    "$6.0\\ \\text{J}$",
+    "$9.0\\ \\text{J}$",
+    "$18\\ \\text{J}$"
+   ],
+   "a": 0,
+   "y": "Only the hanging part is lifted. It is $1.0\\ \\text{m}$ long with a mass of $0.60\\ \\text{kg}$, and on average it rises by half its length, $0.50\\ \\text{m}$: $W=0.60\\times10\\times0.50=3.0\\ \\text{J}$. $6.0\\ \\text{J}$ lifts all of it through the full metre, although the piece at the edge hardly rises. $9.0\\ \\text{J}$ lifts the mass of the whole rope by half a metre, and $18\\ \\text{J}$ lifts the whole rope by a metre."
+  },
+  {
+   "l": "b0-4-2",
+   "q": "A ball of mass $0.50\\ \\text{kg}$ is dropped from $5.0\\ \\text{m}$ above a hard floor and rises again to $3.2\\ \\text{m}$. It touches the floor for $0.10\\ \\text{s}$. Air resistance is negligible. What is the average force of the floor on the ball during the contact? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$15\\ \\text{N}$",
+    "$85\\ \\text{N}$",
+    "$90\\ \\text{N}$",
+    "$95\\ \\text{N}$"
+   ],
+   "a": 3,
+   "y": "It arrives at $\\sqrt{2\\times10\\times5}=10\\ \\text{m}\\,\\text{s}^{-1}$ and leaves at $\\sqrt{2\\times10\\times3.2}=8.0\\ \\text{m}\\,\\text{s}^{-1}$ the other way, so its momentum changes by $0.50\\times18=9.0\\ \\text{N}\\,\\text{s}$. The *resultant* force is $9.0/0.10=90\\ \\text{N}$ upwards. The floor must also carry the weight of $5.0\\ \\text{N}$, so it pushes with $95\\ \\text{N}$. $90\\ \\text{N}$ stops too soon and $85\\ \\text{N}$ takes the weight away. $15\\ \\text{N}$ subtracts the speeds, as if the ball did not turn round."
+  },
+  {
+   "l": "b0-4-2",
+   "q": "On smooth ice a puck moving at $10\\ \\text{m}\\,\\text{s}^{-1}$ hits an identical puck at rest, not head-on. No kinetic energy is lost. The puck that was hit moves off at $60^\\circ$ to the direction in which the first one came. What is its speed?",
+   "o": [
+    "$10\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$8.7\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$7.1\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$5.0\\ \\text{m}\\,\\text{s}^{-1}$"
+   ],
+   "a": 3,
+   "y": "Equal masses with no energy lost always part at right angles, because $\\vec u=\\vec v_1+\\vec v_2$ and $u^2=v_1^2+v_2^2$ make a right-angled triangle with $u$ as its longest side. The struck puck is the side at $60^\\circ$ to $u$, so its speed is $10\\cos60^\\circ=5.0\\ \\text{m}\\,\\text{s}^{-1}$. $8.7\\ \\text{m}\\,\\text{s}^{-1}$ is the other puck. $7.1\\ \\text{m}\\,\\text{s}^{-1}$ shares the energy equally, which needs $45^\\circ$. $10\\ \\text{m}\\,\\text{s}^{-1}$ happens only head-on."
+  },
+  {
+   "l": "b0-4-3",
+   "q": "On a level road the tyres of a car can give a horizontal force of at most its own weight, in any direction. The car goes round a bend of radius $24\\ \\text{m}$ at $12\\ \\text{m}\\,\\text{s}^{-1}$. What is the greatest rate at which it can lose speed at this moment without skidding? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$4.0\\ \\text{m}\\,\\text{s}^{-2}$",
+    "$6.0\\ \\text{m}\\,\\text{s}^{-2}$",
+    "$8.0\\ \\text{m}\\,\\text{s}^{-2}$",
+    "$10\\ \\text{m}\\,\\text{s}^{-2}$"
+   ],
+   "a": 2,
+   "y": "The tyres can give an acceleration of at most $g=10\\ \\text{m}\\,\\text{s}^{-2}$ in all. Turning takes $v^2/r=144/24=6.0\\ \\text{m}\\,\\text{s}^{-2}$ towards the centre. Braking is along the road, at right angles to that, so they combine by Pythagoras: $\\sqrt{10^2-6^2}=8.0\\ \\text{m}\\,\\text{s}^{-2}$. $4.0\\ \\text{m}\\,\\text{s}^{-2}$ subtracts them as if they were in one line. $6.0\\ \\text{m}\\,\\text{s}^{-2}$ is used for turning, and $10\\ \\text{m}\\,\\text{s}^{-2}$ is possible only on a straight road."
+  },
+  {
+   "l": "b0-5-1",
+   "q": "A block of iron of volume $10\\ \\text{cm}^{3}$ and density $7.8\\ \\text{g}\\,\\text{cm}^{-3}$ is glued to a flat raft of wood. The raft floats level in water with the iron on top, and the top of the wood is then exactly level with the water. Raft and iron are turned over, so that the iron is underneath, and float level again. What volume of the wood is now above the water?",
+   "o": [
+    "none",
+    "$10\\ \\text{cm}^{3}$",
+    "$68\\ \\text{cm}^{3}$",
+    "$78\\ \\text{cm}^{3}$"
+   ],
+   "a": 1,
+   "y": "The weight has not changed, so the same volume of water must be pushed aside as before. Before, only the wood did it. Now the iron is under water and pushes aside $10\\ \\text{cm}^{3}$, so the wood need do $10\\ \\text{cm}^{3}$ less: that much of it comes up. The density of iron is not needed. $78\\ \\text{cm}^{3}$ of wood would come up if the iron were taken away altogether, $68\\ \\text{cm}^{3}$ is that less the iron's own volume, and \"none\" forgets that the iron now has an upthrust."
+  },
+  {
+   "l": "b0-5-2",
+   "q": "A metal has a Young modulus of $200\\ \\text{GPa}$. A wire of it is stretched beyond its elastic limit, to a strain of $0.0100$, where the stress is $300\\ \\text{MPa}$. The load is then taken off, and the stress falls along a straight line parallel to the first, elastic part of the stress–strain graph. What strain is left at the end?",
+   "o": [
+    "$0$",
+    "$0.0015$",
+    "$0.0085$",
+    "$0.0100$"
+   ],
+   "a": 2,
+   "y": "On the way back only the elastic part of the strain is recovered, and the straight line gives it: $\\dfrac{300\\times10^6}{200\\times10^9}=0.0015$. What is left is $0.0100-0.0015=0.0085$. $0.0015$ is the part that disappears, not the part that stays. $0$ would mean a wire that had never passed its elastic limit, and $0.0100$ would mean that it does not spring back at all."
+  },
+  {
+   "l": "b0-6-1",
+   "q": "One heater is marked $240\\ \\text{V}$, $1.0\\ \\text{kW}$ and another $240\\ \\text{V}$, $3.0\\ \\text{kW}$. By mistake they are connected in series across $240\\ \\text{V}$. Their resistances do not change. What total power do they give?",
+   "o": [
+    "$0.75\\ \\text{kW}$",
+    "$1.0\\ \\text{kW}$",
+    "$2.0\\ \\text{kW}$",
+    "$4.0\\ \\text{kW}$"
+   ],
+   "a": 0,
+   "y": "At a fixed voltage $R=V^2/P$, so the resistances are as $3:1$: call them $3R$ and $R$, where $R$ alone gives $3.0\\ \\text{kW}$. In series they make $4R$, which gives a quarter of that: $0.75\\ \\text{kW}$. One line kills the rest: adding a resistor in series can only *reduce* the power, so the pair gives less than the weaker heater alone, less than $1.0\\ \\text{kW}$. $4.0\\ \\text{kW}$ is the pair in parallel, and $2.0\\ \\text{kW}$ is the average of the labels."
+  },
+  {
+   "l": "b0-6-2",
+   "q": "A battery of EMF $6.0\\ \\text{V}$ and internal resistance $2.0\\ \\Omega$ is connected to a battery of EMF $3.0\\ \\text{V}$ and internal resistance $1.0\\ \\Omega$, positive terminal to positive and negative to negative. Nothing else is connected. What does an ideal voltmeter across the pair read?",
+   "o": [
+    "$4.0\\ \\text{V}$",
+    "$4.5\\ \\text{V}$",
+    "$5.0\\ \\text{V}$",
+    "$9.0\\ \\text{V}$"
+   ],
+   "a": 0,
+   "y": "Round the loop the EMFs oppose: $6.0-3.0=3.0\\ \\text{V}$ drives a current through $2.0+1.0=3.0\\ \\Omega$, so $I=1.0\\ \\text{A}$. The stronger battery loses $1.0\\times2.0=2.0\\ \\text{V}$ inside: $6.0-2.0=4.0\\ \\text{V}$. The weaker is being charged, and agrees: $3.0+1.0=4.0\\ \\text{V}$. $5.0\\ \\text{V}$ mixes up the two internal resistances. $4.5\\ \\text{V}$ is the plain average, right only if they were equal. $9.0\\ \\text{V}$ adds the EMFs, as in series."
+  },
+  {
+   "l": "b0-6-3",
+   "q": "Two capacitors of $10\\ \\mu\\text{F}$ each are charged, one to $6.0\\ \\text{V}$ and the other to $2.0\\ \\text{V}$. They are disconnected from the supply and then joined, positive plate to positive plate and negative to negative. How much electrical energy is lost when the charge has settled?",
+   "o": [
+    "$0\\ \\mu\\text{J}$",
+    "$40\\ \\mu\\text{J}$",
+    "$80\\ \\mu\\text{J}$",
+    "$160\\ \\mu\\text{J}$"
+   ],
+   "a": 1,
+   "y": "The charges, $60$ and $20\\ \\mu\\text{C}$, add up to $80\\ \\mu\\text{C}$ on $20\\ \\mu\\text{F}$, so both end at $4.0\\ \\text{V}$. Before: $\\tfrac12\\times10\\times(36+4)=200\\ \\mu\\text{J}$. After: $\\tfrac12\\times20\\times16=160\\ \\mu\\text{J}$. Lost: $40\\ \\mu\\text{J}$, as heat in the wires. $160\\ \\mu\\text{J}$ is what is left. $80\\ \\mu\\text{J}$ forgets the half in $\\tfrac12CV^2$. $0\\ \\mu\\text{J}$ confuses charge, which is conserved here, with the stored energy, which is not."
+  },
+  {
+   "l": "b0-6-2",
+   "q": "For a certain component the current $I$ and the p.d. $V$ are related by $I=kV^2$, with $k=0.50\\ \\text{A}\\,\\text{V}^{-2}$. It is connected in series with a $2.0\\ \\Omega$ resistor across an ideal $6.0\\ \\text{V}$ supply. What current flows?",
+   "o": [
+    "$1.5\\ \\text{A}$",
+    "$2.0\\ \\text{A}$",
+    "$3.0\\ \\text{A}$",
+    "$4.5\\ \\text{A}$"
+   ],
+   "a": 1,
+   "y": "The p.d.s add up to the supply: $V+2.0I=6.0$, and with $I=0.50V^2$ this is $V+V^2=6$, so $V=2.0\\ \\text{V}$ and $I=2.0\\ \\text{A}$. Or test the options: $2.0\\ \\text{A}$ leaves $6.0-4.0=2.0\\ \\text{V}$ for the component, and $0.50\\times2^2=2.0$ fits. $1.5\\ \\text{A}$ shares the voltage equally, but then the component would carry $4.5\\ \\text{A}$, which is the last option. $3.0\\ \\text{A}$ is the resistor alone on the supply, with nothing left for the component."
+  },
+  {
+   "l": "b0-7-3",
+   "q": "At a certain point two loudspeakers, playing the same note, give waves of amplitude $3A$ and $A$. The phase difference between them is changed slowly, so that the sound there goes from loudest to quietest. How many times the least intensity is the greatest?",
+   "o": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$9$"
+   ],
+   "a": 2,
+   "y": "Add amplitudes first and square afterwards. In step they give $3A+A=4A$, and in antiphase $3A-A=2A$. Intensity goes as amplitude squared, so the ratio is $16:4=4$. $2$ is the ratio of these amplitudes and forgets to square. $3$ is the ratio of the two separate amplitudes, and $9$ is the ratio of their separate intensities: neither says anything about the waves added together."
+  },
+  {
+   "l": "b0-7-1",
+   "q": "A uniform rope of mass $3.0\\ \\text{kg}$ hangs from a ceiling with a $1.0\\ \\text{kg}$ load at its lower end. Waves on a rope travel at $\\sqrt{T/\\mu}$, where $T$ is the tension at that place and $\\mu$ the mass per length. What is the speed of a pulse at the top of the rope divided by its speed at the bottom?",
+   "o": [
+    "$0.50$",
+    "$1.0$",
+    "$1.7$",
+    "$2.0$"
+   ],
+   "a": 3,
+   "y": "At the bottom the rope carries only the load, $1.0\\ \\text{kg}$. At the top it carries load and rope, $4.0\\ \\text{kg}$. So the tension is $4$ times as large and, with the same $\\mu$, the speed is $\\sqrt4=2.0$ times as large. $1.7$ is $\\sqrt3$: it forgets that the load hangs from the top as well. $1.0$ treats the rope as light, with one tension all along, and $0.50$ is the fraction upside down."
+  },
+  {
+   "l": "b0-7-2",
+   "q": "A mirror is a sheet of glass $3.0\\ \\text{cm}$ thick, $n=1.5$, silvered on its back. A small lamp is $10\\ \\text{cm}$ in front of the front surface. Someone looks straight into the mirror from beside the lamp. How far behind the front surface does the bright image of the lamp, made by the silver, seem to be?",
+   "o": [
+    "$10\\ \\text{cm}$",
+    "$12\\ \\text{cm}$",
+    "$13\\ \\text{cm}$",
+    "$14\\ \\text{cm}$"
+   ],
+   "a": 3,
+   "y": "Seen from the front, the silver seems to be only $3.0/1.5=2.0\\ \\text{cm}$ deep. So the sheet acts like a plain mirror $2.0\\ \\text{cm}$ behind the front surface. The lamp is $12\\ \\text{cm}$ in front of that, its image is $12\\ \\text{cm}$ behind it, and so $14\\ \\text{cm}$ behind the front. $12\\ \\text{cm}$ measures from the silver, not the front. $10\\ \\text{cm}$ ignores the glass: that is the faint reflection at the front surface. $13\\ \\text{cm}$ adds the real thickness once."
+  },
+  {
+   "l": "b0-7-3",
+   "q": "A microwave transmitter and a receiver stand $24\\ \\text{cm}$ apart. A metal sheet stands to one side, parallel to the line that joins them. The receiver gets one wave straight across and one reflected from the sheet. When the sheet is $5.0\\ \\text{cm}$ from that line the signal is greatest. As the sheet is moved away the signal falls and then rises, and it is next greatest at $9.0\\ \\text{cm}$. What is the wavelength?",
+   "o": [
+    "$8.0\\ \\text{cm}$",
+    "$6.0\\ \\text{cm}$",
+    "$4.0\\ \\text{cm}$",
+    "$2.0\\ \\text{cm}$"
+   ],
+   "a": 2,
+   "y": "The reflected wave runs along two equal sloping lines. With the sheet at $5.0\\ \\text{cm}$ each is the long side of a $5,12,13$ triangle: $26\\ \\text{cm}$ in all. At $9.0\\ \\text{cm}$ it is $9,12,15$: $30\\ \\text{cm}$. From one greatest signal to the next the path grows by one wavelength, so $\\lambda=4.0\\ \\text{cm}$, whatever the reflection does to the phase. $2.0\\ \\text{cm}$ counts only one of the two sloping lines. $8.0\\ \\text{cm}$ treats the $4.0\\ \\text{cm}$ moved as half a wavelength, which is right only for a wave that meets the sheet head-on. $6.0\\ \\text{cm}$ compares the last path with the straight $24\\ \\text{cm}$."
+  },
+  {
+   "l": "b0-8-1",
+   "q": "A photon of wavelength $\\lambda$ has momentum $h/\\lambda$. A light beam of power $3.0\\ \\text{W}$ falls at right angles on a perfect mirror. What force does it put on the mirror? The speed of light is $3.0\\times10^8\\ \\text{m}\\,\\text{s}^{-1}$.",
+   "o": [
+    "$5.0\\times10^{-9}\\ \\text{N}$",
+    "$1.0\\times10^{-8}\\ \\text{N}$",
+    "$2.0\\times10^{-8}\\ \\text{N}$",
+    "$4.0\\times10^{-8}\\ \\text{N}$"
+   ],
+   "a": 2,
+   "y": "A photon has energy $hc/\\lambda$ and momentum $h/\\lambda$, so its momentum is its energy divided by $c$. The beam brings momentum at the rate $P/c=3.0/(3.0\\times10^8)=1.0\\times10^{-8}\\ \\text{N}$. The mirror sends every photon straight back, so the change is twice as large: $2.0\\times10^{-8}\\ \\text{N}$. $1.0\\times10^{-8}\\ \\text{N}$ is the force on a *black* surface. The smallest halves where it should double, and the largest doubles twice. The wavelength cancels."
+  },
+  {
+   "l": "b0-8-1",
+   "q": "Only three energy levels of an atom take part in making its light, and they give three spectral lines. The longest wavelength is $600\\ \\text{nm}$ and the shortest is $200\\ \\text{nm}$. What is the third?",
+   "o": [
+    "$250\\ \\text{nm}$",
+    "$300\\ \\text{nm}$",
+    "$350\\ \\text{nm}$",
+    "$400\\ \\text{nm}$"
+   ],
+   "a": 1,
+   "y": "The largest jump is the other two jumps one after the other, so *energies* add, and energy goes as $1/\\lambda$: $\\dfrac1{200}=\\dfrac1{600}+\\dfrac1\\lambda$. That gives $\\dfrac1\\lambda=\\dfrac{3-1}{600}$ and $\\lambda=300\\ \\text{nm}$. $400\\ \\text{nm}$ is the trap twice over: it is both the difference of the two wavelengths and the point half way between them. $250\\ \\text{nm}$ and $350\\ \\text{nm}$ lie in the right range, but their energies do not add up."
+  },
+  {
+   "l": "b0-8-2",
+   "q": "A space probe is kept warm by a radioactive source that gives $4000\\ \\text{W}$ of heat when new. Each decay releases $8.0\\times10^{-13}\\ \\text{J}$. How many decays are there each second after two half-lives?",
+   "o": [
+    "$1.3\\times10^{15}$",
+    "$2.5\\times10^{15}$",
+    "$5.0\\times10^{15}$",
+    "$2.0\\times10^{16}$"
+   ],
+   "a": 0,
+   "y": "After two half-lives the power is a quarter: $1000\\ \\text{W}$. Divide by the energy of one decay: $\\dfrac{1000}{8.0\\times10^{-13}}=\\tfrac18\\times10^{16}=1.25\\times10^{15}$ each second. $5.0\\times10^{15}$ is the source when new, $2.5\\times10^{15}$ is after one half-life, and $2.0\\times10^{16}$ multiplies by four where it should divide. Halving the power first leaves the easiest division."
+  },
+  {
+   "l": "b0-2-2",
+   "q": "A drop of oil let fall on still water spreads into a round patch. The thickness of the patch is always the same, whatever the size of the drop. A second drop has twice the radius of the first. How many times the radius of the first patch is that of the second?",
+   "o": [
+    "$2.0$",
+    "$2.8$",
+    "$4.0$",
+    "$8.0$"
+   ],
+   "a": 1,
+   "y": "Twice the radius means $2^3=8$ times the volume of oil. The thickness is fixed, so the *area* of the patch is $8$ times as large, and its radius is $\\sqrt8\\approx2.8$ times as large. $8.0$ stops at the area. $2.0$ scales the patch like the drop, which would make it twice as thick. $4.0$ gives the patch the scaling of the surface of the drop, which plays no part here."
+  }
+ ]
+}

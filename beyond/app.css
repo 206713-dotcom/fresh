@@ -568,6 +568,10 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .vl-lab.is-tex { font-size: 1.3em; }
 .vl-try { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 20px; border-radius: 999px; background: rgba(10, 25, 20, .92); border: 1px solid var(--lime); color: var(--text); font: 400 15px var(--ui); white-space: nowrap; }
 .vl-try p { margin: 0; } .vl-try b { color: var(--lime); font-weight: 500; }
+.ink-page { position: absolute; inset: 0; } .ink-q { position: absolute; font: 400 1.56em/1.36 var(--body); color: #f5f5f0; }
+.ink-opt { position: absolute; min-height: 0; padding: .1em .7em; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .2); font-size: 1.36em; } .ink-opt b { color: #ffe56b; border-color: rgba(255, 229, 107, .5); } .ink-opt[disabled] { cursor: default; } .ink-opt.is-pick { background: rgba(124, 203, 255, .16); border-color: #7ccbff; } .ink-opt.is-wrong { border-color: #ff7f76; background: rgba(255, 127, 118, .12); }
+.vl-ask { display: none; }
+@media (max-width: 700px) { .vl-ask:not([hidden]) { display: grid; gap: 8px; padding: 14px 16px 4px; } .vl-ask p { margin: 0 0 4px; font: 400 17px/1.45 var(--body); color: var(--text); } .vl-ask .vl-opt { min-height: 46px; font-size: 17px; } .vl-ask .vl-go2 { justify-self: start; min-height: 44px; } .vl-try.is-ink { display: none; } .vk-ink .ink-q:not([data-ink]) { visibility: hidden; } }
 .vl-cap { min-height: 3.3em; padding: 12px 20px 6px; text-align: center; font: 400 17px/1.45 var(--body); color: var(--text); }
 .vl-cap span { display: inline-block; max-width: 52ch; }
 .vl-bar { position: relative; padding: 4px 16px 0; }

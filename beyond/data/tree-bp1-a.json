@@ -1,0 +1,187 @@
+{
+ "course": "bp1",
+ "part": "bp1-a",
+ "files": [
+  "src/bp1-a.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The Round 1 paper",
+   "lectures": [
+    {
+     "id": "b1-1-1",
+     "code": "1.1",
+     "title": "How Round 1 works",
+     "blurb": "Short questions against the clock, then two long ones: what to choose, what to write, and where the marks are.",
+     "mins": 60
+    },
+    {
+     "id": "b1-1-2",
+     "code": "1.2",
+     "title": "Models, estimates and small quantities",
+     "blurb": "Turn a messy real thing into an equation you can solve, then ask how wrong it is.",
+     "mins": 60
+    },
+    {
+     "id": "b1-1-3",
+     "code": "1.3",
+     "title": "From words to a diagram",
+     "blurb": "Long questions, old units and one good drawing.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Mechanics",
+   "lectures": [
+    {
+     "id": "b1-2-1",
+     "code": "2.1",
+     "title": "Motion that keeps changing",
+     "blurb": "Cars, drag and power: acceleration that depends on time, speed or place.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-2",
+     "code": "2.2",
+     "title": "Connected bodies, friction and constraints",
+     "blurb": "Strings, wedges and pulleys that move.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-3",
+     "code": "2.3",
+     "title": "Collisions, centre of mass and thrust",
+     "blurb": "Look at a collision from the right place, then push a rocket.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-4",
+     "code": "2.4",
+     "title": "Circles in the real world",
+     "blurb": "Banked roads, loops, governors and things that fly off.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-5",
+     "code": "2.5",
+     "title": "Statics: ladders, ropes and toppling",
+     "blurb": "Everything stays still, and that is what makes it hard.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-6",
+     "code": "2.6",
+     "title": "Rates, best values and slices",
+     "blurb": "Three jobs for calculus that Round 1 keeps setting.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-7",
+     "code": "2.7",
+     "title": "Vectors on the move",
+     "blurb": "Ships, bearings, hillsides and four dogs chasing each other.",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-8",
+     "code": "2.8",
+     "title": "Hovering, propellers and power",
+     "blurb": "How much power does it take to stand still in the air?",
+     "mins": 60
+    },
+    {
+     "id": "b1-2-9",
+     "code": "2.9",
+     "title": "Frames, beams and ropes round posts",
+     "blurb": "Struts, ties, planks on springs, and a rope that holds a ship.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Gravity and space",
+   "lectures": [
+    {
+     "id": "b1-3-1",
+     "code": "3.1",
+     "title": "Gravity and orbits",
+     "blurb": "One inverse-square law for apples, moons and geostationary satellites.",
+     "mins": 60
+    },
+    {
+     "id": "b1-3-2",
+     "code": "3.2",
+     "title": "Binaries, slingshots and starlight",
+     "blurb": "Two bodies round one point, and what their light gives away.",
+     "mins": 60
+    },
+    {
+     "id": "b1-3-3",
+     "code": "3.3",
+     "title": "Sun, Earth and Moon",
+     "blurb": "Eclipses, transits and why the day is four minutes too long.",
+     "mins": 60
+    },
+    {
+     "id": "b1-3-4",
+     "code": "3.4",
+     "title": "Ellipses, escape and the point between",
+     "blurb": "A light first look at transfers, neutral points and gravity below ground.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Matter and heat",
+   "lectures": [
+    {
+     "id": "b1-4-1",
+     "code": "4.1",
+     "title": "Fluids, bubbles and flow",
+     "blurb": "Pressure, moving water and the skin on a bubble.",
+     "mins": 60
+    },
+    {
+     "id": "b1-4-2",
+     "code": "4.2",
+     "title": "Heat, expansion and cooling",
+     "blurb": "Where the joules go, and how fast they leak away.",
+     "mins": 60
+    },
+    {
+     "id": "b1-4-3",
+     "code": "4.3",
+     "title": "Gases and molecules",
+     "blurb": "From bouncing molecules to balloons, pumps and diving bells.",
+     "mins": 60
+    },
+    {
+     "id": "b1-4-4",
+     "code": "4.4",
+     "title": "Walls, dams and floating rods",
+     "blurb": "Pressure that grows with depth, and the moments it makes.",
+     "mins": 60
+    },
+    {
+     "id": "b1-4-5",
+     "code": "4.5",
+     "title": "Stretch, bend and crack",
+     "blurb": "Why glass cracks in hot water and bridges have gaps.",
+     "mins": 60
+    },
+    {
+     "id": "b1-4-6",
+     "code": "4.6",
+     "title": "Thinning out: air and absorbers",
+     "blurb": "Exponentials in the sky and in a block of lead.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

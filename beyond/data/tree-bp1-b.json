@@ -1,0 +1,153 @@
+{
+ "course": "bp1",
+ "part": "bp1-b",
+ "files": [
+  "src/bp1-b.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Oscillations and waves",
+   "lectures": [
+    {
+     "id": "b1-5-1",
+     "code": "5.1",
+     "title": "Simple harmonic motion everywhere",
+     "blurb": "Find the restoring force and the period falls out.",
+     "mins": 60
+    },
+    {
+     "id": "b1-5-2",
+     "code": "5.2",
+     "title": "Sound, strings and Doppler",
+     "blurb": "Notes, beats and moving sources.",
+     "mins": 60
+    },
+    {
+     "id": "b1-5-3",
+     "code": "5.3",
+     "title": "Rays, lenses and fibres",
+     "blurb": "Bend light through prisms, lenses and glass threads.",
+     "mins": 60
+    },
+    {
+     "id": "b1-5-4",
+     "code": "5.4",
+     "title": "Interference, gratings and thin films",
+     "blurb": "Path difference, counted carefully.",
+     "mins": 60
+    },
+    {
+     "id": "b1-5-5",
+     "code": "5.5",
+     "title": "Waves that travel, hit and bounce",
+     "blurb": "The wave formula, pulses at a knot, and earthquakes.",
+     "mins": 60
+    },
+    {
+     "id": "b1-5-6",
+     "code": "5.6",
+     "title": "Measuring with light",
+     "blurb": "The speed of light with a cog wheel, atoms with X-rays, and how small a thing you can see.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Electricity and fields",
+   "lectures": [
+    {
+     "id": "b1-6-1",
+     "code": "6.1",
+     "title": "Networks: cubes, ladders and cones",
+     "blurb": "Infinite ladders, resistor cubes and resistors that change shape.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-2",
+     "code": "6.2",
+     "title": "Electric fields and potential",
+     "blurb": "Forces between charges, and the landscape they live in.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-3",
+     "code": "6.3",
+     "title": "Capacitors charging and sharing",
+     "blurb": "Plates, energy and exponentials.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-4",
+     "code": "6.4",
+     "title": "Magnetism and induction",
+     "blurb": "Curving charges, falling magnets and generators.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-5",
+     "code": "6.5",
+     "title": "Kirchhoff with two batteries",
+     "blurb": "Loops, junctions and the quickest way through each.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-6",
+     "code": "6.6",
+     "title": "Bridges, strain gauges and warm wires",
+     "blurb": "Measuring tiny changes by making nothing flow.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-7",
+     "code": "6.7",
+     "title": "Conductors, points and sparks",
+     "blurb": "Where charge goes, and when the air gives up.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-8",
+     "code": "6.8",
+     "title": "Magnetic fields made by currents",
+     "blurb": "Wires, loops and coils as magnets.",
+     "mins": 60
+    },
+    {
+     "id": "b1-6-9",
+     "code": "6.9",
+     "title": "Diodes, meters and chopped-up supplies",
+     "blurb": "Circuits drawn as switches that decide for themselves.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Quanta, atoms and nuclei",
+   "lectures": [
+    {
+     "id": "b1-7-1",
+     "code": "7.1",
+     "title": "Photons that push",
+     "blurb": "Momentum without mass: photoelectrons, radiation pressure and solar sails.",
+     "mins": 60
+    },
+    {
+     "id": "b1-7-2",
+     "code": "7.2",
+     "title": "Atoms, ions and nuclei",
+     "blurb": "Energy levels, decay chains and the age of rocks.",
+     "mins": 60
+    },
+    {
+     "id": "b1-7-3",
+     "code": "7.3",
+     "title": "Particle machines and detectors",
+     "blurb": "Speed them up, sort them, catch them.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

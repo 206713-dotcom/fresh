@@ -69,11 +69,14 @@
     po: [[[-1, .3], [0, .92], [1, .3], [-1, .3]], ...[-.72, -.24, .24, .72].map(v => [[v, .3], [v, -.6]]), [[-.95, -.6], [.95, -.6]], [[-1.05, -.85], [1.05, -.85]]],
     oi: [[[-.42, .9], [-.62, .82], [-.68, .55], [-.68, .2], [-.95, 0], [-.68, -.2], [-.68, -.55], [-.62, -.82], [-.42, -.9]], [[.42, .9], [.62, .82], [.68, .55], [.68, .2], [.95, 0], [.68, -.2], [.68, -.55], [.62, -.82], [.42, -.9]], [[-.3, -.42], [0, .42]], [[0, .42], [.3, -.42]]],
     ofm: [[[-.95, -.8], [.95, -.8]], curve(t => [-.9 + 1.8 * t, -.8 + 6.4 * t * (1 - t)], 0, 1, 28), [[-.9, -.8], [-.35, .55]]],
+    bp0: [ring(0, 0, .78, 26), [[-.42, -.66], [.42, .66]]],   // 0, 1 and 2, for the three rounds
+    bp1: [[[-.42, .5], [0, .92], [0, -.85]], [[-.5, -.85], [.5, -.85]]],
+    bp2: [curve(t => [.56 * Math.cos(t), .36 + .54 * Math.sin(t)], Math.PI * .95, -.5, 18).concat([[-.62, -.88], [.66, -.88]])],
     'oly-ps': [[[-.98, -.72], [.98, -.72], [.12, .95], [-.98, -.72]], ring(.03, -.19, .52, 26)],
     'oly-proof': [[[-1, -.7], [-1, .42], [-.5, -.05], [0, .85], [.5, -.05], [1, .42], [1, -.7], [-1, -.7]], [[-1, -.42], [1, -.42]]],
   };
   // the order of the courses round the globe, four to a column, so that each part of the sky stays together
-  const ORDER = 'calc1 calc2 linalg calc3 prob de cx ra aa nt to sa gc fo pa cm em th rq qm ow as pn fl se el ht st ea oc bi pc ge ne hp cl br ai al ds ml cs tc cr gm ec mc fi ph li lw po oly-proof oly-ps ofm oi'.split(' ');
+  const ORDER = 'calc1 calc2 linalg calc3 prob de cx ra aa nt to sa gc fo pa cm em th rq qm ow as pn fl se el ht st ea oc bi pc ge ne hp cl br ai al ds ml cs tc cr gm ec mc fi ph li lw po oly-proof oly-ps ofm bp0 bp1 bp2 oi'.split(' ');
   const FALLBACK = [ring(0, 0, .8, 8)];
   const shape = id => SHAPE[id] || FALLBACK;
   // n stars spread evenly along the lines of a shape, in order

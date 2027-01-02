@@ -1,6 +1,6 @@
 {
  "course": "ofm",
- "v": 1,
+ "v": 2,
  "papers": [
   {
    "id": "m1",
@@ -41,6 +41,24 @@
    "id": "m8",
    "title": "Mock paper 8",
    "file": "ofm-m8.json"
+  },
+  {
+   "course": "bp0",
+   "id": "m1",
+   "title": "Round 0 mock 1",
+   "file": "bp0-m1.json"
+  },
+  {
+   "course": "bp0",
+   "id": "m2",
+   "title": "Round 0 mock 2",
+   "file": "bp0-m2.json"
+  },
+  {
+   "course": "bp0",
+   "id": "m3",
+   "title": "Round 0 mock 3",
+   "file": "bp0-m3.json"
   }
  ]
 }

@@ -1,0 +1,97 @@
+/* Fresh homepage: the first screen flips between pages (the main page, Fresh Squeeze, Notes) with an arrow on each side
+   and a dot for each page (home-flip.js). The page being shown sets the height; the others wait behind it, hidden.
+   Everything under it (the subjects and the rest) stays where it is. */
+.fresh-home .flip {
+  --under: calc(var(--header-h) + 1px + env(safe-area-inset-top));   /* the pages start under the header */
+  --arrow: clamp(250px, 52svh, 560px);                                /* the middle of the arrows, from the top */
+  position: relative;
+  overflow: clip;
+  overflow-anchor: none;   /* Back returns to the top of a page, not to where its words last stood */
+  margin-top: calc(-1 * var(--under));
+  background: #12291f;
+}
+.fresh-home .flip .opening { margin-top: 0; padding-bottom: calc(var(--sheet) + 50px); }
+.fresh-home .flip-p:not(.is-on) { position: absolute; top: 0; left: 0; width: 100%; visibility: hidden; }
+.fresh-home .flip-p.is-leaving { visibility: visible; }
+/* the mascot on the cube stands in a layer of its own (home-mascot.js) and goes with the main page */
+.fresh-home.is-flipping { overflow-x: clip; }   /* so that layer never makes the page wider as it slides */
+.fresh-home.is-flipped .fresh-mascot-layer:not(.is-leaving) { visibility: hidden; }
+.fresh-home .flip-p:not(.is-on) * { animation-play-state: paused !important; }
+.fresh-home :is(.sqz, .notes) { display: grid; box-sizing: border-box; min-height: min(100svh, 980px); padding: calc(var(--under) + clamp(20px, 4vw, 40px)) 0 calc(var(--sheet) + 70px); }
+.fresh-home :is(.sqz, .notes) > .wrap { box-sizing: border-box; width: 100%; max-width: 1480px; padding-inline: clamp(104px, 9vw, 150px); }
+/* the header is clear over the main page only */
+.fresh-home.is-flipped .site-header.is-top { background: var(--ft-night, #10251f); }
+
+/* ---------- the arrows and the dots ---------- */
+.fresh-home .flip-btn {
+  position: absolute;
+  z-index: 5;
+  top: var(--arrow);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 80px;
+  min-height: 104px;
+  padding: 10px 6px;
+  border: 1px solid #e4eeb255;
+  background: #0b1c16e0;
+  color: #f6efd8;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.fresh-home .flip-prev { left: 0; border-left: 0; border-radius: 0 18px 18px 0; }
+.fresh-home .flip-next { right: 0; border-right: 0; border-radius: 18px 0 0 18px; }
+.fresh-home .flip-btn svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s; }
+@media (hover: hover) {
+  .fresh-home .flip-btn:hover { background: #e4eeb2; color: #12291f; }
+  .fresh-home .flip-prev:hover svg { transform: translateX(-3px); }
+  .fresh-home .flip-next:hover svg { transform: translateX(3px); }
+}
+.fresh-home .flip-btn:active { background: #e4eeb2; color: #12291f; }
+.fresh-home .flip :is(.flip-btn, .flip-dots button):focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.fresh-home .flip-dots { position: absolute; z-index: 5; left: 50%; bottom: calc(var(--sheet) + 10px); display: flex; padding: 0 6px; border-radius: 99px; background: #0b1c16e0; transform: translateX(-50%); }
+.fresh-home .flip-dots button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; }
+.fresh-home .flip-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 9px; background: #f6efd899; transition: width .25s, background-color .25s; }
+.fresh-home .flip-dots [aria-current]::before { width: 26px; background: #e4eeb2; }
+
+/* ---------- Notes ---------- */
+.fresh-home .notes { position: relative; isolation: isolate; overflow: hidden; background: #0e3526; color: #fff; }
+.fresh-home .notes-pic { position: absolute; inset: 0; z-index: -1; }
+.fresh-home .notes-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+.fresh-home .notes-in { display: grid; align-content: center; gap: 30px; }
+.fresh-home .notes-in > :not(.notes-pic) { max-width: min(33rem, 35vw); }
+.fresh-home .notes h2 { margin: 0; color: #f6efd8; font: 700 clamp(50px, 6.6vw, 112px)/.95 "Bodoni Moda", Georgia, serif; letter-spacing: -.04em; }
+.fresh-home .notes-in p { text-wrap: balance; margin: 18px 0 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; }
+.fresh-home .notes-go { display: inline-flex; align-items: center; min-height: 54px; margin-top: 24px; padding: 8px 28px; border-radius: 99px; background: #e4eeb2; color: #12291f; font-size: 19px; font-weight: 800; text-decoration: none; }
+.fresh-home .notes-areas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fresh-home .notes-areas a { display: flex; align-items: center; min-height: 46px; box-sizing: border-box; padding: 6px 16px; border: 2px solid #ffffff40; border-radius: 12px; background: var(--t); color: #fff; font-weight: 700; text-decoration: none; }
+.fresh-home .notes a:hover { filter: brightness(1.12); }
+.fresh-home .notes a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* phones and upright tablets: the words, the picture between the arrows, then the rest */
+@media (max-width: 900px) {
+  .fresh-home :is(.sqz, .notes) { min-height: min(100svh, 900px); }
+  .fresh-home .notes-in { align-content: start; gap: 0; }
+  .fresh-home .notes-in > :not(.notes-pic) { max-width: none; }
+  .fresh-home .notes-areas { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
+  .fresh-home .notes-areas a { justify-content: center; text-align: center; }
+  .fresh-home .notes-pic { position: relative; inset: auto; height: clamp(215px, 48vw, 400px); margin-top: 22px; border-radius: 18px; overflow: hidden; }
+  .fresh-home .notes-pic img { position: absolute; right: 0; bottom: -14%; width: 185%; max-width: none; height: auto; }
+}
+@media (max-width: 760px) {
+  .fresh-home .flip { --arrow: 300px; }
+  .fresh-home .flip .opening { padding-bottom: calc(var(--sheet) + 46px); }
+  .fresh-home :is(.sqz, .notes) { min-height: 0; padding-top: calc(var(--under) + 20px); padding-bottom: calc(var(--sheet) + 62px); }
+  .fresh-home :is(.sqz, .notes) > .wrap { padding-inline: 18px; }
+  .fresh-home .flip-btn { width: 46px; min-height: 72px; padding: 4px; }
+  .fresh-home .flip-btn span { display: none; }
+  .fresh-home .notes-in > div { text-align: center; }   /* the button stands between the arrows */
+}
+@media (prefers-reduced-motion: reduce) { .fresh-home .flip * { transition: none !important; } }

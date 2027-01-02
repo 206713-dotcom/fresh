@@ -1,0 +1,138 @@
+{
+ "course": "bp0",
+ "part": "bp0-a",
+ "files": [
+  "src/bp0-a.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The Round 0 paper",
+   "lectures": [
+    {
+     "id": "b0-1-1",
+     "code": "1.1",
+     "title": "How Round 0 works, and how to win the hour",
+     "blurb": "What the paper is (25 multiple-choice questions, 60 minutes, no calculator, no negative marking, Year 12 topics), three passes through a paper, when to guess, killing options by units, limits, sign and size.",
+     "mins": 60
+    },
+    {
+     "id": "b0-1-2",
+     "code": "1.2",
+     "title": "Physics without a calculator",
+     "blurb": "Powers of ten, fractions, roots and roughly-equal numbers, so that no answer needs a machine.",
+     "mins": 60
+    },
+    {
+     "id": "b0-1-3",
+     "code": "1.3",
+     "title": "Counting atoms and grains",
+     "blurb": "How many atoms in a grain of sand, and how far apart are they? Counting tiny things with the mole and a density.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Numbers that tell the truth",
+   "lectures": [
+    {
+     "id": "b0-2-1",
+     "code": "2.1",
+     "title": "Units, dimensions and estimates",
+     "blurb": "Base units, checking an equation by its units, finding a formula from units, and estimating anything to the nearest power of ten.",
+     "mins": 60
+    },
+    {
+     "id": "b0-2-2",
+     "code": "2.2",
+     "title": "Ratios and scaling",
+     "blurb": "Double the radius, and what happens? Solve half the paper without putting in a single number.",
+     "mins": 60
+    },
+    {
+     "id": "b0-2-3",
+     "code": "2.3",
+     "title": "Which graph is it?",
+     "blurb": "Shapes that give the answer away: gradients, areas, turning points and log-log lines.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Motion and forces",
+   "lectures": [
+    {
+     "id": "b0-3-1",
+     "code": "3.1",
+     "title": "Motion and its graphs",
+     "blurb": "Gradients, areas and the four equations of steady acceleration, read quickly and correctly.",
+     "mins": 60
+    },
+    {
+     "id": "b0-3-2",
+     "code": "3.2",
+     "title": "Projectiles and relative motion",
+     "blurb": "Two motions at once: throws, rivers and moving frames.",
+     "mins": 60
+    },
+    {
+     "id": "b0-3-3",
+     "code": "3.3",
+     "title": "Forces, slopes and pulleys",
+     "blurb": "Free-body diagrams that never lie, and the quickest way through connected bodies.",
+     "mins": 60
+    },
+    {
+     "id": "b0-3-4",
+     "code": "3.4",
+     "title": "Turning forces and balance",
+     "blurb": "Moments, centre of mass, and when things topple.",
+     "mins": 60
+    },
+    {
+     "id": "b0-3-5",
+     "code": "3.5",
+     "title": "Wheels, gears and chains",
+     "blurb": "Why the top of a tyre moves twice as fast as the car, and what a worn chain does.",
+     "mins": 60
+    },
+    {
+     "id": "b0-3-6",
+     "code": "3.6",
+     "title": "Will it fall over?",
+     "blurb": "Tripods, rocking blocks and cars that brake: balance in three dimensions.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Energy, momentum and circles",
+   "lectures": [
+    {
+     "id": "b0-4-1",
+     "code": "4.1",
+     "title": "Work, energy and power",
+     "blurb": "Follow the energy and skip the forces.",
+     "mins": 60
+    },
+    {
+     "id": "b0-4-2",
+     "code": "4.2",
+     "title": "Momentum and collisions",
+     "blurb": "What is kept when things hit, stick, bounce and explode.",
+     "mins": 60
+    },
+    {
+     "id": "b0-4-3",
+     "code": "4.3",
+     "title": "Going round in circles",
+     "blurb": "The inward push, without any fields.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}
