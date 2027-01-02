@@ -28,7 +28,8 @@
 <link rel="stylesheet" href="celestial-atlas/home-band.css?v=1">
 <link rel="stylesheet" href="krillion/home-section.css?v=3">
 <link rel="stylesheet" href="community/home.css?v=3">
-<link rel="stylesheet" href="squeeze/home.css?v=1">
+<link rel="stylesheet" href="squeeze/home.css?v=2">
+<link rel="stylesheet" href="home-flip.css?v=1">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=9" data-fresh-avatar-css>
@@ -47,6 +48,7 @@
 <script defer src="home-flow.js?v=5"></script>
 <script defer src="krillion/home.js?v=2"></script>
 <script defer src="squeeze/home.js?v=1"></script>
+<script defer src="home-flip.js?v=1"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +68,9 @@
   </nav>
 </header>
 <main id="main">
-<section class="opening" aria-labelledby="hero-title">
+<!-- The first screen flips between three pages (home-flip.js): a new one is a section.flip-p with an id and data-flip, its name -->
+<div class="flip" role="region" aria-label="Fresh, Fresh Squeeze and Notes">
+<section class="opening flip-p is-on" data-flip="Main page" aria-labelledby="hero-title">
   <div class="wrap">
   <div class="opening-inner">
     <div class="opening-copy">
@@ -103,15 +107,15 @@
     </div>
   </div>
   </div>
-  <a class="sqz-tag" href="#squeeze" aria-label="Play a live quiz. Got a game code? Join here"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 56C14 52 16 46 22 38C32 22 68 22 78 38C84 46 86 52 92 56C86 60 84 66 78 74C68 90 32 90 22 74C16 66 14 60 8 56Z" fill="#fbd43c" /><ellipse cx="30" cy="44" rx="6" ry="10" fill="#ffffff55" transform="rotate(28 30 44)"/><g transform="translate(54 27) rotate(-10) scale(0.9)"><path d="M0 0C4-14 18-18 28-14C24-2 12 4 0 0Z" fill="#3f8f4f" /><path d="M3-2C10-6 16-9 23-12" fill="none" stroke="#ffffff55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pip-eyes"><ellipse cx="40" cy="56" rx="3.6" ry="4.6" fill="#1d1a2b" /><ellipse cx="60" cy="56" rx="3.6" ry="4.6" fill="#1d1a2b" /><circle cx="41.2" cy="54.2" r="1.3" fill="#fff" /><circle cx="61.2" cy="54.2" r="1.3" fill="#fff" /></g><path d="M43 63q7 11 14 0Z" fill="#1d1a2b" /></svg><b>Play a live quiz</b><span>Got a game code? Join here</span></a>
 </section>
-<section class="sqz" id="squeeze" aria-labelledby="sqz-title">
+<section class="sqz flip-p" id="squeeze" data-flip="Fresh Squeeze" inert aria-labelledby="sqz-title">
   <div class="wrap sqz-in">
     <div>
       <h2 id="sqz-title">Fresh Squeeze</h2>
       <p>The live quiz game for your whole class. Every subject, plus Christmas, movies and more just for fun.</p>
-      <p class="sqz-links"><a href="squeeze/#host">Host a game</a><a href="squeeze/#make">Make your own quiz</a></p>
     </div>
+    <img class="sqz-pips" src="squeeze/home-pips.svg" width="720" height="250" alt="" loading="lazy" decoding="async">
+    <p class="sqz-links"><a href="squeeze/#host">Host a game</a><a href="squeeze/#make">Make your own quiz</a></p>
     <form class="sqz-join" novalidate>
       <label for="sqz-code">Got a game code?</label>
       <div><input id="sqz-code" maxlength="7" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABC 234"><button type="submit">Join</button></div>
@@ -119,8 +123,29 @@
       <p>Or scan the QR code on the host’s screen with your camera.</p>
     </form>
   </div>
-  <img class="sqz-pips" src="squeeze/home-pips.svg" width="720" height="250" alt="" loading="lazy" decoding="async">
 </section>
+<section class="notes flip-p" id="notes" data-flip="Notes" inert aria-labelledby="notes-title">
+  <div class="wrap notes-in">
+    <div>
+      <h2 id="notes-title">Key Notes</h2>
+      <p>Every part of every syllabus on one card: the facts, the words to use, and the mistake to avoid.</p>
+      <a class="notes-go" href="subjects/key-notes/">Open Key Notes</a>
+    </div>
+    <span class="notes-pic"><img src="subjects/key-notes/home-room.svg" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
+    <ul class="notes-areas" aria-label="Go straight to a group of subjects">
+      <li><a href="subjects/key-notes/#maths" style="--t:#1f6fe0">Maths and tech</a></li>
+      <li><a href="subjects/key-notes/#sciences" style="--t:#2c7a46">Sciences</a></li>
+      <li><a href="subjects/key-notes/#languages" style="--t:#b8391f">Languages</a></li>
+      <li><a href="subjects/key-notes/#humanities" style="--t:#8a4f22">Humanities</a></li>
+      <li><a href="subjects/key-notes/#business" style="--t:#17634a">Business</a></li>
+      <li><a href="subjects/key-notes/#arts" style="--t:#6b2f86">Arts and sport</a></li>
+    </ul>
+  </div>
+</section>
+<button class="flip-btn flip-prev" type="button" aria-label="Flip to Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><span aria-hidden="true">Notes</span></button>
+<button class="flip-btn flip-next" type="button" aria-label="Flip to Fresh Squeeze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg><span aria-hidden="true">Fresh Squeeze</span></button>
+<div class="flip-dots" role="group" aria-label="Choose a page"></div>
+</div>
 <section class="directory" id="subjects" aria-labelledby="directory-title">
   <div class="wrap">
   <div class="me" id="mine" data-me hidden></div>
