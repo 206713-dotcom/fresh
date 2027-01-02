@@ -3372,7 +3372,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how gift tins would affect Claymore Candles' costs.",
-        "model_answer": "[k] A gift tin adds a variable cost to each candle, lowering contribution per sale. [app] At 480 candles a month, a £1.50 tin adds £720 in monthly costs. [an] Recouping that spend requires the £24 price or extra sales.\n\n[k] Unsold packaging stock ties up cash that the business cannot use elsewhere. [app] The owner must buy tins at £1.50 each for the 480 candles a month before any are sold. [an] Money spent on stock may leave too little cash for promotion or materials.",
+        "model_answer": "[k] A gift tin adds a variable cost to each candle, lowering contribution per sale. [app] At 480 candles a month, a £1.50 tin adds £720 in monthly costs. [an] Recouping that spend requires the £24 price or extra sales.\n\n[k] Unsold packaging stock ties up cash that the business cannot use elsewhere. [app] Buying tins at £1.50 each for all 480 candles a month would tie up £720 in packaging before any of the £24 candles are sold. [an] Money spent on stock may leave too little cash for promotion or materials.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Gift tins add variable cost per candle",
@@ -3403,7 +3403,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Claymore Candles should spend £1.50 a candle on tins rather than £700 on market stalls. Do you think the owner should choose the tins? Justify your answer.",
-        "model_answer": "For: Tins lift the product's gift appeal on all 480 candles [k], so the £24 price is easier to defend against the rival [app]; a premium look may attract gift buyers [an].\n\nAgainst: Tins cost £720 a month, more than the £700 stall budget [k], and stalls meet new Perth buyers [app]; promotion may grow sales faster [an].\n\nConclusion: Market stalls are better [eval], because £700 reaches new customers while a £720 tin bill mainly changes existing packaging [eval].",
+        "model_answer": "For: Tins lift the product's gift appeal on all 480 candles [k], so the £24 price is easier to defend against the rival [app]; a premium look may attract gift buyers [an].\n\nAgainst: Tins cost £720 a month, more than the £700 stall budget [k], so the tins would spend more than the entire £700 stall budget on packaging alone [app]; the stalls could instead introduce the candles to new Perth buyers and may grow sales faster [an].\n\nConclusion: Market stalls are better [eval], because £700 reaches new customers while a £720 tin bill mainly changes existing packaging [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Gift packaging can strengthen appeal",
@@ -4780,7 +4780,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why slow sales growth may lead Caroni Cocoa to develop a salted chocolate bar.",
-        "model_answer": "Stagnant sales suggest the current product has reached maturity and needs refreshing [k]. Sales growth has been slow for Caroni's dark chocolate bars [app]. A new flavour can attract new buyers and lift revenue [an].\n\nMarket research before launch reduces the risk of an expensive failure [k]. The firm plans to guide the salted bar using a tasting form that drew only 16 replies [app]. Better evidence helps managers choose flavours customers will actually buy [an].",
+        "model_answer": "Stagnant sales suggest the current product has reached maturity and needs refreshing [k]. Slow growth in Caroni's dark chocolate bars suggests existing lines have matured, so a salted bar could attract new buyers and lift revenue [app]. A new flavour can attract new buyers and lift revenue [an].\n\nMarket research before launch reduces the risk of an expensive failure [k]. Caroni's tasting form drew only 16 replies, so choosing between the £700 panel and £320 online poll would give better evidence before launching the salted bar [app]. Better evidence helps managers choose flavours customers will actually buy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Stagnant sales suggest product maturity and need for refreshment",
@@ -7320,7 +7320,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why a new towel weight could help Osterley Mills in a slow sales year.",
-        "model_answer": "A product variation can refresh customer interest when existing lines stop growing [k]. Osterley is a partnership weaving cotton towels after a slow sales year [app]. A different weight gives current buyers a reason to return and may attract shops [an].\n\nChoosing the right weight still depends on reliable evidence from shoppers [k]. A short survey drew only 23 replies before the partners chose interviews or an online poll [app]. A poorly supported choice could leave the new towels unsold and waste cotton [an].",
+        "model_answer": "A product variation can refresh customer interest when existing lines stop growing [k]. Osterley's slow sales year suggests its current cotton towels need refreshing, so a new towel weight could give buyers a reason to return [app]. A different weight gives current buyers a reason to return and may attract shops [an].\n\nChoosing the right weight still depends on reliable evidence from shoppers [k]. With only 23 replies to its survey, Osterley's choice of towel weight needs stronger evidence from the 32 interviews or online poll to avoid unsold stock [app]. A poorly supported choice could leave the new towels unsold and waste cotton [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Product variation refreshes interest when lines stop growing",

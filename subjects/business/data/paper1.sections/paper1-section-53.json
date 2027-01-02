@@ -3218,7 +3218,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Antalya Olive Oil Co's slow cash receipts create a cash flow problem.",
-        "model_answer": "Cash flow records the timing of money entering and leaving a business, not just profit [k]. Antalya has a good olive harvest but cash from sales arrives slowly [app]. The firm may lack cash for pressing, bottling and wages even when its oil has been sold [an].\n\nA funding gap appears when planned spending exceeds available cash [k]. Antalya needs £55,000 for a bottling line and holds only £20,000 retained profit [app]. Slow receipts widen that gap and may force reliance on trade credit or borrowing [an].",
+        "model_answer": "Cash flow records the timing of money entering and leaving a business, not just profit [k]. Antalya has a good olive harvest but cash from sales arrives slowly, so it may lack money for pressing, bottling and wages even though its oil has been sold [app]. The firm may lack cash for pressing, bottling and wages even when its oil has been sold [an].\n\nA funding gap appears when planned spending exceeds available cash [k]. Antalya needs £55,000 for a bottling line but holds only £20,000 retained profit, and slow receipts widen that £35,000 funding gap [app]. Slow receipts widen that gap and may force reliance on trade credit or borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Cash flow records the timing of money entering and leaving a business, not just profit",
@@ -5144,7 +5144,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Graz Bicycle Couriers should fund the new e-bike fleet with the bank loan at 6.5% rather than hire purchase. Do you think the owner should take the loan? Justify your answer.",
-        "model_answer": "For: [k] A bank loan spreads the cost over three years at a known 6.5% rate. [app] Borrowing the £21,000 needed for the £28,000 fleet costs about £1,365 in the first year. [an] Steady delivery demand can service this while the owner keeps the e-bikes as assets.\n\nAgainst: [k] Hire purchase avoids bank approval and spreads payment monthly. [app] Fees at Graz Bicycle Couriers are collected a month late. [an] Fixed monthly payments could strain short-term cash before customers pay.\n\nConclusion: [eval] Take the loan, because 6.5% is likely cheaper than hire purchase over three years. [eval] Use the £7,000 savings to cushion late fee collection and time repayments after fee receipts.",
+        "model_answer": "For: [k] A bank loan spreads the cost over three years at a known 6.5% rate. [app] Borrowing the £21,000 needed for the £28,000 fleet costs about £1,365 in the first year. [an] Steady delivery demand can service this while the owner keeps the e-bikes as assets.\n\nAgainst: [k] Hire purchase avoids bank approval and spreads payment monthly. [app] Because Graz Bicycle Couriers collects its fees a month late, fixed monthly hire-purchase payments could strain cash before customers pay. [an] Fixed monthly payments could strain short-term cash before customers pay.\n\nConclusion: [eval] Take the loan, because 6.5% is likely cheaper than hire purchase over three years. [eval] Use the £7,000 savings to cushion late fee collection and time repayments after fee receipts.",
         "mark_scheme": {
           "knowledge_max_2": [
             "A bank loan spreads cost over three years at a fixed rate",
@@ -10940,7 +10940,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how rising transport costs could reduce Rotterdam Flower Markets Ltd's operating profit.",
-        "model_answer": "Higher transport costs add to total costs without increasing sales revenue, so margins narrow [k]. Rotterdam earns £260,000 revenue while spending £156,000 on cost of sales and £56,000 on expenses [app]. Each extra transport charge reduces the £48,000 operating profit unless offset [an].\n\nFlowers are perishable, so transport delays can reduce saleable stock [k]. Rotterdam sells to shops and exporters while auctions are busy this month [app]. Slow or costly deliveries can cut both volume sold and margin per stem [an].",
+        "model_answer": "Higher transport costs add to total costs without increasing sales revenue, so margins narrow [k]. Rotterdam's £260,000 revenue is already reduced by £156,000 cost of sales and £56,000 expenses, so any extra transport charge cuts straight into its £48,000 operating profit [app]. Each extra transport charge reduces the £48,000 operating profit unless offset [an].\n\nFlowers are perishable, so transport delays can reduce saleable stock [k]. Because Rotterdam's flowers are perishable, slow or costly transport to its shops and exporters can reduce saleable stock and cut both volume and margin [app]. Slow or costly deliveries can cut both volume sold and margin per stem [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Higher transport costs add to total costs without raising revenue",

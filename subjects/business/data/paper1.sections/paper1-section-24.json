@@ -4690,7 +4690,7 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two factors Tarnwick Boats should consider when choosing how to spend its £25,000 promotion budget.",
-        "model_answer": "Point one: The regatta puts Tarnwick's name in front of experienced sailors who race and may buy a £46,000 boat, so the £25,000 can target the right audience [k]. The name would appear on buoys and race programmes [app].\n\nPoint two: A boat show lets buyers inspect the boats face to face, which matters because sailors research carefully before a £46,000 order [k]. Visitors arrive intending to compare models [app].",
+        "model_answer": "Point one: The regatta puts Tarnwick's name in front of experienced sailors who race and may buy a £46,000 boat, so the £25,000 can target the right audience [k]. Putting Tarnwick's name on regatta buoys and race programmes would put the £46,000 boats in front of racing sailors who are likely buyers [app].\n\nPoint two: A boat show lets buyers inspect the boats face to face, which matters because sailors research carefully before a £46,000 order [k]. Visitors at the boat show arrive intending to compare models, so face-to-face inspection lets Tarnwick show buyers why its £46,000 boats are better [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Regatta targets experienced sailors",
@@ -5300,7 +5300,7 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two benefits Brimscombe Bikes could gain from the e-commerce upgrade.",
-        "model_answer": "Point one: A better website would reach riders in neighbouring counties who cannot visit the single shop, so Brimscombe is not limited by its location [k]. The shop has no space for more stock [app].\n\nPoint two: Stock information and reviews reduce the hesitation of buying a £640 bike unseen, which should cut abandoned orders [k]. The current site already sells 168 bikes worth £107,520 [app].",
+        "model_answer": "Point one: A better website would reach riders in neighbouring counties who cannot visit the single shop, so Brimscombe is not limited by its location [k]. The single Brimscombe shop has no room to hold more stock, so an upgraded website lets it sell to riders in neighbouring counties without extra shelf space [app].\n\nPoint two: Stock information and reviews reduce the hesitation of buying a £640 bike unseen, which should cut abandoned orders [k]. The current site already sells 168 bikes worth £107,520 [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Online selling widens geographic reach",
@@ -12025,19 +12025,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the cost of £61 per suitcase affects Trevone Trunks Ltd's profit.",
-        "model_answer": "The cost of making each suitcase is deducted from selling price to give profit per sale [k]. Trevone's suitcases cost £61 each to make and sell for £96 [app]. The £35 left on each sale gives £161,000 across 4,600 cases for fixed costs and marketing [an].\n\nA high production cost makes profit sensitive to cost rises or discounts [k]. The £61 cost takes about 64% of the £96 price, totalling £280,600 across 4,600 cases [app]. Any cost increase or price cut would quickly squeeze that profit [an].",
+        "model_answer": "A high production cost reduces the profit earned on each suitcase sold [k]. Trevone's suitcases cost £61 each to make and sell for £96 [app]. The £35 left on each sale gives £161,000 across 4,600 cases for fixed costs and marketing [an].\n\nHigh production costs also leave less contribution to fund the marketing needed to build an online brand [k]. With £61 of the £96 price going on production, Trevone has only £35 per case to fund its £30,000 campaign while 62% of sales happen online [app]. Any rise in production cost would reduce the money available to attract online buyers and could weaken long-term sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The cost of making each suitcase is deducted from selling price to give profit per sale",
-            "A high production cost makes profit sensitive to cost rises or discounts"
+            "A high production cost reduces the profit earned on each suitcase sold",
+            "High production costs leave less contribution to fund marketing"
           ],
           "application_max_2": [
             "Suitcases cost £61 each to make and sell for £96",
-            "£61 takes about 64% of the £96 price, or £280,600 across 4,600 cases"
+            "£61 of £96 leaves £35 per case towards a £30,000 campaign while 62% of sales happen online"
           ],
           "analysis_max_2": [
             "The £35 left per sale gives £161,000 across 4,600 cases for fixed costs and marketing",
-            "Any cost increase or price cut would quickly squeeze profit"
+            "A rise in production cost reduces funds to attract online buyers and could weaken long-term sales"
           ]
         },
         "qwen_marking_keys": {

@@ -4496,7 +4496,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Glenhaven Textiles Ltd might need to train new workers if it moves to Fes.",
-        "model_answer": "[k] Workers in a new location may lack the weaving skills used in existing mills. [app] Glenhaven's present mill in Galway weaves cotton towels, while Fes offers wages 40% lower. [an] New workers in Fes may need training before their output matches the Galway standard.\n\n[k] Training teaches quality standards and safe machine use. [app] Its 4,500 towels a year are woven for hotels that expect consistent quality. [an] Training adds short-term cost and slows output while learners gain speed, delaying wage savings.",
+        "model_answer": "[k] Workers in a new location may lack the weaving skills used in existing mills. [app] Glenhaven's Galway weavers already have the skills to weave its cotton towels, so new workers in Fes may lack that experience even though their wages are 40% lower. [an] New workers in Fes may need training before their output matches the Galway standard.\n\n[k] Training teaches quality standards and safe machine use. [app] Training new Fes workers to meet the quality standards expected on the 4,500 towels a year sold to hotels would take time before their output is reliable. [an] Training adds short-term cost and slows output while learners gain speed, delaying wage savings.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Local labour may lack mill-specific weaving skills",
@@ -4526,7 +4526,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Glenhaven Textiles Ltd should move to Fes. Do you think directors should go ahead? Justify your answer.",
-        "model_answer": "For: Wages 40% lower in Fes would cut the £48 variable cost [k]. On 4,500 towels at £120 the £72 contribution would lift profit above the 3,500-towel break-even (£252,000 ÷ £72) [app]. The saving widens the 1,000-towel margin of safety [an].\n\nAgainst: Most customers are in Dublin, 2,200 km farther away [k]. The present mill is near a motorway that keeps freight cheap [app]. Longer delivery to hotels could lose orders and cancel the wage saving [an].\n\nConclusion: Stay in Galway because quick delivery to hotel customers matters more for towels [eval]. The 1,000-towel margin of safety does not justify the freight risk [eval].",
+        "model_answer": "For: Wages 40% lower in Fes would cut the £48 variable cost [k]. On 4,500 towels at £120 the £72 contribution would lift profit above the 3,500-towel break-even (£252,000 ÷ £72) [app]. The saving widens the 1,000-towel margin of safety [an].\n\nAgainst: Most customers are in Dublin, 2,200 km farther away [k]. The present mill is near a motorway that keeps freight to those Dublin customers cheap, whereas Fes would add 2,200 km to each delivery [app]. Longer delivery to hotels could lose orders and cancel the wage saving [an].\n\nConclusion: Stay in Galway because quick delivery to hotel customers matters more for towels [eval]. The 1,000-towel margin of safety does not justify the freight risk [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower wages cut unit cost",
@@ -5259,19 +5259,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
-        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nProducing 4,500 packs spreads the fixed costs over a large number of units [k]. At 4,500 packs, the £289,000 fixed costs add about £64 to each pack [app]. Producing fewer packs would leave a higher fixed cost on each one and reduce the £93,500 profit [an].",
+        "model_answer": "At 4,500 packs, Harbourside's £85 contribution per pack produces £382,500 towards its £289,000 fixed costs [k]. Each pack sells for £140 and costs £55 to freeze, leaving £85 [app]. Profit for the year is therefore £93,500 [an].\n\nThe 1,100-pack margin of safety means a small fall in supermarket orders would quickly cut profit [k]. Harbourside's 4,500 packs are only 1,100 above the 3,400-pack break-even (£289,000 ÷ £85) [app]. Losing those 1,100 packs would remove £93,500 of contribution and wipe out the annual profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Harbourside earns £85 contribution from each of 4,500 frozen packs",
-            "Producing 4,500 packs spreads fixed costs over a large number of units"
+            "The 1,100-pack margin of safety means a small fall in supermarket orders would quickly cut profit"
           ],
           "application_max_2": [
             "4,500 packs at £140 with £55 variable cost",
-            "At 4,500 packs, £289,000 fixed costs add about £64 to each pack"
+            "4,500 packs are 1,100 above the 3,400-pack break-even (£289,000 ÷ £85)"
           ],
           "analysis_max_2": [
             "£382,500 total contribution leaves £93,500 profit after fixed costs",
-            "Fewer packs would leave a higher fixed cost on each one and reduce the £93,500 profit"
+            "Losing 1,100 packs would remove £93,500 contribution and wipe out annual profit"
           ]
         },
         "qwen_marking_keys": {
@@ -7047,7 +7047,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Trentside Engineering Ltd's profit is affected by its fixed costs and output.",
-        "model_answer": "Trentside's 8,400 brackets each earn £40 contribution, giving £336,000 before fixed costs [k]. The brackets sell for £60 and cost £20 in variable costs, while fixed costs are £264,000 [app]. That leaves £72,000 annual profit after the £264,000 fixed costs [an].\n\nDesign errors also reduce profit because faulty drawings lead to wasted brackets and rework [k]. About 3% of Trentside's drawings contain errors reaching the workshop [app]. That rework uses variable cost and capacity without earning fresh revenue, cutting the £72,000 profit [an].",
+        "model_answer": "Trentside's 8,400 brackets earn £40 contribution each, giving £336,000 to cover £264,000 fixed costs [k]. A £60 selling price less £20 variable cost leaves £40 per bracket [app]. After fixed costs, annual profit is £72,000 [an].\n\nBecause £264,000 of fixed costs must be paid regardless of output, the 3% of drawings with errors is costly [k]. Those errors lead to remade brackets that use £20 variable cost and workshop capacity without earning fresh revenue [app]. Rework therefore eats into the £72,000 profit unless drawings are checked earlier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Trentside earns £40 contribution from each of its 8,400 brackets, giving £336,000 before fixed costs",
@@ -8055,7 +8055,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Lonsdale Print Ltd's profit is affected by producing 3,900 brochures a year.",
-        "model_answer": "Lonsdale's 3,900 brochures generate £475,800 of contribution against fixed costs of £353,800 [k]. Each £200 brochure leaves £122 after £78 of variable printing cost [app]. The resulting annual profit is £122,000 [an].\n\nThe press's spare capacity offers a way to raise profit without extra fixed costs [k]. Lonsdale's press runs at 90% of capacity, leaving room for more orders [app]. Every additional brochure won would add £122 contribution, whereas leaving that capacity idle forfeits potential profit [an].",
+        "model_answer": "Lonsdale's 3,900 brochures each leave £122 after £78 of variable printing cost, giving £475,800 contribution [k]. Subtracting the £353,800 fixed costs leaves annual profit of £122,000 [app]. At the current price of £200, profit depends on keeping brochure orders near this level [an].\n\nThe press runs at 90% of capacity, so the remaining spare time can raise profit only if new orders are found [k]. Every extra brochure printed in that spare time adds £122 contribution without adding to the £353,800 fixed costs [app]. Because the rival's cheaper paper deals threaten orders, Lonsdale must cut costs or win volume to protect the £122,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "3,900 brochures generate £475,800 contribution against £353,800 fixed costs",
@@ -8433,7 +8433,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
-        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nThe £58 variable cost is paid on every loaf, so total costs rise directly with output [k]. At 4,300 loaves, variable costs total £249,400 while the £150 price brings in £645,000 of sales [app]. Any rise in the £58 cost or cut in price would cut the £92,000 profit [an].",
+        "model_answer": "Each loaf adds £92 to Lindenvale's funds once the £58 variable cost is taken from the £150 selling price [k]. Across 4,300 loaves this gives £395,600 of contribution against £303,600 fixed costs [app]. The £92,000 left is Lindenvale's annual profit [an].\n\nVariable costs scale with every loaf baked, so the £58 cost is £249,400 of the £645,000 sales revenue at 4,300 loaves [k]. Only the remaining £92 per loaf is available to pay the £303,600 fixed costs of the four ovens [app]. A rise in the £58 cost or a price cut below £150 therefore reduces the £92,000 profit directly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "£92 difference between £150 price and £58 variable cost is contribution per loaf",
@@ -10188,7 +10188,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how producing 2,500 jars a year at £300 affects Fennmore Glass Ltd's profit.",
-        "model_answer": "Fennmore earns £170 contribution per jar, so 2,500 jars produce £425,000 towards costs [k]. Each jar sells for £300 with £130 of variable cost, and fixed costs are £323,000 [app]. After £323,000 fixed costs, annual profit is £102,000 [an].\n\nWaste raises cost per saleable jar because broken glass earns no revenue [k]. Fennmore discards 25% of its glass as broken pieces during production [app]. That waste adds variable cost without raising output, reducing the £102,000 profit unless fewer jars are broken [an].",
+        "model_answer": "Each of Fennmore's 2,500 jars earns £170 contribution after £130 variable cost, giving £425,000 in total [k]. The £300 selling price and £323,000 fixed costs leave annual profit of £102,000 [app]. Profit therefore depends on selling enough jars at £300 to clear the fixed cost base [an].\n\nDiscarding 25% of its glass as broken pieces raises the cost of every saleable jar because the wasted glass still costs £130 a jar to make [k]. Because one quarter of its glass breaks, part of Fennmore's £130 variable cost per jar earns no £300 revenue [app]. Reducing waste with the £130,000 crusher could lower the effective cost per jar and add to the £102,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Fennmore earns £170 contribution per jar, so 2,500 jars produce £425,000",
@@ -10442,7 +10442,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Ripon Foods Ltd's output of 6,000 jars affects its annual profit.",
-        "model_answer": "Ripon earns £54 contribution on each jar, giving £324,000 from 6,000 jars [k]. The £90 selling price less £36 variable cost leaves £54 per jar against £259,200 fixed costs [app]. Annual profit is therefore £64,800 [an].\n\nQuality failures such as mislabelled or recalled jars reduce the profit earned from that output [k]. About 8% of Ripon's jars are mislabelled and 12 batches were recalled last year [app]. Recall costs and lost sales cut into the £64,800 profit and can reduce future orders [an].",
+        "model_answer": "Ripon's 6,000 jars generate £54 contribution each, or £324,000 in total [k]. Each £90 jar costs £36 to make, leaving £54 against fixed costs of £259,200 [app]. Annual profit after fixed costs is £64,800 [an].\n\nQuality failures reduce the profit earned from those 6,000 jars because mislabelled or recalled sauce cannot be sold at £90 [k]. Ripon mislabels 8% of jars and had 12 batches recalled last year [app]. The cost of recalls and lost supermarket orders cuts into the £64,800 profit and threatens future listings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Ripon earns £54 contribution on each jar, giving £324,000 from 6,000 jars",

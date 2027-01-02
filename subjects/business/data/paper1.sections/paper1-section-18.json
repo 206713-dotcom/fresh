@@ -3088,7 +3088,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Ingleby Ice Cream should raise pay by 6% at a cost of £84,000. Do you think this will reduce its 20% turnover? Justify your answer.",
-        "model_answer": "For: Higher pay can make wages competitive and aid retention [k]. 21 of 105 staff left last year, a 20.0% turnover, and 12 posts are vacant at Ingleby Ice Cream [app]. A 6% rise could cut recruitment and training costs and lift dairy ice cream output if pay is the main concern [an].\n\nAgainst: Pay does not solve unpredictable shifts or lack of recognition [k]. Staff say shifts are unpredictable and good work is rarely noticed [app]. An £84,000 permanent cost could instead fund a stable rota and a recognition scheme that target the stated causes [an].\n\nConclusion: Fix the rota and recognition before raising pay [eval]. Then use any remaining budget for targeted pay rises once the real causes are addressed [eval].",
+        "model_answer": "For: Higher pay can make wages competitive and aid retention [k]. 21 of 105 staff left last year, a 20.0% turnover, and 12 posts are vacant at Ingleby Ice Cream [app]. A 6% rise could cut recruitment and training costs and lift dairy ice cream output if pay is the main concern [an].\n\nAgainst: Pay does not solve unpredictable shifts or lack of recognition [k]. Ingleby's staff complain that unpredictable shifts and missed recognition are the real causes of the 21 leavers, which a 6% pay rise costing £84,000 would not fix [app]. An £84,000 permanent cost could instead fund a stable rota and a recognition scheme that target the stated causes [an].\n\nConclusion: Fix the rota and recognition before raising pay [eval]. Then use any remaining budget for targeted pay rises once the real causes are addressed [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A pay rise can improve competitiveness and retention",
@@ -5600,7 +5600,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Eastmoor Engraving should introduce job rotation at £6,800 a year. Do you think this solves the real problem? Justify your answer.",
-        "model_answer": "For: Rotation breaks up repetitive tasks for the 42 staff [k]. Engravers move between trophies, signage, polishing and packing [app]. This can reduce boredom and cover 3 vacancies, costing less than replacing 11 leavers with a 26.2% turnover [an].\n\nAgainst: Rotation changes tasks but gives no real responsibility [k]. Managers never ask staff for ideas [app]. Training everyone to rotate may cut specialist quality and £6,800 could fund recognition or let engravers own whole orders [an].\n\nConclusion: Give engravers ownership of complete orders instead of simple rotation [eval]. Responsibility is more likely to address the complaint that ideas are ignored [eval].",
+        "model_answer": "For: Rotation breaks up repetitive tasks for the 42 staff [k]. Engravers move between trophies, signage, polishing and packing [app]. This can reduce boredom and cover 3 vacancies, costing less than replacing 11 leavers with a 26.2% turnover [an].\n\nAgainst: Rotation changes tasks but gives no real responsibility [k]. Eastmoor's staff already say managers never ask for their ideas, so job rotation alone would not give them the responsibility they want [app]. Training everyone to rotate may cut specialist quality and £6,800 could fund recognition or let engravers own whole orders [an].\n\nConclusion: Give engravers ownership of complete orders instead of simple rotation [eval]. Responsibility is more likely to address the complaint that ideas are ignored [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Job rotation reduces boredom by varying tasks",
@@ -7123,7 +7123,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Starlit Studios should promote internally and coach the editor rather than recruit externally. Do you think this is the right choice? Justify your answer.",
-        "model_answer": "For: The internal candidate knows clients and the booking system [k]. Coaching is cheaper than the £6,600 external route, a £4,500 induction plus a £2,100 agency fee, against a £9,000 budget [app]. Promotion can motivate the 32 staff and avoid 10 weeks of learning client projects [an].\n\nAgainst: Promotion leaves booking-system knowledge with one person [k]. The owner worries about losing the only person who knows it [app]. An outsider could bring fresh editing ideas and higher standards [an].\n\nConclusion: Promote internally with coaching [eval]. Document the booking system so the studio is not dependent on one employee [eval].",
+        "model_answer": "For: The internal candidate knows clients and the booking system [k]. Coaching is cheaper than the £6,600 external route, a £4,500 induction plus a £2,100 agency fee, against a £9,000 budget [app]. Promotion can motivate the 32 staff and avoid 10 weeks of learning client projects [an].\n\nAgainst: Promotion leaves booking-system knowledge with one person [k]. At Starlit Studios, the booking-system knowledge sits with one person, so promoting that employee could leave the 32-staff studio dangerously dependent on them [app]. An outsider could bring fresh editing ideas and higher standards [an].\n\nConclusion: Promote internally with coaching [eval]. Document the booking system so the studio is not dependent on one employee [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Internal promotion uses existing knowledge and saves cost",
@@ -9228,7 +9228,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of poor communication on Greyhaven Clinic.",
-        "model_answer": "Point 1: Appointments clash [k]. At Greyhaven Clinic, 26 double bookings occurred across the 3 sites [app]. This means therapists are double-booked, so patients wait and some leave [an].\n\nPoint 2: Referrals are lost [k]. At Greyhaven Clinic, GPs send referrals by fax and these are often lost [app]. As a result, patients are not booked, so the clinic loses revenue and its reputation with doctors suffers [an].",
+        "model_answer": "Point 1: Appointments clash [k]. The 26 double bookings at Greyhaven's 3 sites show patients arriving for clashing appointments, so therapists cannot treat everyone on time [app]. This means therapists are double-booked, so patients wait and some leave [an].\n\nPoint 2: Referrals are lost [k]. GPs sending referrals by fax to Greyhaven means some are lost, so patients are not booked and the clinic misses revenue [app]. As a result, patients are not booked, so the clinic loses revenue and its reputation with doctors suffers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Appointments clash",
@@ -9353,7 +9353,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways job rotation might improve motivation at Rainford Ceramics.",
-        "model_answer": "Point 1: It reduces boredom [k]. At Rainford Ceramics, staff would move between glazing, firing and packing every two weeks [app]. This means variety keeps work interesting, so the 22 leavers may stay longer [an].\n\nPoint 2: It develops skills and recognition [k]. At Rainford Ceramics, the survey shows staff want variety and recognition [app]. As a result, workers feel trusted with new tasks, which meets esteem needs and improves cover [an].",
+        "model_answer": "Point 1: It reduces boredom [k]. Rotating Rainford's staff between glazing, firing and packing every two weeks would break the repetition that helped drive 22 staff to leave [app]. This means variety keeps work interesting, so the 22 leavers may stay longer [an].\n\nPoint 2: It develops skills and recognition [k]. Rainford's own survey shows staff want variety and recognition, which rotating tasks between glazing, firing and packing could help provide [app]. As a result, workers feel trusted with new tasks, which meets esteem needs and improves cover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "It reduces boredom",
@@ -9478,7 +9478,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by Sundial's tall structure.",
-        "model_answer": "Point 1: Decisions are delayed [k]. At Sundial Tours, the regional director works 70 hours a week and 5 decisions are waiting [app]. This means bookings and refunds slow down, so customers go to rivals [an].\n\nPoint 2: Lower staff have no authority [k]. At Sundial Tours, nobody below regional level can approve a refund [app]. As a result, simple complaints escalate, adding to the director's workload and frustrating customers [an].",
+        "model_answer": "Point 1: Decisions are delayed [k]. Sundial's regional director already works 70 hours a week with 5 decisions waiting, so a tall chain is slowing refunds and bookings [app]. This means bookings and refunds slow down, so customers go to rivals [an].\n\nPoint 2: Lower staff have no authority [k]. Because nobody below regional level at Sundial can approve a refund, simple complaints climb the chain and add to the director's 70-hour week [app]. As a result, simple complaints escalate, adding to the director's workload and frustrating customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Decisions are delayed",
@@ -10103,7 +10103,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways Driftwood's recruitment process may be unfair.",
-        "model_answer": "Point 1: The advert uses discriminatory language [k]. At Driftwood Sailmakers, the advert asks for a young man with fresh ideas [app]. This means women and older applicants are discouraged, so all 14 applicants were men [an].\n\nPoint 2: The panel is one-sided [k]. At Driftwood Sailmakers, the interview panel has no female member and no woman has ever been appointed [app]. As a result, similar candidates are favoured, so the best designer may be missed [an].",
+        "model_answer": "Point 1: The advert uses discriminatory language [k]. The Driftwood advert's request for a 'young man' discourages women and older applicants, helping explain why all 14 applicants were men [app]. This means women and older applicants are discouraged, so all 14 applicants were men [an].\n\nPoint 2: The panel is one-sided [k]. Driftwood's all-male interview panel has never appointed a woman, so it may favour candidates who resemble the existing team [app]. As a result, similar candidates are favoured, so the best designer may be missed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "The advert uses discriminatory language",
@@ -10478,7 +10478,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by conflicting instructions on Cobalt Bay's ships.",
-        "model_answer": "Point 1: Crew are confused [k]. At Cobalt Bay Shipping, orders arrive from both the fleet manager and the captain [app]. This means staff do the wrong task, and 9 safety incidents involved conflicting instructions [an].\n\nPoint 2: Time and effort are wasted [k]. At Cobalt Bay Shipping, 140 crew and 12 officers must reconcile two sets of orders [app]. As a result, work is duplicated and morale falls, raising the risk of further accidents [an].",
+        "model_answer": "Point 1: Crew are confused [k]. Cobalt Bay's crew receive orders from both the fleet manager and the captain, leaving them unsure which instruction to follow [app]. This means staff do the wrong task, and 9 safety incidents involved conflicting instructions [an].\n\nPoint 2: Time and effort are wasted [k]. At Cobalt Bay Shipping, 140 crew and 12 officers must reconcile two sets of orders [app]. As a result, work is duplicated and morale falls, raising the risk of further accidents [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Crew are confused",
@@ -11228,7 +11228,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of phone-call route changes on Graniteway's operations.",
-        "model_answer": "Point 1: Calls are missed [k]. At Graniteway Haulage, many drivers are driving and cannot answer, so 9 went to the wrong depot [app]. This means fuel and time are wasted on extra miles [an].\n\nPoint 2: Instructions are repeated [k]. At Graniteway Haulage, dispatchers repeat each instruction three times [app]. As a result, admin time is lost and 22 deliveries were late [an].",
+        "model_answer": "Point 1: Calls are missed [k]. At Graniteway Haulage, many drivers are driving and cannot answer, so 9 went to the wrong depot [app]. This means fuel and time are wasted on extra miles [an].\n\nPoint 2: Instructions are repeated [k]. Graniteway's dispatchers repeat each instruction three times to drivers who miss calls, which wastes admin time and contributed to 22 late deliveries last month [app]. As a result, admin time is lost and 22 deliveries were late [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Calls are missed",
@@ -12361,7 +12361,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways the £12,000 training fund might reduce staff turnover at Cresswell.",
-        "model_answer": "Point 1: It builds skills staff want [k]. At Cresswell Media, younger staff want training in video and social media [app]. This means they gain useful skills and feel the partnership invests in them, so fewer leave [an].\n\nPoint 2: It supports promotion [k]. At Cresswell Media, a clear promotion ladder plus training gives the 36 staff a career path [app]. As a result, ambition can be met internally rather than at a digital agency paying £3,000 more [an].",
+        "model_answer": "Point 1: It builds skills staff want [k]. Cresswell's younger staff want training in video and social media, so the £12,000 fund would give them skills the partnership currently lacks [app]. This means they gain useful skills and feel the partnership invests in them, so fewer leave [an].\n\nPoint 2: It supports promotion [k]. At Cresswell Media, a clear promotion ladder plus training gives the 36 staff a career path [app]. As a result, ambition can be met internally rather than at a digital agency paying £3,000 more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "It builds skills staff want",

@@ -677,7 +677,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Lavenham Logistics Ltd's contract price of £18 affects its profit.",
-        "model_answer": "A fixed £18 per consignment sets Lavenham's contribution and profit [k]. Each of its 12,000 consignments costs £9 in packing and delivery, leaving £9 contribution [app]. That gives £108,000, covering £60,000 fixed costs and leaving £48,000 annual profit [an].\n\nLinking the £18 price in a contract stops Lavenham passing higher delivery costs to retailers [k]. Packing and delivery already absorb £9 of the £18 price [app]. If packing and delivery costs rise, the £9 contribution shrinks and the £48,000 profit falls unless retailers pay more [an].",
+        "model_answer": "The contract fixes Lavenham's selling price at £18 per consignment, so each of its 12,000 consignments leaves £9 contribution after £9 packing and delivery [k]. That gives £108,000, enough to cover £60,000 fixed costs and leave £48,000 profit [app]. Because the price cannot rise during the contract, profit depends on keeping packing and delivery costs at £9 [an].\n\nBecause the £18 contract price is fixed, a rise in packing and delivery above £9 would come straight out of Lavenham's margin [k]. On 12,000 consignments, the £9 contribution per unit totals £108,000 towards the £60,000 lease and forklift fixed costs [app]. Profit above £48,000 therefore depends on controlling those variable costs rather than raising prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A fixed contract price sets Lavenham contribution and profit per consignment",
@@ -1028,15 +1028,15 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two ways Dellwood Recycling Ltd could reduce water use.",
-        "model_answer": "Point one: Reusing process water in pulping would cut the water part of the £2.25 unit cost [k]. At 64,000 reams a year, even a small saving per ream would protect the £54,000 profit [app].\n\nPoint two: Installing a filtration system would let Dellwood clean and reuse water rather than discharge it [k]. That would reduce the environmental impact of the £4.50 reams sold to schools [app].",
+        "model_answer": "Point one: Reusing process water in pulping would cut the water part of the £2.25 unit cost [k]. At 64,000 reams a year, even a small saving per ream would protect the £54,000 profit [app].\n\nPoint two: Fitting water meters and repairing leaks on both shifts would stop water being wasted in pulping [k]. With 64,000 reams produced a year, tighter controls would reduce the water used for each £4.50 ream sold to schools [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Reusing process water cuts water costs",
-            "Filtration enables water to be recycled"
+            "Metering and repairing leaks reduce water waste"
           ],
           "application_max_2": [
             "Water in the £2.25 cost of 64,000 reams",
-            "£4.50 reams sold to schools"
+            "Tighter water controls for 64,000 reams sold at £4.50 to schools"
           ]
         },
         "qwen_marking_keys": {
@@ -1532,7 +1532,7 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two features of job production at Hathersage Furniture Ltd.",
-        "model_answer": "Point one: Job production makes one-off products to customer requirements [k]. Hathersage makes custom oak dining chairs in its Copenhagen workshop for furniture shops [app].\n\nPoint two: Job production uses skilled labour and general-purpose tools rather than a dedicated line [k]. The workshop's saws produce 70,000 chairs a year without a standard batch line [app].",
+        "model_answer": "Point one: Job production makes one-off products to customer requirements [k]. Hathersage's Copenhagen workshop makes custom oak dining chairs to each furniture shop's order, so every chair can be built to customer requirements [app].\n\nPoint two: Job production uses skilled labour and general-purpose tools rather than a dedicated line [k]. Hathersage's skilled workers use the workshop's general-purpose saws to make 70,000 custom chairs a year rather than running a dedicated standard batch line [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "One-off products made to customer requirements",
@@ -3928,7 +3928,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Cramlington Sensors Ltd makes a profit from 40,000 sensors a year.",
-        "model_answer": "Cramlington makes a £3.75 contribution on every sensor, giving £150,000 from 40,000 units [k]. Sensors sell for £7.50 and cost £3.75 each in silicon and casings [app]. After £100,000 fixed costs, the firm earns £50,000 annual profit [an].\n\nThe £100,000 fixed costs for the plant and engineers are paid whatever output is made [k]. Across 40,000 sensors, they add £2.50 to the cost of each unit [app]. Making fewer sensors would leave a higher fixed cost on each one and reduce the £50,000 profit [an].",
+        "model_answer": "Profit comes from the £3.75 contribution on each sensor sold after the £3.75 silicon and casing cost is met [k]. Selling 40,000 sensors at £7.50 gives £150,000 contribution [app]. Paying £100,000 of plant and engineer fixed costs leaves £50,000 annual profit [an].\n\nThe £100,000 of plant and engineer costs is a fixed burden that must be covered before any profit appears [k]. At 40,000 sensors, the firm's £150,000 contribution exceeds this by £50,000, so a fall of one third in contribution would erase profit [app]. A robot cell that adds fixed cost without raising saleable output would therefore reduce the £50,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Cramlington makes £3.75 contribution on every sensor, giving £150,000 from 40,000 units",
@@ -3936,11 +3936,11 @@
           ],
           "application_max_2": [
             "40,000 sensors at £7.50 with £3.75 variable cost",
-            "Across 40,000 sensors, fixed costs add £2.50 to the cost of each unit"
+            "At 40,000 sensors, £150,000 contribution exceeds £100,000 fixed costs by £50,000"
           ],
           "analysis_max_2": [
             "After £100,000 fixed costs, the firm earns £50,000 annual profit",
-            "Making fewer sensors would leave a higher fixed cost per unit and reduce the £50,000 profit"
+            "A fall of one third in contribution would erase profit; a robot cell adding fixed cost without saleable output would reduce the £50,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -4028,14 +4028,14 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two ways Dunbar Textiles Ltd could make dyeing more sustainable.",
-        "model_answer": "Point one: Recycling dye water would cut the water part of the £1.40 unit cost over 150,000 shirts [k]. Lower resource use protects the £105,000 profit [app].\n\nPoint two: Using natural dyes could reduce chemical discharge from the three washing lines [k]. The £2.80 shirts would appeal more to clothing brands seeking greener supply [app].",
+        "model_answer": "Point one: Recycling dye water would reuse water in the three washing lines and reduce discharge [k]. Lower resource use protects the £105,000 profit [app].\n\nPoint two: Using natural dyes could reduce chemical discharge from the three washing lines [k]. The £2.80 shirts would appeal more to clothing brands seeking greener supply [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling water cuts resource costs",
+            "Recycling dye water reuses water in the washing lines and reduces discharge",
             "Natural dyes reduce chemical discharge"
           ],
           "application_max_2": [
-            "£1.40 cost over 150,000 shirts",
+            "Three washing lines; lower resource use protects £105,000 profit",
             "Three washing lines; £2.80 shirts for brands"
           ]
         },
@@ -4055,19 +4055,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how selling 150,000 shirts a year at £2.80 affects Dunbar Textiles Ltd's profit.",
-        "model_answer": "Profit comes from contribution on each shirt sold, less annual fixed costs [k]. Dunbar sells 150,000 shirts at £2.80 with a £1.40 variable cost and £105,000 fixed costs [app]. Each shirt leaves £1.40, giving £210,000 contribution and £105,000 annual profit [an].\n\nProfit is sensitive because £105,000 fixed costs absorb half of the £210,000 contribution [k]. Dunbar sells 150,000 shirts at £2.80, leaving £1.40 each towards those fixed costs [app]. Any rise in cotton or dye costs therefore falls straight on the £105,000 profit because fixed costs cannot fall [an].",
+        "model_answer": "Dunbar's 150,000 shirts earn £1.40 contribution each, giving £210,000 [k]. At £2.80 per shirt with £1.40 variable cost, there is £1.40 left per unit [app]. After £105,000 fixed costs, the firm makes £105,000 annual profit [an].\n\nThe £105,000 fixed costs mean Dunbar must sell 75,000 shirts just to break even [k]. At 150,000 shirts, sales are exactly double that break-even level [app]. Profit is therefore sensitive: if shirt orders fell by half, the contribution would only cover fixed costs and the £105,000 profit would disappear [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Profit comes from contribution earned on each shirt sold, less annual fixed costs",
-            "Profit is sensitive because £105,000 fixed costs absorb half of the £210,000 contribution"
+            "The £105,000 fixed costs require 75,000 shirts to break even"
           ],
           "application_max_2": [
             "150,000 shirts at £2.80 with £1.40 variable cost and £105,000 fixed costs",
-            "150,000 shirts at £2.80 leave £1.40 each towards fixed costs"
+            "At 150,000 shirts, sales are double the 75,000-shirt break-even"
           ],
           "analysis_max_2": [
             "£1.40 contribution per shirt gives £210,000 total and £105,000 profit",
-            "Any rise in cotton or dye costs falls straight on the £105,000 profit"
+            "Halving orders would leave contribution only covering fixed costs and remove the £105,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -5788,19 +5788,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Rossendale Footwear Ltd's profit is affected by its fixed costs and 70,000-unit output.",
-        "model_answer": "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000 in total [k]. Each shoe sells for £5.40 and costs £2.70 in leather and soles, while fixed costs are £108,000 [app]. Annual profit is £81,000 once fixed costs are paid [an].\n\nThe £108,000 fixed costs are paid regardless of how many shoes are produced [k]. Spread across 70,000 shoes, they add about £1.54 to the cost of every shoe [app]. A lower output would leave that fixed cost burden on fewer shoes, cutting profit below £81,000 [an].",
+        "model_answer": "Rossendale's 70,000 shoes each earn £2.70 contribution, giving £189,000 [k]. With £5.40 price and £2.70 leather and sole cost, each shoe contributes half its price [app]. After £108,000 fixed costs, the factory earns £81,000 profit [an].\n\nThe two stitching lines must cover £108,000 of fixed costs before profit begins [k]. Selling 70,000 shoes at £2.70 contribution provides £189,000, so the £81,000 profit depends on keeping output and quality high [app]. Faulty stitching that produces unsaleable shoes removes £2.70 contribution each and cuts into that £81,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000",
-            "The £108,000 fixed costs are paid regardless of how many shoes are produced"
+            "The two stitching lines must cover £108,000 of fixed costs before profit begins"
           ],
           "application_max_2": [
             "70,000 shoes at £5.40 with £2.70 variable cost and £108,000 fixed costs",
-            "Spread across 70,000 shoes, fixed costs add about £1.54 to each shoe"
+            "70,000 shoes at £2.70 contribution provides £189,000, so profit depends on output and quality"
           ],
           "analysis_max_2": [
             "Annual profit is £81,000 once fixed costs are paid",
-            "A lower output would leave a higher fixed cost per shoe and cut profit below £81,000"
+            "Faulty stitching removes £2.70 contribution per unsaleable shoe and cuts into the £81,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -11813,19 +11813,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Tavistock Tours Ltd's profit is affected by carrying 26,000 passengers a year.",
-        "model_answer": "Tavistock collects £6.50 from each of its 26,000 passengers after paying fuel and guide costs [k]. Tickets cost £13 and variable cost is £6.50, yielding £169,000 total contribution [app]. After £84,500 fixed costs, annual profit is £84,500 [an].\n\nProfit rises or falls directly with the number of fare-paying passengers carried [k]. Tavistock's 26,000 passengers each add £6.50 contribution, totalling £169,000 for the year [app]. If fewer passengers travelled, each lost ticket would remove £6.50 and cut the £84,500 profit [an].",
+        "model_answer": "Each passenger on a Tavistock coach adds £6.50 contribution after fuel and guide costs [k]. Carrying 26,000 passengers at £13.00 per ticket gives £169,000 contribution [app]. Paying £84,500 fixed costs for coaches and office leaves £84,500 annual profit [an].\n\nTavistock must carry 13,000 passengers just to cover its £84,500 fixed costs at £6.50 contribution per ticket [k]. Its 26,000 passengers are twice that break-even level, leaving a margin that absorbs some lost bookings [app]. Every passenger lost below 26,000 removes £6.50 and cuts the £84,500 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Tavistock collects £6.50 from each of its 26,000 passengers after fuel and guide costs",
-            "Profit rises or falls directly with the number of fare-paying passengers carried"
+            "Tavistock must carry 13,000 passengers to cover its £84,500 fixed costs at £6.50 contribution"
           ],
           "application_max_2": [
             "26,000 passengers at £13 with £6.50 variable cost yielding £169,000 contribution",
-            "26,000 passengers each add £6.50 contribution, totalling £169,000"
+            "26,000 passengers are twice the 13,000-passenger break-even, leaving a margin for lost bookings"
           ],
           "analysis_max_2": [
             "After £84,500 fixed costs, annual profit is £84,500",
-            "Fewer passengers would remove £6.50 per lost ticket and cut the £84,500 profit"
+            "Every passenger lost below 26,000 removes £6.50 and cuts the £84,500 profit"
           ]
         },
         "qwen_marking_keys": {
