@@ -1,6 +1,198 @@
 == b2-4-3
-S: Being written.
+S: Warm a puddle from $20$ to $30\ ^\circ\text{C}$. Its molecules gain about $3\%$ more energy, yet it dries about $80\%$ faster. How can so little in give so much out? One factor answers that, $e^{-E/kT}$, and the same factor thins the air with height, sets the speeds in a gas, blurs the colours of stars and took the temperature of empty space. In this lesson you will find where it comes from, and then use it on all of these.
 <<<
-## Being written
-Soon.
+## Three per cent in, eighty per cent out
+To leave a puddle, a water molecule must break away from its neighbours. The latent heat tells you the price: $2.45\times10^6\ \text{J}$ for each kilogram at room temperature, which is $7.3\times10^{-20}\ \text{J}$ for each molecule.
+What does a molecule have to spend? A typical thermal energy is $kT$. At $293\ \text{K}$ that is $1.38\times10^{-23}\times293 = 4.0\times10^{-21}\ \text{J}$. So the price of escape is eighteen times the typical energy.
+!key Learn the size of $kT$ at room temperature: $4\times10^{-21}\ \text{J}$, or $\tfrac1{40}\ \text{eV}$. In every problem of this kind, first divide the energy you need by $kT$. That one number tells you most of the story.
+Energy is shared out by random collisions, so now and then one molecule gets far more than its share. The puddle dries because of these lucky few. And the number of lucky few is extremely sensitive to the temperature. We need to know how many there are.
+## Where the factor comes from
+Start with a case where you can do all the mechanics: a tall column of gas at one temperature $T$. Let $n$ be the number of molecules per cubic metre, each of mass $m$.
+!fig {"t":"draw","h":250,"e":["line 70 20 70 230 ink","line 250 20 250 230 ink","line 70 230 250 230 ink","box 70 110 180 26 blue","arrow 160 190 160 140 gold","text 196 172 gold |p A","arrow 130 60 130 106 gold","text 186 76 gold |(p + dp) A","arrow 100 123 100 160 red","text 108 178 red |weight","both 40 123 40 230 dim |h","both 268 110 268 136 dim","text 290 123 dim |dh","text 380 90 ink |weight of the slab:","text 380 112 ink |n m g A dh","text 380 150 dim |lower push beats","text 380 170 dim |upper push by this"]} | A thin slab of gas. The gas below must push a little harder than the gas above, to hold the slab up.
+### Derivation: density against height
+A slab of thickness $dh$ and area $A$ weighs $nmgA\,dh$. The pressure drops across it by just enough to carry it: $dp = -nmg\,dh$.
+The gas law, written for molecules, is $p = nkT$. With $T$ constant, $dp = kT\,dn$.
+So $\dfrac{dn}{dh} = -\dfrac{mg}{kT}\,n$. The density falls at a rate proportional to itself, and that is an exponential decay:
+$$n = n_0\,e^{-mgh/kT}.$$
+Now look at what is on top of the fraction. It is $mgh$, the energy a molecule needs in order to be at height $h$. Underneath is $kT$. So the chance of finding a molecule in a place falls as $e^{-(\text{energy it costs})/kT}$.
+!thm Boltzmann factor | In equilibrium at temperature $T$, the chance that a system is in one particular state of energy $E$ is proportional to $e^{-E/kT}$. Two states that differ in energy by $\Delta E$ have chances in the ratio $e^{-\Delta E/kT}$.
+Gravity was only an example. The same is true for the energy of a spring, of a chemical bond, of an electron in an atom, or of motion.
+### Why an exponential, and not something else?
+Here is a reason that needs no gas. Take two molecules far apart, in the same room. They do not affect each other, so the chance that the first has energy $E_1$ **and** the second has $E_2$ is a product, $P(E_1)P(E_2)$. But in equilibrium only the total energy can matter, so the product may depend only on $E_1+E_2$. A function that turns sums into products is an exponential. Collisions then fix the constant in it: the gas column shows that it is $1/kT$.
+### Worked example 1: weighing an atom with a microscope
+Tiny resin balls of radius $0.25\ \mu\text{m}$ and density $1100\ \text{kg m}^{-3}$ float about in water at $293\ \text{K}$. After some hours they have settled into a haze that is thicker at the bottom. Going up by $0.10\ \text{mm}$, the number in view falls from $100$ to $20$. Find $k$, and from $R$ find Avogadro's number. (Take $g = 9.81\ \text{m s}^{-2}$.)
+The water holds up part of each ball. Use the mass less the mass of water pushed aside: $m' = \tfrac43\pi(0.25\times10^{-6})^3(1100-1000) = 6.5\times10^{-18}\ \text{kg}$.
+The ratio is a Boltzmann factor: $\dfrac{20}{100} = e^{-m'gh/kT}$, so $\dfrac{m'gh}{kT} = \ln5 = 1.61$.
+$k = \dfrac{6.5\times10^{-18}\times9.81\times1.0\times10^{-4}}{293\times1.61} = 1.4\times10^{-23}\ \text{J K}^{-1}$.
+$N_A = \dfrac{R}{k} = \dfrac{8.31}{1.4\times10^{-23}} = 6\times10^{23}$.
+Jean Perrin did this in 1908 with balls of a yellow resin. He counted them by eye, and many who had doubted atoms gave in. The balls act as a gas of very heavy molecules, with an atmosphere a fraction of a millimetre high.
+## Two levels: how many are upstairs?
+An atom has a ground state and an excited state, higher by $\Delta E$. In a gas of many such atoms,
+$$\frac{N_2}{N_1} = \frac{g_2}{g_1}\,e^{-\Delta E/kT}.$$
+The $g$ here counts states. If the upper level is really three different states of the same energy, each one gets its own Boltzmann factor, so there are three times as many atoms in it.
+!fig {"t":"chart","h":270,"x":[0,4.2],"y":[0,0.58],"lx":"kT / ΔE","ly":"fraction in the upper state","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[0.25,"1/4"],[0.5,"1/2"]],"c":[{"f":"1/(exp(1/x)+1)","from":0.07,"to":4.2,"col":"t"},{"f":"0.5","from":0,"to":4.2,"col":"dim","dash":1}],"pts":[{"x":1,"y":0.269,"lab":"0.27","dx":12,"dy":16,"col":"red","drop":1}]} | One upper and one lower state. Below about a fifth of ΔE the upper state is empty. However hot it gets, no more than half are upstairs.
+Look at both ends of the curve. When it is cold, $kT \ll \Delta E$, almost nobody is upstairs, and nothing interesting happens if you warm it a little. We say the level is **frozen out**. When it is very hot, the factor tends to $1$ and the two states fill equally. Heating alone never puts more atoms upstairs than downstairs.
+### Worked example 2: a thermometer for empty space
+Molecules of CN drift in the cold gas between the stars. Their first excited level is a set of three states, and the light that links it to the single ground state has a wavelength of $2.64\ \text{mm}$. From the dark lines they leave in starlight, there are $0.41$ times as many molecules in the upper level as in the ground state. What is the temperature?
+Gap: $\Delta E = \dfrac{hc}{\lambda} = \dfrac{6.63\times10^{-34}\times3.00\times10^8}{2.64\times10^{-3}} = 7.53\times10^{-23}\ \text{J}$, so $\dfrac{\Delta E}{k} = 5.46\ \text{K}$.
+Populations: $0.41 = 3\,e^{-5.46/T}$, so $\dfrac{5.46}{T} = \ln\dfrac{3}{0.41} = 1.99$.
+$T = 2.7\ \text{K}$.
+Forget the $3$ and you would have to find a temperature with $\ln(1/0.41) = 0.89$, which gives $6.1\ \text{K}$.
+This is the temperature of the radiation left over from the Big Bang. Andrew McKellar worked out about $2.3\ \text{K}$ from such lines in 1941, more than twenty years before anyone knew what he had measured.
+## Over the wall: rates and vapour pressure
+Many things happen only if somebody climbs a barrier: a molecule leaving a liquid, an atom hopping inside a solid, two molecules reacting. If the barrier is $\varepsilon$, the fraction of tries that succeed is about $e^{-\varepsilon/kT}$, and so
+$$\text{rate} = A\,e^{-\varepsilon/kT}.$$
+The constant $A$ holds the number of tries, and it changes slowly with temperature. All the drama is in the exponential. Take logs: $\ln(\text{rate}) = \ln A-\dfrac{\varepsilon}{k}\cdot\dfrac1T$. Plot $\ln(\text{rate})$ against $1/T$, and the slope gives you the barrier.
+!fig {"t":"chart","h":280,"x":[3.15,3.6],"y":[0,2.6],"lx":"1/T in 10^{-3} K^{-1}","ly":"ln (rate)","xt":[[3.2,"3.2"],[3.3,"3.3"],[3.4,"3.4"],[3.5,"3.5"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"2.3-5.3*(x-3.2)","from":3.17,"to":3.58,"col":"t"}],"pts":[{"x":3.2,"y":2.3,"lab":"40 °C","dx":14,"dy":-10},{"x":3.3,"y":1.77,"lab":"30 °C","dx":14,"dy":-10},{"x":3.411,"y":1.18,"lab":"20 °C","dx":14,"dy":-10},{"x":3.53,"y":0.55,"lab":"10 °C","dx":4,"dy":-16}]} | How quickly water evaporates, as a straight line. Hot is on the left. Its slope is $-\varepsilon/k$.
+Vapour pressure works in the same way. Molecules leave the liquid at a rate proportional to $e^{-\varepsilon/kT}$, and come back at a rate proportional to the pressure of the vapour. When these match, $p \propto e^{-\varepsilon/kT}$, where $\varepsilon$ is the latent heat per molecule. In moles, $\varepsilon/k = L_{\text{mol}}/R$.
+### Worked example 3: the puddle
+Find the ratio of the drying rates at $303\ \text{K}$ and $293\ \text{K}$, with $\varepsilon = 7.33\times10^{-20}\ \text{J}$.
+$\dfrac{\varepsilon}{k} = \dfrac{7.33\times10^{-20}}{1.38\times10^{-23}} = 5310\ \text{K}$.
+Ratio $= \exp\left[5310\left(\dfrac1{293}-\dfrac1{303}\right)\right] = e^{0.598} = 1.8$.
+There is the $80\%$. The mean energy went up by only $10/293 = 3.4\%$.
+A short cut worth having: if $T$ rises by a small fraction $x$, the rate rises by a factor of about $e^{x\varepsilon/kT}$. Here $\varepsilon/kT = 18$ and $x = 0.034$, so $18x = 0.62$. That is close enough to see the answer in your head.
+### Worked example 4: tea on a mountain
+Water boils when its vapour pressure equals the pressure of the air. On a mountain the air is at $70\%$ of its pressure at sea level. Where does water boil? ($L = 2.26\times10^6\ \text{J kg}^{-1}$, $M = 0.018\ \text{kg mol}^{-1}$, $R = 8.31\ \text{J mol}^{-1}\,\text{K}^{-1}$.)
+$\dfrac{\varepsilon}{k} = \dfrac{LM}{R} = \dfrac{2.26\times10^6\times0.018}{8.31} = 4900\ \text{K}$.
+$0.70 = \exp\left[-4900\left(\dfrac1T-\dfrac1{373}\right)\right]$, so $\dfrac1T = \dfrac1{373}+\dfrac{\ln(1/0.70)}{4900} = 2.754\times10^{-3}\ \text{K}^{-1}$.
+$T = 363\ \text{K}$, which is $90\ ^\circ\text{C}$. Bad tea. In a pressure cooker at two atmospheres the same formula gives $121\ ^\circ\text{C}$.
+!warn The mean energy and the chance of a large energy are different things. "Ten degrees is only three per cent, so the rate goes up by three per cent" is wrong whenever there is a barrier much higher than $kT$.
+## How fast do molecules go?
+Motion along one line costs $\tfrac12mv_x^2$. So the chance of a velocity $v_x$ is proportional to $e^{-mv_x^2/2kT}$. This is a bell curve with its peak at zero, and its spread is
+$$\sigma = \sqrt{\overline{v_x^2}} = \sqrt{\frac{kT}{m}}.$$
+Now ask about the **speed** $v$, in any direction. Each velocity still gets $e^{-mv^2/2kT}$. But there are more velocities with a large speed than with a small one. Draw each velocity as a point in a space with axes $v_x$, $v_y$, $v_z$. Those with speed $v$ lie on a sphere of area $4\pi v^2$. So
+$$\text{number with speed near } v \;\propto\; v^2\,e^{-mv^2/2kT}.$$
+!fig {"t":"chart","h":280,"x":[0,1500],"y":[0,1.1],"lx":"speed / m s^{-1}","ly":"how many","xt":[[500,"500"],[1000,"1000"],[1500,"1500"]],"c":[{"f":"(x/417)^2*exp(1-(x/417)^2)","col":"blue","lab":"300 K","at":640,"dx":34,"dy":-6},{"f":"0.5*(x/834)^2*exp(1-(x/834)^2)","col":"red","lab":"1200 K","at":900,"dx":60,"dy":-12}]} | Nitrogen at two temperatures. The areas are equal: the same molecules, spread over a wider range. At four times the temperature the peak is at twice the speed.
+### Derivation: the most likely speed
+Differentiate $v^2e^{-mv^2/2kT}$ and set it to zero: $\left(2v-\dfrac{mv^3}{kT}\right)e^{-mv^2/2kT} = 0$.
+So $v_p = \sqrt{\dfrac{2kT}{m}}$. To the right of the peak the exponential wins; to the left, $v^2$ does.
+The mean speed is $\sqrt{8kT/\pi m}$, which is $1.13\,v_p$. The rms speed is $\sqrt{3kT/m}$, which is $1.22\,v_p$. You may be given these. For nitrogen at $293\ \text{K}$ the three are $417$, $471$ and $511\ \text{m s}^{-1}$.
+### Worked example 5: how hot is that star?
+Hydrogen atoms give out red light at $656.3\ \text{nm}$. An atom that moves towards us at $v_x$ shifts it by $\Delta\lambda = \lambda v_x/c$. Find the width of the line from hydrogen at $6000\ \text{K}$, measured at half of its greatest height. ($m = 1.67\times10^{-27}\ \text{kg}$.)
+Only the velocity along our line of sight counts. So the line has the shape of the bell curve: brightness $\propto e^{-mv_x^2/2kT}$.
+Spread: $\sqrt{\dfrac{kT}{m}} = \sqrt{\dfrac{1.38\times10^{-23}\times6000}{1.67\times10^{-27}}} = 7.0\times10^3\ \text{m s}^{-1}$.
+Half height: $e^{-v_x^2/2\sigma^2} = \tfrac12$ at $v_x = \sigma\sqrt{2\ln2} = 1.18\sigma$. The full width is twice that, $2.35\sigma$.
+Width $= 656.3\times\dfrac{2.35\times7.0\times10^3}{3.00\times10^8} = 0.036\ \text{nm}$.
+Turn it round and the width of a line is a thermometer. And it weighs atoms too: in the same star, lines of iron, whose atoms are $56$ times heavier, are $\sqrt{56} = 7.5$ times narrower for their wavelength.
+## Half a kT for every square
+The bell curve has a useful property. If a quantity $x$ costs energy $\tfrac12ax^2$, its chance goes as $e^{-ax^2/2kT}$, and the mean value of $x^2$ is $kT/a$. So the mean energy is $\tfrac12a\cdot\dfrac{kT}{a} = \tfrac12kT$. The constant $a$ has gone.
+!thm Equipartition | In equilibrium, each squared term in the energy ($\tfrac12mv_x^2$, $\tfrac12\kappa x^2$, $\tfrac12I\omega^2$) has a mean of $\tfrac12kT$, as long as the steps between its energy levels are much smaller than $kT$.
+That gives $\tfrac32kT$ for an atom moving in three directions. It also says that **everything** jitters, even a mirror or a pointer on a spring.
+### Worked example 6: the needle that cannot keep still
+The tip of a microscope that feels single atoms sits on a tiny springboard of stiffness $\kappa = 0.050\ \text{N m}^{-1}$. How much does it shake by itself at $295\ \text{K}$?
+Its elastic energy is a squared term: $\tfrac12\kappa\overline{x^2} = \tfrac12kT$.
+$x_{\text{rms}} = \sqrt{\dfrac{kT}{\kappa}} = \sqrt{\dfrac{4.07\times10^{-21}}{0.050}} = 2.9\times10^{-10}\ \text{m}$.
+That is the size of an atom. To see atoms clearly you need a stiffer spring, a lower temperature, or a long average.
+## A drunkard's walk
+Molecules in air move at $450\ \text{m s}^{-1}$, yet the smell of a dinner takes its time to reach you. Each molecule is hit after about $70\ \text{nm}$, the **mean free path**, and goes off in a new direction.
+!fig {"t":"draw","h":220,"e":["path 104 113 109 123 112 112 101 113 106 104 110 93 100 98 89 98 85 108 96 105 85 107 89 118 89 107 98 112 109 110 101 103 96 93 92 83 95 72 85 77 95 73 85 77 79 68 82 57 71 57 75 67 83 59 88 69 97 64 98 53 98 64 100 74 110 69 116 60 121 50 129 58 118 54 114 64 108 73 102 82 113 78 102 82 100 93 98 83 96 94 106 90 106 101 107 90 112 100 109 89 110 100 106 110 95 109 106 107 99 99 107 91 118 90 127 84 126 95 116 100 123 109 115 117 126 119 117 125 128 126 131 115 129 126 125 137 134 130 145 130 139 138 139 127 148 122 137 122 148 119 144 108 152 101 148 91 158 96 158 107 169 111 170 100 173 110 184 111 193 118 202 124 212 121 210 131 199 132 192 140 184 148 194 142 201 150 211 144 219 137 229 132 218 130 220 119 213 128 203 124 214 128 t","arrow 104 113 214 128 red","disc 104 113 6 ink","disc 214 128 6 red","text 385 60 ink |100 random steps","text 385 84 dim |(black dot to red dot)","text 385 122 red |only 10 steps away","text 385 160 dim |400 steps: 20 away"]} | A real walk, made with random numbers. Every step is as good as the last, but no step knows about the others.
+### Derivation: root N
+Take steps of length $\ell$ along a line, each forwards or backwards at random. After some steps you are at $x$.
+One more step: the new square is $(x\pm\ell)^2 = x^2\pm2x\ell+\ell^2$.
+Plus and minus are equally likely, so the middle term averages to zero. The mean square grows by $\ell^2$ with every step.
+After $N$ steps, $\overline{x^2} = N\ell^2$, so $x_{\text{rms}} = \sqrt N\,\ell$.
+The same works in three dimensions. The number of steps is $N = vt/\ell$, so the distance covered is $L\approx\sqrt{\ell vt}$, and
+$$t\approx\frac{L^2}{\ell v}.$$
+!key Twice as far takes four times as long. This is the mark of anything that spreads by random steps: smells, heat in a wall, ink in still water. The formula is an estimate, good to a factor of two or three.
+### Worked example 7: when will I smell dinner?
+Estimate the time for a smell to cross $5.0\ \text{m}$ of perfectly still air, with $\ell = 70\ \text{nm}$ and $v = 450\ \text{m s}^{-1}$.
+Steps: $N = \left(\dfrac{5.0}{7.0\times10^{-8}}\right)^2 = 5.1\times10^{15}$.
+Time of one step: $\dfrac{7.0\times10^{-8}}{450} = 1.6\times10^{-10}\ \text{s}$.
+Total: $5.1\times10^{15}\times1.6\times10^{-10} = 8\times10^5\ \text{s}$, more than a week!
+Dinner would be cold. In a real room draughts carry the smell. Diffusion only does the last centimetre, which takes about three seconds.
+## A hole between two rooms
+The number of molecules that hit each square metre per second is $\tfrac14n\bar v$. With $p = nkT$ and $\bar v\propto\sqrt T$, this is proportional to $p/\sqrt T$.
+### Worked example 8: a steady state that is not equal pressure
+Two flasks of thin gas are joined by a hole much smaller than the mean free path. One is kept at $290\ \text{K}$, the other at $450\ \text{K}$. The cold one has a pressure of $100\ \text{Pa}$. What is the pressure in the hot one when nothing changes any more?
+Nothing changes when as many molecules cross one way as the other: $\dfrac{p_1}{\sqrt{T_1}} = \dfrac{p_2}{\sqrt{T_2}}$.
+$p_2 = 100\sqrt{\dfrac{450}{290}} = 125\ \text{Pa}$.
+With a wide pipe the gas would flow until the pressures were equal. Here the molecules go through one at a time and know nothing of pressure. They still carry energy from hot to cold, so this is a steady state and not equilibrium.
+!exam Round 2 questions often give you the idea in words ("the fraction with energy above $E$ is about $e^{-E/kT}$") and then ask for three uses of it. Write the exponent as a number first. If it is above $30$ nothing happens; if it is below $0.1$ the barrier may as well not be there.
+!exam When the unknown is inside the exponential, take logs at once and keep $\varepsilon/k$ as a single number in kelvin. It saves powers of ten and it saves mistakes.
+### Olympiad corner
+#### Why is it not colder upstairs?
+Throw a molecule upwards and it slows down. So surely the molecules high in our column are slower, and the gas there is colder? But the derivation used one temperature for the whole column. Who is right?
+Follow the molecules that cross height zero going up with speed $v$. They reach height $h$ with speed $u$, where $u^2 = v^2-2gh$. Only those with $v^2 > 2gh$ get there at all.
+How many per second? That is (number with this speed) times (speed): $e^{-mv^2/2kT}\,v\,dv$.
+From the energy equation, $v\,dv = u\,du$. Put $v^2 = u^2+2gh$ into the exponential:
+$$e^{-mv^2/2kT}\,v\,dv = e^{-mgh/kT}\;e^{-mu^2/2kT}\,u\,du.$$
+Look at the right side. It is the same law for the speeds at height $h$, with the **same** $T$, times the Boltzmann factor for the height. Everyone slows down, but the slow ones never arrive. What is left has exactly the old spread, with fewer molecules. Only an exponential can do this trick.
+The real atmosphere is colder higher up. That is because it is stirred: air that rises expands and cools, faster than conduction can even things out.
+#### Cooling by losing the best
+A molecule that evaporates takes away much more than its share. If gas leaks through a small hole, the fast molecules reach the hole more often, and those that leave carry $2kT$ each on average, and not $\tfrac32kT$. So the gas left behind cools. Physicists use this to reach temperatures below a millionth of a kelvin: hold atoms in a magnetic bowl, lower the rim, let the hottest jump out, and wait for the rest to share again.
 >>>
+F: $P\propto e^{-E/kT},\quad \dfrac{N_2}{N_1} = \dfrac{g_2}{g_1}e^{-\Delta E/kT}$ :: Boltzmann factor; $g$ counts the states in each level
+F: $n = n_0e^{-mgh/kT}$ :: gas in a column at one temperature
+F: $\text{rate}\propto e^{-\varepsilon/kT},\quad p_{\text{vap}}\propto e^{-L_{\text{mol}}/RT}$ :: climbing a barrier; vapour pressure
+F: $v_p = \sqrt{\dfrac{2kT}{m}},\quad \sigma_{v_x} = \sqrt{\dfrac{kT}{m}}$ :: most likely speed; spread of velocity along one line
+F: $\dfrac{\Delta\lambda}{\lambda} = 2.35\,\dfrac1c\sqrt{\dfrac{kT}{m}}$ :: full width of a spectral line at half height
+F: $\overline{\tfrac12\kappa x^2} = \tfrac12kT$ :: equipartition, for each squared term
+F: $x_{\text{rms}} = \sqrt N\,\ell,\quad t\approx\dfrac{L^2}{\ell v}$ :: random walk and diffusion time
+F: $\dfrac{p_1}{\sqrt{T_1}} = \dfrac{p_2}{\sqrt{T_2}}$ :: steady state through a very small hole
+W: Saying that a rate with a barrier grows in proportion to $T$. It grows as $e^{-\varepsilon/kT}$, which is far steeper.
+W: Using degrees Celsius in $e^{-E/kT}$. Only kelvin works, and $1/T_1-1/T_2$ needs four figures in each term.
+W: Forgetting to count the states. A level made of three states holds three times as many atoms as the factor alone says.
+W: Using the three-dimensional rms speed for the width of a spectral line. Only the motion along the line of sight shifts the light.
+W: Taking the distance covered in $N$ random steps as $N\ell$. It is $\sqrt N\,\ell$.
+C: [1] Which of these is closest to $kT$ at room temperature? | $25\ \text{eV}$ | $2.5\ \text{eV}$ | $0.25\ \text{eV}$ | *$0.025\ \text{eV}$ | $1.38\times10^{-23}\times293 = 4.0\times10^{-21}\ \text{J}$, and dividing by $1.6\times10^{-19}$ gives $0.025\ \text{eV}$. This is why visible light, at about $2\ \text{eV}$, can do things that warmth cannot.
+N: [1] A barrier is $0.10\ \text{eV}$ high. Find the Boltzmann factor for it at $300\ \text{K}$. ($e = 1.60\times10^{-19}\ \text{C}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$.) Give your answer to 3 s.f. = 0.0210 ~ 0.0003
+C: [1] In a tall column of gas at one temperature, the number of molecules per cubic metre at height $h$ is a third of its value at the bottom. At height $2h$ it is | *one ninth | one sixth | zero | one third | Equal steps up multiply by equal factors: $\tfrac13\times\tfrac13$. One sixth would need the factor to halve on the second step.
+N: [2] Find the height over which the density of carbon dioxide falls by a factor $e$ on Mars, at a steady $210\ \text{K}$. ($m = 7.30\times10^{-26}\ \text{kg}$, $g = 3.71\ \text{N kg}^{-1}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$.) Give your answer in km to 3 s.f. = 10.7 ~ 0.1
+X: [2] A gas of molecules of mass $m$ is at temperature $T$ in a uniform field $g$. At what height is its density $1/N$ of the value at the bottom? (in k,T,m,g,N) = k*T*ln(N)/(m*g)
+C: [2] Each atom of a gas has one ground state and one excited state. The gas is made hotter and hotter. The fraction of atoms in the excited state tends to | 1 | *one half | zero | a value that depends on $\Delta E$ | The factor $e^{-\Delta E/kT}$ tends to $1$, so the two states fill equally. The gap only decides how hot is hot.
+N: [2] An atom has one ground state and one excited state, $0.050\ \text{eV}$ above it. In a gas of these atoms there are five in the ground state for each one in the excited state. Find the temperature. ($e = 1.60\times10^{-19}\ \text{C}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$.) Give your answer in K to 3 s.f. = 360 ~ 2
+C: [2] A reaction has a barrier of $20kT$. The temperature in kelvin is raised by $5\%$. The rate goes up by a factor of about | $1.05$ | $1.6$ | *$2.6$ | $20$ | The exponent goes from $20$ to $20/1.05 = 19.05$, and $e^{0.95} = 2.6$. The value $1.05$ treats the rate as proportional to $T$.
+N: [2] Ethanol needs $0.44\ \text{eV}$ per molecule to evaporate. At what temperature is its vapour pressure twice the value at $293\ \text{K}$? ($e = 1.60\times10^{-19}\ \text{C}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$.) Give your answer in K to 3 s.f. = 305 ~ 1
+X: [2] Write the most likely speed of the molecules of a gas, of mass $m$ at temperature $T$. (in k,T,m) = sqrt(2*k*T/m)
+C: [2] Two clouds give out spectral lines of almost the same wavelength. One is hydrogen at temperature $T$. The other is oxygen, with atoms $16$ times heavier, at $4T$. The oxygen line is as wide as the hydrogen line times | *one half | one quarter | two | four | The width goes as $\sqrt{T/m}$, and $\sqrt{4/16} = \tfrac12$. One quarter forgets the square root.
+N: [3] Milk turns sour three times as quickly at $310\ \text{K}$ as at $290\ \text{K}$. Find the height of the barrier. ($e = 1.60\times10^{-19}\ \text{C}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$.) Give your answer in eV to 2 s.f. = 0.43 ~ 0.01
+N: [3] Sodium vapour at $500\ \text{K}$ gives out light of wavelength $589\ \text{nm}$. Find the full width of the line at half height, $2.35\lambda\sqrt{kT/m}/c$. ($m = 3.82\times10^{-26}\ \text{kg}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$, $c = 3.00\times10^8\ \text{m s}^{-1}$.) Give your answer in pm to 3 s.f. = 1.96 ~ 0.02
+C: [3] In still air a smell spreads $1\ \text{cm}$ in about $3\ \text{s}$. To spread $10\ \text{cm}$ it takes about | $10\ \text{s}$ | $30\ \text{s}$ | *$300\ \text{s}$ | $3000\ \text{s}$ | Time goes as distance squared, so ten times as far takes a hundred times as long. The value $30\ \text{s}$ would be right at a steady speed.
+N: [3] A light pointer hangs on a spring of stiffness $2.0\times10^{-3}\ \text{N m}^{-1}$ in air at $300\ \text{K}$. Find the rms distance that it jitters through. ($k = 1.38\times10^{-23}\ \text{J K}^{-1}$.) Give your answer in nm to 3 s.f. = 1.44 ~ 0.01
+C: [3] A gas is heated to twice its kelvin temperature. On a graph of the number of molecules against speed, the peak moves | right by a factor of $2$ and keeps its height | *right by $\sqrt2$ and down by $\sqrt2$ | right by $\sqrt2$ and keeps its height | right by $2$ and down by $2$ | The peak is at $\sqrt{2kT/m}$. Every speed is stretched by $\sqrt2$, and the area under the curve is still the number of molecules, so the height shrinks by $\sqrt2$.
+N: [3] Light made in the centre of the Sun is scattered about once every millimetre on its way out. Treat its path as a random walk and estimate how long it takes to reach the surface, $7.0\times10^8\ \text{m}$ away. ($c = 3.00\times10^8\ \text{m s}^{-1}$, one year is $3.16\times10^7\ \text{s}$.) Give your answer in thousands of years to 2 s.f. = 52 ~ 1
+X: [3] An atom has one ground state, with energy zero, and one excited state with energy $D$. Find its mean energy at temperature $T$. (in D,k,T) = D/(exp(D/(k*T))+1)
+Q: [5] A column of gas at a uniform temperature $T$ stands in a uniform field $g$. Each molecule has mass $m$. Derive the way in which the number of molecules per unit volume depends on the height, and explain why the result suggests a general law.
++ weight of a slab n m g A dh is carried by the drop in pressure: dp = −nmg dh :: nmg|n m g|slab|drop in pressure|dp
++ p = nkT, so dp = kT dn at constant T :: nkT|n k T|gas law|kT dn
++ dn/dh = −(mg/kT) n, an exponential decay :: exponential|proportional to n|dn/dh|integrat
++ n = n0 e^(−mgh/kT) :: n0|n_0|e^(-mgh|e^{-mgh|exp(-mgh|mgh/kT
++ mgh is the potential energy, so the chance of an energy E goes as e^(−E/kT) :: potential energy|energy|e^(-E/kT)|E/kT|Boltzmann
+A: Take a slab of thickness $dh$ and area $A$. Its weight is $nmgA\,dh$, and the pressure falls across it by enough to carry this: $dp = -nmg\,dh$. The gas law is $p = nkT$, so at constant temperature $dp = kT\,dn$. Therefore $\dfrac{dn}{dh} = -\dfrac{mg}{kT}n$, which has the solution $n = n_0e^{-mgh/kT}$. The top of the exponent is the potential energy of a molecule at height $h$. This suggests that the chance of finding a system in a state that costs an energy $E$ is proportional to $e^{-E/kT}$, whatever kind of energy it is.
+C: [4] Two vessels of thin gas are joined by a hole much smaller than the mean free path. One is kept at $300\ \text{K}$ and the other at $1200\ \text{K}$. In the steady state the pressure in the hot vessel, divided by the pressure in the cold one, is | $1$ | $4$ | $\tfrac12$ | *$2$ | The flow through the hole goes as $p/\sqrt T$, so $p_{\text{hot}}/p_{\text{cold}} = \sqrt4$. The value $4$ would need equal numbers per cubic metre, and $\tfrac12$ is the ratio of those numbers.
+X: [4] A liquid boils at temperature $T$ when the air pressure is $p$. Its molecules need an energy $E$ each to escape. At what temperature does it boil when the air pressure is $p/r$? (in T,k,E,r) = 1/(1/T+k*ln(r)/E)
+Q: [6] The atoms of a solid each have a ground state and one excited state, higher by $\Delta E$. (a) Write the ratio of the numbers in the two states at temperature $T$. (b) Find the mean energy per atom. (c) Explain why these atoms take in almost no extra heat when the solid is warmed a little at a very low temperature, and again at a very high one. (d) At about what temperature do they take in most?
++ ratio e^(−ΔE/kT) :: e^(-|exp(-|ΔE/kT|Boltzmann
++ fraction upstairs 1/(e^(ΔE/kT) + 1) :: + 1|+1|fraction|N1 + N2|total
++ mean energy ΔE/(e^(ΔE/kT) + 1) :: mean energy|ΔE/(|average
++ cold: kT is much less than ΔE, the upper state stays empty :: empty|frozen|almost none|too small|much less
++ hot: already half and half, so no more can move up :: half|equal|saturat|no more
++ most when kT is comparable with ΔE, T about ΔE/k :: ΔE/k|comparable|similar|same size|about half
+A: (a) $N_2/N_1 = e^{-\Delta E/kT}$. (b) The fraction in the upper state is $\dfrac{N_2}{N_1+N_2} = \dfrac{1}{e^{\Delta E/kT}+1}$, so the mean energy is $\dfrac{\Delta E}{e^{\Delta E/kT}+1}$. (c) At a very low temperature $kT \ll \Delta E$: the upper state is empty and it stays almost empty after a little warming, so the mean energy hardly changes. At a very high temperature the two states are already filled half and half. No more atoms can move up, so again the mean energy hardly changes. (d) The numbers change fastest when $kT$ is comparable with $\Delta E$ (the exact sum gives $kT\approx0.42\Delta E$), so $T$ is a little below $\Delta E/k$.
+Q: [6] A hot gas of atoms of mass $m$ gives out light whose wavelength is $\lambda_0$ for an atom at rest. (a) Explain why the light that reaches us has a spread of wavelengths, and why the brightness has the form $e^{-mc^2(\lambda-\lambda_0)^2/2\lambda_0^2kT}$. (b) Find the full width at half of the greatest brightness. (c) Two elements in the same cloud have lines whose widths, divided by wavelength, are equal although their atoms have very different masses. What does this tell you?
++ atoms moving towards or away from us shift the light (Doppler) :: Doppler|towards|away|moving
++ shift Δλ/λ = v_x/c, only the line-of-sight velocity :: v_x/c|v/c|line of sight|along
++ number with v_x goes as e^(−m v_x²/2kT) :: Boltzmann|e^(-m|exp(-m|kinetic energy|½mv
++ half height where the exponent is ln 2 :: ln 2|ln2|half
++ width 2 λ0/c √(2 ln 2 kT/m) :: 2.35|sqrt(2 ln|√(2 ln|8 ln 2|8ln2
++ thermal widths would go as 1/√m, so the motion is not thermal: gas flows or turbulence :: turbul|not thermal|bulk|flow|stream|rotation|whole cloud
+A: (a) Atoms move in all directions, and light from an atom with velocity $v_x$ along our line of sight is shifted by $\lambda-\lambda_0 = \lambda_0v_x/c$. The number with this velocity goes as the Boltzmann factor of its energy, $e^{-mv_x^2/2kT}$. Put $v_x = c(\lambda-\lambda_0)/\lambda_0$ to get the form given. (b) The brightness is half when $\dfrac{mc^2(\Delta\lambda)^2}{2\lambda_0^2kT} = \ln2$, so $\Delta\lambda = \dfrac{\lambda_0}{c}\sqrt{\dfrac{2kT\ln2}{m}}$ on each side, and the full width is $\dfrac{2\lambda_0}{c}\sqrt{\dfrac{2kT\ln2}{m}}$. (c) Thermal widths go as $1/\sqrt m$, so they would differ. Equal widths mean that both kinds of atom share the same velocities: the gas itself is flowing or turbulent, and this motion is faster than the thermal one.
+Q: [7] Small balls of radius $r$ and density $\rho$ float about in a liquid of density $\rho_0 < \rho$ at temperature $T$. (a) Show that the number in view under a microscope falls with height as $e^{-h/H}$ and find $H$. (b) You can count balls at different heights. What would you plot, and how would you get Boltzmann's constant? (c) The radius is known to $2\%$. What uncertainty does this alone give in $k$? (d) Why must the balls be smaller than about a micrometre?
++ net weight with upthrust: 4/3 π r³ (ρ − ρ0) g :: upthrust|buoy|ρ - ρ0|ρ − ρ0|ρ-ρ0|displaced
++ Boltzmann factor for energy m'gh :: Boltzmann|e^(-|exp(-|potential energy
++ H = 3kT/(4π r³ (ρ − ρ0) g) :: H =|kT/|3kT
++ plot ln(number) against h, straight line :: ln|log
++ slope −1/H, so k = m'gH/T :: slope|gradient|1/H
++ k goes as r³, so 6% :: 6%|6 %|three times|r³|r^3|cube
++ H goes as 1/r³: large balls would all lie on the bottom :: bottom|too small|settle|sink|1/r
+A: (a) The liquid pushes up, so lifting a ball by $h$ costs $m'gh$ with $m' = \tfrac43\pi r^3(\rho-\rho_0)$. The Boltzmann factor gives a number proportional to $e^{-m'gh/kT} = e^{-h/H}$ with $H = \dfrac{kT}{m'g} = \dfrac{3kT}{4\pi r^3(\rho-\rho_0)g}$. (b) Plot $\ln(\text{number})$ against $h$. The line has slope $-1/H$, and $k = m'gH/T$. (c) $k\propto r^3$, so $3\times2\% = 6\%$. (d) $H\propto1/r^3$. For balls of a quarter of a micrometre $H$ is some tens of micrometres, which a microscope can follow. Ten times larger, $H$ is a thousand times smaller, less than the ball itself: they would simply lie on the bottom.
+Q: [8] A molecule moves through a gas in steps of mean length $\ell$ at mean speed $v$, and each collision sends it in a new random direction. (a) Show that after $N$ steps its rms distance from the start is $\sqrt N\,\ell$, for steps of equal length along a line. (b) Hence show that it takes a time of about $L^2/\ell v$ to move a distance $L$. (c) Estimate this for oxygen crossing an insect's air tube $2\ \text{mm}$ long, and a tube $10\ \text{cm}$ long, with $\ell = 70\ \text{nm}$ and $v = 450\ \text{m s}^{-1}$. (d) Use this to explain why there are no insects as large as dogs, and why dogs have lungs and blood.
++ (x ± ℓ)² = x² ± 2xℓ + ℓ² :: 2xℓ|2xl|2 x ℓ|(x ± ℓ)|x ± ℓ
++ the cross term averages to zero :: average|cancel|zero|equally likely
++ mean square grows by ℓ² each step, so Nℓ² :: Nℓ²|Nl²|N ℓ²|Nℓ^2|each step
++ N = vt/ℓ, so t = L²/(ℓv) :: vt/ℓ|vt/l|L²/|L^2/
++ 2 mm: about 0.13 s :: 0.13|0.12|0.1 s
++ 10 cm: about 320 s :: 320|317|5 min|300
++ time grows as the square of the size, far too slow for a large body :: square|too slow|too long
++ lungs and blood carry oxygen by flow, and diffusion does only the last tiny distance :: flow|pump|blood|carr|breath
+A: (a) From $x$, one step leads to $(x\pm\ell)^2 = x^2\pm2x\ell+\ell^2$. The two signs are equally likely, so the middle term averages to zero and the mean square grows by $\ell^2$ in each step. After $N$ steps it is $N\ell^2$, and the rms distance is $\sqrt N\,\ell$. (b) In a time $t$ there are $N = vt/\ell$ steps, so $L^2 = N\ell^2 = \ell vt$ and $t = L^2/\ell v$. (c) $\ell v = 3.15\times10^{-5}\ \text{m}^2\,\text{s}^{-1}$. For $2\ \text{mm}$: $4\times10^{-6}/3.15\times10^{-5} = 0.13\ \text{s}$. For $10\ \text{cm}$: $0.010/3.15\times10^{-5} = 320\ \text{s}$, more than five minutes. (d) The time grows with the square of the size. An insect can let oxygen find its own way down short tubes, but muscle deep inside an animal as large as a dog would wait for minutes. So large animals pump air and blood, which move at a steady speed, and leave only the last fraction of a millimetre to diffusion.

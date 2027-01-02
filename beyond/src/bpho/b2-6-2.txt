@@ -1,6 +1,212 @@
 == b2-6-2
-S: Being written.
+S: Ten rays leave a lamp, go through a lens and meet at one point on a card. Their paths are all different lengths, and they arrive in a dead heat. That is what makes the card bright, and it is enough to find the shape of every lens and mirror in this lesson. Time is the tool here. With it you get Snell's law in two lines, a ray that bends with nothing to hit, the fish in a round bowl, a telescope mirror made by spinning a liquid, and the 42 degrees of the rainbow. Take $c = 3.00\times10^8\ \text{m s}^{-1}$ and $g = 9.81\ \text{m s}^{-2}$.
 <<<
-## Being written
-Soon.
+## Least time, said carefully
+Light crosses a length $s$ of a material of refractive index $n$ in a time $\dfrac{ns}{c}$. The product $ns$ is called the **optical path**. It is the distance light would have gone in empty space in the same time, and comparing optical paths is the same as comparing times.
+!thm Fermat's principle | A ray between two points takes a path whose time does not change, to first order, when the path is moved a little. Usually it is the quickest path nearby.
+The words "does not change" matter more than "quickest". At the bottom of a valley the ground is flat for a step each way, and that flatness is the whole method: push the path slightly, and set the change in time to zero.
+### Derivation: Snell's law from a nudge
+A ray goes from a point in medium 1 to a point in medium 2 and crosses a flat boundary at P, with angles $\theta_1$ and $\theta_2$ from the normal.
+Move P along the boundary by a tiny $\delta$, away from the start. The first part gets longer by $\delta\sin\theta_1$, because only the part of the step along the ray counts.
+The second part gets shorter by $\delta\sin\theta_2$.
+The time must not change: $n_1\delta\sin\theta_1 - n_2\delta\sin\theta_2 = 0$, so $n_1\sin\theta_1 = n_2\sin\theta_2$.
+No calculus, and no square roots. Use the nudge whenever you have to find a best crossing point.
+### Worked example 1: when to leave the road
+You are on a straight road. A hut stands in a field, $120\ \text{m}$ from the road, and the nearest point of the road to it is $400\ \text{m}$ ahead. You walk at $2.5\ \text{m s}^{-1}$ on the road and $1.5\ \text{m s}^{-1}$ in the field. Where do you leave the road?
+!fig {"t":"draw","h":236,"e":["line 20 190 460 190 ink","text 120 212 ink 15 |road, 2.5 m/s","text 120 60 green 15 |field, 1.5 m/s","disc 40 190 6 ink","disc 430 70 7 red","text 430 48 red 15 |hut","arrow 40 184 333 184 t","arrow 340 190 424 78 t","dash 340 190 340 70 dim","text 326 110 dim |θ","dash 430 78 430 190 dim","text 456 132 dim 15 |120 m","text 386 212 dim 15 |90 m"]} | The best place to leave the road does not depend on how far away you started.
+Move the leaving point back towards you by $\delta$. The road part loses $\delta$, which saves $\dfrac{\delta}{2.5}$.
+The field part grows by $\delta\sin\theta$, with $\theta$ from the normal to the road. That costs $\dfrac{\delta\sin\theta}{1.5}$.
+No change: $\sin\theta = \dfrac{1.5}{2.5} = 0.60$. It is the critical angle.
+So $\tan\theta = 0.75$. You leave the road $120\times0.75 = 90\ \text{m}$ before the nearest point and walk $150\ \text{m}$ in the field.
+Time: $\dfrac{310}{2.5} + \dfrac{150}{1.5} = 124 + 100 = 224\ \text{s}$.
+Compare: straight through the field takes $278\ \text{s}$, and staying on the road to the nearest point takes $240\ \text{s}$.
+Earthquake waves do exactly this. They go down to a fast layer of rock at the critical angle, run along it, and come up again at the critical angle. Geologists find the depth of the layer from the arrival times, and so will you, in one of the questions.
+## A ray that bends with nothing to hit
+Let $n$ change smoothly from place to place. Think of a narrow beam as a marching row of soldiers. If one end of the row walks slower, the row turns towards that end. Light is slower where $n$ is larger, so a ray always curves towards the larger $n$.
+### Derivation: how tightly it curves
+Take two edges of the beam, a small distance $\delta$ apart, going round circles of radius $R$ and $R+\delta$ about the same centre. They keep level, so $\dfrac{R+\delta}{R} = \dfrac{\text{outer speed}}{\text{inner speed}}$.
+Speeds go as $\dfrac1n$. If $n$ falls by $\dfrac{dn}{dh}\delta$ from the inner edge to the outer, the ratio is $1 + \dfrac{\delta}{n}\left\lvert\dfrac{dn}{dh}\right\rvert$ for small $\delta$.
+So $$\frac1R = \frac1n\left\lvert\frac{dn}{dh}\right\rvert$$ for a ray at right angles to the direction in which $n$ changes. If it is at an angle, use only the part of the change across the ray.
+!fig {"t":"draw","h":236,"e":["arc 240 400 330 62 118 red","arc 240 400 270 62 118 red","line 240 70 240 130 gold","line 129.5 89.0 149.6 145.5 gold","line 350.5 89.0 330.4 145.5 gold","text 264 100 gold |δ","text 392 60 blue 15 |n smaller, faster","text 240 168 blue 15 |n larger, slower","arrow 240 204 240 226 dim","text 252 190 dim 15 |to the centre, R away"]} | The front of the beam stays square to it. The outer edge has further to go in the same time.
+### Worked example 2: does light follow the Earth round?
+At the ground air has $n - 1 = 2.8\times10^{-4}$. It gets thinner with height, falling to $\dfrac1e$ every $8.0\ \text{km}$. Find the radius of curvature of a level ray of light, and compare it with the Earth's radius, $6.37\times10^6\ \text{m}$.
+An exponential falls, at the start, at its value divided by its scale height: $\left\lvert\dfrac{dn}{dh}\right\rvert = \dfrac{2.8\times10^{-4}}{8000} = 3.5\times10^{-8}\ \text{m}^{-1}$.
+So $R = \dfrac{1}{3.5\times10^{-8}} = 2.9\times10^7\ \text{m}$, because $n\approx1$.
+That is $4.5$ times the radius of the Earth. The ray bends the right way but not enough, so it leaves the ground behind.
+If air fell off $4.5$ times as steeply, a level ray would go round the Earth for ever and you could see the back of your own head. Over cold seas the steepness can come near to this for a few kilometres, and then ships below the horizon float into view.
+### Worked example 3: light that swings like a pendulum
+A glass fibre has $n = 1.50$ on its axis. Away from the axis $n = 1.50\left(1 - \tfrac12k^2y^2\right)$, and at $y = 50\ \text{µm}$ it is down to $1.485$. A ray crosses the axis at a small angle. How far along the fibre does it next cross?
+Find $k$: $\tfrac12k^2y^2 = 0.010$, so $k = \dfrac{\sqrt{0.020}}{50\times10^{-6}} = 2830\ \text{m}^{-1}$.
+Near the axis $\dfrac1n\dfrac{dn}{dy} \approx -k^2y$. The ray curves towards the axis by an amount proportional to its distance from it.
+For a path at a small angle the curvature is $\dfrac{d^2y}{dx^2}$, so $\dfrac{d^2y}{dx^2} = -k^2y$. That is simple harmonic motion with distance along the fibre in place of time.
+It crosses the axis every half cycle: $\dfrac{\pi}{k} = 1.1\ \text{mm}$.
+The spacing does not depend on the angle. So all the rays from one point meet again $1.1\ \text{mm}$ on. A flat-ended rod of this glass is a lens, and photocopiers use rows of them.
+## Surfaces built from a dead heat
+If many neighbouring rays go from one object point to one image point, none of them may be quicker than its neighbour. So they all take the same time. To design a surface, demand equal times and read off the shape.
+You need one piece of geometry, good for small heights $h$. A sloping line that spans a length $u$ along the axis and rises by $h$ is longer than $u$ by $\dfrac{h^2}{2u}$. A sphere of radius $R$ has curved away from its flat tangent by $\dfrac{h^2}{2R}$.
+### Derivation: one curved surface
+Light goes from a point in medium 1, a distance $u$ in front of a surface that bulges towards it, to a point $v$ beyond it in medium 2. Compare the ray at height $h$ with the straight one.
+!fig {"t":"draw","h":246,"e":["line 20 150 460 150 dim","arc 330 150 130 135 225 t","disc 40 150 5 ink","disc 440 150 5 ink","path 40 150 212 96 440 150 red","dash 200 60 200 236 dim","dash 212 96 212 150 dim","text 224 128 dim |h","text 120 170 ink |u","text 320 170 ink |v","text 110 40 blue 15 |medium 1, index n₁","text 346 40 gold 15 |medium 2, index n₂","both 200 222 212 222 gold","text 250 226 gold 15 |h²/2R"]} | At height $h$ the surface starts later, so the upper ray swaps a little of medium 2 for medium 1.
+In medium 1 it goes an extra $\dfrac{h^2}{2u} + \dfrac{h^2}{2R}$.
+In medium 2 it goes an extra $\dfrac{h^2}{2v} - \dfrac{h^2}{2R}$.
+Equal times: $n_1\left(\dfrac{h^2}{2u}+\dfrac{h^2}{2R}\right) + n_2\left(\dfrac{h^2}{2v}-\dfrac{h^2}{2R}\right) = 0$. The $h^2$ cancels:
+$$\frac{n_1}{u} + \frac{n_2}{v} = \frac{n_2 - n_1}{R}$$
+$R$ is positive when the surface bulges towards the object, and negative when it bulges away. A negative $v$ is a virtual image on the object's side. A flat surface has $R\to\infty$ and gives back the apparent depth, $v = -\dfrac{u}{n}$ seen from air.
+### Worked example 4: the fish in the round bowl
+A thin round bowl of radius $15\ \text{cm}$ is full of water, $n = \tfrac43$. A fish on the line between you and the centre is $10\ \text{cm}$ from the near wall. Where do you see it, and how much bigger?
+Light leaves the water, so $n_1 = \tfrac43$ and $n_2 = 1$. Seen from the fish the wall bulges away: $R = -15\ \text{cm}$.
+$\dfrac{4/3}{10} + \dfrac1v = \dfrac{1-4/3}{-15} = 0.0222$, so $\dfrac1v = -0.111$ and $v = -9.0\ \text{cm}$.
+You see it $9.0\ \text{cm}$ behind the glass. In a tank with flat walls it would have been $7.5\ \text{cm}$.
+Size: a ray to the point where the axis meets the wall has $n_1\dfrac{y}{u} = n_2\dfrac{y'}{\lvert v\rvert}$, so $\dfrac{y'}{y} = \dfrac43\times\dfrac{9.0}{10} = 1.2$.
+Send the fish to the centre and $v = -15\ \text{cm}$. It appears exactly where it is, because every ray from the centre meets the wall square on, and it looks $\tfrac43$ times as big.
+### Worked example 5: how long does a lens make light wait?
+A burning glass $50\ \text{mm}$ across has $n = 1.50$ and $f = 100\ \text{mm}$. It makes an image, $200\ \text{mm}$ away, of a lamp $200\ \text{mm}$ in front. How much thicker is the middle than the edge? By how much time does it hold the middle ray back?
+The edge ray goes further by $\dfrac{h^2}{2u} + \dfrac{h^2}{2v} = 2\times\dfrac{25^2}{400} = 3.1\ \text{mm}$.
+Extra glass of thickness $t$ in place of air adds $(n-1)t$ to the optical path, so $0.50\,t = 3.1\ \text{mm}$ and $t = 6.25\ \text{mm}$.
+The wait: $\dfrac{3.1\times10^{-3}}{3.00\times10^8} = 1.0\times10^{-11}\ \text{s}$, ten picoseconds.
+For a good image the arrivals must agree to about a quarter of a period of the light, which is some $5\times10^{-16}\ \text{s}$. The glass has to be the right shape to one part in twenty thousand of that wait.
+In letters, with faces of radius $R_1$ and $R_2$, the extra thickness is $\dfrac{h^2}2\left(\dfrac1{R_1}+\dfrac1{R_2}\right)$, so
+$$\frac1u + \frac1v = (n-1)\left(\frac1{R_1}+\frac1{R_2}\right)$$
+In another medium of index $m$, put $\dfrac nm$ in place of $n$.
+## A mirror that misses nobody
+For starlight there is a flat front that arrives all at once. Every ray must take the same time from that front, off the mirror, to the focus F. Small-angle rules will not do for a big mirror, so do it exactly.
+Put the lowest point of the mirror at the origin and F at height $f$. A ray coming down at distance $x$ meets the mirror at height $y$. Against the ray down the middle, it saves $y$ on the way down and then travels $f + y$, if its distance to F is to make up the total: $\sqrt{x^2+(f-y)^2} = f+y$.
+Square it: $x^2 - 2fy = 2fy$, so $y = \dfrac{x^2}{4f}$. It is a parabola, for every $x$, with no approximation.
+### Worked example 6: a mirror made by turning
+A dish of mercury spins steadily about a vertical axis at angular speed $\omega$. Show that its surface is a perfect telescope mirror. How fast must it turn for $f = 1.5\ \text{m}$?
+A drop on the surface at distance $x$ goes round in a circle. The push of the liquid on it, at right angles to the surface, and its weight must add to $m\omega^2x$ towards the axis.
+So the slope of the surface is $\dfrac{dy}{dx} = \dfrac{m\omega^2x}{mg}$, and $y = \dfrac{\omega^2x^2}{2g}$.
+It is a parabola. Match it: $\dfrac1{4f} = \dfrac{\omega^2}{2g}$, so $f = \dfrac{g}{2\omega^2}$.
+For $1.5\ \text{m}$: $\omega = \sqrt{\dfrac{9.81}{3.0}} = 1.81\ \text{rad s}^{-1}$, about $17$ turns a minute.
+Telescopes several metres across have been made like this. They can only ever look straight up.
+## How sharp is sharp enough?
+A lens makes a sharp image of one distance only. A point a little nearer or further makes a small disc on the sensor, and if the disc is smaller than some limit $s$ nobody can tell.
+!fig {"t":"draw","h":220,"e":["line 20 110 460 110 dim","curve 110 30 126 110 110 190 t","curve 110 30 94 110 110 190 t","both 70 32 70 188 dim","text 52 96 dim |D","path 110 32 440 120.8 blue","path 110 188 440 99.2 blue","line 340 60 340 160 ink","text 340 46 ink 15 |sensor","text 412 60 blue 15 |image of a","text 412 78 blue 15 |near point","both 322 94 322 126 red","text 306 112 red |s","both 110 208 340 208 dim","text 225 194 dim |v₀"]} | Light heading for a point behind the sensor makes a small disc on it. The disc is smaller if the hole $D$ is smaller.
+Focus at distance $u_0$, with the sensor at $v_0$. Light from another point heads for a focus at $v$. By similar triangles the disc is $s = D\,\dfrac{\lvert v-v_0\rvert}{v} = Dv_0\left\lvert\dfrac1{v_0}-\dfrac1v\right\rvert$.
+The lens formula turns that into object distances, since $\dfrac1{v_0}-\dfrac1v = \dfrac1u-\dfrac1{u_0}$:
+$$\frac1{u} = \frac1{u_0} \pm \frac{s}{Dv_0}$$
+with plus for the nearest sharp point and minus for the furthest.
+### Worked example 7: a portrait and a landscape
+A lens with $f = 50\ \text{mm}$ is focused at $2.0\ \text{m}$. Discs up to $0.030\ \text{mm}$ look like points. What range is sharp with the hole $25\ \text{mm}$ wide, and with it $3.1\ \text{mm}$ wide?
+Sensor: $\dfrac1{v_0} = \dfrac1{50}-\dfrac1{2000}$, so $v_0 = 51.3\ \text{mm}$.
+Wide: $\dfrac{s}{Dv_0} = \dfrac{0.030}{25\times51.3} = 2.34\times10^{-5}\ \text{mm}^{-1}$, against $\dfrac1{u_0} = 50\times10^{-5}\ \text{mm}^{-1}$. So $u$ runs from $1.91\ \text{m}$ to $2.10\ \text{m}$.
+Narrow, $3.1\ \text{mm}$: eight times as big, $18.7\times10^{-5}$. Now $u$ runs from $1.46\ \text{m}$ to $3.2\ \text{m}$.
+One eye sharp and the background soft, or the whole family in focus: you pay with light, $64$ times less of it.
+## The rainbow
+Sunlight enters a round drop, is reflected once inside the back, and comes out. Let $i$ be the angle at which it meets the drop and $r$ the angle inside. It turns by $i-r$ going in, by $180^\circ-2r$ at the back and by $i-r$ going out:
+$$D = 180^\circ + 2i - 4r$$
+!fig {"t":"draw","h":300,"e":["ring 290 110 88 blue","arrow 90 34.3 244 34.3 red","path 244 34.3 372.2 78.4 red","path 372.2 78.4 307.3 196.3 red","arrow 307.3 196.3 200 292.8 red","dash 290 110 210.5 -20 dim","text 208 18 dim |i","text 278 66 dim |r","dash 307.3 196.3 120 196.3 dim","arc 307.3 196.3 90 180 222 gold","text 188 224 gold |42°","text 60 34 gold 15 |sunlight","text 150 284 ink 15 |to your eye"]} | The ray that matters. It comes back at $42^\circ$ to the sunlight.
+### Derivation: why one angle wins
+Sunlight hits the whole face of the drop, so $i$ takes every value and $D$ does too. But $D$ has a smallest value, and near a smallest value many different rays come out in nearly the same direction. That is where the drop is bright.
+At the minimum a small change $\delta i$ gives $2\,\delta i = 4\,\delta r$, so $\delta r = \tfrac12\delta i$.
+Snell's law, $\sin i = n\sin r$, changes by $\cos i\,\delta i = n\cos r\,\delta r$. So $2\cos i = n\cos r$.
+Square it and use $n^2\cos^2r = n^2-\sin^2i$: $4\cos^2i = n^2 - 1 + \cos^2i$, so
+$$\cos^2i = \frac{n^2-1}{3}$$
+### Worked example 8: where to look
+For water take $n = \tfrac43$. At what angle to the shadow of your head is the bow?
+$\cos^2i = \dfrac{16/9-1}{3} = \dfrac7{27}$, so $i = 59.4^\circ$.
+$\sin r = \tfrac34\sin i = 0.645$, so $r = 40.2^\circ$.
+$D = 180 + 118.8 - 160.8 = 138^\circ$. The light comes back at $180-138 = 42^\circ$ to the way it went.
+Your shadow points straight away from the Sun, so the bow is a circle of $42^\circ$ round the shadow of your head. If the Sun is higher than $42^\circ$, the whole circle is below the horizon and there is no bow to see from flat ground.
+Red light has $n = 1.331$, which gives $42.4^\circ$. Violet, with $1.343$, gives $40.6^\circ$. So red is on the outside.
+!fig {"t":"chart","h":280,"x":[0,1.08],"y":[0,50],"lx":"height of the ray ÷ radius of the drop","ly":"angle from shadow / °","xt":[[0.25,"0.25"],[0.5,"0.5"],[0.75,"0.75"],[1,"1"]],"yt":[[20,"20"],[42,"42"]],"c":[{"f":"(4*asin(x/1.333333)-2*asin(x))*180/pi","col":"t","from":0,"to":0.998}],"pts":[{"x":0.861,"y":42.03,"lab":"the bow","col":"red","drop":1,"dx":-64,"dy":-16}]} | Rays between 0.79 and 0.91 of the radius are a fifth of all the light that hits the drop. They all come out within one degree of the top of this curve.
+Below $42^\circ$ there is still light, from the other rays, and above it there is none. So the sky inside a rainbow is brighter than the sky outside it. Go and check.
+!exam A long Round 2 question on light often gives you a new shape or a new material and asks you to "show that". Write the time, or the optical path, for two neighbouring rays and say in words that they must be equal. That sentence is the physics, and the algebra after it is short.
+!exam State each approximation where you use it: $h$ small compared with $u$ and $R$, or $n-1$ small. Examiners can only credit what you write down.
+### Olympiad corner
+#### Going further: gravity is a lens (not required)
+Light passing the Sun is bent. General relativity says that, far from a mass $M$, light behaves as if empty space had a refractive index $n = 1 + \dfrac{2GM}{rc^2}$. Accept that, and the rest is this lesson.
+The index is larger near the mass, so the ray curves towards it. Add up $\dfrac{dn}{dh}$ along a nearly straight path that passes at distance $b$. The part of the change across the ray is $\dfrac{2GM}{c^2}\dfrac{b}{(b^2+x^2)^{3/2}}$, and the sum over all $x$ is $\dfrac{2}{b^2}$ times $\dfrac{2GMb}{c^2}$:
+$$\alpha = \frac{4GM}{bc^2}$$
+At the edge of the Sun, $b = 6.96\times10^8\ \text{m}$ and $\alpha = 8.5\times10^{-6}\ \text{rad}$, which is $1.75$ seconds of arc. It was measured during the eclipse of 1919.
+Now compare it with glass. In a good lens a ray at height $h$ is turned by $\dfrac hf$, more at the edge. Gravity turns rays less when they are further out. It has no focal point. But if a star, a galaxy and you are exactly in line, light comes round the galaxy on every side at once, and the star is seen as a ring.
 >>>
+F: $\text{time} = \dfrac{ns}{c}$, no change for a small nudge of the path :: Fermat's principle
+F: $\dfrac1R = \dfrac1n\left\lvert\dfrac{dn}{dh}\right\rvert$ :: radius of curvature of a ray at right angles to the change in $n$; it curves towards the larger $n$
+F: $\dfrac{n_1}{u}+\dfrac{n_2}{v} = \dfrac{n_2-n_1}{R}$ :: one spherical surface, $R$ positive if it bulges towards the object, rays near the axis
+F: $\dfrac1u+\dfrac1v = (n-1)\left(\dfrac1{R_1}+\dfrac1{R_2}\right)$ :: thin lens in air, both faces bulging out
+F: $y = \dfrac{x^2}{4f}$, and for a spinning liquid $f = \dfrac{g}{2\omega^2}$ :: mirror with a perfect focus for parallel light
+F: $\dfrac1u = \dfrac1{u_0}\pm\dfrac{s}{Dv_0}$ :: nearest and furthest sharp points, hole $D$, largest disc $s$
+F: $D = 180^\circ+2i-4r$, $\ \cos^2i = \dfrac{n^2-1}{3}$ :: rainbow with one reflection
+W: Saying the light "chooses the shortest path". It is the time that matters, and a longer path through less glass can tie.
+W: Measuring the angle from the surface in the nudge argument. $\delta\sin\theta$ needs $\theta$ from the normal.
+W: Getting the sign of $R$ wrong when light leaves a ball. Stand at the object: if the surface bulges away from you, $R$ is negative.
+W: Using $\tfrac{h^2}{2R}$ for a mirror or lens whose width is not small compared with $R$. For those the exact shape is needed.
+W: Saying that every drop shows you the whole rainbow. One drop sends you one colour. The bow is made by all the drops that happen to lie in the right direction.
+C: [1] Light of one colour from a lamp passes through a good lens to a sharp image. Compared with the ray through the middle, a ray through the edge takes | longer, because its path is longer | less time, because it crosses less glass | *the same time | a time that depends on the size of the image | The longer path in air is paid for by the thinner glass. If the times differed, the rays would not meet as one image.
+N: [1] You run at $5.0\ \text{m s}^{-1}$ along a straight path and at $3.0\ \text{m s}^{-1}$ across mud. A gate is $60\ \text{m}$ from the path, and its nearest point on the path is $200\ \text{m}$ ahead of you. What is the shortest time to reach it? Give your answer in s to 3 s.f. = 56.0 ~ 0.2
+A: Leave the path where $\sin\theta = 3.0/5.0$, so $\tan\theta = 0.75$ and that is $45\ \text{m}$ before the nearest point. Then $155/5.0 + 75/3.0 = 31 + 25 = 56\ \text{s}$.
+C: [2] In a tank of sugar solution the concentration, and so $n$, falls steadily from the bottom to the top. A laser beam enters it level. In the liquid the beam | goes straight on | curves upwards | *curves downwards | spreads out equally up and down | The lower edge of the beam is in the slower liquid, so the front turns down, towards the larger $n$.
+C: [2] A goldfish swims to the very centre of a round bowl of water, $n = \tfrac43$. From outside it appears | nearer than the centre, and larger | *at the centre, and $\tfrac43$ times as large | at the centre, and its true size | further than the centre, and $\tfrac43$ times as large | Rays from the centre meet the wall square on and are not bent, so the place is right. But rays from its nose and tail bend away from the normal, and the size grows by $\tfrac{n_1}{n_2}$.
+N: [2] A thin round bowl of radius $12\ \text{cm}$ is full of water, $n = \tfrac43$. A snail is $6.0\ \text{cm}$ from the near wall, on the line from your eye to the centre. How far behind the wall does it seem to be? Give your answer in cm to 3 s.f. = 5.14 ~ 0.03
+A: $\dfrac{4/3}{6.0}+\dfrac1v = \dfrac{1-4/3}{-12}$, so $\dfrac1v = 0.0278-0.2222 = -0.1944$ and $v = -5.14\ \text{cm}$.
+C: [2] A bowl of mercury is spun to make a telescope mirror. It is then spun twice as fast. Its focal length becomes | half as long | *a quarter as long | twice as long | four times as long | $f = \dfrac{g}{2\omega^2}$. Twice the speed makes the bowl four times as steep.
+N: [2] How many turns a minute must a dish of mercury make to have a focal length of $4.0\ \text{m}$? Take $g = 9.81\ \text{m s}^{-2}$. Give your answer to 3 s.f. = 10.6 ~ 0.1
+X: [2] You are on a straight road where you can move at speed $V$. Your target is a distance $d$ from the road, and the nearest point of the road to it is a distance $L$ ahead, with $L$ much larger than $d$. Off the road your speed is $v$, less than $V$. Find the shortest time. (in L,d,v,V) = L/V + d*sqrt(1/v^2 - 1/V^2)
+A: $\sin\theta = \dfrac vV$. Time $= \dfrac{L-d\tan\theta}{V}+\dfrac{d}{v\cos\theta} = \dfrac LV + \dfrac{d(1-\sin^2\theta)}{v\cos\theta} = \dfrac LV+\dfrac{d\cos\theta}{v}$, and $\dfrac{\cos\theta}{v} = \sqrt{\dfrac1{v^2}-\dfrac1{V^2}}$.
+N: [2] On a planet with thick air, $n - 1 = 0.0150$ at the ground, falling to $\tfrac1e$ of that every $15\ \text{km}$. What is the radius of curvature of a level ray at the ground? Give your answer in km to 2 s.f. = 1000 ~ 20
+A: $\left\lvert\dfrac{dn}{dh}\right\rvert = \dfrac{0.0150}{15\,000} = 1.0\times10^{-6}\ \text{m}^{-1}$ and $R = \dfrac{1.015}{1.0\times10^{-6}} = 1.0\times10^6\ \text{m}$. If the planet is larger than this, a level ray comes back down and hits the ground.
+X: [3] A glass ball of radius $R$ and index $n$, with $n$ between $1$ and $2$, stands in sunlight. Rays near the axis come to a focus behind it. Find the distance of that focus from the back surface of the ball. (in n,R) = R*(2 - n)/(2*(n - 1))
+A: First surface: $\dfrac nv = \dfrac{n-1}{R}$, so $v = \dfrac{nR}{n-1}$. That is $\dfrac{nR}{n-1}-2R = \dfrac{(2-n)R}{n-1}$ beyond the back, so the second surface has $u = -\dfrac{(2-n)R}{n-1}$. Then $\dfrac nu+\dfrac1{v'} = \dfrac{1-n}{-R}$ gives $\dfrac1{v'} = \dfrac{n-1}{R}\left(1+\dfrac{n}{2-n}\right) = \dfrac{2(n-1)}{(2-n)R}$.
+C: [3] A road sign is covered in tiny clear beads with $n = 2$, in air. Using the rainbow formula for one reflection inside, the light they send back is most concentrated | in a ring at $42^\circ$ to the headlamp beam | in a ring at $60^\circ$ to the beam | straight on, through the sign | *straight back towards the headlamps | $\cos^2i = \tfrac{4-1}{3} = 1$, so $i = 0$, $r = 0$ and $D = 180^\circ$. That is why the sign looks bright to the driver.
+C: [3] A camera stays focused on the same child while the photographer changes the hole from $20\ \text{mm}$ wide to $5\ \text{mm}$. If the sharp range is small both times, its length becomes about | *four times as long | sixteen times as long | twice as long | a quarter as long | The limits are $\tfrac1{u_0}\pm\tfrac{s}{Dv_0}$, so the range goes as $\tfrac1D$. Sixteen is the factor by which the light is cut.
+N: [3] Spray from a broken tank of clear oil, $n = 1.50$, hangs in the sunlight. At what angle from the shadow of your head is its bow with one reflection? Give your answer in degrees to 3 s.f. = 22.8 ~ 0.1
+A: $\cos^2i = \dfrac{2.25-1}{3}$, so $i = 49.8^\circ$ and $r = 30.6^\circ$. $D = 180+99.6-122.4 = 157.2^\circ$, which is $22.8^\circ$ from straight back.
+N: [3] A lens with $f = 35\ \text{mm}$ and a hole $8.75\ \text{mm}$ wide is focused at $3.00\ \text{m}$. Discs up to $0.025\ \text{mm}$ count as sharp. What is the nearest distance that is sharp? Give your answer in m to 3 s.f. = 2.42 ~ 0.01
+A: $v_0 = 35.4\ \text{mm}$. $\dfrac1u = \dfrac1{3000}+\dfrac{0.025}{8.75\times35.4} = 3.333\times10^{-4}+0.807\times10^{-4}$, so $u = 2415\ \text{mm}$.
+N: [3] Thin prisms deviate light by $(n-1)A$. A crown glass prism with $A = 6.0^\circ$ has $n = 1.517$ for yellow light, and its $n$ is $0.0080$ higher for blue than for red. Behind it, the other way up, goes a flint glass prism with $n = 1.620$ for yellow and a difference of $0.0170$. The flint angle is chosen so that red and blue come out parallel. By how much is yellow light turned? Give your answer in degrees to 3 s.f. = 1.35 ~ 0.01
+A: No colour: $6.0\times0.0080 = A_2\times0.0170$, so $A_2 = 2.82^\circ$. Yellow: $0.517\times6.0-0.620\times2.82 = 3.10-1.75 = 1.35^\circ$.
+X: [3] A drop of clear glue with index $n$ dries on a flat thin sheet. It is a part of a sphere, $t$ thick in the middle, and its edge is a circle of radius $a$, much larger than $t$. Find its focal length as a lens. (in a,t,n) = a^2/(2*t*(n - 1))
+A: The sphere has $t = \dfrac{a^2}{2R}$, so $R = \dfrac{a^2}{2t}$. One flat face: $\dfrac1f = \dfrac{n-1}{R}$.
+C: [3] A clear ball in air brings sunlight to a focus exactly on its own back surface. Its refractive index is | $\tfrac43$ | $1.50$ | $\sqrt2$ | *$2$ | Inside the ball $\tfrac nv = \tfrac{n-1}{R}$ with $v = 2R$, so $n = 2(n-1)$ and $n = 2$. Lower values focus behind the ball.
+X: [4] In a glass rod $n = A - By^2$ at distance $y$ from the axis, where $By^2$ is much smaller than $A$. Rays leave a point on the axis at small angles. Find the distance along the rod to the point where they meet again. (in A,B) = pi*sqrt(A/(2*B))
+A: The curvature is $\dfrac1n\dfrac{dn}{dy}\approx-\dfrac{2B}{A}y$. So $\dfrac{d^2y}{dx^2} = -\dfrac{2B}{A}y$, with $k = \sqrt{2B/A}$, and half a cycle is $\pi/k$.
+N: [4] Going further: gravity turns light passing the centre of the Sun at distance $b$ by $\alpha = \dfrac{4GM}{bc^2}$. Starlight that just grazes the edge, $b = 6.96\times10^8\ \text{m}$, is turned by $8.49\times10^{-6}\ \text{rad}$. At what distance from the Sun do rays from opposite edges cross? Give your answer in astronomical units, $1\ \text{AU} = 1.50\times10^{11}\ \text{m}$, to 3 s.f. = 547 ~ 2
+A: $\dfrac b\alpha = \dfrac{6.96\times10^8}{8.49\times10^{-6}} = 8.20\times10^{13}\ \text{m} = 547\ \text{AU}$. Rays that pass further out are bent less and cross further away, so from there on there is a focus all along the line.
+Q: [5] A surface of radius $R$ bulges towards an object in air and has glass of index $n$ behind it. (a) By comparing a ray at small height $h$ with the ray along the axis, derive the relation between the object distance $u$ and the image distance $v$. (b) State where you used the fact that $h$ is small. (c) Use your result to find the apparent depth of a mark at depth $d$ in a flat block of the same glass, seen from straight above.
++ all rays from object to image take equal times, or have equal optical paths :: equal time|same time|optical path|equal
++ extra distance h²/2u or h²/2v from Pythagoras, h small :: h²/2u|h^2/2u|h²/(2u)|h^2/(2u)|Pythagoras|h²
++ the surface falls back by h²/2R, more air and less glass :: h²/2R|h^2/2R|h²/(2R)|h^2/(2R)|falls back|curves away
++ 1/u + n/v = (n − 1)/R :: (n − 1)/R|(n-1)/R|(n−1)/R
++ flat: R infinite, light from glass to air, v = −d/n, depth d/n :: d/n
+A: (a) For a sharp image every ray takes the same time. The ray at height $h$ goes an extra $\dfrac{h^2}{2u}$ in air because it slopes and $\dfrac{h^2}{2R}$ because the surface has curved back. In the glass it goes an extra $\dfrac{h^2}{2v}$ because it slopes, less $\dfrac{h^2}{2R}$. Equal times: $\dfrac{h^2}{2u}+\dfrac{h^2}{2R}+n\left(\dfrac{h^2}{2v}-\dfrac{h^2}{2R}\right) = 0$, so $\dfrac1u+\dfrac nv = \dfrac{n-1}{R}$. (b) Both the slope term and the sphere term keep only the first power of $h^2$, so $h$ must be small compared with $u$, $v$ and $R$. (c) The light goes from glass to air and the surface is flat: $\dfrac nd+\dfrac1v = 0$, so $v = -\dfrac dn$. The mark seems to be at depth $\dfrac dn$.
+Q: [7] A hammer blow on the ground sends out waves. In the top layer, of thickness $h$, they travel at $v_1 = 2.0\ \text{km s}^{-1}$. In the rock below they travel at $v_2 = 5.0\ \text{km s}^{-1}$. Detectors stand in a line at distances $x$ from the blow. (a) One wave goes straight along the surface. Write down its arrival time. (b) Another goes down to the rock, runs along just inside it and comes up again. Show that for the least time it goes down at an angle $\theta$ to the vertical with $\sin\theta = \dfrac{v_1}{v_2}$. (c) Show that it arrives at $t = \dfrac{x}{v_2}+\dfrac{2h\cos\theta}{v_1}$. (d) The line of arrival times of this wave, drawn back to $x = 0$, meets the time axis at $0.275\ \text{s}$. Find $h$. (e) Beyond what distance does the deep wave arrive first?
++ t = x/v₁ :: x/v₁|x/v1|x/2
++ a nudge δ along the boundary: δ sin θ/v₁ against δ/v₂ :: nudge|δ|derivative|differentiat|dt/d
++ sin θ = v₁/v₂ :: v₁/v₂|v1/v2|0.4
++ two slopes of length h/cos θ and x − 2h tan θ along the rock :: h/cos|2h tan|tan
++ simplify with sin θ = v₁/v₂ to 2h cos θ/v₁ :: cos θ/v|1 − sin²|1 - sin|cos²
++ cos θ = 0.917, h = 300 m :: 300|0.30 km|0.3 km
++ x/v₁ = x/v₂ + 0.275, x = 920 m :: 917|920|0.92
+A: (a) $t = \dfrac{x}{v_1}$. (b) Move the point where it meets the rock forward by $\delta$. The path down grows by $\delta\sin\theta$ and the path in the rock shrinks by $\delta$. For the least time $\dfrac{\delta\sin\theta}{v_1} = \dfrac{\delta}{v_2}$, so $\sin\theta = \dfrac{v_1}{v_2} = 0.40$. By symmetry it comes up at the same angle. (c) $t = \dfrac{2h}{v_1\cos\theta}+\dfrac{x-2h\tan\theta}{v_2}$. Since $\dfrac1{v_2} = \dfrac{\sin\theta}{v_1}$, the two terms in $h$ give $\dfrac{2h}{v_1\cos\theta}(1-\sin^2\theta) = \dfrac{2h\cos\theta}{v_1}$. (d) $\cos\theta = 0.917$, so $h = \dfrac{0.275\times2000}{2\times0.917} = 300\ \text{m}$. (e) $x\left(\dfrac1{2000}-\dfrac1{5000}\right) = 0.275$, so $x = 917\ \text{m}$, about $920\ \text{m}$.
+Q: [7] (a) Starlight arrives along the axis of a curved mirror. Use equal times to show that a mirror which sends all of it through one point, a distance $f$ above the lowest point, has the shape $y = \dfrac{x^2}{4f}$. (b) A liquid in a dish turns steadily at $\omega$. Show that its surface is $y = \dfrac{\omega^2x^2}{2g}$. (c) Find the focal length for $8.0$ turns a minute. (d) Give one advantage and one drawback of such a telescope. (e) A mirror that is part of a sphere of radius $2f$ is easier to grind. Explain why it is good enough for a narrow mirror.
++ equal path: y saved on the way down, so the distance to F is f + y :: f + y|f+y|same time|equal
++ √(x² + (f − y)²) = f + y, squared, gives y = x²/4f :: x²/4f|x^2/4f|x²/(4f)|x^2/(4f)|4fy
++ slope of the surface = ω²x/g, from weight and the push of the liquid :: ω²x/g|slope|tan|normal
++ y = ω²x²/2g :: ω²x²/2g|integrat|area|ω²x²
++ ω = 0.838 rad/s, f = 7.0 m :: 6.99|7.0
++ cheap or smooth or no grinding; can only point straight up, or ripples :: cheap|smooth|straight up|only look up|cannot be tilted|can't be tilted|vertical
++ for small x a sphere has y = x²/2R = x²/4f, the same :: x²/2R|x^2/2R|x²/(2R)|same shape|small x|nearly the same
+A: (a) Compare with the ray down the axis, which goes down to the lowest point and back up $f$. A ray at $x$ stops short by $y$, so it must travel $f+y$ from the mirror to F. Then $x^2+(f-y)^2 = (f+y)^2$, so $x^2 = 4fy$. (b) The push of the liquid on a small piece of the surface is at right angles to the surface. Its vertical part balances $mg$ and its horizontal part is $m\omega^2x$. So the slope is $\dfrac{dy}{dx} = \dfrac{\omega^2x}{g}$ and $y = \dfrac{\omega^2x^2}{2g}$. (c) $\omega = 8.0\times\dfrac{2\pi}{60} = 0.838\ \text{rad s}^{-1}$ and $f = \dfrac{g}{2\omega^2} = 7.0\ \text{m}$. (d) The shape is perfect and nothing has to be ground or polished. It can only look straight up. (e) For $x$ much smaller than $R$ a sphere has $y = \dfrac{x^2}{2R} = \dfrac{x^2}{4f}$, the same as the parabola. The difference grows as $x^4$, so for a narrow mirror it is far less than a wavelength.
+Q: [8] Sunlight meets a round drop of index $n$ at angle $i$ to the normal, is reflected once inside and comes out. (a) Show that it is turned through $D = 180^\circ+2i-4r$. (b) Explain why the drop is brightest in the direction for which $D$ is smallest. (c) Show that this happens when $\cos^2i = \dfrac{n^2-1}{3}$. (d) Find the angle between the bow and the direction straight away from the Sun for red light, $n = 1.331$, and violet, $n = 1.343$. (e) The Sun is a disc $0.53^\circ$ wide. About how wide is the bow?
++ turned by i − r at each surface and 180° − 2r at the reflection :: i − r|i - r|i–r|180° − 2r|180 - 2r
++ at a minimum D hardly changes with i :: hardly|stationary|does not change|flat|no change|slowly
++ so many rays leave in nearly the same direction :: many|concentrat|bunch|crowd|pile
++ 2δi = 4δr and cos i δi = n cos r δr :: 2 cos i|2cos i|n cos r|δr|dr/di
++ squares, uses sin i = n sin r to finish :: sin²|sin^2|square
++ red: i = 59.5°, r = 40.4°, 42.4° :: 42.4
++ violet: i = 58.8°, r = 39.6°, 40.6° :: 40.6
++ 1.7° of colours plus 0.5° for the Sun, about 2.3° :: 2.3|2.2|0.53|0.5
+A: (a) The ray turns by $i-r$ on entering, by $180^\circ-2r$ on reflection and by $i-r$ on leaving, always the same way round. The sum is $180^\circ+2i-4r$. (b) Sunlight covers the whole drop, so all values of $i$ are present. Near the minimum, $D$ hardly changes as $i$ changes, so many rays leave in nearly the same direction. (c) At the minimum $2\,\delta i = 4\,\delta r$. From $\sin i = n\sin r$, $\cos i\,\delta i = n\cos r\,\delta r$. So $2\cos i = n\cos r$. Squared: $4\cos^2i = n^2-\sin^2i = n^2-1+\cos^2i$, and $\cos^2i = \dfrac{n^2-1}3$. (d) Red: $i = 59.5^\circ$, $r = 40.4^\circ$, $D = 137.6^\circ$, so $42.4^\circ$. Violet: $i = 58.8^\circ$, $r = 39.6^\circ$, $D = 139.4^\circ$, so $40.6^\circ$. (e) The colours cover $1.7^\circ$. Each point of the Sun makes its own bow, which blurs the whole by $0.53^\circ$, so it is about $2.3^\circ$ wide.
+Q: [10] The air of a planet of radius $a$ has index $n(h)$ at height $h$. (a) By following the two edges of a narrow level beam, show that the beam bends with a radius of curvature $R$ given by $\dfrac1R = \dfrac1n\left\lvert\dfrac{dn}{dh}\right\rvert$. (b) On Earth $n-1 = 2.8\times10^{-4}$ at the ground and it falls with a scale height of $8.0\ \text{km}$. Find $R$. (c) Show that, for small heights, light that bends with radius $R$ over a planet of radius $a$ behaves like straight light over a planet of radius $a'$, with $\dfrac1{a'} = \dfrac1a-\dfrac1R$. (d) A lamp is $20\ \text{m}$ above a calm sea. How far away is the horizon, without air and with it? Take $a = 6370\ \text{km}$. (e) What gradient of $n$ would let light travel round the planet at a fixed height?
++ edges on circles of radius R and R + δ keep level :: R + δ|R+δ|same angle|keep level|same time
++ speeds as 1/n, so (R + δ)/R = n/(n − δn) :: c/n|1/n|speed
++ gives 1/R = (1/n) × the size of dn/dh :: dn/dh|δ/R
++ gradient 3.5 × 10⁻⁸ per metre :: 3.5
++ R = 2.9 × 10⁷ m :: 2.9|2.86
++ gap below the ray: ground falls x²/2a, ray falls x²/2R :: x²/2a|x^2/2a|x²/(2a)|x^2/(2a)|falls away
++ the difference is x²/2a′ :: difference|subtract|1/a − 1/R|1/a - 1/R
++ no air: √(2ah) = 16 km :: 16
++ a′ = 1.29a, horizon 18 km :: 18
++ R = a: gradient 1.6 × 10⁻⁷ per metre, downwards :: 1.6|1.57
+A: (a) The two edges, $\delta$ apart, go round circles of radius $R$ and $R+\delta$ and stay level, so their speeds are in the ratio $\dfrac{R+\delta}{R}$. Speed is $\dfrac cn$, and $n$ is smaller by $\left\lvert\dfrac{dn}{dh}\right\rvert\delta$ at the outer edge, so the ratio is also $1+\dfrac\delta n\left\lvert\dfrac{dn}{dh}\right\rvert$. Hence $\dfrac1R = \dfrac1n\left\lvert\dfrac{dn}{dh}\right\rvert$. (b) $\dfrac{2.8\times10^{-4}}{8000} = 3.5\times10^{-8}\ \text{m}^{-1}$, so $R = 2.9\times10^7\ \text{m}$. (c) Over a distance $x$ the ground falls below the starting level by $\dfrac{x^2}{2a}$ and the ray falls by $\dfrac{x^2}{2R}$. The gap between them is $\dfrac{x^2}2\left(\dfrac1a-\dfrac1R\right)$, which is what straight light would have over radius $a'$. (d) The horizon is at $\sqrt{2ah} = 16.0\ \text{km}$ with no air. With air $\dfrac1{a'} = \dfrac1a\left(1-\dfrac1{4.5}\right)$, so $a' = 1.29a$ and the horizon is at $18.1\ \text{km}$. (e) $R = a$, so $\left\lvert\dfrac{dn}{dh}\right\rvert = \dfrac1a = 1.6\times10^{-7}\ \text{m}^{-1}$, with $n$ falling upwards.

@@ -1,6 +1,204 @@
 == b2-5-2
-S: Being written.
+S: Two equal lamps are joined to one battery, side by side. One has a capacitor in its branch, the other a coil. You close the switch. The first lamp flashes and dies, the second wakes up slowly and stays lit. Yet an ammeter at the battery jumps to one value and never moves again. Circuits with coils and capacitors look like a job for hard equations. Most of them need four short questions instead: what cannot jump, where does it end, how long does it take, and where did the energy go?
 <<<
-## Being written
-Soon.
+## Two lamps and an ammeter that is asleep
+!fig {"t":"draw","h":240,"e":["path 60 126 60 40 110 40 ink","ring 147 40 15 ink |","text 147 40 ink |A","path 162 40 230 40 ink","path 130 40 132 40 ink","path 110 40 132 40 ink","path 60 135 60 220 350 220 ink","line 42 126 78 126 ink","line 51 135 69 135 ink","path 230 40 230 76 ink","ring 230 90 14 gold","line 220.1 80.1 239.9 99.9 gold","line 220.1 99.9 239.9 80.1 gold","path 230 104 230 155 ink","line 214 155 246 155 ink","line 214 165 246 165 ink","path 230 165 230 220 ink","path 230 40 350 40 350 76 ink","ring 350 90 14 gold","line 340.1 80.1 359.9 99.9 gold","line 340.1 99.9 359.9 80.1 gold","path 350 104 350 128 ink","arc 350 136 8 -90 90 ink","arc 350 152 8 -90 90 ink","arc 350 168 8 -90 90 ink","arc 350 184 8 -90 90 ink","path 350 192 350 220 ink","text 196 90 gold |A","text 386 90 gold |B","text 196 160 ink |C","text 386 160 ink |L","text 26 130 ink |V","text 147 66 dim 14 |asleep"]} | One battery, two equal lamps, a capacitor and a coil.
+Close the switch. Lamp A, with the capacitor, is brightest at the first moment and fades. Lamp B, with the coil, starts dark and grows. If the coil and the capacitor are well chosen, one current falls exactly as fast as the other rises, and the battery feels a plain resistor.
+By the end you can say what "well chosen" means. First we need to know what these two parts refuse to do.
+## What cannot jump
+!def Inductance | A coil with inductance $L$ has the voltage $V = L\dfrac{dI}{dt}$ across it while its current changes, in the direction that opposes the change. The unit is the henry, $1\ \text{H} = 1\ \text{V s A}^{-1}$.
+A capacitor obeys $V = Q/C$. To jump, its voltage would need charge to arrive in no time: an endless current. For a coil to jump in current, $dI/dt$ would have to be endless, and so would the voltage.
+!key The voltage of a capacitor cannot jump. The current of a coil cannot jump. Everything else in the circuit may, and does.
+Look at the energies and you see why: $\tfrac12CV^2$ and $\tfrac12LI^2$ are stored, and energy cannot be moved in no time.
+So at the instant of a switch you can replace each part with something simple, and once more at the very end, when nothing changes any longer.
+| part | just after the switch | after a long time |
+| capacitor, empty | a wire | a gap |
+| capacitor at $V_0$ | a battery of $V_0$ | a gap |
+| coil, no current | a gap | a wire |
+| coil carrying $I_0$ | it still carries $I_0$ | a wire |
+The last column is for a steady battery. At both ends of the story you have a circuit of resistors only, and you can solve it in your head.
+### Worked example 1: the first moment and the last
+A $12\ \text{V}$ battery feeds a $2.0\ \text{k}\Omega$ resistor. After it, a $4.0\ \text{k}\Omega$ resistor and an empty $5.0\ \mu\text{F}$ capacitor are joined side by side back to the battery. Find the battery's current at the start and at the end, and the final voltage of the capacitor.
+!fig {"t":"draw","h":206,"e":["path 60 106 60 40 120 40 ink","box 120 28 70 24 ink |2.0 kΩ","path 190 40 400 40 400 104 ink","path 60 115 60 190 400 190 400 114 ink","path 280 40 280 80 ink","box 262 80 36 60 ink |","path 280 140 280 190 ink","line 42 106 78 106 ink","line 51 115 69 115 ink","line 384 104 416 104 ink","line 384 114 416 114 ink","text 224 110 ink |4.0 kΩ","text 444 110 ink |5.0 μF","text 30 80 ink |12 V","arrow 210 28 250 28 red |","text 232 12 red |I"]} | At first the capacitor is a wire, in the end it is a gap.
+Start: the empty capacitor is a wire. It carries everything past the $4.0\ \text{k}\Omega$. $I = 12/2000 = 6.0\ \text{mA}$.
+End: the capacitor is a gap. $I = 12/6000 = 2.0\ \text{mA}$ through both resistors.
+Final voltage of the capacitor: that of the $4.0\ \text{k}\Omega$, $0.0020\times4000 = 8.0\ \text{V}$.
+## One curve for all of them
+Between the start and the end, every circuit with resistors and **one** capacitor or **one** coil does the same thing. The further it is from its goal, the faster it moves:
+$$\frac{dx}{dt} = \frac{x_{\text{end}}-x}{\tau}.$$
+Here $x$ may be any voltage or current in the circuit. The gap $x-x_{\text{end}}$ shrinks at a rate in proportion to itself, and so it decays like a radioactive sample:
+$$x = x_{\text{end}}+(x_{\text{start}}-x_{\text{end}})\,e^{-t/\tau}.$$
+!fig {"t":"chart","x":[0,5],"y":[0,1.12],"h":250,"lx":"time","ly":"x","xt":[[1,"τ"],[2,"2τ"],[3,"3τ"]],"yt":[[0.2,"start"],[1,"end"]],"c":[{"f":"1","col":"dim","dash":1},{"f":"1-0.8*exp(-x)","from":0,"to":4.9,"col":"t"},{"p":[[0,0.2],[1,1]],"col":"red","dash":1}],"pts":[{"x":1,"y":0.706,"lab":"63% of the way","dx":14,"dy":14}]} | Every circuit with one capacitor or one coil. The steepest slope points at the end value, one τ away.
+Three numbers and you are done: start, end and $\tau$. For a simple loop $\tau = RC$, and for a coil $\tau = L/R$. (A large $R$ makes a capacitor slow, as it lets little charge through. It makes a coil quick, as it uses up the coil's energy.)
+And with more than one resistor? What matters is the resistance that the capacitor or the coil **sees**.
+!key To find $R$ for the time constant: take the capacitor or the coil out, replace every battery by a wire, and find the resistance between the two empty terminals.
+Why by a wire? The battery fixes where the curve ends. How fast the gap shrinks does not depend on where the end is, so you may think of the case with a battery of zero volts.
+### Worked example 2: how long to six volts?
+In the circuit of example 1, when does the capacitor reach $6.0\ \text{V}$?
+Stand on its terminals. With the battery a wire, both resistors lead from one terminal to the other, side by side: $R = \dfrac{2.0\times4.0}{6.0} = 1.33\ \text{k}\Omega$.
+$\tau = 1333\times5.0\times10^{-6} = 6.7\ \text{ms}$.
+Start $0$, end $8.0\ \text{V}$: $V = 8.0(1-e^{-t/\tau})$. At $6.0\ \text{V}$ the exponential is $\tfrac14$.
+$t = \tau\ln4 = 9.2\ \text{ms}$.
+!warn $\tau$ here is not $2.0\ \text{k}\Omega\times C$, and not $6.0\ \text{k}\Omega\times C$. The two resistors look as if they were in series to the battery. To the capacitor they are in parallel.
+## A coil will have its current
+Now open a switch in a circuit with a coil. The current in the coil cannot jump. It **will** go on at the next instant, at the same strength, through whatever path is left. If that path has a large resistance, the coil makes whatever voltage it takes.
+### Worked example 3: eighteen hundred volts from four cells
+A $6.0\ \text{V}$ battery feeds a coil of $0.50\ \text{H}$ and $4.0\ \Omega$. A $1200\ \Omega$ resistor is joined across the coil. The battery has been on for a long time and is now disconnected. Find the greatest voltage across the resistor, how long the current lasts, and the energy released.
+Before: the coil is a wire with $4.0\ \Omega$, so $I_0 = 1.5\ \text{A}$.
+Just after: the coil still carries $1.5\ \text{A}$, and the only way round is the $1200\ \Omega$. $V = 1.5\times1200 = 1800\ \text{V}$.
+Time constant: the coil sees $1204\ \Omega$, so $\tau = 0.50/1204 = 0.42\ \text{ms}$. It is over in two milliseconds.
+Energy: $\tfrac12LI_0^2 = \tfrac12(0.50)(1.5)^2 = 0.56\ \text{J}$.
+Take the resistor away and the "path" is the air between the contacts of the switch. The voltage climbs until the air gives up, and you see a spark. An electric fence and the ignition of a petrol engine do it on purpose. Everywhere else a diode is put across the coil, which lets the current die down in peace.
+### Worked example 4: why the flash needs two seconds
+The flash of a camera needs $100\ \mu\text{F}$ at $300\ \text{V}$, and the battery has $3.0\ \text{V}$. An electronic switch joins a $20\ \mu\text{H}$ coil to the battery for $20\ \mu\text{s}$. Then it opens, and the coil pushes its current through a diode into the capacitor. This is done once every $40\ \mu\text{s}$. How long does it take to get ready? Ignore resistance.
+With a steady voltage across it, the current of a coil grows in a straight line: $I = \dfrac{Vt}{L} = \dfrac{3.0\times20}{20} = 3.0\ \text{A}$.
+Energy in the coil: $\tfrac12(20\times10^{-6})(3.0)^2 = 90\ \mu\text{J}$. All of it goes to the capacitor, at any voltage.
+Needed: $\tfrac12(100\times10^{-6})(300)^2 = 4.5\ \text{J}$.
+Number of packets: $4.5/(90\times10^{-6}) = 50\,000$. Time: $50\,000\times40\ \mu\text{s} = 2.0\ \text{s}$.
+That thin rising whistle that old flashes made was the packets arriving.
+## Where the energy goes
+Charge an empty capacitor to $V$ from a battery through a resistor. The battery moves a charge $CV$ through $V$ volts and gives $CV^2$. The capacitor keeps $\tfrac12CV^2$. The rest is heat, for **every** value of $R$. A small $R$ makes the heat quickly and a large one slowly.
+You can prove it with an integral of $I^2R$. The audit is faster, and it works when the integral gets ugly:
+$$\text{battery gives} = \text{rise of stored energy}+\text{heat}.$$
+If a capacitor goes from $V_1$ to the battery's voltage $V_2$, the audit gives a neat result. Battery: $C(V_2-V_1)V_2$. Stored: $\tfrac12C(V_2^2-V_1^2)$. Difference:
+$$\text{heat} = \tfrac12C(V_2-V_1)^2.$$
+Only the **step** counts. Ten small steps make a tenth of the heat of one large one.
+### Worked example 5: the battery put in backwards
+A capacitor $C$ is charged to $V$. It is then joined through a resistor to the same battery, but the wrong way round. Find the heat.
+It goes from $-V$ to $+V$, so the step is $2V$ and the heat is $\tfrac12C(2V)^2 = 2CV^2$.
+Check with the audit. The energy stored at the end is the same as at the start. The charge that passed is $2CV$, so the battery gave $2CV\times V = 2CV^2$. All of it is heat.
+## Two capacitors and the island
+Join a charged capacitor $C_1$ to an empty one, $C_2$, through a resistor. Look for the **island**: the two plates that are joined to each other and to nothing else. Their charge cannot leave. That fixes the end: $V_{\text{end}} = \dfrac{C_1V}{C_1+C_2}$.
+For the time constant, stand in the loop. The resistor sees the two capacitors one after the other, so $\tau = R\dfrac{C_1C_2}{C_1+C_2}$. The heat is $\tfrac12\dfrac{C_1C_2}{C_1+C_2}V^2$, once again without $R$.
+Then what if $R$ is nearly zero? The heat formula does not care, and the energy still has to go. Something must stop the current from being endless, and that something is the inductance that every loop of wire has. So let us put a coil in and take the resistor out.
+## A coil and a capacitor: a swing for charge
+Join a charged capacitor to a coil without resistance. The capacitor drives a current. By the time it is empty, the current is at its greatest, and the coil will not let it stop. It charges the capacitor up the other way. Then everything runs back.
+### Derivation: it is simple harmonic
+Let $q$ be the charge on the capacitor and $I = \dfrac{dq}{dt}$. The voltages round the loop add to zero:
+$$L\frac{d^2q}{dt^2}+\frac qC = 0\quad\Rightarrow\quad\frac{d^2q}{dt^2} = -\frac{1}{LC}\,q.$$
+The acceleration of $q$ is proportional to $q$ and against it. You have met this equation: $a = -\omega^2x$. So
+$$\omega = \frac1{\sqrt{LC}},\qquad q = Q_0\cos\omega t,\qquad I_{\max} = \omega Q_0.$$
+| mass on a spring | coil and capacitor |
+| position $x$ | charge $q$ |
+| speed $v$ | current $I$ |
+| mass $m$ | inductance $L$ |
+| stiffness $k$ | $1/C$ |
+| $\tfrac12mv^2+\tfrac12kx^2$ | $\tfrac12LI^2+\tfrac12q^2/C$ |
+| friction $b$ | resistance $R$ |
+!fig {"t":"chart","x":[0,6.9],"y":[-1.25,1.35],"h":250,"lx":"time","ly":"as a part of the greatest value","xt":[[1.571,"T/4"],[3.142,"T/2"],[6.283,"T"]],"c":[{"f":"cos(x)","to":6.5,"col":"t","lab":"voltage","at":5.3,"dx":-26,"dy":-14},{"f":"sin(x)","to":6.5,"col":"gold","lab":"current","at":2.1,"dx":40,"dy":-8}]} | The capacitor is empty when the current is greatest.
+!key A coil is the inertia of the charge. A capacitor is its spring. If you can answer a question about a mass on a spring, you can answer it about this circuit.
+### Worked example 6: a quarter of a swing
+A $20\ \mu\text{F}$ capacitor at $60\ \text{V}$ is joined to an $8.0\ \text{mH}$ coil of no resistance. Find the greatest current, when it first comes, and the current when the voltage has fallen to $30\ \text{V}$.
+$\omega = \dfrac{1}{\sqrt{8.0\times10^{-3}\times20\times10^{-6}}} = 2500\ \text{rad s}^{-1}$.
+Energy: $\tfrac12LI^2 = \tfrac12CV^2$, so $I_{\max} = V\sqrt{C/L} = 60\times0.050 = 3.0\ \text{A}$.
+First after a quarter of a period: $\dfrac{1}{4}\times\dfrac{2\pi}{2500} = 0.63\ \text{ms}$.
+At half the voltage the capacitor holds a quarter of the energy and the coil three quarters: $I = 3.0\sqrt{\tfrac34} = 2.6\ \text{A}$. No time was needed for that part.
+### Worked example 7: overshoot on purpose
+A $30\ \mu\text{F}$ capacitor at $100\ \text{V}$ is joined to an empty $10\ \mu\text{F}$ one through a coil and a diode. There is no resistance. What voltage does the small capacitor reach?
+!fig {"t":"draw","h":200,"e":["path 60 105 60 40 120 40 ink","arc 128 40 8 180 0 ink","arc 144 40 8 180 0 ink","arc 160 40 8 180 0 ink","arc 176 40 8 180 0 ink","path 184 40 250 40 ink","poly 250 28 250 52 274 40 ink","line 274 26 274 54 ink","path 274 40 340 40 340 105 ink","path 60 115 60 180 340 180 340 115 ink","line 44 105 76 105 ink","line 44 115 76 115 ink","line 324 105 356 105 ink","line 324 115 356 115 ink","text 152 66 ink |coil","text 262 70 ink |diode","text 114 100 ink |30 μF","text 126 122 blue |100 → 50 V","text 400 100 ink |10 μF","text 400 122 red |0 → 150 V","arrow 180 20 224 20 gold |","text 200 166 dim |one swing, one way"]} | The charge swings over, and the diode holds it there.
+With a resistor both would end at $\dfrac{30\times100}{40} = 75\ \text{V}$. That is where the forces balance, and the charge now swings **about** that point.
+A swing goes as far beyond the middle as it started short of it. The small one began $75\ \text{V}$ below, so it gets to $150\ \text{V}$.
+There the current is zero and wants to turn back. The diode says no. The large one is left with $100-\tfrac{1500}{30} = 50\ \text{V}$.
+Check the energy. Before: $\tfrac12(30)(100)^2 = 150\,000\ \mu\text{J}$. After: $\tfrac12(30)(50)^2+\tfrac12(10)(150)^2 = 37\,500+112\,500 = 150\,000\ \mu\text{J}$. Nothing is lost, and a capacitor has charged another to more than its own voltage.
+## Back to the sleeping ammeter
+### Worked example 8: the coil that hides a capacitor
+Each lamp has resistance $R = 10\ \Omega$, and we treat that as constant. The capacitor is $1000\ \mu\text{F}$. Which coil makes the battery's current steady?
+Lamp A: start $V/R$, end zero, $\tau = RC$. So $I_A = \dfrac VRe^{-t/RC}$.
+Lamp B: start zero, end $V/R$, $\tau = L/R$. So $I_B = \dfrac VR\left(1-e^{-Rt/L}\right)$.
+!fig {"t":"chart","x":[0,4.6],"y":[0,1.2],"h":250,"lx":"time","ly":"current","xt":[[1,"RC = L/R"]],"yt":[[1,"V/R"]],"c":[{"f":"1","to":4.4,"col":"red","lab":"battery","at":3.6,"dy":-12},{"f":"exp(-x)","to":4.4,"col":"gold","lab":"lamp A","at":2.2,"dx":18,"dy":-12},{"f":"1-exp(-x)","to":4.4,"col":"t","lab":"lamp B","at":2.2,"dx":26,"dy":18}]} | Two exponentials that hide each other.
+Add them. The two exponentials cancel at every instant if the time constants are equal: $RC = \dfrac LR$, or
+$$L = R^2C = 100\times1.0\times10^{-3} = 0.10\ \text{H}.$$
+Then $I_A+I_B = V/R$ for ever. From outside, no test with a battery, a meter or a signal of any shape can tell this box from a plain $10\ \Omega$ resistor.
+!exam In a Round 2 question, draw the circuit twice before you write an equation: once for the first instant and once for the end. Say in words what cannot jump. Most of the marks for a transient hang on those two drawings.
+!exam Check $\tau$ by its units: $\text{H}/\Omega$ and $\Omega\,\text{F}$ are both seconds. And check a heat by asking whether it contains $R$. When a capacitor settles through a resistor it must not.
+### Olympiad corner
+#### Energy that leaks out of the swing
+Put a small resistance $R$ back into the circuit of coil and capacitor. The swing dies slowly. How slowly?
+The energy $E$ falls at the rate $I^2R$. Over a cycle the energy of the coil, $\tfrac12LI^2$, is on average half of $E$, just as the kinetic energy of a swing is. So the average of $I^2$ is $E/L$, and
+$$\frac{dE}{dt} = -\frac RL\,E\quad\Rightarrow\quad E = E_0e^{-Rt/L}.$$
+The voltage goes as the root of the energy, so its peaks follow $e^{-Rt/2L}$. With $L = 40\ \text{mH}$ and $R = 0.50\ \Omega$ they halve in $\dfrac{2L}{R}\ln2 = 0.11\ \text{s}$. We solved no new differential equation. This works only if little is lost in one swing.
+#### Charge without the time
+Sometimes only the charge that passes is asked for. Add up $L\dfrac{dI}{dt}+RI = 0$ over the whole decay of a coil's current: $L\times(0-I_0)+R\,q = 0$, so
+$$q = \frac{LI_0}{R}.$$
+No exponential appears. $LI_0$ is the flux through the turns of the coil, and the rule "charge $=$ change of flux over resistance" holds for any loop, however the change is made.
+!note Going further, and not required: if $R = 0$, the same line says that $LI$ plus the flux from outside can never change. A closed ring of superconductor keeps its flux for years. That is how the magnets of hospital scanners run with no supply connected.
 >>>
+F: $V = L\dfrac{dI}{dt},\quad U = \tfrac12LI^2$ :: a coil
+F: $x = x_{\text{end}} + (x_{\text{start}} - x_{\text{end}})\,e^{-t/\tau}$ :: any voltage or current, with one capacitor or one coil
+F: $\tau = RC,\quad \tau = \dfrac LR$ :: $R$ as seen from the capacitor or coil, batteries replaced by wires
+F: $\text{heat} = \tfrac12C(V_2 - V_1)^2$ :: capacitor taken from $V_1$ to $V_2$ by a battery of $V_2$
+F: $\tau = R\,\dfrac{C_1C_2}{C_1 + C_2}$ :: two capacitors joined through a resistor
+F: $\omega = \dfrac{1}{\sqrt{LC}},\quad I_{\max} = V\sqrt{\dfrac CL}$ :: coil and capacitor without resistance
+F: $q = \dfrac{LI_0}{R}$ :: charge that passes while a coil's current dies
+W: Letting the voltage of a capacitor or the current of a coil jump when a switch moves. All other voltages and currents may jump. These two may not.
+W: Using the resistor next to the capacitor for $\tau$. Use the resistance seen from its terminals, with the battery replaced by a wire.
+W: Saying that a coil resists current. It opposes a change of current. After a long time with a steady battery, it is only a wire.
+W: Expecting less heat from a smaller resistor when a capacitor charges. The heat is $\tfrac12CV^2$ for every $R$. Only the time changes.
+W: Stopping the charge at the balance point when there is a coil in the loop. It arrives there with its greatest current, and overshoots.
+C: [1] A $12\ \text{V}$ battery, a $3\ \Omega$ resistor, and after it a $6\ \Omega$ resistor side by side with an empty capacitor. The switch is closed. The first current from the battery is | $0$ | $1.3\ \text{A}$ | $2.0\ \text{A}$ | *$4.0\ \text{A}$ | The empty capacitor is a wire at first and carries the current past the $6\ \Omega$. So $12/3 = 4.0\ \text{A}$. The value $1.3\ \text{A}$ comes at the end.
+C: [1] In the same circuit the capacitor is replaced by a coil of no resistance. The first current from the battery is now | $0$ | *$1.3\ \text{A}$ | $2.0\ \text{A}$ | $4.0\ \text{A}$ | The coil is a gap at first, so the current goes through both resistors: $12/9 = 1.3\ \text{A}$. In the end the coil is a wire and it is $4.0\ \text{A}$.
+N: [1] A coil of $0.40\ \text{H}$ is in a loop of total resistance $50\ \Omega$. Find the time constant. Give your answer in ms to 3 s.f. = 8.00 ~ 0.02
+N: [2] A $12\ \text{V}$ battery is joined to a coil of $2.0\ \text{H}$ and $6.0\ \Omega$. Find the current $0.20\ \text{s}$ later. Give your answer in A to 3 s.f. = 0.902 ~ 0.004
+C: [2] A battery feeds a resistor $R$. After it, a second resistor $R$ and a capacitor $C$ are joined side by side. The time constant is | *$\tfrac12RC$ | $RC$ | $2RC$ | $\tfrac32RC$ | Seen from the capacitor, with the battery a wire, the two resistors are side by side: $\tfrac12R$. Adding them gives $2RC$, which is how the battery sees them.
+N: [2] A $9.0\ \text{V}$ battery feeds $3.0\ \text{k}\Omega$. After it, $6.0\ \text{k}\Omega$ and an empty $20\ \mu\text{F}$ capacitor are side by side. How long does the capacitor take to reach $4.0\ \text{V}$? Give your answer in ms to 3 s.f. = 43.9 ~ 0.3
+C: [2] A capacitor is charged from a battery through a resistor $R$. It is done again with $2R$. The total heat in the resistor is now | half as much | *the same | twice as much | four times as much | The battery gives $CV^2$ and the capacitor keeps half of it, whatever $R$ is. The heat only takes twice as long.
+N: [2] A coil of no resistance carries $0.80\ \text{A}$. The battery is cut off, and the only path left is a $2.5\ \text{k}\Omega$ resistor across the coil. Find the first voltage across it. Give your answer in kV to 3 s.f. = 2.00 ~ 0.01
+N: [2] A $2.0\ \mu\text{F}$ capacitor at $50\ \text{V}$ is joined to a $5.0\ \text{mH}$ coil of no resistance. Find the greatest current. Give your answer in A to 3 s.f. = 1.00 ~ 0.005
+C: [2] A charged capacitor is joined to a coil. There is no resistance, and the greatest current is $I_0$. At the moment when both hold the same energy, the current is | $\tfrac14I_0$ | $\tfrac12I_0$ | *$\dfrac{I_0}{\sqrt2}$ | $\dfrac{\sqrt3}{2}I_0$ | $\tfrac12LI^2$ is half of $\tfrac12LI_0^2$, so $I^2 = \tfrac12I_0^2$. Half the current would mean a quarter of the energy.
+X: [2] A coil $L$ carries a current $I$. It is switched, without loss, on to an empty capacitor $C$. Find the greatest voltage of the capacitor. (in I,L,C) = I*sqrt(L/C)
+N: [2] A current of $2.0\ \text{A}$ in a $0.30\ \text{H}$ coil dies away in a closed loop of total resistance $15\ \Omega$. Find the charge that passes. Give your answer in mC to 3 s.f. = 40.0 ~ 0.2
+C: [3] A capacitor $C$ at voltage $V$ is joined through a resistor to a battery of voltage $V$, the wrong way round. The heat produced is | zero | $\tfrac12CV^2$ | $CV^2$ | *$2CV^2$ | The capacitor goes from $-V$ to $V$. The step is $2V$, and $\tfrac12C(2V)^2 = 2CV^2$. The stored energy is the same before and after, so all of it comes from the battery.
+N: [3] A $40\ \mu\text{F}$ capacitor at $90\ \text{V}$ is joined through a resistor to a $60\ \mu\text{F}$ capacitor at $20\ \text{V}$, plus to plus. Find the heat produced. Give your answer in mJ to 3 s.f. = 58.8 ~ 0.3
+X: [3] A battery of voltage $V$ feeds a resistor $a$. After it, a resistor $b$ and an empty capacitor $C$ are joined side by side. Find the voltage of the capacitor at a time $t$ after the switch is closed. (in V,a,b,C,t) = V*b/(a+b)*(1-exp(-t*(a+b)/(a*b*C)))
+C: [3] A capacitor $2C$ at $V$ is joined to an empty capacitor $C$ through a coil. There is no resistance. The greatest voltage that $C$ reaches is | $\tfrac23V$ | $V$ | *$\tfrac43V$ | $2V$ | The balance point is $\tfrac23V$, and the charge swings as far beyond it as it began below. $2V$ needs a first capacitor that is very much larger than the second.
+X: [3] Two capacitors $A$ and $B$ and a coil $L$ form one closed loop with no resistance. Find the angular frequency at which charge swings round it. (in A,B,L) = sqrt((A+B)/(L*A*B))
+X: [3] A capacitor $A$ at voltage $V$ is joined through a resistor to an empty capacitor $B$. Find the heat produced. (in A,B,V) = A*B*V^2/(2*(A+B))
+N: [3] A flash unit charges a $200\ \mu\text{F}$ capacitor to $250\ \text{V}$. In each cycle a $10\ \mu\text{H}$ coil is joined to a $3.0\ \text{V}$ battery for $15\ \mu\text{s}$ and then gives all its energy to the capacitor. There are $30\,000$ cycles a second. Ignore resistance. How long does the charging take? Give your answer in s to 3 s.f. = 2.06 ~ 0.01
+Q: [5] An empty capacitor $C$ is charged from a battery of voltage $V$ through a resistor $R$. (a) Show from the energies that half of the energy from the battery becomes heat. (b) Show the same by adding up $I^2R$ over time. (c) Explain what a smaller $R$ changes.
++ charge CV passes, so the battery gives CV^2 :: CV^2|CV²|QV
++ capacitor keeps ½CV^2, so heat is ½CV^2 :: ½CV|1/2 CV|half
++ I = (V/R)e^(−t/RC) :: V/R|e^|exponential
++ integral of (V^2/R)e^(−2t/RC) is (V^2/R)(RC/2) :: RC/2|integral|2t/RC|2/RC
++ smaller R: larger current for a shorter time, same heat :: shorter|faster|quicker|same heat|only the time
+A: (a) In the end the capacitor has the charge $CV$. The battery moved it through $V$, so it gave $CV^2$. The capacitor stores $\tfrac12CV^2$. The other $\tfrac12CV^2$ is heat. (b) $I = \dfrac VRe^{-t/RC}$, so $\int_0^\infty I^2R\,dt = \dfrac{V^2}{R}\int_0^\infty e^{-2t/RC}dt = \dfrac{V^2}{R}\cdot\dfrac{RC}{2} = \tfrac12CV^2$. (c) With a smaller $R$ the current is larger and lasts a shorter time. The heat is the same, and only the time to make it changes.
+Q: [7] A capacitor $C$ with charge $Q_0$ is joined at $t = 0$ to a coil $L$. There is no resistance. (a) Show that the charge moves in simple harmonic motion and find the period. (b) Find the greatest current. (c) Name what plays the part of the mass, the stiffness and the speed. (d) After what time is the energy first shared equally?
++ voltages round the loop: L dI/dt + q/C = 0 :: q/C|L dI/dt|loop
++ with I = dq/dt, d2q/dt2 = −q/LC :: -q/LC|−q/LC|q/(LC)|second derivative|-1/LC|−1/LC
++ same form as a = −ω^2 x, so ω = 1/√(LC) :: ω|same form|simple harmonic
++ T = 2π√(LC) :: 2π√|2π sqrt|2\pi
++ greatest current ωQ0 = Q0/√(LC) :: ωQ|Q0/√|Q_0/|ω Q
++ L is the mass, 1/C the stiffness, I the speed :: mass|inertia|stiffness
++ cos^2 ωt = ½, so t = T/8 :: T/8|eighth|π/4|45
+A: (a) Going round the loop, $L\dfrac{dI}{dt} + \dfrac qC = 0$. With $I = \dfrac{dq}{dt}$ this is $\dfrac{d^2q}{dt^2} = -\dfrac{q}{LC}$. It has the form $a = -\omega^2x$, so the charge moves in simple harmonic motion with $\omega = 1/\sqrt{LC}$ and $T = 2\pi\sqrt{LC}$. (b) $q = Q_0\cos\omega t$, so the greatest current is $\omega Q_0 = Q_0/\sqrt{LC}$. (c) $L$ is the mass, $1/C$ the stiffness and $I$ the speed. (d) The capacitor holds the fraction $\cos^2\omega t$ of the energy. It is one half when $\omega t = \pi/4$, so $t = T/8 = \tfrac{\pi}{4}\sqrt{LC}$.
+C: [4] A coil and a capacitor swing with a small resistance $R$ in the loop. The peak voltage halves in $0.10\ \text{s}$. With the resistance $2R$ and the same coil and capacitor it halves in | *$0.050\ \text{s}$ | $0.071\ \text{s}$ | $0.10\ \text{s}$ | $0.20\ \text{s}$ | The peaks follow $e^{-Rt/2L}$, so the time goes as $L/R$. Here more resistance means a faster loss, as the current is set by the swing and not by $R$.
+Q: [6] Two branches are joined across a battery of voltage $V$ at $t = 0$. One has a resistor $R$ and an empty capacitor $C$ in series. The other has a resistor $R$ and a coil $L$ in series. (a) Write down the current in each branch. (b) Find the condition for the battery's current to be constant. (c) With that condition, when are the two branch currents equal?
++ capacitor branch: starts at V/R and falls to zero, τ = RC :: RC|e^(-t/RC)|falls|decay
++ coil branch: starts at zero and grows to V/R, τ = L/R :: L/R|grows|1 - e|1 − e|1-e
++ sum is constant if the exponentials cancel :: cancel|constant|equal time constants
++ L/R = RC, so L = R^2 C :: R^2 C|R^2C|R²C|L = R
++ equal when e^(−t/RC) = ½ :: ½|1/2|half
++ t = RC ln 2 :: ln 2|ln2|0.693|0.69
+A: (a) The capacitor's branch starts at $V/R$, since the empty capacitor is a wire, and ends at zero: $I_1 = \dfrac VRe^{-t/RC}$. The coil's branch starts at zero and ends at $V/R$: $I_2 = \dfrac VR\left(1-e^{-Rt/L}\right)$. (b) $I_1+I_2 = \dfrac VR\left(1+e^{-t/RC}-e^{-Rt/L}\right)$. It is constant if the two exponentials cancel at all times, which needs $RC = L/R$, so $L = R^2C$. (c) Then $e^{-t/RC} = 1-e^{-t/RC}$, so $e^{-t/RC} = \tfrac12$ and $t = RC\ln2$.
+N: [4] A coil of $20\ \text{mH}$ with a resistance of $0.50\ \Omega$ swings with a capacitor, and little is lost in one swing. How long does the peak voltage take to fall to half? Give your answer in ms to 3 s.f. = 55.5 ~ 0.3
+Q: [8] A coil of $0.60\ \text{H}$ and resistance $3.0\ \Omega$ has been joined to a $9.0\ \text{V}$ battery for a long time. A $597\ \Omega$ resistor is across the coil. (a) Find the current in the coil. (b) The battery is disconnected. Find the current in the coil and the voltage across the resistor just afterwards, and explain. (c) Find the time constant and the time until the voltage has fallen to $10\ \text{V}$. (d) Find the energy that becomes heat in the resistor. (e) A diode across the coil prevents the high voltage. Which way must it point?
++ steady: the coil is a wire of 3.0 Ω, so 3.0 A :: 3.0 A|3 A
++ the current in the coil cannot jump, still 3.0 A :: cannot jump|can't jump|does not jump|same current|still
++ it must go through the 597 Ω: 1790 V :: 1790|1791|1.79|1800
++ τ = L/(total R) = 0.60/600 = 1.0 ms :: 1.0 ms|1 ms|0.001|600
++ t = τ ln(179) = 5.2 ms :: 5.2|5.19|ln
++ stored energy ½LI^2 = 2.7 J :: 2.7
++ share of the resistor 597/600, so 2.69 J :: 597/600|2.69|almost all|nearly all|2.7
++ diode blocks while the battery is on, and lets the coil's own current go round when it is off :: blocks|against|reverse|opposite|negative
+A: (a) In the steady state the coil is only its resistance: $I = 9.0/3.0 = 3.0\ \text{A}$. (b) The current of a coil cannot jump, so it is still $3.0\ \text{A}$. The only path left is through the $597\ \Omega$, so the voltage is $3.0\times597 = 1790\ \text{V}$. (c) The coil sees $600\ \Omega$ in all, so $\tau = 0.60/600 = 1.0\ \text{ms}$. $1791e^{-t/\tau} = 10$ gives $t = \tau\ln179 = 5.2\ \text{ms}$. (d) The coil had $\tfrac12(0.60)(3.0)^2 = 2.7\ \text{J}$. The same current flows in both resistances, so the resistor gets $597/600$ of it, $2.69\ \text{J}$. (e) Against the battery: it points from the negative side to the positive side and blocks while the battery is on. When the battery is cut off, the coil drives its current round through the diode, and the voltage stays below about a volt.
+Q: [10] A capacitor $C_1 = 60\ \mu\text{F}$ is charged to $200\ \text{V}$ and then joined to an empty capacitor $C_2 = 20\ \mu\text{F}$. (a) They are joined through a $500\ \Omega$ resistor. Find the final voltage, the time constant and the heat. (b) They are joined through a $50\ \text{mH}$ coil with no resistance and a diode instead. Show that the charge moves in simple harmonic motion, and find how long the current flows. (c) Find the final voltages in case (b) and check the energy. (d) Find the greatest current in case (b).
++ charge of the joined plates is conserved: 12 mC :: conserved|12 mC|0.012|charge is shared|island
++ final voltage 150 V :: 150
++ τ = R C1C2/(C1+C2) = 7.5 ms :: 7.5|15 μF|15 × 10|15 µF
++ heat ½(15 μF)(200)^2 = 0.30 J :: 0.30|0.3 J
++ L d2q/dt2 = V − q/C, with C = 15 μF, a constant plus a term −q/LC :: -q/LC|−q/LC|-ω|−ω|simple harmonic|restoring
++ ω = 1155 rad/s, and the current flows for half a period :: half a period|half period|π/ω|1155|1150
++ 2.7 ms :: 2.7|2.72
++ q swings from 0 to 6.0 mC, so C2 reaches 300 V :: 300
++ C1 is left at 100 V, and 0.30 J + 0.90 J = 1.20 J as before :: 100 V|1.2
++ greatest current ω × 3.0 mC = 3.5 A :: 3.5|3.46
+A: (a) The joined plates keep the charge $60\times200 = 12\,000\ \mu\text{C}$. At the end $V = 12\,000/80 = 150\ \text{V}$. In the loop the capacitors are one after the other: $C = \dfrac{60\times20}{80} = 15\ \mu\text{F}$, so $\tau = 500\times15\times10^{-6} = 7.5\ \text{ms}$. Heat: $\tfrac12(15\times10^{-6})(200)^2 = 0.30\ \text{J}$. (b) Let $q$ be the charge that has moved. Then $L\dfrac{d^2q}{dt^2} = \left(200-\dfrac{q}{C_1}\right)-\dfrac{q}{C_2} = 200-\dfrac qC$. This is $-\omega^2(q-q_0)$ with $\omega = 1/\sqrt{LC}$ and $q_0 = 200C = 3.0\ \text{mC}$, a swing about $q_0$. $\omega = 1/\sqrt{0.050\times15\times10^{-6}} = 1155\ \text{rad s}^{-1}$. The diode stops the current after half a period: $\pi/\omega = 2.7\ \text{ms}$. (c) $q$ goes from $0$ to $2q_0 = 6.0\ \text{mC}$. Then $C_2$ is at $6000/20 = 300\ \text{V}$ and $C_1$ at $200-6000/60 = 100\ \text{V}$. Energy before: $\tfrac12(60\times10^{-6})(200)^2 = 1.20\ \text{J}$. After: $0.30\ \text{J}$ in $C_1$ and $0.90\ \text{J}$ in $C_2$, which is $1.20\ \text{J}$ again. (d) The greatest current is $\omega q_0 = 1155\times3.0\times10^{-3} = 3.5\ \text{A}$.

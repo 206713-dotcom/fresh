@@ -1,6 +1,203 @@
 == b2-5-1
-S: Being written.
+S: Charge a balloon and hold a field meter a metre away. Now blow the balloon up to twice its size. The meter does not move. Everywhere outside the skin the field is just what it was, and yet the balloon has pushed its own skin outwards and done work. Where did that energy come from? Follow the question and you find that energy can sit in empty space, and that the pull on a charged surface comes out in one line.
 <<<
-## Being written
-Soon.
+## The balloon that hides its growth
+The charge on a round balloon is spread evenly over its skin. From outside, such a skin acts as if all its charge were at the centre. So for a meter at a fixed place outside, the size of the balloon does not matter. Inside, the field is zero.
+Let the skin move out past your nose. One moment you stand in a strong field, the next in none at all. Something has gone from the space the skin swept through, and it is exactly what paid for the push. To say how much, we need two tools: a way of counting field lines, and the pull on a skin.
+## Counting lines
+Agree to draw a fixed number of field lines for each coulomb. They start on positive charge, end on negative charge, and never stop in empty space. Crowded lines mean a strong field.
+!def Electric flux | Through a flat area $A$ at right angles to a field $E$, the flux is $EA$. If the field is tilted, only the part of it at right angles to the area counts. Flux measures how many lines go through.
+Put a charge $q$ in the middle of a sphere of radius $r$. The field is $q/4\pi\varepsilon_0r^2$ and the area is $4\pi r^2$, so the flux is $q/\varepsilon_0$. The radius has gone. That had to happen: the same lines pass through a small sphere and a large one.
+For the same reason they pass through a surface of any shape. A charge outside the surface sends lines in on one side and out on the other, and adds nothing.
+!key Flux out of any closed surface $= \dfrac{\text{charge inside}}{\varepsilon_0}$.
+!fig {"t":"draw","h":272,"e":["path 212.5 132.0 210.4 144.2 206.0 155.6 199.9 165.9 192.8 175.2 185.1 183.5 177.0 191.0 168.6 197.9 159.7 204.3 150.2 209.8 140.0 214.3 129.2 217.1 118.0 217.9 106.9 216.5 96.3 212.9 86.8 207.4 78.6 200.3 71.6 192.4 65.8 184.2 60.6 176.0 55.6 168.1 50.3 160.1 44.6 151.7 38.8 142.4 33.2 132.0 28.8 120.3 26.3 107.4 26.6 94.1 30.1 81.2 36.8 69.7 46.5 60.5 58.4 54.3 71.4 51.3 84.5 51.2 97.0 53.5 108.1 57.1 118.0 61.2 126.8 65.0 135.1 68.1 143.6 70.3 152.6 72.1 162.4 74.1 172.9 77.1 183.6 81.7 193.6 88.4 202.1 97.2 208.4 107.8 211.9 119.6 212.5 132.0 t","ring 118 132 34 dim","arrow 130.0 137.0 223.3 175.6 gold |","arrow 123.0 144.0 161.6 237.3 gold |","arrow 113.0 144.0 74.4 237.3 gold |","arrow 106.0 137.0 12.7 175.6 gold |","arrow 106.0 127.0 12.7 88.4 gold |","arrow 113.0 120.0 74.4 26.7 gold |","arrow 123.0 120.0 161.6 26.7 gold |","arrow 130.0 127.0 223.3 88.4 gold |","disc 118 132 11 red |+","ring 384 132 58 t","text 118 258 ink |8 lines out of both","disc 268 132 11 red |+","arrow 280.2 127.6 452.2 65.0 gold |","arrow 280.9 130.4 462.5 108.1 gold |","arrow 280.9 133.6 462.5 155.9 gold |","arrow 280.2 136.4 452.2 199.0 gold |","text 376 258 ink |4 in and 4 out: no net flux"]} | Flux is counted, not calculated. The shape of the surface and the place of the charge inside it do not matter.
+Round 2 wants you to use this with a picture, and does not ask for the formal statement with integrals. The count is always true. It gives you the **field** only if the symmetry tells you that $E$ is the same all over the surface you chose. There are three good cases.
+| charge spread over | surface to choose | count | field |
+| a ball or a round shell | a sphere | $E\times4\pi r^2 = Q/\varepsilon_0$ | $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$ |
+| a long straight wire, $\lambda$ per metre | a tube of length $L$ | $E\times2\pi rL = \lambda L/\varepsilon_0$ | $E = \dfrac{\lambda}{2\pi\varepsilon_0r}$ |
+| a wide flat sheet, $\sigma$ per square metre | a box through it | $2EA = \sigma A/\varepsilon_0$ | $E = \dfrac{\sigma}{2\varepsilon_0}$ |
+From a point, lines spread in two directions sideways. From a wire they spread in one. From a sheet they cannot spread at all, and the field does not get weaker. Of course no sheet is endless: the last line holds while you are close compared with its size.
+### Worked example 1: the charge in the air above you
+On a fine day the electric field of the Earth points down. Suppose it is $130\ \text{V m}^{-1}$ at the ground and $45\ \text{V m}^{-1}$ one kilometre up. Is the air between charged? How strongly?
+Choose an upright box with a floor of area $A$ at the ground and its lid at $1.0\ \text{km}$. The field is vertical, so nothing passes the sides.
+Lid: the field points down, which is **into** the box. Flux $-45A$. Floor: down is **out of** the box. Flux $+130A$.
+Net flux out: $(130-45)A = 85A$. It is positive, so the air holds positive charge.
+Charge inside: $\varepsilon_0\times85A = \rho\times A\times1000$, so $\rho = \dfrac{8.85\times10^{-12}\times85}{1000} = 7.5\times10^{-13}\ \text{C m}^{-3}$.
+That is about five million elementary charges in each cubic metre. Air has $10^{25}$ molecules there, so it still looks neutral to everything but a careful field meter.
+## What metal does
+In a piece of metal at rest, charge is free to move and yet it does not. So there is no field in the metal. Every other fact follows from that one and a count of lines.
+- Draw a closed surface wholly in the metal. No lines cross it, so the charge inside it is zero. All net charge sits on the surfaces.
+- Just outside, the field is at right angles to the surface (or charge would slide along it). A small flat box with one face in the metal gives $EA = \sigma A/\varepsilon_0$, so $E = \sigma/\varepsilon_0$.
+- If there is a hole in the metal with a charge $q$ in it, the wall of the hole carries $-q$. A surface in the metal round the hole must hold no net charge.
+!fig {"t":"draw","h":280,"e":["ring 150 138 96 ink","ring 158 124 36 t","disc 173 114 9 red |+","arrow 244.7 163.4 273.6 171.1 gold |","text 232.1 160.0 red 14 |+","arrow 219.3 207.3 240.5 228.5 gold |","text 210.1 198.1 red 14 |+","arrow 175.4 232.7 183.1 261.6 gold |","text 172.0 220.1 red 14 |+","arrow 124.6 232.7 116.9 261.6 gold |","text 128.0 220.1 red 14 |+","arrow 80.7 207.3 59.5 228.5 gold |","text 89.9 198.1 red 14 |+","arrow 55.3 163.4 26.4 171.1 gold |","text 67.9 160.0 red 14 |+","arrow 55.3 112.6 26.4 104.9 gold |","text 67.9 116.0 red 14 |+","arrow 80.7 68.7 59.5 47.5 gold |","text 89.9 77.9 red 14 |+","arrow 124.6 43.3 116.9 14.4 gold |","text 128.0 55.9 red 14 |+","arrow 175.4 43.3 183.1 14.4 gold |","text 172.0 55.9 red 14 |+","arrow 219.3 68.7 240.5 47.5 gold |","text 210.1 77.9 red 14 |+","arrow 244.7 112.6 273.6 104.9 gold |","text 232.1 116.0 red 14 |+","text 169.6 80.5 blue 16 |−","text 186.9 89.5 blue 16 |−","text 197.0 101.5 blue 16 |−","text 202.3 116.2 blue 16 |−","text 201.5 135.6 blue 16 |−","text 183.8 160.9 blue 16 |−","text 142.6 166.3 blue 16 |−","text 113.0 124.0 blue 16 |−","text 135.5 85.0 blue 16 |−","text 386 62 blue |wall of the hole: −q","text 386 86 dim |crowded near the charge","text 386 130 red |outside: +q","text 386 154 dim |spread evenly","text 386 200 ink |in the metal: E = 0"]} | A charge off centre in an off-centre hole. From outside you see a ball with charge +q spread evenly, and nothing else.
+The last point has a strange result. Slide the charge about in its hole. The charge on the wall follows it. But the outside of the ball never hears of it, since the metal between is free of field. The outer charge stays evenly spread, as on a plain ball.
+!warn A metal box hides what moves inside it. It does not hide the charge inside it. Put $+q$ in a neutral box, and outside there is a field of $+q$. To get rid of that as well, earth the box.
+### Worked example 2: a ball with a hole in it
+A neutral metal ball of radius $12\ \text{cm}$ has a round hole, off centre. A bead with $+5.0\ \text{nC}$ is fixed in the hole, also off centre. Find the charges on both surfaces, the field $30\ \text{cm}$ from the centre of the ball, and the potential of the metal.
+Wall of the hole: $-5.0\ \text{nC}$, since there is no field in the metal round it.
+Outer surface: the ball is neutral, so $+5.0\ \text{nC}$, spread evenly.
+Outside, this acts as a point charge at the centre of the **ball**, not of the hole: $E = \dfrac{5.0\times10^{-9}}{4\pi\varepsilon_0(0.30)^2} = 500\ \text{V m}^{-1}$.
+Come in from far away as far as the surface: $V = \dfrac{5.0\times10^{-9}}{4\pi\varepsilon_0(0.12)} = 375\ \text{V}$.
+The place of the hole was not given, and it was not needed.
+### Worked example 3: two plates that were not charged by a battery
+Two wide metal plates face each other. One is given $+7Q$ and the other $+Q$. How does the charge settle on the four faces?
+Look at the facing surfaces first. Take a box with one end in each plate. No field at either end, so no flux, so no net charge inside: the facing surfaces carry $+x$ and $-x$.
+Now take a point in the metal of the first plate. The facing charges $x$ and $-x$ both lie to its right and their fields cancel there. So the two outermost charges must cancel as well, one pushing from each side: they are equal.
+Outer faces: $7Q-x = Q+x$, which gives $x = 3Q$. The faces carry $+4Q$, $+3Q$, $-3Q$, $+4Q$.
+In general the outer faces have $\tfrac12(Q_1+Q_2)$ each and the inner ones $\pm\tfrac12(Q_1-Q_2)$. A battery gives $Q_1 = -Q_2$, and then the outer faces are empty. That is the only reason we never speak of them.
+## The pull on a charged skin
+Like charges push each other apart, so a charged surface is pushed outwards by itself. With what force on each square metre?
+It is tempting to say $\sigma E$ with $E = \sigma/\varepsilon_0$. That is twice too much. Part of that field is made by the patch of skin that you are asking about, and nothing can push itself along.
+!fig {"t":"draw","h":212,"e":["line 80 40 80 170 ink","arrow 72 70 38 70 blue |","arrow 88 70 122 70 blue |","arrow 72 105 38 105 blue |","arrow 88 105 122 105 blue |","arrow 72 140 38 140 blue |","arrow 88 140 122 140 blue |","text 80 22 ink |the patch alone","line 240 40 240 170 ink","arrow 198 70 232 70 gold |","arrow 248 70 282 70 gold |","arrow 198 105 232 105 gold |","arrow 248 105 282 105 gold |","arrow 198 140 232 140 gold |","arrow 248 140 282 140 gold |","text 240 22 ink |all the rest","line 400 40 400 170 ink","arrow 408 70 470 70 t |","arrow 408 105 470 105 t |","arrow 408 140 470 140 t |","text 400 22 ink |together","text 160 105 ink 22 |+","text 322 105 ink 22 |=","text 80 192 blue |σ/2ε_0 each way","text 240 192 gold |σ/2ε_0, outwards","text 352 192 t |0 inside","text 438 192 t |σ/ε_0"]} | A patch of charged skin is pulled only by the charge that is not in the patch: half of the field just outside.
+Just by itself the patch makes $\sigma/2\varepsilon_0$ on both of its sides. Inside the metal the total is zero, so the rest of the charge must make $\sigma/2\varepsilon_0$ outwards there. The rest is not at the patch, so its field does not jump: it is $\sigma/2\varepsilon_0$ on the patch too.
+$$P = \sigma\times\frac{\sigma}{2\varepsilon_0} = \frac{\sigma^2}{2\varepsilon_0} = \tfrac12\varepsilon_0E^2$$
+Here $E$ is the field just outside. The pull is outwards whatever the sign of the charge. Between two capacitor plates it is the same: each plate sits in the field of the other, which is half of the whole.
+### Worked example 4: how hard does a charged ball try to split?
+A metal ball of radius $0.10\ \text{m}$ is cut through the middle. The halves touch and are brought to $100\ \text{kV}$. What force do they need to hold them together?
+Field at the surface: $E = V/R = 1.0\times10^6\ \text{V m}^{-1}$.
+Outward push: $P = \tfrac12(8.85\times10^{-12})(1.0\times10^6)^2 = 4.43\ \text{Pa}$, at right angles to the surface everywhere.
+The sideways parts of these forces cancel. What is left is the same as an even pressure on the flat circle where the halves meet: $F = P\pi R^2$. (Fill a half-ball with gas at pressure $P$ and close it with a flat lid. It does not fly off by itself, so the push on the curved part and on the lid are equal.)
+$F = 4.43\times\pi(0.10)^2 = 0.14\ \text{N}$, the weight of three or four sugar lumps.
+Could you do better with more volts? Dry air breaks down near $3\times10^6\ \text{V m}^{-1}$. That caps $P$ at $40\ \text{Pa}$, less than a two-thousandth of the pressure of the air. Electric forces on big things are feeble because the air gives up.
+### Worked example 5: a bubble without extra pressure
+A soap bubble of radius $2.0\ \text{cm}$ has surface tension $0.025\ \text{N m}^{-1}$. It is charged until the air inside is at the same pressure as the air outside. To what voltage?
+A bubble has two surfaces, so its skin squeezes with $\dfrac{4\gamma}{r} = \dfrac{4\times0.025}{0.020} = 5.0\ \text{Pa}$. Usually the air inside holds that up. Now the charge must.
+$\tfrac12\varepsilon_0E^2 = 5.0$, so $E = \sqrt{\dfrac{10}{8.85\times10^{-12}}} = 1.06\times10^6\ \text{V m}^{-1}$. Air can stand that.
+$V = Er = 21\ \text{kV}$. Less than you get from a van de Graaff machine in a school.
+## Energy in empty space
+Back to the balloon. Let its radius grow by a small $dr$. The skin pushes outwards with $P$ on an area $4\pi r^2$, so the electric force does work $P\times4\pi r^2dr$.
+!fig {"t":"draw","h":262,"e":["ring 130 130 84 dim","ring 130 130 58 t","arrow 213.1 152.3 242.0 160.0 gold |","line 188.0 145.5 209.2 151.2 red","arrow 190.8 190.8 212.0 212.0 gold |","line 172.4 172.4 188.0 188.0 red","arrow 152.3 213.1 160.0 242.0 gold |","line 145.5 188.0 151.2 209.2 red","arrow 107.7 213.1 100.0 242.0 gold |","line 114.5 188.0 108.8 209.2 red","arrow 69.2 190.8 48.0 212.0 gold |","line 87.6 172.4 72.0 188.0 red","arrow 46.9 152.3 18.0 160.0 gold |","line 72.0 145.5 50.8 151.2 red","arrow 46.9 107.7 18.0 100.0 gold |","line 72.0 114.5 50.8 108.8 red","arrow 69.2 69.2 48.0 48.0 gold |","line 87.6 87.6 72.0 72.0 red","arrow 107.7 46.9 100.0 18.0 gold |","line 114.5 72.0 108.8 50.8 red","arrow 152.3 46.9 160.0 18.0 gold |","line 145.5 72.0 151.2 50.8 red","arrow 190.8 69.2 212.0 48.0 gold |","line 172.4 87.6 188.0 72.0 red","arrow 213.1 107.7 242.0 100.0 gold |","line 188.0 114.5 209.2 108.8 red","text 130 130 t |r","text 366 70 gold |out here: the same lines","text 366 94 gold |before and after","text 366 140 red |this layer had field","text 366 164 red |and loses it","text 366 210 ink |energy: u × 4πr^2 dr"]} | The skin moves out. Nothing changes outside, and a thin layer loses its field.
+What changed in the world? Outside, nothing. Inside, nothing. Only the layer between the old skin and the new one had a field $E$ and now has none. Its volume is $4\pi r^2dr$. If the energy did not come from there, there is nowhere else it can have come from. So each cubic metre of that layer held
+$$u = P = \tfrac12\varepsilon_0E^2.$$
+!key A field $E$ in empty space stores $\tfrac12\varepsilon_0E^2$ in every cubic metre, and pulls on a charged surface with the same number of newtons per square metre.
+Check it on a capacitor: $\tfrac12\varepsilon_0E^2\times Ad = \tfrac12\varepsilon_0\dfrac{V^2}{d^2}Ad = \tfrac12\left(\dfrac{\varepsilon_0A}{d}\right)V^2 = \tfrac12CV^2$.
+Now a metal ball with charge $Q$. It has $C = 4\pi\varepsilon_0R$, so its energy is $\dfrac{Q^2}{8\pi\varepsilon_0R}$. Where is it? The same formula works for a balloon of any size, so the energy outside radius $r$ is $\dfrac{Q^2}{8\pi\varepsilon_0r}$. Half of the whole is beyond $2R$.
+!fig {"t":"chart","x":[0,6.3],"y":[0,1.1],"h":250,"lx":"distance from the centre","ly":"field energy per metre of radius","xt":[[1,"R"],[2,"2R"],[4,"4R"]],"fill":[{"f":"1/x^2","g":"0","from":1,"to":2,"col":"red"}],"c":[{"p":[[1,0],[1,1]],"col":"dim"},{"f":"1/x^2","from":1,"to":6,"col":"t"}],"pts":[{"x":2,"y":0.25,"lab":"half of it is shaded","dx":12,"dy":-20,"col":"red"}]} | Where the energy of a charged metal ball is. It falls as 1/r², so half of it is within one radius of the surface.
+!warn $u$ goes as $E^2$, so energies of fields do not simply add. Add the fields as vectors first, then square. Two equal charges at the same place have four times the energy of one.
+### Worked example 6: what a thundercloud holds
+Under a storm the charge of the cloud base and its image on the ground make a field of about $5\times10^4\ \text{V m}^{-1}$ over $20\ \text{km}^2$, up to a height of $2.0\ \text{km}$. Estimate the energy of this field and the voltage.
+$u = \tfrac12(8.85\times10^{-12})(5\times10^4)^2 = 0.011\ \text{J m}^{-3}$. Almost nothing: lifting one cubic metre of air by a millimetre takes as much.
+Volume: $2.0\times10^7\times2000 = 4.0\times10^{10}\ \text{m}^3$. There is the secret.
+Energy: $4.4\times10^8\ \text{J}$, about $120\ \text{kW h}$, or what a family uses in a week or two. Voltage: $Ed = 10^8\ \text{V}$.
+## The energy of a ball of charge
+A nucleus is not hollow. Treat it as a ball with charge $Q$ spread evenly through its volume. The energy outside is as before, $W = \dfrac{Q^2}{8\pi\varepsilon_0R}$. But now there is a field inside as well.
+Count lines on a sphere of radius $r<R$. The charge inside it is $Qr^3/R^3$, so $E = E_s\,r/R$, where $E_s$ is the field at the surface.
+Energy inside: $\int_0^R\tfrac12\varepsilon_0E_s^2\dfrac{r^2}{R^2}\,4\pi r^2dr = \tfrac12\varepsilon_0E_s^2\times\dfrac{4\pi R^3}{5}$.
+Energy outside: put $E_s = Q/4\pi\varepsilon_0R^2$ into $W$ and it becomes $\tfrac12\varepsilon_0E_s^2\times4\pi R^3$. So the inside holds one fifth as much as the outside:
+$$U = \tfrac65\times\frac{Q^2}{8\pi\varepsilon_0R} = \frac35\cdot\frac{Q^2}{4\pi\varepsilon_0R}.$$
+This is called the self-energy. It is the work needed to bring the charge together from far away.
+### Worked example 7: why heavy nuclei can split
+A nucleus with $Z = 92$ and $A = 236$ splits into two equal parts. Find the change in its electrical energy. Use $R = 1.2A^{1/3}\ \text{fm}$ and $e^2/4\pi\varepsilon_0 = 1.44\ \text{MeV fm}$.
+$R = 1.2\times6.18 = 7.42\ \text{fm}$. Before: $U = \tfrac35\times\dfrac{1.44\times92^2}{7.42} = 986\ \text{MeV}$.
+Each part has half the charge, and half the volume, so its radius is $R/2^{1/3}$. Both together: $2\times\dfrac{(1/2)^2}{2^{-1/3}}\,U = 2^{-2/3}U = 0.630U$.
+The electrical energy falls by $0.370\times986 = 365\ \text{MeV}$.
+A real fission gives about $200\ \text{MeV}$. The rest goes into making more surface, which costs nuclear energy. So it is the electric field that drives a reactor.
+## Filling the gap: insulators
+Atoms in an insulator cannot let their electrons go, but they can stretch. Each becomes a small pair of charges, and along the two faces of the slab a layer of charge shows. Its field is against the field you put on.
+!def Relative permittivity | With the **charge on the plates kept fixed**, filling the space with the material makes the field weaker by the factor $\varepsilon_r$. In every formula of this lesson $\varepsilon_0$ becomes $\varepsilon_r\varepsilon_0$, as long as the material fills all the space where the field is.
+With $Q$ fixed, $E$, $V$ and the stored energy all fall by $\varepsilon_r$. With a battery on, $V$ and $E$ cannot change, and the charge and the energy **grow** by $\varepsilon_r$. In both cases the slab is pulled in.
+How can it be pulled in when the energy grows? Because the battery pays. If the capacitance grows by $dC$ at a fixed $V$, the battery delivers $V\,dQ = V^2dC$. The field keeps $\tfrac12V^2dC$. The other half does work.
+!key At a fixed voltage the force along $x$ is $F = \tfrac12V^2\dfrac{dC}{dx}$, towards larger capacitance. With the charge fixed, the force at the same moment is the same.
+### Worked example 8: a liquid that climbs
+Two upright plates a small distance $d$ apart are dipped in an oil with $\varepsilon_r = 2.2$ and density $850\ \text{kg m}^{-3}$. A field of $2.0\times10^6\ \text{V m}^{-1}$ is put on and kept on. How far does the oil rise between the plates?
+!fig {"t":"draw","h":262,"e":["box 20 190 260 60 blue |","poly 138 110 162 110 162 200 138 200 blue","line 134 20 134 225 ink","line 166 20 166 225 ink","line 134 30 70 30 ink","line 166 30 230 30 ink","text 62 30 red |+","text 240 30 blue |−","arrow 137 50 163 50 gold |","arrow 137 75 163 75 gold |","arrow 137 100 163 100 gold |","both 192 190 192 110 dim |h","both 134 236 166 236 dim","text 150 222 ink |d","text 390 50 gold |air: E = V/d","text 390 76 blue |liquid: the same E","text 390 130 ink |more liquid in the gap:","text 390 152 ink |more capacitance","text 390 196 t |so it is pulled up"]} | Two plates dipped in a liquid insulator. The gap is drawn far too wide.
+Let the plates have width $w$. If the oil climbs by $dh$, a strip $w\,dh$ of air becomes oil, so $\dfrac{dC}{dh} = \dfrac{(\varepsilon_r-1)\varepsilon_0w}{d}$.
+Pull upwards: $F = \tfrac12V^2\dfrac{dC}{dh} = \tfrac12(\varepsilon_r-1)\varepsilon_0E^2\times wd$, with $E = V/d$.
+Weight of the raised oil: $\rho g\,h\,wd$. Set them equal and $wd$ cancels:
+$$h = \frac{(\varepsilon_r-1)\varepsilon_0E^2}{2\rho g} = \frac{1.2\times8.85\times10^{-12}\times4.0\times10^{12}}{2\times850\times9.81} = 2.5\ \text{mm}.$$
+Look at the middle form. It says that the oil rises until $\rho gh$ equals the difference between the energy densities in oil and in air. Field energy acts as a pressure once more.
+!exam Round 2 questions often walk you from a count of lines to a field, then to a voltage, an energy and a force. Say which closed surface you use and why $E$ is the same all over it. Those two half-sentences are marks.
+!exam Before you put in numbers, try the answer on a case you know. Does $\varepsilon_r = 1$ give no rise? Does the force between the halves go up with $Q^2$? It takes ten seconds and it catches most slips.
+### Olympiad corner
+#### The best wire for a high-voltage cable
+A cable has a wire of radius $a$ along the axis of a metal tube of inner radius $b$. The insulator breaks down at a field $E_m$. For a given $b$, which $a$ allows the highest voltage?
+Count lines on a tube of radius $r$: $E = \dfrac{\lambda}{2\pi\varepsilon_0r}$. It is strongest at the wire, so $\dfrac{\lambda}{2\pi\varepsilon_0} = E_ma$ at the limit.
+$$V = \int_a^b\frac{E_ma}{r}\,dr = E_ma\ln\frac ba.$$
+A thin wire has a fierce field at its surface. A thick one leaves no room. In between, $\dfrac{dV}{da} = E_m\left(\ln\dfrac ba-1\right) = 0$, so $b = ea$ and $V = E_ma = \dfrac{E_mb}{e}$. With air and $b = 10\ \text{mm}$ that is $11\ \text{kV}$.
+#### Going further, and not required: a charge that sees itself in a mirror
+Hold a small charge $q$ at a distance $d$ from a large earthed metal wall. Charge of the other sign gathers on the wall and pulls it. How hard?
+Think of the field of $+q$ and $-q$, a distance $2d$ apart. Halfway between them lies a plane where the potential is zero everywhere. Slip the metal wall into that plane. It changes nothing, as the plane was at zero already. So on the charge's side, the wall's charge does the same as an **image** $-q$ at distance $d$ behind it:
+$$F = \frac{q^2}{4\pi\varepsilon_0(2d)^2} = \frac{q^2}{16\pi\varepsilon_0d^2}.$$
+The energy is half that of two real charges: the field fills only one side of the wall, so half of the picture is missing. The pull grows as the charge comes closer, which is why a charged balloon that has found a wall tends to stay there.
 >>>
+F: $\text{flux out of a closed surface} = \dfrac{Q_{\text{inside}}}{\varepsilon_0}$ :: counting lines
+F: $E = \dfrac{Q}{4\pi\varepsilon_0r^2},\quad \dfrac{\lambda}{2\pi\varepsilon_0r},\quad \dfrac{\sigma}{2\varepsilon_0}$ :: outside a ball, a long wire, a wide sheet
+F: $E = \dfrac{\sigma}{\varepsilon_0}$ :: just outside a metal surface
+F: $P = \dfrac{\sigma^2}{2\varepsilon_0} = \tfrac12\varepsilon_0E^2$ :: outward pull on each square metre of a charged surface
+F: $u = \tfrac12\varepsilon_0E^2$ :: energy of each cubic metre of field
+F: $U = \dfrac{Q^2}{8\pi\varepsilon_0R}$ (metal ball), $\dfrac{3Q^2}{20\pi\varepsilon_0R}$ (charged all through) :: self-energy
+F: $F = \tfrac12V^2\dfrac{dC}{dx}$ :: force on a slab or a liquid, towards larger capacitance
+W: Using $\sigma E$ with the full field for the force on a charged surface. The patch does not push itself. Use half the field.
+W: Getting a field from a count of lines without symmetry. The flux through a cube round a charge is known at once, and the field on its faces is not the same everywhere.
+W: Thinking that a metal box round a charge hides it. The outside of a neutral box carries the same charge, and its field is there. Only an earthed box hides it.
+W: Adding the energies of two fields. Add the fields as vectors, and then square.
+W: Saying that a slab is pushed out of a capacitor on a battery because the stored energy would rise. The battery pays for that and for the pull as well.
+C: [1] A closed surface has charges $+3q$ and $-q$ inside it and $+5q$ outside it. The flux out of the surface is | *$2q/\varepsilon_0$ | $3q/\varepsilon_0$ | $4q/\varepsilon_0$ | $7q/\varepsilon_0$ | Only the net charge inside counts, $3q - q = 2q$. Lines from the charge outside go in and come out again.
+C: [1] A bowl has the shape of a half-sphere. A point charge $q$ is at the centre of its round mouth. The flux through the bowl is | $q/\varepsilon_0$ | *$q/2\varepsilon_0$ | $q/4\varepsilon_0$ | zero | Half of the lines go down into the bowl, and the other half go up and away from it.
+N: [1] The flux out of a closed box is $2400\ \text{V m}$. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find the charge in the box. Give your answer in nC to 3 s.f. = 21.2 ~ 0.1
+C: [2] You move from $2\ \text{cm}$ to $6\ \text{cm}$ from the axis of a long charged wire. The energy of the field in each cubic metre falls by a factor of | $3$ | *$9$ | $27$ | $81$ | $E\propto1/r$ for a long wire and $u\propto E^2$, so $u\propto1/r^2$. The factor $81$ belongs to a point charge.
+N: [2] A long straight wire carries $40\ \text{nC}$ on every metre. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find the field $5.0\ \text{cm}$ from it. Give your answer in kV m⁻¹ to 3 s.f. = 14.4 ~ 0.1
+N: [2] The downward field of the Earth is $120\ \text{V m}^{-1}$ at the ground and $30\ \text{V m}^{-1}$ at a height of $2.0\ \text{km}$. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find the charge in the air above one square kilometre, up to that height. Give your answer in mC to 3 s.f. = 0.797 ~ 0.005
+C: [2] A metal ball with a hole in it carries a total charge of $-q$. A bead with charge $+q$ is now fixed in the hole, without touching. Outside the ball, the field is that of a charge | *$0$ | $-q$ | $+q$ | $-2q$ | The wall of the hole takes $-q$, which is all the ball has. Nothing is left for its outer surface, and so there is no field outside.
+N: [2] A metal ball of radius $5.0\ \text{cm}$ is at $60\ \text{kV}$. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find the outward electric pull on each square metre of its surface. Give your answer in Pa to 3 s.f. = 6.37 ~ 0.03
+N: [2] A metal ball of radius $15\ \text{cm}$ is at $200\ \text{kV}$. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find the energy of its electric field. Give your answer in J to 3 s.f. = 0.334 ~ 0.002
+C: [2] A charged metal ball has radius $R$. Three quarters of the energy of its field lies within a distance from the centre of | $\tfrac43R$ | $2R$ | $3R$ | *$4R$ | The energy beyond $r$ is a fraction $R/r$ of the whole. One quarter is beyond $r = 4R$.
+X: [2] A very wide slab has charge $c$ in each cubic metre, spread evenly. Find the field at a distance $x$ from its middle plane, inside the slab. Write $p$ for $\varepsilon_0$. (in c,x,p) = c*x/p
+C: [3] Two wide metal plates face each other, far from everything else. They are given $+7\ \text{nC}$ and $+1\ \text{nC}$. The charge on the face of the first plate that looks at the second is | $7\ \text{nC}$ | *$3\ \text{nC}$ | $4\ \text{nC}$ | $0$ | The inner faces carry $\pm\tfrac12(7-1)$ and the outer faces $\tfrac12(7+1) = 4\ \text{nC}$ each.
+C: [3] A glass slab is halfway into a capacitor that stays joined to its battery. When it is let go, the slab is | pulled in, and the stored energy falls | pushed out, and the stored energy falls | pushed out, and the stored energy rises | *pulled in, and the stored energy rises | The force is towards larger capacitance. At fixed $V$ the energy $\tfrac12CV^2$ rises, and the battery supplies twice that rise. Falling energy belongs to a capacitor cut off from its battery.
+N: [3] A metal ball of radius $0.20\ \text{m}$ is made of two halves that just touch. It is brought to $300\ \text{kV}$. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find the force that pushes the halves apart. Give your answer in N to 3 s.f. = 1.25 ~ 0.01
+X: [3] A metal ball of radius $R$ carries a charge $Q$ and is made of two halves that touch. Find the force between the halves. Write $p$ for $\varepsilon_0$. (in Q,R,p) = Q^2/(32*pi*p*R^2)
+N: [3] A soap bubble of radius $3.0\ \text{cm}$ has surface tension $0.030\ \text{N m}^{-1}$. It is charged until the air inside needs no extra pressure. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$. Find its potential. Give your answer in kV to 3 s.f. = 28.5 ~ 0.2
+N: [3] Plates dipped in a liquid with $\varepsilon_r = 3.0$ and density $800\ \text{kg m}^{-3}$ have a steady field of $2.5\times10^6\ \text{V m}^{-1}$ between them. Take $\varepsilon_0 = 8.85\times10^{-12}\ \text{F m}^{-1}$ and $g = 9.81\ \text{m s}^{-2}$. How far does the liquid rise? Give your answer in mm to 3 s.f. = 7.05 ~ 0.04
+C: [3] A charged balloon is blown up from radius $R$ to $2R$ without losing its charge $Q$. The work done by the electric forces on its skin is | zero | $\dfrac{Q^2}{8\pi\varepsilon_0R}$ | *$\dfrac{Q^2}{16\pi\varepsilon_0R}$ | $\dfrac{Q^2}{32\pi\varepsilon_0R}$ | The field energy falls from $Q^2/8\pi\varepsilon_0R$ to half of that. The half that is lost is the work done.
+X: [3] A cable has a wire of radius $a$ with charge $w$ on each metre, in an earthed tube of inner radius $b$. Air fills the space. Find the energy of the field in one metre of the cable. Write $p$ for $\varepsilon_0$. (in w,a,b,p) = w^2/(4*pi*p)*ln(b/a)
+Q: [5] A metal surface carries a charge $\sigma$ on each square metre. (a) Show that the field just outside is $\sigma/\varepsilon_0$. (b) Explain why the force on each square metre is $\sigma^2/2\varepsilon_0$ and not $\sigma^2/\varepsilon_0$.
++ small flat box with one face in the metal :: box|closed surface|pillbox|cylinder
++ no field in the metal, and none along the surface, so flux is EA = σA/ε0 :: no field in the metal|E = 0|zero inside|field is zero|EA
++ the patch itself makes σ/2ε0 on both sides :: both sides|each side|σ/2ε|σ/(2ε
++ the patch cannot push itself, or only the field of the other charges acts on it :: itself|other charge|rest of the charge|remaining
++ field of the rest is σ/2ε0, since it must cancel the patch's field inside the metal :: cancel|half|σ/2ε|σ/(2ε
+A: (a) Take a small flat box of area $A$ with one face in the metal and one just outside. There is no field in the metal, and outside the field is at right angles to the surface, so the flux is $EA$ through the outer face only. It equals $\sigma A/\varepsilon_0$, so $E = \sigma/\varepsilon_0$. (b) A patch of charge makes a field $\sigma/2\varepsilon_0$ on each side of itself. In the metal the total field is zero, so the rest of the charge makes $\sigma/2\varepsilon_0$ there, outwards, to cancel it. The field of the rest does not jump at the patch, so it is $\sigma/2\varepsilon_0$ at the patch too. The patch cannot push itself. So the force on each square metre is $\sigma\times\sigma/2\varepsilon_0 = \sigma^2/2\varepsilon_0$.
+Q: [6] A neutral metal ball has a hole in it, and a bead with charge $+q$ hangs in the hole on a silk thread. (a) Find the charges on the wall of the hole and on the outer surface. (b) The bead is moved from one side of the hole to the other. What changes, and what does not? (c) A second charge is now brought near the outside of the ball. Does the bead feel it?
++ no field in the metal, so a surface round the hole has no flux :: no field|E = 0|zero field|no flux|field is zero
++ wall carries −q :: -q|−q|minus q
++ outer surface carries +q as the ball is neutral :: +q|plus q|neutral
++ charge on the wall moves, crowding near the bead :: wall|crowd|rearrange|near the bead
++ outer charge and the field outside stay the same, spread evenly :: outside|even|unchanged|same|uniform
++ the bead feels nothing: the outer charge rearranges so that there is still no field in the metal or from outside in the hole :: nothing|no force|shield|does not feel|screen
+A: (a) There is no field in the metal. A closed surface in the metal round the hole has no flux through it, so the charge inside is zero: the wall carries $-q$. The ball is neutral, so its outer surface carries $+q$. (b) The charge on the wall follows the bead and crowds near it. The outer charge feels nothing of this, as there is no field in the metal between. It stays evenly spread, and the field outside does not change. (c) No. The charge on the outer surface rearranges until its field and that of the second charge cancel all through the metal, and then they cancel in the hole as well. The bead feels only the wall of its own hole.
+C: [4] Two balls of equal radius have equal charge. One is metal. The other is an insulator charged evenly all through. The energy of the field of the second, divided by that of the first, is | $\tfrac35$ | $1$ | *$\tfrac65$ | $\tfrac53$ | Outside the balls the fields are the same. The second has a field inside too, which holds one fifth as much as the outside. The factor $\tfrac35$ compares with $Q^2/4\pi\varepsilon_0R$, which is twice the energy of the metal ball.
+N: [4] A nucleus with $50$ protons has radius $5.9\ \text{fm}$. Treat its charge as spread evenly through a ball, with $1/4\pi\varepsilon_0 = 8.99\times10^9\ \text{N m}^2\,\text{C}^{-2}$ and $e = 1.60\times10^{-19}\ \text{C}$. Find its electrical energy. Give your answer in MeV to 3 s.f. = 366 ~ 2
+X: [4] A round drop of radius $r$ and surface tension $s$ is charged. It bursts when the electric pull on its skin equals the squeeze $2s/r$ of the surface tension. Find the greatest charge it can hold. Write $p$ for $\varepsilon_0$. (in p,s,r) = 8*pi*sqrt(p*s*r^3)
+Q: [8] A rubber balloon of radius $r$ carries a charge $Q$, spread evenly on its skin. (a) Use a count of field lines to find the field just outside and just inside. (b) The radius grows by a small amount $dr$. Say where the field changes, and where it does not. (c) Taking the electrical energy as $Q^2/8\pi\varepsilon_0r$, show that the electric pull on each square metre of skin is $\tfrac12\varepsilon_0E^2$, where $E$ is the field just outside. (d) Hence find the energy in each cubic metre of field.
++ sphere of radius just more than r encloses Q, and by symmetry E is the same all over it :: symmetry|same all over|encloses|sphere
++ E × 4πr^2 = Q/ε0, so E = Q/4πε0r^2 outside :: 4πr^2|4πr²|Q/(4πε|Q/4πε
++ no charge inside, so E = 0 inside :: zero inside|no charge inside|E = 0|no field inside
++ field changes only in the layer between r and r + dr; outside it is the same :: layer|shell|between|only
++ energy falls by Q^2 dr/8πε0r^2 :: dr|falls|decrease
++ equals the work P × 4πr^2 dr :: work|P × 4π|P 4π|pressure
++ P = Q^2/32π^2ε0r^4 = ½ε0E^2 :: 32|½ε|1/2
++ the layer has volume 4πr^2dr and lost that energy, so u = ½ε0E^2 :: volume|energy density|per cubic metre|cubic metre
+A: (a) On a sphere just outside the skin the field points outwards and, by symmetry, has the same size everywhere. So $E\times4\pi r^2 = Q/\varepsilon_0$ and $E = Q/4\pi\varepsilon_0r^2$. A sphere just inside holds no charge, so $E = 0$ there. (b) Outside the new skin the field is still that of $Q$ at the centre, and inside the old skin it is still zero. Only in the layer between $r$ and $r + dr$ does it change, from $E$ to zero. (c) $U = Q^2/8\pi\varepsilon_0r$ falls by $\dfrac{Q^2}{8\pi\varepsilon_0r^2}dr$. This is the work done on the skin, $P\times4\pi r^2dr$. So $P = \dfrac{Q^2}{32\pi^2\varepsilon_0r^4} = \tfrac12\varepsilon_0\left(\dfrac{Q}{4\pi\varepsilon_0r^2}\right)^2 = \tfrac12\varepsilon_0E^2$. (d) The energy $P\times4\pi r^2dr$ went from a layer of volume $4\pi r^2dr$, and nothing else changed. So each cubic metre of the field held $u = \tfrac12\varepsilon_0E^2$.
+Q: [8] A slab of relative permittivity $\varepsilon_r$ fits exactly into the gap $d$ between two square plates of side $L$. It is pushed in by a length $x$. The plates stay joined to a battery of voltage $V$. (a) Find the capacitance. (b) Find the force on the slab and its direction. (c) The slab moves in slowly by a small $dx$. Find the energy given by the battery and the rise of the stored energy, and say where the difference goes. (d) Give the force for $\varepsilon_r = 5.0$, $L = 0.10\ \text{m}$, $d = 1.0\ \text{mm}$ and $V = 2.0\ \text{kV}$.
++ two capacitors side by side :: parallel|side by side|add
++ C = ε0 L (L + (εr − 1)x)/d :: εr − 1|εr-1|ε_r - 1|(εr
++ dC/dx = (εr − 1)ε0 L/d :: dC/dx|dC|rate
++ F = ½V^2 dC/dx = (εr − 1)ε0 L V^2/2d :: ½V|1/2 V|V^2/2d|V²/(2d)|V^2/(2d)
++ it is pulled in :: pulled in|into|inwards|larger capacitance
++ battery gives V^2 dC :: V^2 dC|V²dC|V dQ|V^2dC
++ stored energy rises by half of that, the other half is work done on the slab :: half|work
++ 7.1 × 10^-3 N :: 7.1|7.08|0.0071
+A: (a) The part with the slab and the part without are side by side: $C = \dfrac{\varepsilon_0L}{d}\left[\varepsilon_rx + (L-x)\right] = \dfrac{\varepsilon_0L}{d}\left[L + (\varepsilon_r-1)x\right]$. (b) $F = \tfrac12V^2\dfrac{dC}{dx} = \dfrac{(\varepsilon_r-1)\varepsilon_0LV^2}{2d}$, towards larger capacitance, so it is pulled in. (c) The charge grows by $V\,dC$, so the battery gives $V^2dC$. The stored energy $\tfrac12CV^2$ rises by $\tfrac12V^2dC$. The other half is the work $F\,dx$ done on the slab, or on the hand that holds it back. (d) $F = \dfrac{4.0\times8.85\times10^{-12}\times0.10\times(2000)^2}{2\times1.0\times10^{-3}} = 7.1\times10^{-3}\ \text{N}$.
+Q: [10] A cable has a thin wire of radius $a$ on the axis of a metal tube of inner radius $b$, with air between. The field in air must not go above $E_m = 3.0\times10^6\ \text{V m}^{-1}$. (a) With a charge $\lambda$ on each metre of wire, find the field at a distance $r$ from the axis. State the surface you use. (b) Find the voltage between wire and tube. (c) For a fixed $b$, find the $a$ that allows the greatest voltage, and that voltage, for $b = 8.0\ \text{mm}$. (d) Find the energy of the field in each metre of the cable at that voltage.
++ tube of radius r and length L round the wire, E the same all over its side and no flux through its ends :: tube|cylinder|ends|symmetry
++ E × 2πrL = λL/ε0, E = λ/2πε0r :: 2πr|λ/2πε|λ/(2πε
++ V is the integral of E from a to b :: integral|area under|∫
++ V = (λ/2πε0) ln(b/a) :: ln(b/a)|ln b/a|ln
++ the field is greatest at r = a, so λ/2πε0 = E_m a :: at the wire|r = a|surface of the wire|E_m a
++ V = E_m a ln(b/a) :: E_m a ln|a ln
++ dV/da = 0 gives ln(b/a) = 1 :: dV/da|ln(b/a) = 1|differentiat|maximum
++ a = b/e = 2.9 mm :: 2.9|2.94|b/e
++ V = E_m b/e = 8.8 kV :: 8.8|8.83
++ energy per metre = ½λV = πε0 V^2 = 2.2 × 10^-3 J :: 2.2|2.17|½λV|0.0022
+A: (a) Take a tube of radius $r$ and length $L$ on the axis. By symmetry the field points straight out and has the same size all over its side, and nothing goes through the ends. So $E\times2\pi rL = \lambda L/\varepsilon_0$ and $E = \dfrac{\lambda}{2\pi\varepsilon_0r}$. (b) $V = \int_a^bE\,dr = \dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac ba$. (c) The field is greatest at the wire, so at the limit $\dfrac{\lambda}{2\pi\varepsilon_0} = E_ma$ and $V = E_ma\ln\dfrac ba$. Then $\dfrac{dV}{da} = E_m\left(\ln\dfrac ba - 1\right) = 0$ gives $a = b/e = 2.9\ \text{mm}$, and $V = E_ma = 3.0\times10^6\times2.94\times10^{-3} = 8.8\ \text{kV}$. (d) $\lambda = 2\pi\varepsilon_0V$ here, as the logarithm is $1$. The energy of each metre is $\tfrac12\lambda V = \pi\varepsilon_0V^2 = \pi(8.85\times10^{-12})(8830)^2 = 2.2\times10^{-3}\ \text{J}$.

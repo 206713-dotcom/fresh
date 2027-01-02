@@ -1,6 +1,203 @@
 == b2-2-4
-S: Being written.
+S: Drop a ring magnet over a pencil that already holds another one, and it hovers. Tap it, and it bobs. Time the bobbing, measure the gap, and you can say how the force between magnets falls with distance, though you never measured a force. The reason is that near a place of rest every smooth energy curve is a parabola, and a parabola means simple harmonic motion. This lesson turns that one idea on molecules, broken bangles, linked pendulums, floating timber and the water in a bath.
 <<<
-## Being written
-Soon.
+## A force law from a ruler and a stopwatch
+A ring magnet slides freely on an upright pencil and hovers at a height $h$ above a fixed one that repels it. Suppose that the push falls with the gap $y$ as $F = \dfrac{C}{y^n}$. We know neither $C$ nor $n$.
+At rest the push carries the weight: $\dfrac{C}{h^n} = mg$.
+Now lower the magnet by a tiny $s$. The push grows by $s$ times the steepness of the force curve, $\dfrac{nC}{h^{n+1}}$. But $\dfrac{C}{h^n}$ is $mg$, so the extra push is $\dfrac{n\,mg}{h}\,s$. It is proportional to $s$ and points back. That is SHM, with
+$$\omega^2 = \frac{ng}{h}.$$
+The mass and the strength of the magnets have gone. What is left is a length, a time and the number we wanted.
+!fig {"t":"draw","h":250,"e":["line 60 226 220 226 ink","box 90 196 100 26 blue |fixed","box 90 104 100 26 red |m","line 140 196 140 130 dim","line 140 104 140 34 dim","arrow 112 104 112 58 gold","text 92 72 gold |F","arrow 168 130 168 174 red","text 194 162 red |mg","both 46 117 46 209 dim","text 30 163 dim |h","text 350 84 ink |at rest: C / hⁿ = mg","text 350 124 ink |pull back per metre:","text 350 146 ink |n C / hⁿ⁺¹ = n mg / h","text 350 190 gold |ω² = n g / h"]} | The gap sets the force, and the steepness of the force sets the period.
+### Worked example 1: which power?
+Two small magnets: the upper one hovers $42\ \text{mm}$ above the lower one, centre to centre, and makes $20$ bounces in $4.1\ \text{s}$. Find $n$.
+Period: $T = 4.1/20 = 0.205\ \text{s}$, so $\omega = 2\pi/T = 30.6\ \text{rad s}^{-1}$.
+$n = \dfrac{\omega^2h}{g} = \dfrac{939\times0.042}{9.81} = 4.0$.
+The push falls as the fourth power of the distance. That is how two small magnets do behave when they are far apart compared with their own size. For a charged bead above another small charge the same measurement would give $2$.
+## Every valley is a parabola
+Here is why this works so often. Take any energy $U(x)$ with a smooth minimum at $x_0$, and go a small way $s$ from it. The slope at the bottom is zero, so the first thing that matters is how fast the slope changes:
+$$U \approx U(x_0)+\tfrac12U''(x_0)\,s^2.$$
+Compare that with the energy of a spring, $\tfrac12ks^2$. The valley behaves as a spring with
+!thm Spring constant of a valley | For small oscillations about a stable minimum, $k_{\text{eff}} = U''(x_0)$. If the kinetic energy is $\tfrac12M\dot s^2$, then $\omega^2 = \dfrac{k_{\text{eff}}}{M}$.
+Here $s$ may be a distance, an angle, or anything that fixes where the system is. Then $M$ is whatever multiplies $\tfrac12\dot s^2$: a mass for a distance, a moment of inertia for an angle.
+!fig {"t":"chart","x":[0.8,2.2],"y":[-1.2,0.9],"h":290,"lx":"distance","ly":"energy","c":[{"f":"(1-exp(-4*(x-1.1)))^2-1","from":0.94,"to":2.15,"col":"t","lab":"the real curve","at":1.75,"dx":0,"dy":30},{"f":"16*(x-1.1)^2-1","from":0.78,"to":1.42,"col":"red","dash":1,"lab":"its parabola","at":1.38,"dx":62,"dy":-10}],"pts":[{"x":1.1,"y":-1}]} | Near the bottom the two curves cannot be told apart. Far from it they have nothing to do with each other.
+Two conditions are hidden here. The valley must be smooth: a ball bouncing on a floor also has a minimum, but a sharp one, and its period does depend on how high it goes. And $U''$ must not be zero, which would leave $x^4$ in charge.
+!warn A deep valley is not a fast one. Depth tells you how hard it is to get out. The **curvature** at the bottom tells you how fast you swing.
+### Worked example 2: a molecule from its energy curve
+The energy of carbon monoxide at a separation $r$ is modelled as $U = D\left(1-e^{-a(r-r_0)}\right)^2$, with $D = 1.80\times10^{-18}\ \text{J}$ and $a = 2.3\times10^{10}\ \text{m}^{-1}$. Find the stiffness of the bond.
+Near $r_0$ the exponential is $1-as$, with $s = r-r_0$, so the bracket is just $as$.
+$U \approx Da^2s^2$. Compare with $\tfrac12ks^2$: $k = 2Da^2$.
+$k = 2(1.80\times10^{-18})(2.3\times10^{10})^2 = 1.90\times10^3\ \text{N m}^{-1}$.
+You did not have to differentiate twice. Expanding to the square is the same thing, and usually quicker. A chemical bond turns out to be about as stiff as a mattress spring. It is fast only because the atoms weigh so little.
+## Two masses on one spring
+The atoms of a molecule both move. Nobody holds the other end. But with no force from outside, the centre of mass stays still, and the two atoms swing about it in opposite directions.
+Let the displacements be $x_1$ and $x_2$. The stretch is $s = x_2-x_1$. Each mass feels the same force $ks$, in opposite directions: $\ddot x_2 = -\dfrac{ks}{m_2}$ and $\ddot x_1 = +\dfrac{ks}{m_1}$. Subtract:
+$$\ddot s = -ks\left(\frac1{m_1}+\frac1{m_2}\right),\qquad \omega^2 = \frac k\mu,\qquad \mu = \frac{m_1m_2}{m_1+m_2}.$$
+!def Reduced mass | The single mass $\mu = \dfrac{m_1m_2}{m_1+m_2}$ which, on the same spring with its other end fixed, would have the same period as the pair. It is less than either mass. If one is very heavy, $\mu$ is close to the light one.
+### Worked example 3: swap the hydrogen
+Hydrogen chloride absorbs infrared light of wavelength $3.46\ \mu\text{m}$. That is the light whose frequency equals the one at which the bond vibrates. Find $k$, and predict the wavelength for DCl, in which the hydrogen has two units of mass instead of one. Use $\text{Cl} = 35u$, $u = 1.66\times10^{-27}\ \text{kg}$.
+$f = \dfrac{c}{\lambda} = \dfrac{3.00\times10^8}{3.46\times10^{-6}} = 8.67\times10^{13}\ \text{Hz}$.
+$\mu = \dfrac{1\times35}{36}u = 1.61\times10^{-27}\ \text{kg}$.
+$k = \mu(2\pi f)^2 = 1.61\times10^{-27}\times(5.45\times10^{14})^2 = 479\ \text{N m}^{-1}$.
+For DCl the electrons are the same, so $k$ is the same. Only $\mu$ changes, to $\dfrac{2\times35}{37}u$.
+$\lambda\propto\sqrt\mu$: $\lambda' = 3.46\sqrt{\dfrac{70/37}{35/36}} = 4.83\ \mu\text{m}$.
+A heavy neighbour hardly matters. Nearly all of the movement is done by the hydrogen.
+## One coordinate for a whole body
+A swinging body has every part moving at a different speed. Use the angle $\theta$, and there is only one unknown. About a fixed pivot, with the centre of mass a distance $d$ below it:
+$$K = \tfrac12I\dot\theta^2,\qquad U = mgd(1-\cos\theta)\approx\tfrac12mgd\,\theta^2,\qquad \omega^2 = \frac{mgd}{I}.$$
+### Worked example 4: the broken bangle
+A thin hoop of radius $R$ hangs on a nail. Find its period for small swings in its own plane. Then the hoop breaks, and a piece of it, an arc of any length, is hung on the nail at its middle. Find the new period.
+Whole hoop, about its centre: $mR^2$. The nail is $R$ away, so $I = 2mR^2$, and $d = R$.
+$\omega^2 = \dfrac{mgR}{2mR^2} = \dfrac{g}{2R}$.
+Now the arc. Its own centre of mass is a distance $d$ below the nail, so it is $R-d$ from the centre of the circle.
+About the centre of the circle every piece is still at distance $R$: $mR^2$.
+Move to the centre of mass: $mR^2-m(R-d)^2$.
+Move to the nail: $I = mR^2-m(R-d)^2+md^2 = 2mRd$.
+$\omega^2 = \dfrac{mgd}{2mRd} = \dfrac{g}{2R}$. The $d$ has gone!
+Half a hoop, a tenth of it, or the whole thing: all swing together, like a simple pendulum as long as the diameter. For $2R = 0.60\ \text{m}$ that is $1.55\ \text{s}$.
+## Two pendulums and a weak spring
+Hang two equal pendulums side by side and join the bobs with a light spring $\kappa$. Pull one aside and let go. It swings, then swings less, and after a while it stands still, while the other one has all the motion. Then it all comes back.
+Nothing here has a single frequency. But there are two ways to start the pair so that it does.
+!fig {"t":"draw","h":240,"e":["line 20 26 220 26 ink","line 60 26 90 150 t","line 150 26 180 150 t","disc 90 156 11 red","disc 180 156 11 red","coil 101 156 169 156 green","arrow 90 186 126 186 gold","arrow 180 186 216 186 gold","text 120 220 ink |together","line 260 26 460 26 ink","line 300 26 276 150 t","line 420 26 444 150 t","disc 276 156 11 red","disc 444 156 11 red","coil 287 156 433 156 green","arrow 276 186 246 186 gold","arrow 444 186 474 186 gold","dash 360 110 360 180 dim","text 360 98 dim |stays still","text 360 220 ink |opposite"]} | In the first one the spring never changes its length. In the second its middle never moves.
+**Together.** The spring is never stretched, so it might as well not be there: $\omega_1^2 = \dfrac gL$.
+**Opposite.** The middle of the spring stays still, so each bob is tied to a wall by half a spring. Half a spring is twice as stiff: $\omega_2^2 = \dfrac gL+\dfrac{2\kappa}{m}$.
+!def Normal mode | A motion in which every part moves with the same frequency. Any small motion of the system is a sum of its modes, each running as if it were alone.
+One bob pulled aside by $A$ is half of each mode: $\tfrac12A$ and $\tfrac12A$ together, plus $\tfrac12A$ and $-\tfrac12A$ opposite. They start in step. The opposite one is a little faster. When it has gained half a cycle the two cancel at the first bob and add at the second. So the energy goes over in
+$$t = \frac{\pi}{\omega_2-\omega_1} = \frac{1}{2(f_2-f_1)}.$$
+The weaker the spring, the longer it takes, but it still hands over **all** the energy.
+### Worked example 5: how long until it stops?
+Two linked pendulums take $2.00\ \text{s}$ for a swing together and $1.90\ \text{s}$ for a swing in opposite directions. Each bob has mass $0.50\ \text{kg}$. One is released alone. When does it first stand still, and what is $\kappa$?
+$f_2-f_1 = \dfrac1{1.90}-\dfrac1{2.00} = 0.0263\ \text{Hz}$.
+$t = \dfrac{1}{2\times0.0263} = 19\ \text{s}$, after almost ten swings.
+$\dfrac{2\kappa}{m} = \omega_2^2-\omega_1^2 = 10.94-9.87 = 1.07\ \text{s}^{-2}$, so $\kappa = 0.27\ \text{N m}^{-1}$.
+## What each swing costs
+Real oscillators lose energy. For air or an internal friction that grows with the speed, the loss in each cycle is a fixed fraction of what is there. So the energy falls exponentially, $E = E_0e^{-t/\tau}$, and the amplitude too, at half the rate.
+!def Quality factor | $Q = 2\pi\times\dfrac{\text{energy stored}}{\text{energy lost in one cycle}}$, for light damping. In terms of the decay time of the energy, $Q = \omega\tau = 2\pi f\tau$.
+To keep it going you have to put back what is lost: a power $P = \dfrac{E}{\tau} = \dfrac{\omega E}{Q}$.
+If you push at the natural frequency, every push comes at the right moment and the amplitude grows until the loss per cycle equals your work per cycle. Then it is $Q$ times what the same force would give if it just pressed steadily. Push slower, and the body follows your hand. Push faster, and it goes against it, and hardly moves. The peak has a width of about $\dfrac fQ$ between the points of half the greatest power.
+!fig {"t":"chart","x":[0,2.2],"y":[0,11],"h":290,"lx":"driving frequency / natural frequency","ly":"amplitude / steady stretch","xt":[[0.5,"0.5"],[1,"1"],[1.5,"1.5"],[2,"2"]],"yt":[[1,"1"],[5,"5"],[10,"10"]],"c":[{"f":"1/sqrt((1-x^2)^2+(x/10)^2)","col":"t","lab":"Q = 10","at":1.0,"dx":46,"dy":6},{"f":"1/sqrt((1-x^2)^2+(x/3)^2)","col":"red","lab":"Q = 3","at":1.0,"dx":56,"dy":-8}]} | The same push at every frequency. More damping makes the peak lower and wider, and changes little elsewhere.
+### Worked example 6: why a tuning fork is so choosy
+The amplitude of a $440\ \text{Hz}$ fork halves in $1.5\ \text{s}$. Find $Q$, the part of its energy lost in each cycle, and the width of its resonance.
+Energy goes as amplitude squared, so it falls to a quarter in $1.5\ \text{s}$.
+$\tau = \dfrac{1.5}{\ln4} = 1.08\ \text{s}$.
+$Q = 2\pi f\tau = 2\pi(440)(1.08) = 3.0\times10^3$.
+Lost per cycle: $\dfrac{2\pi}{Q} = 0.21\%$.
+Width: $\dfrac{440}{3000} = 0.15\ \text{Hz}$.
+A singer who is one hertz out will not wake it. A long ring and a narrow peak are the same fact.
+## Why timber floats on its side
+A floating body seems to have no spring. Tilt it, and the water gives one.
+Take a long beam of width $b$ and height $h$, with relative density $s$, floating level. It sits $sh$ deep. The upthrust acts at the middle of the sunk part, which is **below** the centre of gravity by $\tfrac12h-\tfrac12sh$. That looks like a pencil on its tip. But now tilt it by a small $\theta$. A thin wedge goes under on one side and another comes out on the other.
+!fig {"t":"draw","h":250,"e":["line 20 120 460 120 blue","poly 113.9 70.8 346.3 99.3 334.1 198.5 101.7 170 t","poly 224 120 342.8 120 340.8 134.2 blue","poly 224 120 105.2 120 107.1 105.8 red","disc 224 134.7 5 red","text 207 148 red |G","disc 236 162 5 gold","text 252 176 gold |B","arrow 236 162 236 40 gold","text 282 48 gold |upthrust","arrow 224 134.7 224 226 red","text 186 222 red |weight","text 396 142 blue |goes under","text 52 98 red |comes out"]} | The middle of the sunk part, B, moves towards the low side, and the upthrust turns the beam back.
+Each wedge has a cross-section $\tfrac12\left(\tfrac b2\right)\left(\tfrac b2\theta\right) = \tfrac18b^2\theta$, and their middles are $\tfrac23b$ apart. Moving that much water across gives, for each metre of beam, a moment $\rho g\cdot\tfrac18b^2\theta\cdot\tfrac23b = \tfrac1{12}\rho gb^3\theta$ that rights it. The weight of a metre is $W = \rho gbsh$, and the offset of G above the middle of the sunk part tips it with $\tfrac12Wh(1-s)\theta$. Together:
+$$\text{righting moment} = W\theta\left[\frac{b^2}{12sh}-\frac{h(1-s)}2\right].$$
+Stable if the bracket is positive. The width is squared: to make a raft safe, make it wide. For a square beam, $b = h$, it says $6s(1-s) < 1$, which fails for every $s$ between $0.21$ and $0.79$. So a square beam of most kinds of timber will **not** float with a face level. It rolls until it is tilted.
+### Worked example 7: the roll of a beam
+A beam is $0.30\ \text{m}$ wide and $0.20\ \text{m}$ high, with $s = 0.60$. Does it float level? Estimate its period of roll.
+Water term: $\dfrac{0.30^2}{12\times0.60\times0.20} = 0.0625\ \text{m}$. Height term: $\dfrac{0.20\times0.40}2 = 0.0400\ \text{m}$.
+Difference $0.0225\ \text{m}$, positive: it floats level.
+The moment is $mg(0.0225)\,\theta$, so this is a pendulum with $d = 0.0225\ \text{m}$.
+$\dfrac Im = \dfrac{b^2+h^2}{12} = 0.0108\ \text{m}^2$.
+$T = 2\pi\sqrt{\dfrac{0.0108}{9.81\times0.0225}} = 1.4\ \text{s}$.
+It is an estimate, and a little short: some water has to move with the beam, and that adds to $I$.
+## Sloshing, by energy
+### Worked example 8: carrying a roasting tin
+A tin $L = 0.40\ \text{m}$ long holds water $h = 30\ \text{mm}$ deep. Carried across a kitchen it slops from end to end. Estimate the period.
+Model: the surface stays flat and tilts. Measure $x$ from the middle. The water at $x$ stands higher by $y = \dfrac{2x}La$, where $a$ is the rise at the end. Let the tin have width $w$.
+**Energy of height.** A strip lifted by $y$ gains $\tfrac12\rho gwy^2\,dx$. Adding the strips: $U = \tfrac16\rho gwL\,a^2$.
+**Speed of the water.** All the water that fills the part beyond $x$ must flow past $x$. That part grows at the rate $w\displaystyle\int_x^{L/2}\frac{2x}L\dot a\,dx = \frac wL\left(\frac{L^2}4-x^2\right)\dot a$. Divide by the area $wh$: $v = \dfrac{\dot a}{hL}\left(\dfrac{L^2}4-x^2\right)$. Fastest in the middle and nothing at the ends, as it should be.
+**Kinetic energy.** $K = \displaystyle\int\tfrac12\rho whv^2\,dx = \frac{\rho wL^3}{60h}\,\dot a^2$.
+Now compare with $\tfrac12k a^2$ and $\tfrac12M\dot a^2$: $k = \tfrac13\rho gwL$ and $M = \dfrac{\rho wL^3}{30h}$.
+$$\omega^2 = \frac kM = \frac{10gh}{L^2}.$$
+$T = \dfrac{2\pi L}{\sqrt{10gh}} = 1.5\ \text{s}$.
+A full theory of shallow water gives $\pi^2$ in place of $10$. Our flat surface was wrong, and the answer is off by less than one percent. This is the strength of energy: a fair guess of the shape gives a very good frequency.
+Your steps are close to $0.5\ \text{s}$ each, so every third step gives a push in time with the water. Now you know why it always slops. The same formula on a lake $70\ \text{km}$ long and $150\ \text{m}$ deep gives about an hour. Long lakes do rock like that after a storm.
+!exam Round 2 questions often hide an oscillator in strange clothes. Write the line that earns the marks: "For a small displacement $s$, the energy is a constant plus $\tfrac12ks^2$." Then read off $k$, read off the inertia, and check the units of $\omega^2$.
+!exam Say what you neglect (moving water, the mass of a spring, the size of a bob), and say which way it shifts the period. Extra inertia always makes it longer.
+### Olympiad corner
+#### Why things expand when they are heated
+Going further, and not required. A perfect parabola has a strange property: however hard you shake the particle, its average position stays at the bottom. Atoms in perfectly parabolic valleys would never move apart when heated.
+Real bonds are steeper on the inside than on the outside. Keep one more term: $U = \tfrac12ks^2-\tfrac16\gamma s^3$. On average a bound particle feels no net force, or else it would drift away: the average of $ks-\tfrac12\gamma s^2$ is zero. So
+$$\overline s = \frac{\gamma\,\overline{s^2}}{2k}.$$
+At temperature $T$ the average of $\tfrac12ks^2$ is $\tfrac12k_BT$. So $\overline s = \dfrac{\gamma k_BT}{2k^2}$: an expansion in proportion to temperature, and all of it comes from the lopsided term. Expansion measures how much a bond is **not** a spring.
+#### The energy test for a guess
+In the tin we guessed a shape and got a frequency slightly too high: $10$ where the truth is $9.87$. That was no accident. A wrong shape for the lowest mode always gives too high a frequency, because the true motion is the one that makes $k/M$ least. So if two people guess two shapes, believe the lower answer.
+!key Find the place of rest. Nudge by $s$. Write the energy up to $s^2$ and the kinetic energy as $\tfrac12M\dot s^2$. Then $\omega^2 = k/M$, whether $s$ is a length, an angle or the tilt of a lake.
 >>>
+F: $k_{\text{eff}} = U''(x_0),\quad \omega^2 = \dfrac{k_{\text{eff}}}{M}$ :: small oscillations about a stable minimum
+F: $\omega^2 = \dfrac{ng}{h}$ :: body hovering at height $h$ on a force that falls as $1/y^n$
+F: $\mu = \dfrac{m_1m_2}{m_1+m_2},\quad \omega^2 = \dfrac k\mu$ :: two masses on one spring
+F: $\omega^2 = \dfrac{mgd}{I}$ :: body swinging about a pivot, centre of mass $d$ below it
+F: $\omega_1^2 = \dfrac gL,\quad \omega_2^2 = \dfrac gL+\dfrac{2\kappa}m$ :: two pendulums joined by a spring at the bobs: together, and opposite
+F: $t = \dfrac{\pi}{\omega_2-\omega_1}$ :: time for the energy to go from one pendulum to the other
+F: $Q = 2\pi\dfrac{E}{\Delta E} = \omega\tau,\quad P = \dfrac{\omega E}Q$ :: quality factor, and the power that keeps it going
+F: $\dfrac{b^2}{12sh} > \dfrac{h(1-s)}2$ :: a beam of width $b$ and height $h$ floats level
+W: Thinking that a deeper valley means a faster oscillation. The curvature at the bottom decides, and not the depth.
+W: Using one of the masses for a pair on a spring. Both move, so use the reduced mass.
+W: Saying that a weak coupling passes on only a little energy. It passes on all of it, but slowly.
+W: Treating energy and amplitude alike. If the amplitude halves, the energy is a quarter.
+W: Calling a floating body unstable because its centre of gravity is above the centre of the sunk part. The tilt moves that centre, and width can win.
+W: Forgetting that $U''$ of an angle goes with a moment of inertia. Check that $\omega^2$ comes out in $\text{s}^{-2}$.
+C: [1] A bead slides in a valley of energy $U(x)$. In a second valley $U''$ at the bottom is four times as large. For the same bead and small swings the period is | twice as long | *half as long | a quarter as long | the same | $\omega^2 = U''/m$ becomes four times as large, so $\omega$ doubles and the period halves.
+N: [1] A particle of mass $0.20\ \text{kg}$ has potential energy $U = 3.0+5.0x^2$, in joules with $x$ in metres. Find the angular frequency of its oscillations. Give your answer in rad s⁻¹ to 3 s.f. = 7.07 ~ 0.03
+C: [1] A trolley of mass $m$ on a spring fixed to a wall has frequency $f$. Now the same spring joins two such trolleys on a smooth level track. The frequency is | $f$ | $2f$ | $f/\sqrt2$ | *$f\sqrt2$ | The reduced mass of two equal masses is $\tfrac12m$, so $\omega^2$ doubles.
+N: [2] A ring magnet hovers $30\ \text{mm}$ above another one. The force between them falls as the fourth power of the distance. Using $g = 9.81\ \text{m s}^{-2}$, find the period of small bounces. Give your answer in s to 3 s.f. = 0.174 ~ 0.001
+C: [2] A charged bead hovers at a height $h$ above a small fixed charge. The fixed charge is made larger, and the bead now hovers at $4h$. The period of its small bounces becomes | *twice as long | half as long | four times as long | sixteen times as long | $\omega^2 = 2g/h$, so $T\propto\sqrt h$. The size of the charge matters only through $h$.
+N: [2] Hydrogen bromide vibrates at the frequency of infrared light of wavelength $3.90\ \mu\text{m}$. Take the masses as $1u$ and $80u$, with $u = 1.66\times10^{-27}\ \text{kg}$ and $c = 3.00\times10^8\ \text{m s}^{-1}$. Find the spring constant of the bond. Give your answer in N m⁻¹ to 3 s.f. = 383 ~ 3
+N: [2] A thin hoop of diameter $0.90\ \text{m}$ hangs on a nail and swings in its own plane. Using $g = 9.81\ \text{m s}^{-2}$, find the period of small swings. Give your answer in s to 3 s.f. = 1.90 ~ 0.01
+C: [2] A thin bangle snaps into a long arc and a short arc. Each is hung on a nail at its middle and swings a little in its own plane. Which has the longer period? | the long one | the short one | *neither: they are equal | it depends on their masses | For an arc hung at its middle $I = 2mRd$, so $\omega^2 = mgd/I = g/2R$. The length of the arc drops out, and so does the mass.
+X: [2] Two trolleys of masses $m$ and $3m$ are joined by a spring of stiffness $k$ on a smooth level track. Find the angular frequency of their vibration. (in k,m) = sqrt(4*k/(3*m))
+X: [2] A particle of mass $m$ has energy $U = ax^4-bx^2$, with $a$ and $b$ positive. Find the angular frequency of small oscillations about one of its two places of stable rest. (in a,b,m) = 2*sqrt(b/m)
+C: [2] Two equal pendulums are joined by a weak spring that is unstretched when both hang straight down. Both bobs are pulled by the same amount to the same side and released together. They then swing | with the energy passing to and fro | faster than either would alone | *as if the spring were not there | slower than either would alone | The spring keeps its length all the time. Only the first mode has been started, with $\omega^2 = g/L$.
+N: [2] Two linked pendulums take $1.60\ \text{s}$ for a swing together and $1.50\ \text{s}$ for a swing in opposite directions. One is pulled aside and released alone. After what time does it first stand still? Give your answer in s to 3 s.f. = 12.0 ~ 0.1
+C: [2] An oscillator loses $2.0\%$ of its energy in each cycle. Its quality factor is about | $50$ | $3$ | $157$ | *$314$ | $Q = 2\pi\,E/\Delta E = 2\pi/0.020 = 314$. The value $50$ leaves out the $2\pi$.
+N: [3] The amplitude of a pendulum halves in $80$ swings. Find its quality factor. Give your answer to 3 s.f. = 363 ~ 4
+N: [3] The pendulum of a clock has a mass of $0.80\ \text{kg}$, a period of $2.0\ \text{s}$, an amplitude of $60\ \text{mm}$ and $Q = 600$. Treat it as a simple pendulum and find the average power that keeps it swinging. Give your answer in μW to 3 s.f. = 74.4 ~ 0.6
+C: [3] An oscillator is driven at its natural frequency. Now its damping is changed so that $Q$ is halved, and the driving force is the same. The resonance curve is | half as high and half as wide | *half as high and twice as wide | twice as high and half as wide | as high as before and twice as wide | The greatest amplitude is $Q$ times the steady stretch, and the width is about $f/Q$.
+X: [3] A uniform rod of length $L$ swings about a pivot at a distance $L/4$ from its centre. Find the angular frequency of small swings. (in g,L) = sqrt(12*g/(7*L))
+X: [3] A bead of mass $m$ slides on a smooth level wire between two fixed charges, each a distance $a$ from the middle, which repel it. Its energy with one of them at a distance $r$ is $c/r$. Find the angular frequency of small oscillations along the wire. (in c,m,a) = 2*sqrt(c/(m*a^3))
+N: [3] A bath is $1.6\ \text{m}$ long and holds water $0.25\ \text{m}$ deep. Use the flat-surface estimate $\omega^2 = 10gh/L^2$ with $g = 9.81\ \text{m s}^{-2}$ to find the period of its slosh. Give your answer in s to 3 s.f. = 2.03 ~ 0.01
+C: [4] A long square beam floats in still water with one face level, and this is stable. Its relative density could be | *$0.15$ | $0.30$ | $0.50$ | $0.70$ | For a square beam the condition is $6s(1-s) < 1$. At $0.15$ the left side is $0.77$. At $0.30$ and $0.70$ it is $1.26$, and at $0.50$ it is $1.5$.
+N: [4] A beam $0.20\ \text{m}$ high has a relative density of $0.50$. What is the least width with which it floats level and stable? Give your answer in m to 3 s.f. = 0.245 ~ 0.002
+Q: [5] A small magnet hovers at a height $h$ above a fixed one. The force between them is $C/y^n$ at separation $y$. (a) Show that small vertical oscillations have $\omega^2 = ng/h$. (b) You can add small non-magnetic loads to the upper magnet. Describe an experiment that finds $n$ from a straight-line graph. (c) Why must the bounces be small?
++ equilibrium: C/h^n = mg :: C/h|=mg|= mg|equilibrium|weight
++ change of force for a small s is nC s/h^(n+1) :: nC|n C|derivative|dF/dy|gradient|steep
++ uses C/h^n = mg to get restoring force nmg s/h, so ω² = ng/h :: nmg|n mg|ng/h|n g/h|restoring
++ add loads to change h, and time many bounces for each h :: load|time|bounces|period|stopwatch
++ plot T² against h: straight line through the origin with gradient 4π²/(ng) :: T^2|T²|gradient|straight|4π²|slope
++ for larger bounces the force is not proportional to s :: proportional|straight line|not linear|parabola|curve|higher terms
+A: (a) At rest $C/h^n = mg$. If the magnet is $s$ lower, the force is larger by $s$ times the size of $dF/dy$, which is $nCs/h^{n+1} = nmgs/h$. This is a force towards the place of rest and proportional to $s$, so $m\omega^2 = nmg/h$ and $\omega^2 = ng/h$. (b) A load makes the magnet hover lower. For each load measure $h$ between the centres and time, say, twenty bounces to find $T$. The load changes $m$, but $m$ is not in the result. Since $T^2 = \dfrac{4\pi^2}{ng}h$, a graph of $T^2$ against $h$ is a straight line through the origin with gradient $4\pi^2/(ng)$, which gives $n$. If it is not straight, the force is not a single power. (c) The steepness of the force curve changes with height. Only for $s$ much smaller than $h$ is the extra force proportional to $s$.
+Q: [6] A molecule has atoms of masses $m_1$ and $m_2$ and a bond of stiffness $k$. (a) Show that it vibrates with $\omega^2 = k/\mu$, where $\mu = m_1m_2/(m_1+m_2)$. (b) Find the ratio of the amplitudes of the two atoms. (c) One atom is replaced by a heavier isotope. Say what happens to $k$ and to the frequency, and why. (d) For hydrogen iodide, explain why changing the iodine isotope hardly shifts the frequency but changing the hydrogen does.
++ equal and opposite forces ks on the two atoms :: equal and opposite|opposite|ks|k s|same force
++ accelerations subtracted: s'' = −ks(1/m1 + 1/m2) :: 1/m|subtract|relative|m_1+m_2|m1+m2
++ amplitudes in the ratio A1/A2 = m2/m1 because the centre of mass stays still :: m2/m1|m_2/m_1|centre of mass|inverse
++ k is unchanged because the electrons (the bond) are the same :: k is the same|same k|unchanged|electron|bond is the same
++ μ rises so the frequency falls :: falls|lower|decrease|smaller
++ with iodine very heavy μ is nearly the mass of the hydrogen, which doubles for deuterium :: nearly the mass|close to|hydrogen|almost|light
+A: (a) The bond pulls each atom with the same force $ks$ in opposite directions, where $s$ is the stretch. So $\ddot x_1 = ks/m_1$ and $\ddot x_2 = -ks/m_2$, and $\ddot s = \ddot x_2-\ddot x_1 = -ks(1/m_1+1/m_2) = -ks/\mu$. This is SHM with $\omega^2 = k/\mu$. (b) No outside force acts, so the centre of mass stays still: $m_1A_1 = m_2A_2$, and $A_1/A_2 = m_2/m_1$. (c) The bond is made by the electrons, which are the same for both isotopes, so $k$ does not change. The reduced mass rises, so the frequency falls as $1/\sqrt\mu$. (d) Iodine is more than a hundred times heavier than hydrogen, so $\mu$ is nearly the mass of the hydrogen atom. A change of one unit in the iodine changes $\mu$ by a tiny amount. Going from hydrogen to deuterium nearly doubles $\mu$ and lowers the frequency by a factor close to $\sqrt2$.
+Q: [7] Two equal pendulums of length $L$ and mass $m$ have their bobs joined by a light spring $\kappa$, unstretched when both hang straight. (a) Find the frequencies of the two modes by symmetry, without solving equations for both bobs. (b) One bob is pulled aside by $A$ and released from rest. Write its later motion as a sum of modes. (c) Show that it first comes to rest, with all the energy in the other, after about $\pi/(\omega_2-\omega_1)$. (d) Somebody says that a very weak spring could never pass on all of the energy. Answer them.
++ together: spring never stretched, ω1² = g/L :: g/L|not stretched|unstretched|together
++ opposite: middle of the spring is still, half spring has 2κ :: 2κ|half|middle|midpoint|twice as stiff
++ ω2² = g/L + 2κ/m :: 2κ/m|g/L +|g/L+
++ x1 = ½A cos ω1t + ½A cos ω2t :: ½A|A/2|cos|half of each|sum
++ x2 = ½A cos ω1t − ½A cos ω2t :: minus|difference|−|x2|x_2
++ modes half a cycle apart: (ω2 − ω1)t = π :: π|pi|half a cycle|opposite phase|out of phase
++ weak spring: small pushes at the natural frequency add up, so all the energy passes, only slowly :: slow|longer|add up|resonance|in time|all
+A: (a) If both bobs move together the spring keeps its length and does nothing, so $\omega_1^2 = g/L$. If they move oppositely the middle of the spring stays still by symmetry. Each bob is then tied to a fixed point by half the spring, of stiffness $2\kappa$, so $\omega_2^2 = g/L+2\kappa/m$. (b) At $t = 0$, $x_1 = A$ and $x_2 = 0$, which is half of each mode. So $x_1 = \tfrac12A(\cos\omega_1t+\cos\omega_2t)$ and $x_2 = \tfrac12A(\cos\omega_1t-\cos\omega_2t)$. (c) When $(\omega_2-\omega_1)t = \pi$ the two cosines are half a cycle apart. They cancel in $x_1$ and add in $x_2$, so for a few swings round that time the first bob hardly moves and the second has amplitude $A$: all the energy. (d) Each small push from the spring comes in time with the swing of the second bob, since the pendulums are equal. The pushes add up, swing after swing. A weaker spring makes $\omega_2-\omega_1$ smaller and the time longer, but the energy still goes over completely (if damping does not eat it first).
+Q: [8] A long beam of width $b$, height $h$ and relative density $s$ floats level in water. (a) Show that a small tilt $\theta$ gives a righting moment, for each metre of its length, of $W\theta\left[\dfrac{b^2}{12sh}-\dfrac{h(1-s)}2\right]$, where $W$ is the weight of a metre. (b) Show that a square beam with $s = 0.50$ cannot float with a face level. (c) Find the period of small rolls of a beam with $b = 2h$ and $s = 0.50$ in terms of $h$ and $g$, leaving out the motion of the water. (d) State, with a reason, whether the true period is longer or shorter.
++ depth sunk is sh, and B is h(1 − s)/2 below G :: sh|s h|(1-s)/2|(1−s)/2|below
++ wedges of cross-section b²θ/8 :: b²θ/8|b^2θ/8|wedge|b²/8|triangle
++ their centres are 2b/3 apart, so the moment is ρg b³θ/12 :: 2b/3|b³|b^3|2/3
++ weight tips it: W θ h(1 − s)/2, subtract, with W = ρg b s h :: tips|subtract|overturn|topple|ρgbsh|ρg b s h
++ square with s = 0.5: h/6 − h/4 is negative :: negative|h/6|h/4|1/6|less than
++ b = 2h, s = 0.5: bracket is 2h/3 − h/4 = 5h/12 :: 5h/12|5/12|0.417
++ I/m = (b² + h²)/12 = 5h²/12, so ω² = g/h and T = 2π√(h/g) :: 5h²/12|5h^2/12|g/h|h/g
++ longer, because some water moves too and adds inertia :: longer|inertia|added mass|water moves
+A: (a) The beam sinks to $sh$. The upthrust acts at the middle of the sunk part, $\tfrac12h-\tfrac12sh = \tfrac12h(1-s)$ below the centre of gravity. After a tilt $\theta$ a wedge of cross-section $\tfrac12\cdot\tfrac b2\cdot\tfrac b2\theta = \tfrac18b^2\theta$ goes under on one side, and an equal one comes out on the other. Their centres are $2\times\tfrac23\times\tfrac b2 = \tfrac23b$ apart, so the righting moment from them is $\tfrac1{12}\rho gb^3\theta$. Since $W = \rho gbsh$, this is $W\theta\,b^2/(12sh)$. The original upthrust now acts on a line that is off by $\tfrac12h(1-s)\theta$ and tips the beam with $W\theta h(1-s)/2$. Subtracting gives the result. (b) With $b = h$ and $s = \tfrac12$ the bracket is $\tfrac16h-\tfrac14h < 0$, so the moment tips it further. (c) With $b = 2h$ the bracket is $\dfrac{4h^2}{6h}-\dfrac h4 = \dfrac{5h}{12}$. The moment of inertia divided by the mass is $\dfrac{4h^2+h^2}{12} = \dfrac{5h^2}{12}$. So $\omega^2 = g\cdot\dfrac{5h/12}{5h^2/12} = \dfrac gh$ and $T = 2\pi\sqrt{h/g}$. (d) Longer. Water near the beam has to move as well, which adds inertia but no stiffness.
+Q: [6] A smooth wire is bent into the curve $y = ax^2$, with $y$ upwards, and spins about the $y$ axis at a constant angular speed $\Omega$. A bead of mass $m$ can slide on it. Work in the frame that turns with the wire. (a) Explain why the bead has an energy $U = mgax^2-\tfrac12m\Omega^2x^2$ in this frame. (b) Find the angular frequency of small oscillations about the lowest point. (c) Describe what happens as $\Omega$ is slowly raised, and what is special about $\Omega^2 = 2ga$. (d) What does this tell you about the surface of water in a spinning bucket?
++ gravity gives mg y = mgax² :: mgax|mg a x|mgy|gravit
++ outward force mΩ²x in the turning frame, with energy −½mΩ²x² :: mΩ²x|mΩ^2x|m Ω² x|centrifugal|outward
++ k = U'' = 2mga − mΩ² :: 2mga|second derivative|U''|2ga
++ ω² = 2ga − Ω² :: 2ga − Ω|2ga - Ω|2ga-Ω|2ga−Ω
++ the bounce gets slower as Ω rises, and beyond Ω² = 2ga the bead flies outwards :: slower|longer|unstable|outwards|flies
++ at Ω² = 2ga the bead rests anywhere on the wire :: anywhere|any position|every point|no force|neutral
++ a spinning water surface is the parabola y = Ω²x²/2g, on which nothing slides :: parabola|Ω²x²/2g|Ω²/2g|surface|water
+A: (a) Gravity gives $mgy = mgax^2$. In the frame that turns with the wire the bead also feels an outward force $m\Omega^2x$. A force of this form has energy $-\tfrac12m\Omega^2x^2$, since its slope with the sign reversed is the force. (The sideways Coriolis force is at right angles to the wire and does no work.) (b) $U = \tfrac12(2mga-m\Omega^2)x^2$, so $k = 2mga-m\Omega^2$. For small $x$ the wire is almost level and the kinetic energy is $\tfrac12m\dot x^2$. So $\omega^2 = 2ga-\Omega^2$. (c) As $\Omega$ is raised the valley becomes shallower and the oscillation slower. At $\Omega^2 = 2ga$ the energy is the same everywhere, so the bead can rest at any point of the wire. Beyond that the valley is a hill and the bead flies outwards. (d) In a spinning bucket the water at the surface must be at rest in the turning frame at every $x$. So the surface is the curve for which $\Omega^2 = 2ga$: a parabola $y = \Omega^2x^2/2g$.

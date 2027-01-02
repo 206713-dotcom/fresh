@@ -1,6 +1,197 @@
 == b2-5-5
-S: Being written.
+S: Join two voltmeters to the same two points of a circuit and they can show different numbers, both correct. That is what a changing magnetic field does. In this lesson you find which part of an emf comes from motion and which from a changing field, and then you use one trick, momentum for charge, to solve rods, rail guns, discs and motors without following the motion in between. It ends with a loop of wire that bounces on a magnetic field.
 <<<
-## Being written
-Soon.
+## Two meters that disagree
+A long thin solenoid stands upright in the middle of the page. Round it, without touching it, runs a loop made of two resistors, $200\ \Omega$ on the left and $600\ \Omega$ on the right. They are joined at A, at the top, and at B, at the bottom. Two voltmeters are connected, each with its $+$ lead to A and its other lead to B. One lies to the left of everything and one to the right.
+The current in the solenoid is raised steadily. The left meter shows $+20\ \text{mV}$ and the right one $-60\ \text{mV}$.
+Same two points. Both meters are in perfect order.
+!fig {"t":"draw","h":262,"e":["ring 240 131 32 blue","text 230 122 blue |×","text 250 122 blue |×","text 230 142 blue |×","text 250 142 blue |×","path 240 50 150 50 150 98 ink","path 150 164 150 212 240 212 ink","path 240 50 330 50 330 98 ink","path 330 164 330 212 240 212 ink","box 141 98 18 66 gold","box 321 98 18 66 gold","text 104 116 gold |200 Ω","text 376 116 gold |600 Ω","path 240 50 240 18 40 18 40 112 dim","path 40 150 40 244 240 244 240 212 dim","path 240 18 440 18 440 112 dim","path 440 150 440 244 240 244 dim","ring 40 131 19 t","ring 440 131 19 t","text 40 131 t |V","text 440 131 t |V","text 98 150 red |+20 mV","text 382 150 red |−60 mV","disc 240 50 5 ink","disc 240 212 5 ink","text 258 64 ink |A","text 258 198 ink |B"]} | The field (×) is only inside the solenoid, and it is growing. Both meters are joined to A and B.
+You will explain those two numbers in a minute. What breaks is a habit: the idea that the voltage between two points is one number. That is true while the magnetic fields are steady. It stops being true round a changing flux.
+## Two kinds of emf, one rule
+!key Round any closed loop, $\displaystyle\sum IR = \varepsilon = \frac{d\Phi}{dt}$ in size, with $\Phi$ the flux through that loop. The direction comes from Lenz: the induced current opposes the change.
+There are two quite different ways to change the flux.
+**Cut it.** A wire of length $L$ moves at $v$ across a field $B$. The electrons in it are carried along, so each feels $qvB$ along the wire. Work per unit charge: $\varepsilon = BLv$. The emf sits in the moving wire, and nowhere else.
+**Change it.** Nothing moves, but $B$ grows. Now an electric field curls round the changing flux and pushes the charge in the wire. It has no starting point and no end, so you cannot say where the emf sits. It belongs to the whole loop.
+For the meters, use the rule on loops and nothing else.
+### Worked example 1: what each meter reads
+The solenoid has area $50\ \text{cm}^2$ and its field grows at $16\ \text{T s}^{-1}$, into the page. Find the current in the ring and both readings.
+Rate of change of flux: $16\times5.0\times10^{-3} = 0.080\ \text{V}$.
+Lenz: the current makes a field out of the page, so it goes anticlockwise. Its size is $I = \dfrac{0.080}{200+600} = 1.0\times10^{-4}\ \text{A}$.
+Left meter: take the loop made of this meter, its leads and the $200\ \Omega$. The solenoid is not inside this loop, so its emf is zero. The meter shows the $IR$ of that resistor: $20\ \text{mV}$. The current there runs down, from A to B, so A is the higher end: $+20\ \text{mV}$.
+Right meter: the same argument with the $600\ \Omega$. It shows $60\ \text{mV}$, and there the current runs up, from B to A: $-60\ \text{mV}$.
+The difference between the readings is $80\ \text{mV}$, which is exactly the flux change that lies between the two meters.
+!warn "The voltage between A and B" has no meaning here until you say where the leads run. Write Faraday for a loop that you can draw with a finger, and ask what flux is inside it.
+### Worked example 2: both at once
+A rod slides at $1.5\ \text{m s}^{-1}$ along smooth rails $0.50\ \text{m}$ apart, joined at one end, in a field at right angles to them. At one moment it is $0.80\ \text{m}$ from the joined end, the field is $0.40\ \text{T}$, and the field is rising at $0.60\ \text{T s}^{-1}$. The resistance is $0.20\ \Omega$. Find the emf, and see who pays for the heat.
+$\Phi = BLx$, and both $B$ and $x$ change. By the product rule $\varepsilon = BLv+Lx\,\dfrac{dB}{dt}$.
+$BLv = 0.40\times0.50\times1.5 = 0.30\ \text{V}$ and $Lx\dfrac{dB}{dt} = 0.50\times0.80\times0.60 = 0.24\ \text{V}$.
+Both make the flux grow, so they add: $\varepsilon = 0.54\ \text{V}$ and $I = 2.7\ \text{A}$.
+Heat: $\varepsilon I = 1.46\ \text{W}$.
+Force on the rod: $BIL = 0.54\ \text{N}$. Whoever pulls it gives $Fv = 0.81\ \text{W}$.
+The missing $0.65\ \text{W}$ is $0.24\times2.7$. It comes from the supply that is driving the magnet.
+If the field were falling at that rate, the emf would be $0.30-0.24 = 0.06\ \text{V}$. Sign first, sums later.
+## The trick: charge is momentum
+A rod of length $L$ carries a current $I$ across a field $B$. In a short time it gets the impulse $BIL\,\delta t$, and $I\,\delta t$ is the charge that passes. Add up the whole journey:
+$$m\,\Delta v = BL\,Q$$
+No time, no resistance, no shape of the current. If you can say how the charge ends, you know how the speed ends.
+Charge has a second life, as flux. If the circuit has only resistance, $Q = \Delta\Phi/R$, so $Q$ gives you a distance as well.
+!def The two halves of the trick | $BLQ = m\,\Delta v$ turns charge into speed. $QR = \Delta\Phi = BL\,\Delta x$ turns charge into distance. Use the first always, and the second when nothing but resistance is in the circuit.
+### Two rods, one kick
+Lay two rods across the same smooth rails and kick one of them. It makes an emf and a current flows round through both. The current goes up one rod and down the other, so the forces on them are equal and opposite, at every moment.
+Equal and opposite forces between two bodies: that is a collision. So momentum is conserved, and the two rods end at one speed. Why one speed? Because when they move together the flux between them is steady, and there is no current left to push.
+!fig {"t":"chart","x":[0,0.6],"y":[0,4.6],"h":250,"lx":"time / s","ly":"speed / m s⁻¹","xt":[[0.2,"0.2"],[0.4,"0.4"]],"yt":[[3,"3.0"],[4,"4.0"]],"fill":[{"f":"3+exp(-x/0.1125)","g":"3-3*exp(-x/0.1125)","from":0,"to":0.6,"col":"gold"}],"c":[{"f":"3+exp(-x/0.1125)","col":"t","lab":"0.30 kg rod","at":0.3,"dy":-16},{"f":"3-3*exp(-x/0.1125)","col":"red","lab":"0.10 kg rod","at":0.2,"dx":44,"dy":22}]} | A collision with no contact. The shaded area is the distance by which the first rod catches up.
+### Worked example 3: a collision without touching
+Rods of mass $0.30\ \text{kg}$ and $0.10\ \text{kg}$ lie at rest on smooth level rails $0.25\ \text{m}$ apart, in a vertical field of $0.80\ \text{T}$. The circuit has resistance $0.060\ \Omega$. The heavy rod is kicked towards the light one at $4.0\ \text{m s}^{-1}$. Find the final speed, the heat, and the least starting distance if they are not to touch.
+Momentum: $0.30\times4.0 = 0.40v$, so $v = 3.0\ \text{m s}^{-1}$.
+Heat: $\tfrac12(0.30)(16)-\tfrac12(0.40)(9.0) = 2.4-1.8 = 0.60\ \text{J}$. The resistance is not in it.
+Charge, from the light rod: $BLQ = 0.10\times3.0$, with $BL = 0.20\ \text{T m}$, so $Q = 1.5\ \text{C}$.
+Distance: the flux between them falls by $QR$, so $BL\,\Delta x = QR$ and $\Delta x = \dfrac{1.5\times0.060}{0.20} = 0.45\ \text{m}$.
+They must start more than $0.45\ \text{m}$ apart. Halve the resistance and they only need half of that: a good conductor makes a hard collision, a poor one a soft one. The heat is the same.
+## Rods that are driven
+Put a battery of emf $V$ across the rails. The rod speeds up, and as it moves it makes an emf $BLv$ against the battery. The current is $I = (V-BLv)/R$, and it dies when $v = V/BL$. So a **weaker** field gives a **higher** final speed, and takes longer about it.
+The charge that has passed is $Q = mv/BL$. The battery gave $QV = \dfrac{mv}{BL}\cdot BLv = mv^2$. The rod has $\tfrac12mv^2$. The other half went into the wires, however thick you make them.
+Now use a charged capacitor instead. It starts at $V_0$ and holds $CV_0$. It runs down until its voltage equals the rod's $BLv$.
+Charge that has left: $Q = C(V_0-BLv)$. Momentum: $mv = BLQ$. Put them together:
+$$v = \frac{BLC\,V_0}{m+B^2L^2C}$$
+The combination $M = B^2L^2C$ is a mass. Watch it, because it decides everything. The fraction of the stored energy that reaches the rod is
+$$\eta = \frac{\tfrac12mv^2}{\tfrac12CV_0^2} = \frac{mM}{(m+M)^2}.$$
+It is greatest for $m = M$, and then it is one quarter. A simple capacitor rail gun never does better than that. Half of the energy is lost as heat, and a quarter is still in the capacitor.
+!fig {"t":"chart","x":[0,6],"y":[0,0.3],"h":250,"lx":"mass of the rod ÷ M","ly":"share of the energy","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"yt":[[0.1,"10%"],[0.2,"20%"],[0.25,"25%"]],"c":[{"f":"x/((1+x)*(1+x))","col":"t"}],"pts":[{"x":1,"y":0.25,"col":"red","drop":1},{"x":0.694,"y":0.2419,"col":"gold","lab":""}]} | How much of the energy of the capacitor ends up in the rod. The gold dot is worked example 4, and $M = B^2L^2C$.
+### Worked example 4: a small rail gun
+$C = 0.50\ \text{F}$ is charged to $50\ \text{V}$ and joined to rails $0.10\ \text{m}$ apart in a field of $1.2\ \text{T}$. The rod has mass $5.0\ \text{g}$. Find its final speed and the share of the energy it gets. Ignore friction.
+$BL = 0.12\ \text{T m}$, so $M = 0.0144\times0.50 = 7.2\times10^{-3}\ \text{kg}$.
+$v = \dfrac{0.12\times0.50\times50}{(5.0+7.2)\times10^{-3}} = 246\ \text{m s}^{-1}$.
+Stored at first: $\tfrac12(0.50)(50)^2 = 625\ \text{J}$. The rod has $\tfrac12(5.0\times10^{-3})(246)^2 = 151\ \text{J}$, or 24%.
+Check with the formula: $\dfrac{5.0\times7.2}{12.2^2} = 0.242$.
+The capacitor is left at $BLv = 29.5\ \text{V}$, which is $218\ \text{J}$, so $256\ \text{J}$ has become heat.
+## The motor is the same rod, rolled up
+In a d.c. motor the coil turns in a field, so it makes an emf of its own against the supply: the **back emf** $E_b$, proportional to the speed of turning. With $R$ the resistance of the coil,
+$$V = E_b+IR\quad\Rightarrow\quad VI = E_bI+I^2R.$$
+Read the second line as an energy account. $VI$ comes in, $I^2R$ warms the coil, and $E_bI$ is the mechanical power.
+Load the motor and it slows a little, $E_b$ falls and the current rises. That is how a motor "knows" that it must take more power. Jam it and $E_b = 0$: the full voltage sits across the bare coil. That is why a blocked motor smokes.
+!fig {"t":"chart","x":[0,18.5],"y":[0,54],"h":250,"lx":"current / A","ly":"mechanical power / W","xt":[[5,"5"],[7.5,"7.5"],[15,"15"]],"yt":[[20,"20"],[40,"40"]],"c":[{"f":"12*x-0.8*x*x","to":15,"col":"t"}],"pts":[{"x":5,"y":40,"col":"gold","lab":"loaded","dx":-82,"dy":-8},{"x":7.5,"y":45,"col":"red","drop":1,"lab":"greatest power","dy":-16},{"x":15,"y":0,"col":"ink","lab":"jammed","dx":6,"dy":-16}]} | $P = VI-I^2R$ for the motor of worked example 5. Every power except the greatest can be had at two currents. Use the small one.
+### Worked example 5: one motor, three lives
+A $12\ \text{V}$ motor has a coil of $0.80\ \Omega$. Running free it takes $1.0\ \text{A}$ and turns at $2800$ revolutions per minute. Find its speed and mechanical power when it takes $5.0\ \text{A}$, and the current and heating when it is jammed.
+Free: $E_b = 12-0.80 = 11.2\ \text{V}$ at $2800$ rpm.
+Loaded: $E_b = 12-4.0 = 8.0\ \text{V}$. Speed is proportional to $E_b$: $2800\times\dfrac{8.0}{11.2} = 2000$ rpm.
+Mechanical power: $8.0\times5.0 = 40\ \text{W}$, out of $60\ \text{W}$ taken in. The efficiency is $E_b/V = 67\%$ at best, before friction.
+Jammed: $I = 12/0.80 = 15\ \text{A}$, and all of the $180\ \text{W}$ heats the coil. Loaded, it was $20\ \text{W}$.
+## Brakes
+Move a sheet of metal between the poles of a magnet. Only the part under the poles cuts the field, and its emf drives current that closes through the rest of the sheet. These are eddy currents, and the force on them is against the motion.
+Estimate it. Let the poles cover a length $b$ along the motion and a width $w$ across it, and let the sheet have thickness $d$ and resistivity $\rho$. The emf is $Bwv$. The resistance under the poles is $\rho w/(bd)$, and the way back is about the same again or a little more. So up to a factor of 2 or so
+$$F \approx \frac{B^2v}{\rho}\times(\text{volume of metal in the field}).$$
+Force proportional to speed: strong when you are fast, soft at the end, and nothing at rest. A train with such a brake still needs another one to hold it at the platform. Cut slots in the sheet and the currents have no room to close: the brake dies.
+For anything that turns, use the twin of the trick. A disc of radius $a$ in a field along its axle has emf $\tfrac12B\omega a^2$ between centre and rim. Write this as $k\omega$ with $k = \tfrac12Ba^2$. The torque is then $kI$, with the same $k$, because the power must match: $\varepsilon I = \tau\omega$. So $kQ = J\,\Delta\omega$, where $J$ is the moment of inertia.
+### Worked example 6: a disc spins down
+A copper disc of mass $0.80\ \text{kg}$ and radius $0.10\ \text{m}$ spins at $60\ \text{rad s}^{-1}$ in a field of $0.50\ \text{T}$ along its axle. Axle and rim are then joined through a total of $2.0\ \text{m}\Omega$. Find the charge that passes before it stops, and the first current. Ignore friction.
+$J = \tfrac12(0.80)(0.10)^2 = 4.0\times10^{-3}\ \text{kg m}^2$ and $k = \tfrac12(0.50)(0.010) = 2.5\times10^{-3}\ \text{T m}^2$.
+$kQ = J\omega_0$, so $Q = \dfrac{4.0\times10^{-3}\times60}{2.5\times10^{-3}} = 96\ \text{C}$.
+First current: $I_0 = \dfrac{k\omega_0}{R} = \dfrac{0.15}{2.0\times10^{-3}} = 75\ \text{A}$.
+The current dies exponentially, so $Q = I_0\tau$ and the time constant is $\tau = 96/75 = 1.28\ \text{s}$. You got a time without solving an equation.
+## Flux of its own, and wire with no resistance
+A current makes flux through its own circuit.
+!def Self inductance | $L_s$ is the flux linkage per ampere: $N\Phi = L_sI$. Unit: the henry. When the current changes, the circuit makes an emf $L_s\,dI/dt$ against the change, and a current holds energy $\tfrac12L_sI^2$.
+A long solenoid of $N$ turns, length $l$ and area $A$ has $B = \mu_0NI/l$ inside, so $N\Phi = NBA$ and $L_s = \dfrac{\mu_0N^2A}{l}$. (We write $L_s$, because $L$ is busy being a length.)
+Now take a ring with **no** resistance at all. Add up round it: $\sum IR = 0$, so $d\Phi/dt = 0$.
+!key The total flux through a superconducting loop cannot change. What the outside takes away, the ring puts back with a current of its own: $\Phi_{\text{outside}}+L_sI = \text{constant}$.
+The order matters. Cool the ring in a field, take the field away, and the ring keeps the flux. Cool it first and then bring the field, and it keeps its zero: the current cancels what you bring.
+### Worked example 7: a current with no battery
+A ring of radius $20\ \text{mm}$ has self inductance $95\ \text{nH}$. It is cooled until it superconducts while a field of $0.050\ \text{T}$ passes straight through it. The magnet is then taken away. Find the current. A year later it has fallen by less than one part in a thousand. What does that say about the resistance?
+Trapped flux: $0.050\times\pi(0.020)^2 = 6.28\times10^{-5}\ \text{Wb}$.
+$L_sI = \Phi$ gives $I = \dfrac{6.28\times10^{-5}}{95\times10^{-9}} = 660\ \text{A}$.
+With a resistance $R$: $L_s\dfrac{\Delta I}{\Delta t} = IR$, so $R = \dfrac{L_s}{\Delta t}\cdot\dfrac{\Delta I}I < \dfrac{95\times10^{-9}}{3.16\times10^{7}}\times10^{-3} = 3\times10^{-18}\ \Omega$.
+The same ring in copper wire $1\ \text{mm}$ thick has nearly $3\ \text{m}\Omega$, and its current is gone in some tens of microseconds.
+### Why the ring jumps
+Stand a coil on a bench with an iron core sticking up, drop an aluminium ring over the core, and switch on the mains. The ring flies off. "Opposite currents repel" is only half an answer, since alternating current turns round a hundred times a second.
+Suppose the ring had only resistance. Its current would be largest when the flux changes fastest, and that is when the flux itself is zero. Over a cycle the force would push as long as it pulls: no jump. But the ring also has inductance, so its current lags behind its emf. That slides it towards being exactly opposite to the coil's current, and now it is pushed for more of the time than it is pulled. Cool the ring in liquid nitrogen: $R$ falls, the current grows and the lag grows too. It hits the ceiling.
+!exam Round 2 gives you the strange machine and wants the account. Write two lines before anything else: where the charge goes, $BLQ = m\,\Delta v$, and where the energy goes, source $=$ motion $+$ heat $+$ stored. Most parts of the question follow from those two.
+!exam Direction marks are cheap. Say "the flux into the page grows, so the induced current makes a field out of it", then mark the arrow. You can get it even if the algebra after it fails.
+### Olympiad corner
+#### A loop that bounces on a field
+A square frame of side $a$ and mass $m$ is superconducting, with no current in it. Below a level line there is a field $B$, at right angles to the frame. Above the line there is none. Let the frame go with its lower side just at the line.
+!fig {"t":"draw","h":262,"e":["dash 30 104 300 104 dim","text 60 130 blue |×","text 60 180 blue |×","text 60 230 blue |×","text 165 180 blue |×","text 165 230 blue |×","text 270 130 blue |×","text 270 180 blue |×","text 270 230 blue |×","path 110 30 110 150 220 150 220 30 110 30 t","arrow 165 150 165 84 red","text 190 70 red |B a I","arrow 110 60 110 78 t","both 238 104 238 150 dim","text 254 130 dim |x","text 390 40 ink |flux from outside: B a x","text 390 72 ink |own flux: L I","text 390 104 ink |together: zero","text 390 156 red |force = B a I","text 390 188 red |= (B²a²/L) x","text 390 234 t |a spring"]} | The frame at depth $x$. Its current keeps the total flux at zero.
+At depth $x$ the field sends flux $Bax$ through the frame. The total has to stay zero, so $L_sI = Bax$. The force on the lower side is upwards:
+$$F = BaI = \frac{B^2a^2}{L_s}\,x.$$
+Force proportional to depth is a spring, of stiffness $k = B^2a^2/L_s$. The frame sinks, stops, and comes back up. It will do so for ever.
+### Worked example 8: how far does it sink?
+Take $a = 0.10\ \text{m}$, $m = 20\ \text{g}$, $L_s = 0.40\ \mu\text{H}$ and $B = 0.10\ \text{T}$. Find the lowest point, the frequency and the largest current.
+$k = \dfrac{(0.10\times0.10)^2}{0.40\times10^{-6}} = 250\ \text{N m}^{-1}$.
+It starts from rest, so energy gives the lowest point: $mgx = \tfrac12kx^2$ and $x = \dfrac{2mg}{k} = 1.57\ \text{mm}$.
+Frequency: $\dfrac1{2\pi}\sqrt{\dfrac km} = \dfrac{111.8}{2\pi} = 17.8\ \text{Hz}$.
+Largest current: $\dfrac{Bax}{L_s} = \dfrac{0.010\times1.57\times10^{-3}}{0.40\times10^{-6}} = 39\ \text{A}$.
+Compare the same frame in copper, which sinks through at a steady speed and gets warm. Resistance makes the field behave like treacle, and inductance makes it behave like a spring. A real circuit has both.
+!note Going further, and not required: in a very fast eddy brake the currents have no time to die, and they hold the field out of the metal, much as a superconductor does. So the drag rises with speed, reaches a peak, and falls again. Engineers of magnetic trains are glad of that.
+!key Three questions solve almost any moving conductor. What is the flux in my loop? Where does the charge end up? Who pays?
 >>>
+F: $\varepsilon = BLv + Lx\,\dfrac{dB}{dt}$ :: rod on rails in a field that also changes
+F: $BLQ = m\,\Delta v,\quad QR = BL\,\Delta x$ :: charge as momentum, and charge as distance
+F: $v = \dfrac{V}{BL}$ :: final speed of a rod driven by a battery, with no friction
+F: $v = \dfrac{BLC\,V_0}{m+B^2L^2C}$ :: rod driven by a charged capacitor
+F: $V = E_b + IR,\quad P = E_bI$ :: motor with back emf, and its mechanical power
+F: $kQ = J\,\Delta\omega,\quad k = \tfrac12Ba^2$ :: disc of radius $a$, charge as angular momentum
+F: $L_s = \dfrac{\mu_0N^2A}{l},\quad N\Phi = L_sI$ :: self inductance of a long solenoid
+F: $\Phi_{\text{outside}} + L_sI = \text{constant}$ :: loop with no resistance
+W: Giving "the voltage between two points" near a changing flux. Say which loop you mean. Two meters joined to the same points can differ by $d\Phi/dt$.
+W: Using $\varepsilon = BLv$ alone when the field also changes. The flux $BLx$ has two things that vary, so there are two terms, and they may have opposite signs.
+W: Using energy to find the final speed of two rods. Heat is made, whatever the resistance. Use momentum, then energy for the heat.
+W: Thinking that a stronger field makes a battery-driven rod end up faster. It pushes harder at the start, but the final speed is $V/BL$.
+W: Dividing the supply voltage by the resistance of a running motor. That is the current of a jammed one. Take away the back emf first.
+C: [1] Two equal resistors are joined in a ring round a solenoid. The flux in the solenoid grows at $60\ \text{mWb s}^{-1}$. Two voltmeters, one on each side of the ring, are joined to the same two junctions, with both $+$ leads at the upper one. They show | $+30\ \text{mV}$ and $+30\ \text{mV}$ | *$+30\ \text{mV}$ and $-30\ \text{mV}$ | $+60\ \text{mV}$ and $-60\ \text{mV}$ | $0$ and $0$ | The ring has $60\ \text{mV}$ in all, so $30\ \text{mV}$ across each resistor. The current runs down one side and up the other, which gives opposite signs.
+C: [2] A rod on smooth level rails is driven from rest by a battery. The field is then doubled and the rod is started again. Compared with the first time | both the first force and the final speed double | the first force doubles and the final speed stays the same | both the first force and the final speed halve | *the first force doubles and the final speed halves | At the start $F = BLV/R$. At the end $BLv = V$, so $v\propto1/B$.
+C: [2] Two equal rods lie across smooth rails in a vertical field. One is kicked. When all has settled, what fraction of its kinetic energy has become heat? | *$\tfrac12$ | $\tfrac14$ | $\tfrac34$ | all of it | Momentum gives $v = \tfrac12u$ for both. Then $2\times\tfrac12m\left(\tfrac u2\right)^2$ is half of $\tfrac12mu^2$, whatever the resistance.
+C: [2] A rod is kicked along smooth rails that are joined at one end by an uncharged capacitor. The wires have a little resistance. In the end the rod | stops | swings to and fro | *moves steadily, slower than at first | moves steadily at its first speed | The capacitor charges until its voltage equals $BLv$. Then the current is zero. Momentum gives $mu-BLQ = mv$ with $Q = CBLv$, so $v = \dfrac{mu}{m+CB^2L^2}$.
+C: [2] A $24\ \text{V}$ d.c. motor has a coil of resistance $2.0\ \Omega$. What is the greatest mechanical power it can give, at any load? | $288\ \text{W}$ | $144\ \text{W}$ | *$72\ \text{W}$ | $36\ \text{W}$ | $P = (V-IR)I$ is greatest at half the jammed current: $I = 6.0\ \text{A}$ and $E_b = 12\ \text{V}$. $288\ \text{W}$ is the heating when jammed.
+C: [2] An eddy brake works at low speed. Its magnet is changed for one with twice the field, and its plate for one of half the thickness. At the same speed the drag is | half as large | *twice as large | four times as large | the same | The drag goes as $B^2$ times the volume of metal in the field: $4\times\tfrac12 = 2$.
+C: [3] Two equal superconducting rings are used. Ring 1 is cooled with no field, then a field is switched on and off again. Ring 2 is cooled in the same field, which is then switched off. At the end, a current flows in | both rings | ring 1 only | neither ring | *ring 2 only | Each ring keeps the flux it had when it was cooled: zero for ring 1, and the full flux for ring 2, which now has to make it by itself.
+C: [3] A ring of aluminium is thrown up by a coil that carries mains current. Cooled in liquid nitrogen it goes much higher. The best reason is that, in the cold ring, | *the current is larger and more nearly opposite to that of the coil | the flux through the ring is larger and also changes more quickly than before | the weight of the ring is smaller | the current is now in step with the emf | With a smaller $R$ the current grows, and the inductance counts for more, so the current lags further behind its emf. In step with the emf there would be no average push at all.
+N: [2] A rod slides at $2.0\ \text{m s}^{-1}$ along rails $0.40\ \text{m}$ apart, away from the end where they are joined. At one moment it is $0.60\ \text{m}$ from that end, in a field of $0.50\ \text{T}$ that is falling at $0.80\ \text{T s}^{-1}$. Find the size of the emf. Give your answer in V to 3 s.f. = 0.208 ~ 0.001
+N: [2] Rods of mass $0.20\ \text{kg}$ and $0.30\ \text{kg}$ lie across smooth rails $0.30\ \text{m}$ apart in a vertical field of $0.60\ \text{T}$. The lighter one is kicked at $5.0\ \text{m s}^{-1}$. Find the charge that flows before the current stops. Give your answer in C to 3 s.f. = 3.33 ~ 0.02
+N: [3] Two rods, each of mass $0.15\ \text{kg}$, lie across smooth rails $0.40\ \text{m}$ apart in a vertical field of $0.50\ \text{T}$. The resistance of the circuit is $0.12\ \Omega$. One is kicked towards the other at $3.0\ \text{m s}^{-1}$. Find the least starting distance between them if they are not to touch. Give your answer in m to 3 s.f. = 0.675 ~ 0.003
+N: [3] A capacitor of $0.20\ \text{F}$, charged to $80\ \text{V}$, is joined to smooth rails $0.080\ \text{m}$ apart in a field of $1.5\ \text{T}$. A rod of mass $4.0\ \text{g}$ lies across them. Find its final speed. Give your answer in m s⁻¹ to 3 s.f. = 279 ~ 1
+N: [2] A $12\ \text{V}$ motor takes $16\ \text{A}$ at the moment of switching on, and $2.0\ \text{A}$ when it runs at $3000$ revolutions per minute. Find its speed when it takes $6.0\ \text{A}$. Give your answer in revolutions per minute to 3 s.f. = 2140 ~ 10
+N: [3] A metal disc of radius $0.15\ \text{m}$ and moment of inertia $0.020\ \text{kg m}^2$ spins at $40\ \text{rad s}^{-1}$ in a field of $0.80\ \text{T}$ along its axle. Axle and rim are joined through a resistor. Ignoring friction, find the charge that passes before it stops. Give your answer in C to 3 s.f. = 88.9 ~ 0.4
+N: [2] A ring of radius $25\ \text{mm}$ and self inductance $0.12\ \mu\text{H}$ is cooled until it superconducts, with a field of $0.040\ \text{T}$ straight through it. The magnet is taken away. Find the current in the ring. Give your answer in A to 3 s.f. = 654 ~ 3
+N: [4] A superconducting square frame of side $0.080\ \text{m}$, mass $30\ \text{g}$ and self inductance $0.50\ \mu\text{H}$ carries no current. It slides on a smooth level table at $0.50\ \text{m s}^{-1}$ into a vertical field of $0.20\ \text{T}$ with a straight edge, one side first. How far does that side get into the field? Give your answer in mm to 3 s.f. = 3.83 ~ 0.02
+X: [2] A rod on level rails is driven by a battery of emf $V$ through a total resistance $R$, in a vertical field $B$. The rails are a distance $L$ apart. A constant force $F$ acts against the motion. Find the final steady speed. (in V,F,R,B,L) = V/(B*L)-F*R/(B^2*L^2)
+X: [3] A rod of mass $m$ moves at speed $u$ on smooth rails a distance $L$ apart in a vertical field $B$, when the rails are suddenly joined by an uncharged capacitor $C$ through a resistor. Find the total heat made in the resistor. (in m,u,B,L,C) = m*u^2/2*B^2*L^2*C/(m+B^2*L^2*C)
+X: [3] A rod of mass $m$ can slide down smooth vertical rails a distance $L$ apart, in a horizontal field $B$ at right angles to them. The rails are joined at the top by a coil of inductance $k$, and there is no resistance. The rod is let go from rest, with no current. How far down does it get before it turns back? (in m,g,k,B,L) = 2*m*g*k/(B^2*L^2)
+X: [4] A light ring that does not conduct has mass $m$, radius $r$ and charge $q$ spread evenly round it. It lies on a smooth table in a uniform vertical field $B$, which is then switched off. Find the angular speed of the ring. Ignore the field of the ring itself. (in q,B,m) = q*B/(2*m)
+Q: [5] A loop consists of resistors $R_1$ and $R_2$ joined at A and B. It surrounds a long solenoid whose flux $\Phi$ grows at a steady rate. Voltmeters of very high resistance are joined to A and B, one on each side of the loop. Explain why their readings differ, find the size of each, and find the difference.
++ emf round the loop is dΦ/dt and the current is (dΦ/dt)/(R1 + R2) :: dΦ/dt|rate of change of flux|R1 + R2|R_1+R_2
++ the loop made of a meter and the nearer resistor contains no changing flux :: no flux|no changing flux|does not contain|outside|no emf
++ so each meter reads the IR of the resistor on its own side :: IR|own side|nearer resistor|across its
++ the readings have opposite signs, because the current goes down one side and up the other :: opposite sign|opposite|down one|up the other
++ they differ by dΦ/dt, so there is no single voltage between A and B :: differ by|difference|sum|no single|path
+A: The flux inside the loop changes, so there is an emf $\dfrac{d\Phi}{dt}$ round it and a current $I = \dfrac{d\Phi/dt}{R_1+R_2}$. Look at the loop formed by the left meter, its leads and $R_1$. The solenoid is outside that loop, so it has no emf, and the meter reads $IR_1$. In the same way the right meter reads $IR_2$. Round the ring the current goes from A to B through one resistor and from B to A through the other, so with the same lead at A the readings have opposite signs: $+IR_1$ and $-IR_2$. They differ by $I(R_1+R_2) = d\Phi/dt$. Near a changing flux the work done on a charge depends on the path, so "the voltage between A and B" is not one number.
+Q: [5] Two rods of masses $m_1$ and $m_2$ lie across smooth level rails a distance $L$ apart, in a vertical field $B$. The total resistance $R$ is constant. Rod 1 is set moving at $u$ towards rod 2. (a) Explain why the total momentum is conserved. (b) Find the final speed and the heat. (c) Show that the distance between the rods falls by $\dfrac{m_1m_2uR}{(m_1+m_2)B^2L^2}$.
++ the same current flows in opposite directions through the rods, so the forces BIL are equal and opposite :: equal and opposite|opposite directions|same current
++ no other horizontal force, so momentum is conserved :: no external|no other|smooth|momentum is conserved
++ current stops when the rods have equal speeds: v = m1 u/(m1 + m2) :: m1 u/(m1|m_1u|same speed|equal speed
++ heat = ½ m1 m2 u²/(m1 + m2) :: m1 m2 u|m_1m_2|reduced mass|kinetic energy lost
++ charge: BLQ = m2 v, and QR = BL Δx :: BLQ|QR|BLΔx|flux
+A: (a) The rods and rails form one circuit, so the same current flows through both rods, in opposite directions across the rails. The forces $BIL$ on them are therefore equal and opposite at every moment, and no other horizontal force acts. The total momentum is constant. (b) The current stops when the flux between the rods is steady, that is when they have the same speed: $v = \dfrac{m_1u}{m_1+m_2}$. Heat $= \tfrac12m_1u^2-\tfrac12(m_1+m_2)v^2 = \dfrac{m_1m_2u^2}{2(m_1+m_2)}$. (c) The impulse on rod 2 is $BLQ = m_2v$, so $Q = \dfrac{m_1m_2u}{(m_1+m_2)BL}$. Also $Q = \dfrac{\Delta\Phi}R = \dfrac{BL\,\Delta x}R$. Hence $\Delta x = \dfrac{QR}{BL} = \dfrac{m_1m_2uR}{(m_1+m_2)B^2L^2}$.
+Q: [6] A capacitor $C$ charged to $V_0$ is joined to smooth rails a distance $L$ apart in a field $B$, with a rod of mass $m$ across them. (a) Find the final speed of the rod. (b) Show that the fraction of the stored energy given to the rod is $\dfrac{mM}{(m+M)^2}$, where $M = B^2L^2C$. (c) Show that this is at most $\tfrac14$, and find how the energy is shared in that case.
++ the current stops when the capacitor's voltage equals BLv :: = BLv|BLv|back emf
++ impulse: mv = BLQ with Q = C(V0 − BLv) :: BLQ|C(V|charge that has left|impulse
++ v = BLCV0/(m + B²L²C) :: BLCV|m + B|m+B
++ ratio of ½mv² to ½CV0² gives mM/(m + M)² :: mM/(m|m M/(m|ratio
++ (m + M)² − 4mM = (m − M)² ≥ 0, so the fraction is at most 1/4, when m = M :: 1/4|quarter|m = M|25%
++ then a quarter stays in the capacitor and half becomes heat :: half|heat|quarter stays|capacitor keeps
+A: (a) The rod stops gaining speed when the current is zero, that is when the capacitor is at $BLv$. The charge that has passed is $Q = C(V_0-BLv)$, and the impulse is $BLQ = mv$. So $mv = BLC(V_0-BLv)$ and $v = \dfrac{BLCV_0}{m+B^2L^2C}$. (b) $\dfrac{mv^2}{CV_0^2} = \dfrac{mB^2L^2C}{(m+M)^2} = \dfrac{mM}{(m+M)^2}$. (c) $(m+M)^2-4mM = (m-M)^2 \ge 0$, so the fraction is never more than $\tfrac14$, and it is $\tfrac14$ for $m = M$. Then $BLv = \dfrac{MV_0}{2M} = \tfrac12V_0$, so the capacitor keeps $\tfrac14$ of its energy. The remaining half has become heat.
+Q: [5] A d.c. motor works from a fixed supply $V$. Its coil has resistance $R$, and friction can be ignored. (a) Explain why the current rises when the load is increased. (b) Show that the mechanical power is $VI-I^2R$ and find its greatest value. (c) Find the efficiency at that point, and say why motors are not run there.
++ a larger load slows the motor, so the back emf falls :: slows|slower|back emf falls|smaller back emf
++ current is (V − E)/R, so it rises :: (V − E|V - E|(V-E|rises
++ mechanical power = back emf × current = (V − IR) I :: (V − IR|(V-IR|V - IR|back emf
++ greatest at I = V/2R, and equal to V²/4R :: V^2/4R|V²/4R|V/2R|V^2/(4R
++ efficiency is 50%, half of the input heats the coil; a smaller current gives better efficiency and a cooler coil :: 50%|half|overheat|hot|heat
+A: (a) The coil turning in the field makes a back emf $E$ proportional to its speed, and $I = (V-E)/R$. A heavier load slows the motor, $E$ falls, and $I$ rises until the torque matches the load. (b) $V = E+IR$, so $VI = EI+I^2R$. The supply gives $VI$ and the coil is heated by $I^2R$, so the mechanical power is $EI = VI-I^2R$. Complete the square: $P = \dfrac{V^2}{4R}-R\left(I-\dfrac V{2R}\right)^2$, so the greatest value is $\dfrac{V^2}{4R}$ at $I = \dfrac V{2R}$. (c) There $E = \tfrac12V$, so the efficiency is $E/V = 50\%$: the coil is heated as strongly as the load is driven. At a smaller current most of the energy goes to the load and the coil stays cool.
+Q: [8] A square frame of side $a$, mass $m$ and self inductance $L$ has no resistance and carries no current. It is held upright with its lower side at the top edge of a region of uniform horizontal field $B$, at right angles to the frame, and let go. (a) Explain why the total flux through the frame stays zero. (b) Find the current when the lower side is at a depth $x$. (c) Show that the frame moves in simple harmonic motion, and find the frequency and the greatest depth. (d) Check the energy at the greatest depth. (e) Say in a few words what changes if the frame has resistance.
++ no resistance, so the sum of IR round the loop is zero and the flux cannot change :: no resistance|IR = 0|cannot change|dΦ/dt = 0
++ L I = B a x, so I = Bax/L :: Bax/L|B a x|BaxL|= LI
++ force on the lower side is upwards, B a I = B²a²x/L :: B^2a^2|B²a²|BaI|upwards
++ equation of motion: m x'' = mg − (B²a²/L) x :: mg −|mg -|mg-|restoring|SHM
++ angular frequency Ba/√(mL), frequency Ba/(2π√(mL)) :: sqrt(mL)|√(mL)|\sqrt{mL}|Ba/
++ greatest depth 2mgL/(B²a²) :: 2mgL|2 m g L|twice
++ energy: mgx = ½ L I² at the lowest point :: LI^2|LI²|½LI|stored
++ with resistance the flux leaks in, the current dies away, the motion is damped and the frame sinks :: damped|sinks|heat|falls through|dies
+A: (a) Round the frame $\sum IR = 0$, so $d\Phi/dt = 0$: the total flux keeps its first value, zero. (b) Outside flux $Bax$ plus own flux must be zero, so in size $LI = Bax$ and $I = Bax/L$. (c) The field pushes the lower side up with $BaI = \dfrac{B^2a^2}Lx$. The forces on the two upright sides cancel. So $m\ddot x = mg-\dfrac{B^2a^2}Lx$, which is simple harmonic motion about $x_0 = \dfrac{mgL}{B^2a^2}$ with $\omega = \dfrac{Ba}{\sqrt{mL}}$ and frequency $\dfrac{Ba}{2\pi\sqrt{mL}}$. It starts from rest at the top, so the greatest depth is $2x_0 = \dfrac{2mgL}{B^2a^2}$ (as long as this is less than $a$). (d) There $\tfrac12LI^2 = \dfrac{B^2a^2(2x_0)^2}{2L} = 2mgx_0$, and the frame has fallen $2x_0$, so gravity has given $2mgx_0$. They agree. (e) With resistance, flux leaks into the frame and the current dies away. The motion is damped, energy turns into heat, and the frame slowly sinks through.

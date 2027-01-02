@@ -141,11 +141,12 @@
             { s: '$v-u = 0.60$', why: '$u$ and $v$ swap', n: 'In the second place, u and v have swapped. So the lens has moved by v minus u. That is nought point six.' },
             { s: '$v = 0.90$, $u = 0.30\\,\\text{m}$', why: 'add, and subtract', n: 'Add them and halve. V is nought point nine, and u is nought point three.' },
             { s: '$f = \\dfrac{uv}{u+v} = \\dfrac{0.27}{1.20} = 0.225\\,\\text{m}$', why: 'the lens formula turned over', n: 'So f is u v over u plus v. Twenty two and a half centimetres. And nobody had to find the middle of a thick lens.' } ] },
-        { k: 'q', q: 'A lens throws an image of a window on a wall. You cover the lower half of the lens with a card. What happens to the image?',
-          o: ['lower half gone', 'upper half gone', 'whole, but dimmer', 'whole, but smaller'], c: 2, a: 'It stays whole, but dimmer',
+        { k: 'q', q: 'A lens makes an image. You cover the lower half of the lens with a card. Now the image is:',
+          qn: 'A lens makes an image. You cover the lower half of the lens with a card. What happens to the image?',
+          o: ['half gone', 'blurred', 'dimmer', 'smaller'], c: 2, a: 'It stays whole, but dimmer',
           fig: [{ t: 'path', pts: lens(740, 290, 130, 26), col: 'ink', fill: GLASS(.22), close: true, w: 3 }, { t: 'path', pts: [[700, 296], [780, 296], [780, 440], [700, 440]], col: 'ink', fill: '#5d4a2c', close: true, w: 3 }, { t: 'text', x: 740, y: 368, s: 'card', al: 'c' }],
-          w: ['Every point of the window lights the whole lens', 'So each half of the lens makes a complete image', 'Half of the light: half as bright'],
-          an: 'It stays whole, and it gets dimmer. Every point of the window sends light to all of the lens, so the upper half alone makes a complete picture.' } ] },
+          w: ['Every point of the object lights the whole lens', 'So each half of the lens makes a complete image', 'Half of the light: half as bright'],
+          an: 'It stays whole, and it gets dimmer. Every point of the object sends light to all of the lens, so the upper half alone makes a complete picture.' } ] },
 
       { t: 'Telescopes and threads of glass', sub: 'Two lenses, and a race', s: [
         { k: 'draw', h: 'Small angle in, large angle out',

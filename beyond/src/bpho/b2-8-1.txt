@@ -1,6 +1,204 @@
 == b2-8-1
-S: Being written.
+S: In 2011 a careful experiment found neutrinos that beat light by sixty nanoseconds. Fifteen thousand events agreed. The cause was a plug that was not pushed in. In this lesson you will learn what more data can cure and what it cannot, pull hidden lengths out of an intercept, get the size of a meteor crater from marbles dropped in sand, and catch a wrong law by looking at what the line leaves over.
 <<<
-## Being written
-Soon.
+## Sixty nanoseconds too early
+Neutrinos were sent through the rock from Geneva to a laboratory in Italy, $730\ \text{km}$ away. Light would take $2.43\ \text{ms}$. The neutrinos seemed to arrive $60\ \text{ns}$ sooner, and the stated uncertainty was about $10\ \text{ns}$. By the rules of chance, six uncertainties is as good as certain.
+It was wrong. Months of checks found a loose fibre-optic plug that delayed a clock signal, and a clock that ran slightly off. With both put right, the neutrinos went at the speed of light.
+So there are two kinds of error, and they need different cures.
+!fig {"t":"draw","h":196,"e":["ring 120 82 56 dim","ring 120 82 34 dim","ring 120 82 12 dim","disc 90 94 4 red","disc 142 52 4 red","disc 128 116 4 red","disc 104 56 4 red","disc 156 92 4 red","disc 112 86 4 red","disc 134 76 4 red","text 120 162 ink |random: average it","ring 350 82 56 dim","ring 350 82 34 dim","ring 350 82 12 dim","disc 378 56 4 red","disc 383 51 4 red","disc 375 49 4 red","disc 385 59 4 red","disc 380 54 4 red","disc 377 62 4 red","disc 387 53 4 red","text 350 162 ink |systematic: find the cause"]} | The left one looks worse. But its mean is near the middle, and more shots bring it nearer. On the right, more shots only make you surer of the wrong place.
+!def Random error | Scatter that differs from one reading to the next. Averaging $N$ readings makes it smaller by $\sqrt N$.
+!def Systematic error | A shift that is the same in every reading. Averaging does nothing to it. You find it by a different method, a check on something known, or the intercept of a graph.
+## Uncertainty in two minutes
+For a product or a power, add **percentages**, each times its power. For a sum or difference, add **absolute** uncertainties.
+$$y = \frac{a^pb^q}{c^r}\quad\Rightarrow\quad\frac{\Delta y}y = p\frac{\Delta a}a+q\frac{\Delta b}b+r\frac{\Delta c}c$$
+That is the worst case, as if all the errors pulled the same way. Independent errors often cancel in part, so many people add squares instead and take the root: $\left(\dfrac{\Delta y}y\right)^2 = \left(p\dfrac{\Delta a}a\right)^2+\dots$ Say which you use.
+For anything odd, such as $\sin\theta$ or $e^{-x}$, put in the value and then the value plus its uncertainty, and see how far the answer moves.
+### Worked example 1: find the weakest link
+Young's modulus of a wire is $E = \dfrac{4FL}{\pi d^2x}$. The uncertainties are: $F$ $0.5\%$, $L$ $0.1\%$, $d = 0.38\pm0.01\ \text{mm}$, $x = 1.50\pm0.03\ \text{mm}$. Find the percentage uncertainty in $E$. What should be measured better?
+$d$: $\dfrac{0.01}{0.38} = 2.6\%$, and it is squared, so $5.3\%$. $x$: $2.0\%$.
+Worst case: $0.5+0.1+5.3+2.0 = 7.9\%$.
+By squares: $\sqrt{0.5^2+0.1^2+5.3^2+2.0^2} = 5.7\%$. That is hardly more than the diameter alone.
+Buy a better micrometer. A longer ruler would be a waste of money: with $L$ perfect, the answer moves from $7.9$ to $7.8$.
+!key Before you improve anything, find the largest term. In a sum of squares it is nearly the whole answer.
+!warn A small difference of two large numbers is a disaster. $10.0\pm0.1$ less $9.6\pm0.1$ is $0.4\pm0.2$: one per cent in, fifty per cent out. Measure the difference itself.
+## Counting has its own uncertainty
+Nuclei decay at random. If you count $N$, the count would scatter by about $\sqrt N$ if you did it again. So the percentage uncertainty is $\dfrac1{\sqrt N}$: $100$ counts give $10\%$, and $10\,000$ give $1\%$. Each extra figure costs a hundred times as long.
+### Worked example 2: a weak source
+In $10$ minutes a counter gives $1480$ with a source and $620$ without. Find the count rate due to the source, with its uncertainty.
+Difference: $1480-620 = 860$ in $600\ \text{s}$, so $1.43\ \text{s}^{-1}$.
+Uncertainty: the two counts are independent, so add squares: $\sqrt{1480+620} = 46$. (The square of $\sqrt N$ is just $N$.)
+Rate: $1.43\pm0.08\ \text{s}^{-1}$.
+Counts subtract. Their uncertainties do not.
+### Do two results agree?
+One group finds $g = 9.79\pm0.05$ and another $9.86\pm0.02\ \text{m s}^{-2}$. Look at the difference and its own uncertainty: $0.07\pm0.054$, since $\sqrt{0.05^2+0.02^2} = 0.054$. The difference is only $1.3$ times its uncertainty. That happens all the time by chance, so they agree. Beyond about $2$ you should worry, and beyond $3$ something is wrong with one of them, or with both.
+To join them, trust the better one more. Give each a weight $\dfrac1{(\Delta x)^2}$: here $400$ and $2500$. The joint value is $\dfrac{400(9.79)+2500(9.86)}{2900} = 9.85$, with uncertainty $\dfrac1{\sqrt{2900}} = 0.02$. The weaker result has hardly moved it.
+## Make it straight, and make the intercept work
+Your eye is poor at curves and excellent at straight lines. So write the law as $Y = mX+c$, where $X$ and $Y$ are things you can work out from the readings.
+| law | plot | gradient | intercept |
+| $T = 2\pi\sqrt{m/k}$ | $T^2$ against $m$ | $4\pi^2/k$ | $0$, or the mass you forgot |
+| $V = \mathcal E-Ir$ | $V$ against $I$ | $-r$ | $\mathcal E$ |
+| $V = \mathcal E\dfrac{R}{R+r}$ | $\dfrac1V$ against $\dfrac1R$ | $\dfrac r{\mathcal E}$ | $\dfrac1{\mathcal E}$ |
+| $N = N_0e^{-\lambda t}$ | $\ln N$ against $t$ | $-\lambda$ | $\ln N_0$ |
+| $y = ax^n$ | $\log y$ against $\log x$ | $n$ | $\log a$ |
+| $C = \dfrac k{(d+d_0)^2}$ | $\dfrac1{\sqrt C}$ against $d$ | $\dfrac1{\sqrt k}$ | $\dfrac{d_0}{\sqrt k}$ |
+The last line shows the best trick in this lesson. An unknown shift $d_0$, which would spoil every single reading, goes into the intercept and leaves the gradient clean.
+### Worked example 3: how deep is the source?
+A gamma source is sealed somewhere inside a holder. With the detector at $d$ from the front of the holder, the corrected count rates are
+| $d$ / cm | $5.0$ | $10.0$ | $15.0$ | $20.0$ | $25.0$ |
+| $C$ / s⁻¹ | $1310$ | $425$ | $214$ | $125$ | $84$ |
+Does the inverse square law hold? If so, how far behind the front is the source?
+Try it without thinking: $5$ to $25\ \text{cm}$ is a factor of $5$, so the rate should fall $25$ times. It falls $15.6$ times. The law seems to fail.
+But the true distance is $d+d_0$. So plot $\dfrac1{\sqrt C}$ against $d$.
+| $d$ / cm | $5.0$ | $10.0$ | $15.0$ | $20.0$ | $25.0$ |
+| $1/\sqrt C$ (in $10^{-3}\ \text{s}^{1/2}$) | $27.6$ | $48.5$ | $68.4$ | $89.4$ | $109.1$ |
+!fig {"t":"chart","x":[-9,28],"y":[0,125],"h":290,"lx":"d / cm","ly":"1/√C, in 10^{-3} s^{1/2}","xt":[[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"]],"yt":[[50,"50"],[100,"100"]],"c":[{"f":"4.078*x+7.44","from":0,"to":27,"col":"t"},{"f":"4.078*x+7.44","from":-1.824,"to":0,"col":"t","dash":1}],"pts":[{"x":5,"y":27.6},{"x":10,"y":48.5},{"x":15,"y":68.4},{"x":20,"y":89.4},{"x":25,"y":109.1},{"x":-1.824,"y":0,"col":"red","lab":"the source","dx":-76,"dy":-16}]} | The line does not go through the origin, and that is the answer, not a mistake.
+It is straight, so the law holds. Gradient: $\dfrac{109.1-27.6}{20.0} = 4.08$. Intercept: $7.4$.
+$d_0 = \dfrac{\text{intercept}}{\text{gradient}} = \dfrac{7.4}{4.08} = 1.8\ \text{cm}$.
+Follow the line back to zero and it points at the source.
+## The best line, and the worst one you would accept
+By eye: a clear ruler, as many points above as below all along the line, and do not force it through the origin. Take the gradient from two points **on the line**, far apart, not from two readings.
+For the uncertainty, draw the steepest line that still goes through nearly all the error bars, and the shallowest. Then
+$$\Delta m = \tfrac12(m_{\max}-m_{\min}).$$
+### Worked example 4: a tired cell
+The voltage across a cell, each $\pm0.02\ \text{V}$, at different currents:
+| $I$ / A | $0.20$ | $0.40$ | $0.60$ | $0.80$ | $1.00$ |
+| $V$ / V | $1.42$ | $1.29$ | $1.19$ | $1.05$ | $0.94$ |
+!fig {"t":"chart","x":[0,1.15],"y":[0.7,1.65],"h":330,"lx":"I / A","ly":"V / V","xt":[[0.2,"0.2"],[0.4,"0.4"],[0.6,"0.6"],[0.8,"0.8"],[1,"1.0"]],"yt":[[1,"1.0"],[1.2,"1.2"],[1.4,"1.4"]],"c":[{"f":"1.538-0.6*x","from":0,"to":1.1,"col":"t"},{"f":"1.57-0.65*x","from":0,"to":1.1,"col":"red","dash":1,"lab":"steepest","at":0.7,"dx":-24,"dy":34},{"f":"1.51-0.55*x","from":0,"to":1.1,"col":"gold","dash":1,"lab":"shallowest","at":0.98,"dx":20,"dy":-22},{"p":[[0.2,1.4],[0.2,1.44]],"col":"ink"},{"p":[[0.4,1.27],[0.4,1.31]],"col":"ink"},{"p":[[0.6,1.17],[0.6,1.21]],"col":"ink"},{"p":[[0.8,1.03],[0.8,1.07]],"col":"ink"},{"p":[[1.0,0.9199999999999999],[1.0,0.96]],"col":"ink"}],"pts":[{"x":0.2,"y":1.42},{"x":0.4,"y":1.29},{"x":0.6,"y":1.19},{"x":0.8,"y":1.05},{"x":1.0,"y":0.94}]} | The best line, and the two worst lines that still pass through the error bars (each ±0.02 V, hardly larger than the dots).
+Best line: $V = 1.54-0.60I$, so $r = 0.60\ \Omega$ and $\mathcal E = 1.54\ \text{V}$.
+Steepest: from the top of the first bar to the bottom of the last, $\dfrac{0.92-1.44}{0.80} = -0.65$. Shallowest: $\dfrac{0.96-1.40}{0.80} = -0.55$.
+$r = 0.60\pm0.05\ \Omega$.
+These two lines meet the axis at $1.57$ and $1.51$, so $\mathcal E = 1.54\pm0.03\ \text{V}$.
+Notice what the graph has done for you. If the voltmeter always shows $0.05\ \text{V}$ too much, $\mathcal E$ is wrong but $r$ is not. A gradient does not see a constant shift.
+## Which law? Two quick tests, then logs
+You have a curve and no formula. Before you plot anything:
+- Equal **steps** in $x$ give equal **factors** in $y$: exponential. Plot $\ln y$ against $x$.
+- Equal **factors** in $x$ give equal **factors** in $y$: a power law. Plot $\log y$ against $\log x$.
+### Worked example 5: from a marble to a meteor
+A class drops steel balls into sand and measures the width $D$ of the crater for an energy $E$ of impact.
+| $E$ / J | $0.010$ | $0.040$ | $0.16$ | $0.64$ |
+| $D$ / cm | $2.9$ | $4.1$ | $5.7$ | $8.2$ |
+Find the law. What does it give for the crater in Arizona, made by about $4\times10^{16}\ \text{J}$?
+Each time $E$ goes up $4$ times, $D$ goes up $1.4$ times. Equal factors: a power law.
+!fig {"t":"chart","x":[-2.4,0.4],"y":[0.3,1.1],"h":290,"lx":"E / J","ly":"D / cm","xt":[[-2,"0.01"],[-1,"0.1"]],"yt":[[0.47712125471966244,"3"],[0.6989700043360189,"5"],[1.0,"10"]],"c":[{"f":"0.2487*x+0.959","from":-2.3,"to":0.3,"col":"t"}],"pts":[{"x":-2.0,"y":0.4623979978989561},{"x":-1.3979400086720375,"y":0.6127838567197355},{"x":-0.7958800173440752,"y":0.7558748556724915},{"x":-0.1938200260161128,"y":0.9138138523837167},{"x":0,"y":0.959,"col":"red","lab":"9.1 cm at 1 J","dx":-122,"dy":-4}]} | Both scales are logarithmic: equal distances are equal factors. The gradient is a quarter.
+Gradient of $\log D$ against $\log E$: $\dfrac{\log(8.2/2.9)}{\log(64)} = 0.25$. So $D\propto E^{1/4}$.
+At $E = 1\ \text{J}$ the line gives $D = 9.1\ \text{cm}$.
+Arizona: $D = 0.091\times(4\times10^{16})^{1/4} = 0.091\times14\,100 = 1.3\ \text{km}$. The real one is $1.2\ \text{km}$.
+Why $\tfrac14$? To make the hole, sand of mass about $\rho D^3$ must be lifted by about $D$. That takes $\rho gD^4$.
+We went from a marble to a megatonne, and it worked because the same physics, weight, decides at both ends. Without that reason, you may not go beyond your data.
+## Look at what is left over
+A graph can look straight and not be. Take away the line and plot the **residuals**: reading minus line. Now you can use a scale a hundred times larger.
+- Scatter with no pattern: the law is fine, and the size of the scatter is your real uncertainty.
+- A bow: the law bends.
+- A fan that opens: the uncertainty grows with $x$.
+- One point far out: check that reading before you blame nature.
+### Worked example 6: a straight line that gives the wrong $g$
+A light ball falls a distance $s$ in a time $t$, from $0.2$ to $1.0\ \text{s}$. Plotted as $s$ against $t^2$, nine points lie close to a straight line with gradient $4.43\ \text{m s}^{-2}$. So $g = 2\times4.43 = 8.87\ \text{m s}^{-2}$, which is $10\%$ low. The residuals in centimetres are $-4.8$, $-2.8$, $-0.4$, $2.0$, $3.7$, $4.5$, $3.5$, $0.2$, $-5.9$. The distances are good to $0.5\ \text{cm}$. What is wrong?
+!fig {"t":"chart","x":[0,1.08],"y":[-8,8],"h":270,"lx":"t^2 / s^2","ly":"reading − line, in cm","xt":[[0.25,"0.25"],[0.5,"0.5"],[0.75,"0.75"]],"yt":[[-5,"−5"],[5,"5"]],"c":[{"p":[[0.04000000000000001,-4.8],[0.09,-2.8],[0.16000000000000003,-0.4],[0.25,2.0],[0.36,3.7],[0.48999999999999994,4.5],[0.6400000000000001,3.5],[0.81,0.2],[1.0,-5.9]],"col":"red","dash":1}],"pts":[{"x":0.04,"y":-4.8},{"x":0.09,"y":-2.8},{"x":0.16,"y":-0.4},{"x":0.25,"y":2.0},{"x":0.36,"y":3.7},{"x":0.49,"y":4.5},{"x":0.64,"y":3.5},{"x":0.81,"y":0.2},{"x":1.0,"y":-5.9}]} | What the straight line leaves over. Scatter would jump about. This is a bow.
+They run from low to high to low again: a bow, and ten times larger than the uncertainty. So $s$ is not proportional to $t^2$. The ball gains speed more slowly as it goes: air resistance.
+Use only the early points, or take $s/t^2$ for each time and follow it back to $t = 0$. There the drag has not begun, and you get $g$.
+More readings would have made the wrong answer look more certain.
+## Reading a strange graph
+A Round 2 graph may show something you have never met. Ask six things. What are the axes and units? What does the **gradient** mean (its units tell you)? Does the **area** mean anything? What happens at zero? What does it tend to? Where does it bend, and why there?
+### Worked example 7: a kettle that gives up
+A heater of $50\ \text{W}$ warms $0.25\ \text{kg}$ of water in a thin cup. The water starts at room temperature.
+!fig {"t":"chart","x":[0,5200],"y":[0,72],"h":290,"lx":"time / s","ly":"temperature above the room / K","xt":[[1260,"1260"],[2500,"2500"],[3750,"3750"]],"yt":[[20,"20"],[40,"40"],[60,"60"]],"c":[{"f":"60*(1-exp(-x/1260))","col":"t"},{"f":"x/21","from":0,"to":1400,"col":"red","dash":1,"lab":"tangent at the start","at":1400,"dx":82,"dy":2},{"f":"60","col":"dim","dash":1}],"pts":[{"x":1260,"y":60,"col":"red"}]} | The tangent at the start reaches the final level after 1260 s.
+At the start nothing is lost, so the gradient is $\dfrac P{mc}$. Read it: $60\ \text{K}$ in $1260\ \text{s}$ along the tangent, so $0.048\ \text{K s}^{-1}$.
+$mc = \dfrac{50}{0.0476} = 1050\ \text{J K}^{-1}$, and $c = 4200\ \text{J kg}^{-1}\ \text{K}^{-1}$.
+At the end it is flat, $60\ \text{K}$ above the room. All $50\ \text{W}$ are lost: $\dfrac{50}{60} = 0.83\ \text{W}$ for each kelvin.
+One curve, two answers. One came from the start and the other from the end. The middle only tells you that both are at work.
+## Design an experiment
+When asked to plan one, give these, in this order: the law and what you will plot; what you change, what you measure and what you keep the same; the instruments with their uncertainty; the range, and where the readings go; how the result comes from gradient or intercept; the largest error and what you do about it.
+### Worked example 8: how many swings?
+You start and stop a watch with a total error of $0.2\ \text{s}$. A pendulum has a period near $1.5\ \text{s}$. You want $g$ to $2\%$. How many swings must you time?
+$g = \dfrac{4\pi^2L}{T^2}$, so $2\%$ in $g$ allows $1\%$ in $T$, if $L$ is much better than that.
+$\dfrac{0.2}{n\times1.5}\le0.01$, so $n\ge13.3$. Time $14$ swings, or $20$ to be safe.
+The error of the watch is shared between all the swings. Timing one swing twenty times and averaging would be $\sqrt{20}$ times worse, for the same work.
+!exam Graph marks are the cheapest marks of all. Label the axes with quantity and unit, choose scales that fill the page, draw small crosses, draw the line, and mark the two points that you use for the gradient. Then give the value, the uncertainty and the unit.
+!exam Give an uncertainty to one figure (two if it starts with $1$), and round the value to the same place: $0.60\pm0.05$, not $0.6013\pm0.0487$. Keep more figures while you work.
+### Olympiad corner
+#### How to share your time between source and background
+You have a time $T$ in all for counting. The rate with the source is $a$, and without it $b$. How long should you spend on each?
+In a time $t_1$ you count $at_1$, so the rate has an uncertainty whose square is $\dfrac{at_1}{t_1^2} = \dfrac a{t_1}$. For the background it is $\dfrac b{t_2}$.
+Make $\dfrac a{t_1}+\dfrac b{T-t_1}$ as small as possible: $-\dfrac a{t_1^2}+\dfrac b{t_2^2} = 0$, so
+$$\frac{t_1}{t_2} = \sqrt{\frac ab}.$$
+For a source that only doubles the rate, spend $1.4$ times as long on it. If the source is a hundred times stronger than the background, ten times as long. Half and half is a good choice only for a very weak source.
+#### The blind spot of every good physicist
+People stop looking for errors when the answer looks right. After Millikan's charge of the electron turned out slightly low, the next measurements crept up towards the true value over years, one cautious step at a time. Feynman told this story to new students. The cure is used today in large experiments: hide the answer, with a secret number added, until all the checks are done.
+!key More data make a random error small. Only a new idea finds a systematic one.
 >>>
+F: $\dfrac{\Delta y}y = p\dfrac{\Delta a}a+q\dfrac{\Delta b}b$ :: worst case for $y = a^pb^q$; add squares instead for independent errors
+F: $\dfrac{\Delta N}N = \dfrac1{\sqrt N}$ :: a count of $N$ random events
+F: $\Delta(\text{mean}) = \dfrac{\Delta x}{\sqrt N}$ :: random error of the mean of $N$ readings
+F: $\Delta m = \tfrac12(m_{\max}-m_{\min})$ :: gradient from the steepest and shallowest acceptable lines
+F: $n = \dfrac{\log(y_2/y_1)}{\log(x_2/x_1)}$ :: power in $y = ax^n$ from two points on the line
+F: $d_0 = \dfrac{\text{intercept}}{\text{gradient}}$ :: hidden shift when $Y = m(X+d_0)$
+F: $\dfrac{t_1}{t_2} = \sqrt{\dfrac ab}$ :: best sharing of counting time between source ($a$) and background ($b$)
+W: Thinking that more readings cure everything. They cure scatter. A zero error stays as it is.
+W: Forcing the line through the origin. If the law says zero and your line does not, the intercept is telling you something.
+W: Taking a gradient from two readings. Use two points far apart on your line.
+W: Subtracting the uncertainties because the quantities are subtracted. They always add.
+W: Trusting a straight-looking graph. Plot what is left over and look for a pattern.
+C: [1] A student measures a length ten times and takes the mean. Which error does this make smaller? | a zero error of the ruler | *the scatter from reading by eye | a ruler that has shrunk | the wrong temperature in the room | Only the error that changes from one reading to the next is averaged away.
+C: [1] A mass $m$ hangs on a spring of stiffness $k$ and swings with period $T$. Which graph is a straight line through the origin? | $T$ against $m$ | $T$ against $m^2$ | $\dfrac1T$ against $m$ | *$T^2$ against $m$ | $T^2 = \dfrac{4\pi^2}km$.
+N: [1] The diameter of a ball is $12.0\pm0.2\ \text{mm}$. Find the percentage uncertainty in its volume. Give your answer in % to 2 s.f. = 5.0 ~ 0.05
+C: [1] $k = \dfrac{4\pi^2m}{T^2}$, with $m$ known to $1\%$ and $T$ to $2\%$. What is the greatest percentage uncertainty in $k$? | $3\%$ | $4\%$ | *$5\%$ | $2\%$ | $1+2\times2$. The value $3\%$ forgets the square.
+C: [2] A count of $400$ has an uncertainty of $5\%$. How many times as long must you count to reach $1\%$? | *$25$ | $5$ | $20$ | $100$ | $1/\sqrt N$ must be five times smaller, so $N$ is $25$ times as large.
+N: [2] A counter gives $900$ in $5$ minutes with a source and $300$ in $5$ minutes without. Find the uncertainty in the count rate due to the source, adding squares. Give your answer in s⁻¹ to 2 s.f. = 0.12 ~ 0.006
+C: [2] In equal steps of $x$, a quantity $y$ goes $80$, $60$, $45$, $33.8$. Which plot is straight? | $y$ against $x$ | $\log y$ against $\log x$ | $y$ against $\dfrac1x$ | *$\ln y$ against $x$ | Each step multiplies by $\tfrac34$. Equal steps with equal factors mean an exponential.
+N: [2] A graph of $\ln(\text{count rate})$ against time falls in a straight line from $6.20$ at $0\ \text{s}$ to $5.00$ at $30\ \text{s}$. Find the half-life. Give your answer in s to 3 s.f. = 17.3 ~ 0.1
+N: [2] On a graph of $\log y$ against $\log x$ the best line passes through $x = 2.0$, $y = 5.0$ and $x = 8.0$, $y = 40$. Find $n$ in $y = ax^n$. Give your answer to 2 s.f. = 1.5 ~ 0.01
+N: [2] The steepest acceptable line on a graph has gradient $2.46$ and the shallowest $2.22$. Find the uncertainty in the gradient. Give your answer to 2 s.f. = 0.12 ~ 0.002
+C: [2] The residuals of a straight-line graph run low, high, low from left to right. They are much larger than the error bars. What does this mean? | the readings were careless | *the true relation is curved | the gradient was worked out wrongly | more readings are needed | A pattern is not scatter. The line leaves out something that depends on $x$.
+X: [2] Two points on the best line of a log-log graph are $(p,u)$ and $(q,w)$, given as values of $x$ and $y$ and not as logs. Find $n$ in $y = ax^n$. (in p,q,u,w) = ln(w/u)/ln(q/p)
+X: [2] In a time $t$ a counter gives $N$ counts with a source and, in an equal time, $B$ without. Find the uncertainty in the net count rate. Add squares. (in N,B,t) = sqrt(N+B)/t
+C: [3] A voltmeter always shows $0.10\ \text{V}$ too much. Which result for a resistor is not spoiled? | $V/I$ from one reading | the mean of $V/I$ from ten readings | *the gradient of $V$ against $I$ | $V^2/P$ from one reading | A constant shift moves the whole line up. The gradient stays. Averaging does not help.
+N: [3] The period of a pendulum is about $1.5\ \text{s}$, and starting and stopping the watch gives a total error of $0.20\ \text{s}$. What is the smallest whole number of swings that gives the period to $1.0\%$? = 14 ~ 0
+N: [3] A gamma source lies an unknown distance behind the front of its holder. The corrected count rate is $1600\ \text{s}^{-1}$ when the detector is $5.0\ \text{cm}$ from the front, and $400\ \text{s}^{-1}$ at $12.0\ \text{cm}$. How far behind the front is the source? Give your answer in cm to 2 s.f. = 2.0 ~ 0.05
+C: [3] $10.0\pm0.1$ and $9.6\pm0.1$ are measured, and their difference is used. Its greatest percentage uncertainty is | $2\%$ | $1\%$ | $20\%$ | *$50\%$ | The difference is $0.4\pm0.2$. Absolute uncertainties add, and the value is small.
+X: [3] A cell has electromotive force $U$ and internal resistance $r$. You measure the voltage $V$ across different resistors $R$ and plot $\dfrac1V$ against $\dfrac1R$. Find the gradient. (in U,r) = r/U
+N: [3] A tube closed at one end sounds at frequency $f$ when its length is $L = \dfrac v{4f}-c$. A graph of $L$ against $\dfrac1f$ has a gradient of $85.5\ \text{m s}^{-1}$. Find the speed of sound. Give your answer in m s⁻¹ to 3 s.f. = 342 ~ 0.5
+X: [4] The count rate is $a$ with a source and $b$ without it. You have a total time $T$. How long should you count with the source, to make the uncertainty of the difference as small as possible? (in a,b,T) = T*sqrt(a)/(sqrt(a)+sqrt(b))
+Q: [4] Nested paper cake cases are dropped. With $n$ cases together the steady speed $v$ is: $n = 1$: $1.22$; $2$: $1.74$; $3$: $2.10$; $4$: $2.45$; $6$: $2.98\ \text{m s}^{-1}$. It is thought that the drag is $\tfrac12\rho CAv^2$. (a) What should be plotted to get a straight line? (b) Find its gradient. (c) One case has mass $0.40\ \text{g}$ and area $64\ \text{cm}^2$, and air has density $1.2\ \text{kg m}^{-3}$. Find $C$. (d) A friend says the drag might be proportional to $v$. How do the data answer?
++ at steady speed nmg = ½ρCAv² :: nmg|weight equals drag|weight = drag|balance
++ v² against n :: v² against n|v^2 against n|v squared
++ values of v²: 1.49, 3.03, 4.41, 6.00, 8.88 :: 1.49|3.03|4.41|6.0|8.88
++ gradient about 1.48 m² s⁻² :: 1.48|1.47|1.49|1.5
++ gradient = 2mg/(ρCA) :: 2mg
++ C = 0.69 :: 0.69|0.7|0.68
++ v would double from n = 1 to n = 2, but it grows only 1.43 times, near √2 :: √2|sqrt|1.43|1.4|not proportional|double
+A: (a) At steady speed $nmg = \tfrac12\rho CAv^2$, so plot $v^2$ against $n$. (b) $v^2 = 1.49, 3.03, 4.41, 6.00, 8.88\ \text{m}^2\ \text{s}^{-2}$. The line goes nearly through the origin with gradient about $1.48\ \text{m}^2\ \text{s}^{-2}$. (c) Gradient $= \dfrac{2mg}{\rho CA}$, so $C = \dfrac{2(4.0\times10^{-4})(9.81)}{1.2(6.4\times10^{-3})(1.48)} = 0.69$. (d) Then $v$ would be proportional to $n$ and would double from one case to two. It grows by $1.43$, close to $\sqrt2$. So the data agree with $v^2$.
+Q: [5] A gamma source is sealed inside a holder, a distance $d_0$ behind its front. The rate at a distance $d$ from the front is $C = k/(d+d_0)^2$. (a) What should be plotted to get a straight line, and how do you find $d_0$? (b) The corrected rates at $5.0$, $15.0$ and $25.0\ \text{cm}$ are $1310$, $214$ and $84\ \text{s}^{-1}$. Find $d_0$. (c) A student plots $\log C$ against $\log d$ and gets a gradient near $-1.7$. Explain why it is not $-2$. (d) Each rate was found by counting for $100\ \text{s}$. Which reading has the largest percentage uncertainty, and how would you share your time better?
++ 1/√C against d :: 1/√C|1/sqrt(C)|C^(-1/2)|root
++ d₀ = intercept ÷ gradient :: intercept
++ values 27.6, 68.4, 109.1 (× 10⁻³) :: 27.6|68.4|109
++ gradient 4.07 × 10⁻³ per cm and intercept 7.3 × 10⁻³ :: 4.07|4.08|4.1|7.2|7.3|7.4
++ d₀ = 1.8 cm :: 1.8
++ d is not the true distance; d₀ matters more when d is small, so the curve is less steep there :: true distance|d₀|d0|small d|near|offset|shift
++ the last one: fewest counts, so 1/√N is largest :: fewest|smallest count|1/√N|84|25 cm|last
++ count longer at large distances :: longer|more time
+A: (a) $\dfrac1{\sqrt C} = \dfrac{d+d_0}{\sqrt k}$, so plot $1/\sqrt C$ against $d$. Then $d_0$ is the intercept divided by the gradient. (b) In $10^{-3}\ \text{s}^{1/2}$: $27.6$, $68.4$, $109.1$. Gradient $\dfrac{109.1-27.6}{20} = 4.08$, intercept $27.6-5(4.08) = 7.2$, so $d_0\approx1.8\ \text{cm}$. (c) The law is $-2$ in the true distance $d+d_0$. When $d$ changes by a factor, $d+d_0$ changes by a smaller one, above all near the source. So $C$ falls more slowly with $d$ than $d^{-2}$. (d) The reading at $25\ \text{cm}$: $8400$ counts give $1.1\%$, while $131\,000$ give $0.3\%$. Spend less time near and more time far away.
+Q: [4] A heater of $30\ \text{W}$ warms a metal block of mass $0.50\ \text{kg}$ in a cool room. The temperature is plotted against time. At the start the gradient is $0.15\ \text{K s}^{-1}$. After a long time the curve is flat at $45\ \text{K}$ above the room. (a) Find the specific heat capacity. (b) Find the power lost for each kelvin above the room. (c) Explain why the gradient should be taken at the very start. (d) Find the gradient when the block is $15\ \text{K}$ above the room.
++ at the start no heat is lost: P = mc × gradient :: no heat|nothing is lost|P = mc|room temperature
++ c = 30/(0.50 × 0.15) = 400 J kg⁻¹ K⁻¹ :: 400
++ at the end P = loss, 30/45 = 0.67 W K⁻¹ :: 0.67|0.667|2/3
++ later some of the power goes to the room, so the gradient is smaller and c would come out too large :: too large|too big|lost to the room|smaller
++ at 15 K the loss is 10 W, so 20 W are left :: 20 W|10 W|two thirds
++ gradient 0.10 K s⁻¹ :: 0.10|0.1
+A: (a) At the start the block is at room temperature and loses nothing, so $P = mc\times\text{gradient}$ and $c = \dfrac{30}{0.50\times0.15} = 400\ \text{J kg}^{-1}\ \text{K}^{-1}$. (b) When the curve is flat, all $30\ \text{W}$ go to the room: $30/45 = 0.67\ \text{W K}^{-1}$. (c) As soon as the block is warmer than the room, part of the power is lost. The gradient is then smaller, and $c$ would come out too large. (d) Loss $= 0.67\times15 = 10\ \text{W}$. The remaining $20\ \text{W}$ give a gradient of $\dfrac{20}{0.50\times400} = 0.10\ \text{K s}^{-1}$.
+Q: [4] You are to find the speed of sound with a tube closed at one end, a ruler and a phone that plays any note. The tube is loudest when $L+c = \dfrac v{4f}$, where $c$ is a small unknown length, because the wave reaches a little past the open end. (a) Which graph gives $v$ without knowing $c$? (b) Say what you would do, with a sensible range. (c) The gradient of your graph is $85.6\pm1.2\ \text{m s}^{-1}$. Give $v$ with its uncertainty. (d) A friend uses one note and $v = 4fL$. Is the friend's error random or systematic, and in which direction?
++ L against 1/f, straight line with gradient v/4 and intercept −c :: 1/f|v/4
++ set a note, change the length until it is loudest, measure L :: loudest|change the length|water level|resonance
++ at least five frequencies over a wide range, such as 300 to 700 Hz :: five|six|range|300|several
++ repeat and take the mean, approach the loudest point from both sides :: repeat|mean|both sides|average
++ v = 342 ± 5 m s⁻¹ :: 342
++ systematic: the same c is left out each time :: systematic
++ too small :: too small|too low|smaller|below
+A: (a) $L = \dfrac v{4f}-c$, so plot $L$ against $1/f$. The gradient is $v/4$, and $c$ appears only in the intercept. (b) For each of at least five notes between about $300$ and $700\ \text{Hz}$, change the length of the air (for example with a water level) until the sound is loudest. Measure $L$ with the ruler, coming from longer and from shorter, and take the mean. (c) $v = 4\times85.6 = 342$, with an uncertainty of $4\times1.2 = 5\ \text{m s}^{-1}$. (d) Systematic: $c$ is left out every time. Since $L$ is less than $v/4f$, the friend's $v$ is too small.
+Q: [5] Steel balls are dropped into sand. An impact energy of $0.010\ \text{J}$ makes a crater $2.9\ \text{cm}$ wide, and $0.64\ \text{J}$ makes one $8.2\ \text{cm}$ wide. Widths are good to $0.2\ \text{cm}$. (a) Assume $D = aE^n$ and find $n$. (b) Estimate the uncertainty in $n$ in the worst case. (c) Give an argument from energy for $n = \tfrac14$. (d) Does the experiment rule out $n = \tfrac13$, which would hold if the energy went into breaking the material? (e) Say what you need to assume to use the result for a meteor.
++ n = log(8.2/2.9)/log(64) = 0.25 :: 0.25
++ Δ(ln D): 0.2/2.9 + 0.2/8.2 = 0.093 :: 0.093|0.09|6.9%|2.4%
++ Δn = 0.093/ln 64 = 0.02 :: 0.02|0.022
++ mass ρD³ lifted by about D: E ∝ ρgD⁴ :: ρgD|D^4|D⁴|lift
++ 1/3 is 0.08 away, about four uncertainties: ruled out :: ruled out|four|0.08|does not agree|yes
++ the same physics (lifting against gravity) must dominate at the large scale :: same physics|gravity|weight|same law|extrapolat
+A: (a) $n = \dfrac{\ln(8.2/2.9)}{\ln(0.64/0.010)} = \dfrac{1.04}{4.16} = 0.25$. (b) The uncertainty of $\ln D$ is the fractional uncertainty of $D$: $\dfrac{0.2}{2.9}+\dfrac{0.2}{8.2} = 0.093$. So $\Delta n = 0.093/4.16 = 0.02$. (c) Sand of mass about $\rho D^3$ is lifted through about $D$: $E\sim\rho gD^4$, so $D\propto E^{1/4}$. (d) $\tfrac13-0.25 = 0.08$ is about four times the worst-case uncertainty, so yes, for sand it is ruled out. (e) That for a meteor, too, nearly all the energy that matters goes into lifting material against gravity, and not into breaking or melting it. The data alone cannot tell us that.

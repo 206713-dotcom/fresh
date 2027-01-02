@@ -1,6 +1,215 @@
 == b2-7-1
-S: Being written.
+S: Two electrons race to the Moon. One has a kinetic energy of 1 GeV and the other has 2 GeV, twice as much. After 384 000 km the better one wins by 38 metres. So where did the other gigaelectronvolt go? Into momentum, and hardly at all into speed. One right-angled triangle holds all of it: $E^2 = p^2c^2 + m^2c^4$. With that and the two conservation laws you can weigh particles from curved tracks, share out the energy when one breaks up, find what it costs to make new ones, and see what light does when it hits an electron. Take $m_ec^2 = 0.511\ \text{MeV}$, $m_pc^2 = 938\ \text{MeV}$ and $c = 3.00\times10^8\ \text{m s}^{-1}$.
 <<<
-## Being written
-Soon.
+## One triangle
+Draw a right-angled triangle. One short side is $mc^2$, the **rest energy**, and it never changes for a given particle. The other is $pc$, which grows as the particle is pushed. The long side is the total energy $E$.
+$$E^2 = (pc)^2 + (mc^2)^2$$
+!fig {"t":"draw","h":236,"e":["line 90 190 250 190 blue","line 250 190 250 70 gold","line 90 190 250 70 red","text 170 212 blue |mc²","text 278 134 gold |pc","text 150 118 red |E","arc 90 190 46 0 37 dim","text 150 174 dim |φ","line 236 190 236 176 dim","line 236 176 250 176 dim","text 372 74 ink 15 |fast: φ near 90°,","text 372 94 ink 15 |E is nearly pc","text 372 148 ink 15 |slow: φ near 0,","text 372 168 ink 15 |E is nearly mc²"]} | The bottom side is fixed. Pushing the particle makes the upright side longer. Here $\sin\varphi = 0.6$, and the particle moves at $0.6c$.
+!def Kinetic energy | $K = E - mc^2$, the part of the energy a particle has because it moves. A voltage $V$ gives a charge $e$ a kinetic energy $eV$, at any speed.
+Energies are given in MeV, and momenta in MeV/$c$. A particle with $pc = 3\ \text{MeV}$ has $p = 3\ \text{MeV}/c$. Then the factors of $c$ look after themselves, and almost every sum is Pythagoras.
+### Derivation: speed from the triangle
+Push a particle a small distance. The work is $\delta E = F\,\delta x$ and the force is $F = \dfrac{\delta p}{\delta t}$, so $\delta E = v\,\delta p$. That is true at any speed.
+Change the triangle a little, with $mc^2$ fixed: $2E\,\delta E = 2pc^2\,\delta p$.
+Compare the two: $$v = \frac{pc^2}{E}\qquad\text{so}\qquad\frac vc = \frac{pc}{E} = \sin\varphi$$
+The speed is the sine of an angle, and a sine never gets past 1. That is the speed limit, and no amount of energy beats it.
+Put $p = \dfrac{Ev}{c^2}$ back into the triangle and solve for $E$:
+$$E = \gamma mc^2,\qquad p = \gamma mv,\qquad \gamma = \frac1{\sqrt{1-v^2/c^2}}$$
+When $v$ is much less than $c$, $\gamma\approx1+\dfrac{v^2}{2c^2}$ and $K = (\gamma-1)mc^2\approx\tfrac12mv^2$. The school formula is the small end of this one.
+!key To get a speed, find $\gamma = \dfrac{E}{mc^2}$ first. To get a momentum, use the triangle and leave the speed out of it.
+### Worked example 1: a million volts
+An electron is accelerated from rest through $1.0\ \text{MV}$. Find its speed and its momentum. What would $\tfrac12mv^2$ have said?
+Its kinetic energy is $1.0\ \text{MeV}$, so $E = 1.511\ \text{MeV}$.
+$\gamma = \dfrac{1.511}{0.511} = 2.96$, and $\dfrac vc = \sqrt{1-\dfrac1{2.96^2}} = 0.941$.
+$pc = \sqrt{1.511^2-0.511^2} = 1.42\ \text{MeV}$, so $p = 1.42\ \text{MeV}/c$.
+The old formula gives $\dfrac vc = \sqrt{\dfrac{2\times1.0}{0.511}} = 1.98$, twice the speed of light.
+!fig {"t":"chart","h":290,"x":[0,5.4],"y":[0,2.1],"lx":"kinetic energy ÷ mc²","ly":"v / c","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"yt":[[0.5,"0.5"],[1,"1"],[1.5,"1.5"]],"c":[{"f":"sqrt(1-1/(1+x)^2)","col":"t","lab":"what happens","at":4.1,"dx":0,"dy":26,"from":0,"to":5.2},{"f":"sqrt(2*x)","col":"red","dash":1,"lab":"½mv²","at":1.2,"dx":-30,"dy":-10,"from":0,"to":2},{"f":"1","col":"gold","dash":1,"from":0,"to":5.2}]} | The two agree only at the far left. In 1964 this curve was measured directly, by timing electrons of known energy along a tube.
+### Worked example 2: the race to the Moon
+Electrons of kinetic energy $1.00\ \text{GeV}$ and $2.00\ \text{GeV}$ leave together for the Moon, $3.84\times10^8\ \text{m}$ away. How far behind is the slower one at the finish?
+Here $\dfrac{mc^2}{E}$ is tiny, and a calculator would give $1.0000$ for both speeds. Expand instead: $\dfrac vc = \sqrt{1-\dfrac1{\gamma^2}}\approx1-\dfrac1{2\gamma^2}$.
+Slower: $\gamma = \dfrac{1000.5}{0.511} = 1958$, so it lags behind light by $\dfrac1{2\gamma^2} = 1.30\times10^{-7}$ of the distance, $50\ \text{m}$.
+Faster: $\gamma = 3915$, which lags by a quarter of that, $12.5\ \text{m}$.
+The gap is $38\ \text{m}$. From now on more energy buys almost no speed. It still buys momentum, in full.
+### Three checks that take ten seconds
+Before you leave any answer in this topic, try these.
+- **Slow.** Let $K$ be much smaller than $mc^2$. The result should turn into the one you learned at school. The triangle does: $pc = \sqrt{K^2+2Kmc^2}\approx\sqrt{2Kmc^2}$, which is $K = \dfrac{p^2}{2m}$.
+- **Fast.** Let $K$ be much larger than $mc^2$. Everything should start to look like light, with $E\approx pc$.
+- **Between.** $pc$ must lie between $K$ and $E$, always. In worked example 1: $1.0$, $1.42$, $1.511$. It is the quickest way to catch a slip with the square root.
+## Momentum gives the time, energy gives the distance
+A constant force $F$ on a particle from rest gives it momentum $p = Ft$ after a time $t$, and kinetic energy $K = Fx$ after a distance $x$. Both hold at any speed. So never look for the acceleration. It is not constant, and you do not need it.
+### Worked example 3: how long is the trip?
+An electron starts from rest in a uniform electric field of $5.0\ \text{MV m}^{-1}$ and crosses $0.20\ \text{m}$. How long does it take?
+Energy, from distance: $K = 5.0\times0.20 = 1.0\ \text{MeV}$.
+Momentum, from the triangle: $pc = 1.42\ \text{MeV}$, as in worked example 1.
+Time, from momentum: the force is $5.0\ \text{MeV}$ per metre, so $ct = \dfrac{pc}{F} = \dfrac{1.42}{5.0} = 0.284\ \text{m}$ and $t = 0.95\ \text{ns}$.
+Light would have needed $0.67\ \text{ns}$.
+## Weighing tracks in a magnetic field
+A magnetic force is at right angles to the motion. It turns the momentum and leaves its size alone. A momentum $p$ turning at angular speed $\dfrac vr$ changes at the rate $\dfrac{pv}{r}$, and that must be $evB$:
+$$p = eBr$$
+This is exact at any speed, with $p$ the true momentum. For a charge $e$ it becomes a handy rule: $pc$ in MeV is $300\,Br$, with $B$ in tesla and $r$ in metres.
+!warn The old $r = \dfrac{mv}{eB}$ fails for fast particles because $mv$ is not the momentum. Write $p$, and find $p$ from the triangle.
+### Worked example 4: who made this track?
+A track in a field of $1.5\ \text{T}$ has radius $0.20\ \text{m}$. Find the momentum, and the kinetic energy if the particle is an electron, or a proton.
+$pc = 300\times1.5\times0.20 = 90\ \text{MeV}$.
+Electron: $mc^2$ is tiny beside this, so $E\approx pc$ and $K = 89\ \text{MeV}$.
+Proton: $E = \sqrt{90^2+938^2} = 942.3\ \text{MeV}$, so $K = 4.3\ \text{MeV}$.
+It is the same curve, with twenty times less energy. The radius tells you the momentum and nothing else. To name the particle you need a second measurement, such as how thick the track is or how long the particle takes.
+## Light: a triangle with no base
+Put $m = 0$ and the triangle falls flat: $E = pc$, and $\dfrac vc = 1$. A photon has energy $hf$ and so momentum $\dfrac{hf}{c} = \dfrac h\lambda$. Anything that gives out light must recoil.
+### Worked example 5: a nucleus kicks back
+A nucleus of iron-57 at rest, $Mc^2 = 5.3\times10^{10}\ \text{eV}$, drops between two levels $14.4\ \text{keV}$ apart and gives out a gamma ray. How much energy does the nucleus keep?
+Momentum: the nucleus has the same size of $p$ as the photon, $pc = 14.4\ \text{keV}$, very nearly.
+The nucleus is slow, so $K = \dfrac{p^2}{2M} = \dfrac{(pc)^2}{2Mc^2} = \dfrac{(1.44\times10^4)^2}{2\times5.3\times10^{10}} = 2.0\times10^{-3}\ \text{eV}$.
+It looks like nothing. But this line is so sharp that its energy spread is about $5\times10^{-9}\ \text{eV}$. The photon is $2\times10^{-3}\ \text{eV}$ short, hundreds of thousands of widths, so another iron nucleus cannot absorb it. Hold both nuclei in crystals and the whole crystal takes the recoil. Then they can.
+## When a particle breaks in two
+A particle of mass $M$ at rest breaks into two. Momentum is zero before, so the two go off back to back with equal $p$. Energy is $Mc^2$ before, so $E_1+E_2 = Mc^2$. Two equations and two triangles with the same upright side settle everything.
+!fig {"t":"draw","h":200,"e":["disc 240 60 12 ink","text 240 30 ink |at rest, M","line 40 104 440 104 dim","disc 210 150 9 blue","disc 270 150 5 red","arrow 200 150 110 150 blue","arrow 276 150 366 150 red","text 156 176 blue |heavy: same p, little K","text 342 128 red |light: same p, most of K"]} | Equal and opposite momenta. The energy is not shared equally.
+### Worked example 6: the pion's two shares
+A pion at rest, $139.6\ \text{MeV}$, decays into a muon, $105.7\ \text{MeV}$, and a neutrino, whose mass you can neglect. Find the kinetic energy of the muon.
+The neutrino has $E_\nu = pc$, so the muon has $E_\mu = 139.6-pc$.
+The muon's triangle: $(139.6-pc)^2 = (pc)^2+105.7^2$.
+Expand, and $(pc)^2$ cancels: $139.6^2-2(139.6)pc = 105.7^2$.
+$pc = \dfrac{139.6^2-105.7^2}{2\times139.6} = 29.8\ \text{MeV}$.
+The muon has $K = 139.6-29.8-105.7 = 4.1\ \text{MeV}$.
+There were $33.9\ \text{MeV}$ to share out. The neutrino got $88\%$ of it, because with equal momentum the light one always gets most of the energy.
+The step to copy is to put the unknown energy on its own, square, and let $(pc)^2$ cancel. It works for every two-body decay.
+## What everybody agrees on
+Somebody running beside a particle measures a different $E$ and a different $p$. But $E^2-p^2c^2$ comes out as $(mc^2)^2$ for every observer. The same is true for a whole system: add up all the energies, add up all the momenta with their directions, and
+$$E_{\text{total}}^2-p_{\text{total}}^2c^2 = (M c^2)^2$$
+has the same value for everyone. We take that as given. $M$ is the **mass of the system**. It is not the sum of the masses inside. Two photons flying apart, each of energy $E$, have total momentum zero, so together they have mass $\dfrac{2E}{c^2}$, though neither has any.
+Here is how that is used. A neutral pion lives for about $10^{-16}\ \text{s}$ and breaks into two photons, far too soon to leave a track. So people measure the photons. If they have energies $E_1$ and $E_2$ and fly apart at an angle $\theta$, the cosine rule gives $p_{\text{total}}^2c^2 = E_1^2+E_2^2+2E_1E_2\cos\theta$, and then
+$$(Mc^2)^2 = (E_1+E_2)^2-p_{\text{total}}^2c^2 = 2E_1E_2(1-\cos\theta)$$
+Work this out for thousands of pairs of photons. Most give a mess of values, because those two photons had nothing to do with each other. The real pairs pile up at $135\ \text{MeV}$, whatever speed the pion had. The Higgs boson showed up in 2012 partly as a small heap like this, at about $125\ \text{GeV}$.
+!warn Add the energies and the momenta first, and square afterwards. Adding $E^2-p^2c^2$ for each particle gives the wrong answer.
+### Why one photon cannot make a pair
+A photon with $5\ \text{MeV}$ has far more than the $1.022\ \text{MeV}$ that an electron and a positron need. In empty space it still cannot turn into them. The photon has $E^2-p^2c^2 = 0$. The pair would have at least $(2m_ec^2)^2$, because somebody moving along with the pair would see them with zero total momentum and at least their rest energy. Zero is not that.
+A nucleus nearby mends it. It takes up momentum and, being heavy, almost no energy. So near a nucleus the threshold is just over $1.022\ \text{MeV}$.
+### Thresholds: nothing moves
+What is the least energy that will make a given set of particles? Go to the observer who sees zero total momentum. There, any motion of the products is waste, so at threshold they are all at rest and the system's mass is the sum of their masses. Then use the fact that $E^2-p^2c^2$ is the same in the laboratory.
+!fig {"t":"draw","h":230,"e":["text 240 22 ink |seen in the laboratory","disc 70 62 9 red","arrow 84 62 170 62 red","disc 260 62 9 blue","text 300 44 blue 15 |at rest","line 20 100 460 100 dim","text 240 124 ink |seen with zero total momentum, at threshold","disc 60 176 9 red","arrow 74 176 120 176 red","disc 190 176 9 blue","arrow 176 176 130 176 blue","arrow 230 176 290 176 dim","disc 350 166 9 red","disc 368 166 9 blue","disc 350 184 9 gold","disc 368 184 9 gold","text 414 176 gold 15 |all still"]} | In the laboratory the products must carry on forwards, and that motion costs energy.
+### Worked example 7: the price of an antiproton
+A proton beam hits protons at rest. The reaction is $p+p\to p+p+p+\bar p$, and all four have the same rest energy $m = 938\ \text{MeV}$ (drop the $c^2$ for now). What kinetic energy must the beam have?
+In the laboratory: total energy $E+m$, and total momentum that of the beam, with $p^2c^2 = E^2-m^2$.
+So $(E+m)^2-(E^2-m^2) = 2Em+2m^2$.
+At threshold that equals $(4m)^2 = 16m^2$, so $E = 7m$ and $K = 6m = 5.6\ \text{GeV}$.
+New mass made: $2m$. Price: $6m$. The rest carries the four particles forwards.
+Let two beams collide head-on and the total momentum is zero in the laboratory. Each proton then needs only $K = m = 0.94\ \text{GeV}$. That is why the big machines are colliders.
+## Light bounces off an electron
+A photon of energy $E$ hits an electron at rest and goes off at angle $\theta$ with energy $E'$. Draw the momenta as a triangle: $\vec p_e = \vec p-\vec p'$.
+!fig {"t":"draw","h":236,"e":["arrow 40 130 200 130 red","text 110 112 red |photon in, E","disc 210 130 7 ink","arrow 216 122 275 19.8 red","text 316 52 red |photon out, E′","arrow 218 136 336 225 blue","text 348 184 blue |electron","dash 218 130 400 130 dim","arc 210 130 52 0 60 gold","text 280 100 gold |θ"]} | The photon gives up some energy, and the electron carries it away.
+### Derivation: the Compton formula
+The cosine rule, times $c^2$: $p_e^2c^2 = E^2+E'^2-2EE'\cos\theta$.
+Energy: the electron has $E-E'+mc^2$. From its triangle, $p_e^2c^2 = (E-E'+mc^2)^2-(mc^2)^2 = (E-E')^2+2(E-E')mc^2$.
+Set them equal. The squares cancel: $2(E-E')mc^2 = 2EE'(1-\cos\theta)$.
+Divide by $2EE'mc^2$: $$\frac1{E'}-\frac1E = \frac{1-\cos\theta}{mc^2}$$
+With $E = \dfrac{hc}\lambda$ it says $\lambda'-\lambda = \dfrac{h}{mc}(1-\cos\theta)$. The wavelength grows by the same amount, up to $4.9\times10^{-12}\ \text{m}$, whatever it was. That is nothing to visible light and a great deal to a gamma ray.
+### Worked example 8: gamma rays from caesium
+Photons of $0.662\ \text{MeV}$ are scattered through $60^\circ$ by electrons. Find their energy afterwards, and the kinetic energy of the electron.
+$\dfrac1{E'} = \dfrac1{0.662}+\dfrac{0.50}{0.511} = 1.511+0.978 = 2.489$, so $E' = 0.402\ \text{MeV}$.
+The electron gets the rest: $0.662-0.402 = 0.260\ \text{MeV}$.
+Look at the limit too. Straight back, $\dfrac1{E'} = \dfrac1E+\dfrac{2}{mc^2}$, so $E'$ can never be more than $\tfrac12mc^2 = 0.256\ \text{MeV}$, however huge $E$ is. Detectors near a wall always show a bump there.
+## Fast clocks run slow
+A moving clock is seen to run slow by the factor $\gamma$. For unstable particles that means a longer life. Muons live $2.2\ \text{µs}$ on average when at rest, in which light goes $660\ \text{m}$. They are made about $15\ \text{km}$ up. A muon with $E = 3000\ \text{MeV}$ has $\gamma = \dfrac{3000}{105.7} = 28.4$, so we see it live $62\ \text{µs}$ and go $18.7\ \text{km}$ on average. The fraction that reach the ground is $e^{-15/18.7} = 0.45$. Without the stretching it would be about one in ten thousand million. You are being hit by them now.
+!exam In the style of Round 2: a long question gives you masses in MeV and expects every line to start from "energy is conserved" or "momentum is conserved". Write those words. Then square once, and only after the unknown is alone on one side.
+!exam Say "$K$" or "$E$" each time. Mixing up kinetic and total energy is the commonest way to lose the last mark, and for a proton they differ by nearly a thousand MeV.
+### Olympiad corner
+#### The heaviest single blow
+In 1991 a detector in Utah recorded one cosmic ray with an energy of about $3\times10^{20}\ \text{eV}$. That is $50\ \text{J}$, a tennis ball at a hundred and fifty kilometres an hour, in what was probably one nucleus. It should not have come far, and you can show why.
+Space is full of old, cold light, with photons of about $6\times10^{-4}\ \text{eV}$. To a proton fast enough, one of these coming head-on is a hard gamma ray, and can make a pion: $p+\gamma\to p+\pi$.
+Use the system mass. Before, with $E$ for the proton and $\varepsilon$ for the photon, meeting head-on: $(E+\varepsilon)^2-(pc-\varepsilon)^2 = m_p^2+2\varepsilon(E+pc)\approx m_p^2+4\varepsilon E$ (rest energies, no $c^2$).
+At threshold this is $(m_p+m_\pi)^2$, so $$E = \frac{2m_pm_\pi+m_\pi^2}{4\varepsilon}$$
+With $m_\pi = 135\ \text{MeV}$: the top is $2.7\times10^{17}\ \text{eV}^2$, and $E\approx1\times10^{20}\ \text{eV}$.
+Above that, a proton loses energy every time it makes a pion, and after a few hundred million light years it is down to the limit. So anything above it must come from nearby, in cosmic terms. Nobody yet knows for certain what throws them.
 >>>
+F: $E^2 = p^2c^2+m^2c^4$ :: the triangle; true for everything, photons too
+F: $\dfrac vc = \dfrac{pc}{E},\quad \gamma = \dfrac{E}{mc^2} = \dfrac1{\sqrt{1-v^2/c^2}}$ :: speed from energy and momentum
+F: $K = E-mc^2 = (\gamma-1)mc^2 = eV$ :: kinetic energy, and after a voltage $V$
+F: $p = Ft,\quad K = Fx$ :: constant force from rest, at any speed
+F: $p = eBr,\quad pc\,[\text{MeV}] = 300\,B\,[\text{T}]\,r\,[\text{m}]$ :: circle in a magnetic field, charge $e$
+F: $pc = \dfrac{(M^2-m^2)c^2}{2M}$ :: body $M$ at rest breaks into mass $m$ and a massless particle
+F: $E_{\text{tot}}^2-p_{\text{tot}}^2c^2 = (Mc^2)^2$ :: same for every observer; at threshold $M$ is the sum of the masses made
+F: $\dfrac1{E'}-\dfrac1E = \dfrac{1-\cos\theta}{mc^2}$ :: photon scattered by a particle at rest
+W: Using $\tfrac12mv^2$ or $p = mv$ for an electron with more than a few tens of keV.
+W: Mixing up $E$ and $K$. The triangle needs the total energy $E$.
+W: Writing $pc = K$ for a fast particle. It is nearly right only when $K$ is much larger than $mc^2$.
+W: Sharing the kinetic energy equally in a decay. The momenta are equal, and the lighter particle takes most of the energy.
+W: Taking a threshold to be just the mass that is made. On a target at rest the products must keep moving, and that costs more.
+C: [1] A particle has total energy $\tfrac53mc^2$. Its speed is | $0.60c$ | *$0.80c$ | $0.94c$ | $1.15c$ | $\gamma = \tfrac53$, so $\tfrac vc = \sqrt{1-\tfrac9{25}} = 0.80$. The value $1.15c$ comes from $\tfrac12mv^2 = \tfrac23mc^2$.
+N: [1] An electron has a kinetic energy of $0.400\ \text{MeV}$. Find its momentum in MeV/$c$ to 3 s.f. = 0.754 ~ 0.003
+A: $E = 0.911\ \text{MeV}$ and $pc = \sqrt{0.911^2-0.511^2} = 0.754\ \text{MeV}$.
+C: [1] An electron has a kinetic energy of many GeV. Its momentum is doubled. Its energy becomes very nearly | four times as large | the same | *twice as large | larger by $mc^2$ | For a thin, tall triangle $E\approx pc$. Four times is the slow-particle rule $\tfrac{p^2}{2m}$.
+N: [2] A proton, $mc^2 = 938\ \text{MeV}$, has a kinetic energy of $500\ \text{MeV}$. Find its speed as a fraction of $c$, to 3 s.f. = 0.758 ~ 0.002
+A: $\gamma = \dfrac{1438}{938} = 1.533$, so $\dfrac vc = \sqrt{1-\dfrac1{2.350}} = 0.758$.
+C: [2] A box with perfect mirrors inside has mass $M$. Light of total energy $E$ is put into it, going in all directions. The box now has mass | $M$, because light has no mass | $M+\dfrac{2E}{c^2}$ | $M-\dfrac{E}{c^2}$ | *$M+\dfrac{E}{c^2}$ | The total momentum is zero, so the mass of the system is its total energy divided by $c^2$, and the light counts in full.
+N: [2] An electron with a total energy of $50\ \text{MeV}$ moves at right angles to a magnetic field of $0.60\ \text{T}$. Find the radius of its path in m to 2 s.f. = 0.28 ~ 0.005
+A: $pc\approx E = 50\ \text{MeV}$, and $r = \dfrac{50}{300\times0.60} = 0.28\ \text{m}$.
+C: [2] A proton and a positron leave tracks of the same radius in the same magnetic field. They have | *the same momentum | the same speed | the same kinetic energy | the same total energy | $p = eBr$, and they have the same charge. With the same momentum the lighter one is faster and has far more kinetic energy.
+X: [2] A particle of rest energy $mc^2$ and charge $e$ starts from rest and is accelerated by a voltage $V$. Let $k = eV/mc^2$. Find its speed as a fraction of $c$. (in k) = sqrt(1 - 1/(1 + k)^2)
+A: $\gamma = 1+k$, and $\dfrac vc = \sqrt{1-\dfrac1{\gamma^2}}$.
+C: [2] A free nucleus at rest drops from one level to a lower one and gives out one gamma photon. The energy of the photon is | exactly the gap between the levels | *slightly less than the gap | slightly more than the gap | half the gap | The nucleus recoils with the same size of momentum, and its small kinetic energy comes out of the gap.
+N: [2] An electron starts from rest in a uniform electric field of $2.0\ \text{MV m}^{-1}$. How long does it take to travel $0.50\ \text{m}$? Give your answer in ns to 3 s.f. = 2.37 ~ 0.02
+A: $K = 1.0\ \text{MeV}$, so $pc = 1.42\ \text{MeV}$. Then $ct = \dfrac{1.422}{2.0} = 0.711\ \text{m}$ and $t = 2.37\ \text{ns}$.
+X: [3] A particle with rest energy $M$ is at rest. It gives out one photon and becomes a particle with rest energy $m$. Find the energy of the photon. (in M,m) = (M^2 - m^2)/(2*M)
+A: $(M-E)^2 = E^2+m^2$, so $M^2-2ME = m^2$.
+N: [3] A lambda particle at rest, $1115.7\ \text{MeV}$, decays into a proton, $938.3\ \text{MeV}$, and a pion, $139.6\ \text{MeV}$. Find the kinetic energy of the proton in MeV to 2 s.f. = 5.4 ~ 0.1
+A: With $E_p$ for the proton, $(1115.7-E_p)^2-139.6^2 = E_p^2-938.3^2$. So $E_p = \dfrac{1115.7^2+938.3^2-139.6^2}{2\times1115.7} = 943.7\ \text{MeV}$ and $K = 5.4\ \text{MeV}$. The pion gets $32.4\ \text{MeV}$.
+C: [3] Two identical particles of mass $m$ meet head-on, each with Lorentz factor $\gamma$, and stick together. The mass of the lump is | $2m$ | $\dfrac{2m}{\gamma}$ | *$2\gamma m$ | $\gamma m$ | The lump is at rest and holds all the energy, $2\gamma mc^2$. Mass is not conserved here, though energy is.
+N: [3] Two photons, of $2.0\ \text{MeV}$ and $3.0\ \text{MeV}$, travel at $60^\circ$ to each other. Find the mass of the pair of them in MeV/$c^2$ to 3 s.f. = 2.45 ~ 0.01
+A: $(5.0)^2-(2.0^2+3.0^2+2\times2.0\times3.0\cos60^\circ) = 25-19 = 6.0$, and $\sqrt{6.0} = 2.45$.
+C: [3] A free electron at rest cannot swallow a photon completely. The reason is that | charge would not be conserved | the electron is too light to hold the energy | a photon has no momentum to give | *energy and momentum could not both be conserved | Afterwards the electron would need $pc = E$ and total energy $E+mc^2$. Then $(E+mc^2)^2-E^2$ is more than $(mc^2)^2$, so no electron fits. An electron bound in an atom can do it, because the atom takes some momentum.
+N: [3] A photon of $1.17\ \text{MeV}$ is scattered straight back by an electron at rest. Find its energy afterwards in MeV to 3 s.f. = 0.210 ~ 0.001
+A: $\dfrac1{E'} = \dfrac1{1.17}+\dfrac2{0.511} = 0.855+3.914 = 4.769$, so $E' = 0.210\ \text{MeV}$.
+C: [3] Gamma rays of enormous energy hit electrons at rest and some bounce straight back. The energy of those that bounce back is never more than about | $0.13\ \text{MeV}$ | *$0.26\ \text{MeV}$ | $0.51\ \text{MeV}$ | $1.02\ \text{MeV}$ | $\tfrac1{E'} = \tfrac1E+\tfrac2{mc^2}$, which is more than $\tfrac2{mc^2}$. So $E'$ is below $\tfrac12mc^2$.
+X: [3] A photon hits a particle with rest energy $M$ that is at rest, and two new particles, each with rest energy $m$, are made as well. Find the least energy of the photon. (in m,M) = 2*m*(1 + m/M)
+A: $(E+M)^2-E^2 = (M+2m)^2$, so $2EM = 4mM+4m^2$. For a heavy target this is $2m$, and for an electron target making an electron pair it is $4m$.
+N: [3] Muons, $105.7\ \text{MeV}$ and mean life $2.2\ \text{µs}$ at rest, are made $15\ \text{km}$ up with a total energy of $4.0\ \text{GeV}$ and come straight down. They lose no energy on the way. What fraction reaches the ground? Give your answer to 2 s.f. = 0.55 ~ 0.01
+A: $\gamma = \dfrac{4000}{105.7} = 37.8$. The mean range is $37.8\times660\ \text{m} = 25\ \text{km}$, and $e^{-15/25} = 0.55$.
+X: [3] A constant force $F$ acts on a particle of mass $m$, at rest at first. Find how far it has gone after a time $t$, at any speed. (in F,t,m,c) = (sqrt((F*t*c)^2 + m^2*c^4) - m*c^2)/F
+A: $p = Ft$, then $E$ from the triangle, then $x = \dfrac{E-mc^2}{F}$.
+N: [4] Positrons hit electrons at rest and make a new particle with rest energy $3.10\ \text{GeV}$ and nothing else. What energy must the positrons have? Give your answer in GeV to 2 s.f. = 9400 ~ 60
+A: $E_{\text{tot}}^2-p^2c^2 = 2Em+2m^2\approx2Em = M^2$. So $E = \dfrac{3.10^2}{2\times0.511\times10^{-3}} = 9.4\times10^3\ \text{GeV}$. Two beams meeting head-on need only $1.55\ \text{GeV}$ each.
+Q: [5] (a) Write down the relation between total energy, momentum and mass. (b) Use $\delta E = F\,\delta x$ and $F = \dfrac{\delta p}{\delta t}$ to show that $v = \dfrac{pc^2}{E}$. (c) Explain why no particle with mass can reach the speed of light. (d) What does your result say about a particle with no mass?
++ E² = p²c² + m²c⁴ :: p²c²|p^2c^2|(pc)²|pc²
++ δE = v δp, from work and force :: v δp|vδp|δx/δt|v dp
++ 2E δE = 2pc² δp, so v = pc²/E :: 2E|differentiat|pc²/E|small change
++ E is always larger than pc if m is not zero, so v/c < 1 :: larger than pc|greater than pc|less than 1|E > pc|bigger than pc|<1|< 1
++ m = 0: E = pc and v = c, always :: E = pc|speed of light|v = c
+A: (a) $E^2 = p^2c^2+m^2c^4$. (b) $\delta E = F\,\delta x = \dfrac{\delta p}{\delta t}\delta x = v\,\delta p$. With $m$ fixed, a small change of (a) gives $2E\,\delta E = 2pc^2\,\delta p$. Divide: $v = \dfrac{\delta E}{\delta p} = \dfrac{pc^2}{E}$. (c) $\dfrac vc = \dfrac{pc}{E}$. If $m$ is not zero then $E$ is greater than $pc$ for every momentum, so $\dfrac vc<1$. Giving it more energy brings the ratio nearer to 1 and never to 1. (d) $E = pc$, so $v = c$: it always moves at the speed of light.
+Q: [6] (a) Show that a photon in empty space cannot turn into an electron and a positron, whatever its energy. (b) Explain why it can do so close to a nucleus, and give the least photon energy when the nucleus is very heavy. (c) Show that if the pair is made in the field of an electron at rest instead, the photon needs $4m_ec^2$, and give this in MeV. (d) In (c), what is the speed of the three particles at threshold?
++ photon: E² − p²c² = 0 :: = 0|zero|E = pc
++ pair: at least (2mc²)², so energy and momentum cannot both match :: 2mc²|(2m|both|not zero|greater
++ nucleus takes momentum but, being heavy, very little energy; 1.022 MeV :: momentum|recoil|1.02
++ (E + m)² − E² = (3m)² :: 3m|9m²|(3mc²)²|3mc²
++ E = 4mc² = 2.04 MeV :: 2.04|4m
++ total 5m, momentum 4m, so v = 0.8c :: 0.8|4/5|0.80
+A: (a) The photon has $E = pc$, so $E^2-p^2c^2 = 0$. For the pair, an observer moving with them, who sees no total momentum, finds at least $2m_ec^2$, so $E^2-p^2c^2\ge(2m_ec^2)^2$. This quantity is the same for all observers and is conserved, so the change is impossible. (b) The nucleus takes up momentum. It is heavy, so $\dfrac{p^2}{2M}$ is tiny, and it takes almost no energy. The threshold is then $2m_ec^2 = 1.022\ \text{MeV}$. (c) Three particles of mass $m_e$ are left. At threshold they move together: $(E+m_ec^2)^2-E^2 = (3m_ec^2)^2$, so $2Em_ec^2 = 8(m_ec^2)^2$ and $E = 4m_ec^2 = 2.04\ \text{MeV}$. (d) Total energy $5m_ec^2$ and momentum $4m_ec$, so $\dfrac vc = \dfrac45$.
+Q: [7] Short bursts of electrons of known kinetic energy $K$ fly $6.0\ \text{m}$ down an empty tube and their time of flight is measured. At $K = 0.50$, $1.0$, $2.0$ and $5.0\ \text{MeV}$ the times are $23.2$, $21.3$, $20.4$ and $20.1\ \text{ns}$. (a) Find the speed, as a fraction of $c$, for $K = 1.0\ \text{MeV}$ from the measurement and from theory. (b) What time does $\tfrac12mv^2$ predict at $5.0\ \text{MeV}$? (c) Sketch time against $K$ and say what value it approaches, and why. (d) Somebody suggests that the electrons at $5.0\ \text{MeV}$ never really got that energy. To test it, $1.0\ \text{µC}$ of them is stopped in $10\ \text{g}$ of aluminium, of specific heat capacity $900\ \text{J kg}^{-1}\,\text{K}^{-1}$. What rise in temperature would settle the matter?
++ measured: 6.0/(21.3 ns) = 2.82 × 10⁸, 0.94c :: 0.94|2.82|2.8
++ theory: γ = 2.96, 0.941c, agrees :: 2.96|0.941|agree
++ ½mv² gives v = 4.4c :: 4.4|1.3 ×|1.33
++ so about 4.5 ns :: 4.5
++ falls towards 20 ns, the time for light, since v cannot pass c :: 20 ns|20.0|speed of light|time for light
++ energy = 1.0 µC × 5.0 MV = 5.0 J :: 5.0 J|5 J
++ ΔT = 0.56 K :: 0.56|0.55
+A: (a) $v = \dfrac{6.0}{21.3\times10^{-9}} = 2.82\times10^8\ \text{m s}^{-1} = 0.94c$. Theory: $\gamma = \dfrac{1.511}{0.511} = 2.96$ and $v = 0.941c$. They agree. (b) $\dfrac vc = \sqrt{\dfrac{2\times5.0}{0.511}} = 4.4$, so $t = \dfrac{20\ \text{ns}}{4.4} = 4.5\ \text{ns}$. (c) The curve falls quickly and levels off at $\dfrac{6.0}{3.00\times10^8} = 20\ \text{ns}$, the time for light, because $v$ approaches $c$ and never passes it. (d) The energy carried is $QV = 1.0\times10^{-6}\times5.0\times10^6 = 5.0\ \text{J}$. That warms the metal by $\dfrac{5.0}{0.010\times900} = 0.56\ \text{K}$. If this is what is seen, the electrons really do have the energy, and only the speed has stopped growing.
+Q: [8] A pion, $139.6\ \text{MeV}$, decays into a muon, $105.7\ \text{MeV}$, and a neutrino of negligible mass. (a) The pion is at rest. Show that $pc = 29.8\ \text{MeV}$ for each product. (b) Find the speed of the muon. (c) Explain in one sentence why the neutrino gets most of the energy. (d) The mean life of a pion is $26\ \text{ns}$ when at rest. A beam of pions has total energy $2.0\ \text{GeV}$ each. How far do they go on average before they decay? (e) The beam goes through a field of $1.2\ \text{T}$. Find the radius of the path.
++ momenta equal and opposite; energies add to 139.6 :: equal and opposite|equal momentum|conserved|same momentum
++ (139.6 − pc)² = (pc)² + 105.7² :: 105.7²|105.7^2|squared|(139.6
++ pc = 29.8 MeV :: 29.8
++ muon E = 109.8, v = 0.27c :: 0.27|8.1
++ same momentum, and the lighter particle has more kinetic energy :: lighter|same momentum|smaller mass|less mass
++ γ = 14.3 :: 14.3
++ range γvτ = 110 m :: 110|111|112
++ pc = 1995 MeV, r = 5.5 m :: 5.5|5.54|5.56
+A: (a) The momenta are equal and opposite, and $E_\mu+E_\nu = 139.6$ with $E_\nu = pc$. So $(139.6-pc)^2 = (pc)^2+105.7^2$ and $pc = \dfrac{139.6^2-105.7^2}{2\times139.6} = 29.8\ \text{MeV}$. (b) $E_\mu = 109.8\ \text{MeV}$ and $\dfrac vc = \dfrac{29.8}{109.8} = 0.27$. (c) With the same momentum the lighter particle has more kinetic energy, and the neutrino has almost no mass. (d) $\gamma = \dfrac{2000}{139.6} = 14.3$. The speed is very nearly $c$, so the mean distance is $14.3\times26\times10^{-9}\times3.00\times10^8 = 110\ \text{m}$. (e) $pc = \sqrt{2000^2-139.6^2} = 1995\ \text{MeV}$, and $r = \dfrac{1995}{300\times1.2} = 5.5\ \text{m}$.
+Q: [10] A photon of energy $E$ meets an electron at rest and leaves at angle $\theta$ to its first direction, with energy $E'$. (a) Use conservation of momentum and of energy to show that $\dfrac1{E'}-\dfrac1E = \dfrac{1-\cos\theta}{mc^2}$. (b) Rewrite this for the change in wavelength, and explain why the effect was not noticed with visible light. (c) For $E = mc^2$ and $\theta = 90^\circ$, find $E'$, the kinetic energy of the electron and the direction in which it goes. (d) A detector of gamma rays stands near a concrete wall. Explain why it records extra photons of $0.20$ to $0.26\ \text{MeV}$ with any source whose photons have $1\ \text{MeV}$ or more.
++ momentum triangle with the cosine rule: pₑ²c² = E² + E′² − 2EE′cos θ :: cosine rule|cos θ|component|2EE
++ energy: electron has E − E′ + mc² :: E − E′ + mc²|E - E' + mc|E − E'|energy
++ its triangle gives pₑ²c² = (E − E′ + mc²)² − m²c⁴ :: m²c⁴|m^2c^4|(mc²)²
++ squares cancel to give the result :: cancel|equate|divide
++ λ′ − λ = (h/mc)(1 − cos θ), at most 4.9 × 10⁻¹² m :: h/mc|h/(mc)|4.9|4.85|2.4
++ tiny beside 5 × 10⁻⁷ m of visible light :: visible|5 × 10|500 nm|hundred thousand|tiny
++ E′ = ½mc² = 0.256 MeV :: 0.256|0.26|½mc²
++ K = 0.256 MeV :: ½mc²|0.256|0.26|half
++ tan φ = E′/E = ½, 27° on the other side :: 27|26.6|tan
++ light scattered back from the wall: 1/E′ ≥ 2/mc², so E′ below ½mc² and nearly the same for all E :: back|180|½mc²|0.256
+A: (a) Momentum: $\vec p_e = \vec p-\vec p'$, so by the cosine rule $p_e^2c^2 = E^2+E'^2-2EE'\cos\theta$. Energy: the electron has $E_e = E-E'+mc^2$, and $p_e^2c^2 = E_e^2-m^2c^4 = (E-E')^2+2(E-E')mc^2$. Equate them. $E^2$ and $E'^2$ cancel and leave $(E-E')mc^2 = EE'(1-\cos\theta)$. Divide by $EE'mc^2$. (b) With $E = \dfrac{hc}\lambda$: $\lambda'-\lambda = \dfrac h{mc}(1-\cos\theta)$, at most $4.9\times10^{-12}\ \text{m}$. Visible light has $\lambda\approx5\times10^{-7}\ \text{m}$, so the change is about one part in a hundred thousand. (c) $\dfrac1{E'} = \dfrac2{mc^2}$, so $E' = 0.256\ \text{MeV}$ and the electron gets $K = 0.511-0.256 = 0.256\ \text{MeV}$. Forwards the electron has $p_ec = E$, and sideways $E'$, so $\tan\varphi = \tfrac12$ and it goes at $27^\circ$ on the other side. (d) Photons go past the detector, hit the wall and come back turned through nearly $180^\circ$. Then $\dfrac1{E'} = \dfrac1E+\dfrac2{mc^2}$. For $E = 1\ \text{MeV}$ this gives $0.20\ \text{MeV}$, and for very large $E$ it gives $0.256$. So the returned light piles up just below $\tfrac12mc^2$.
