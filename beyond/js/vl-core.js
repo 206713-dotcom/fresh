@@ -18,6 +18,9 @@
     const scenes = [], chapters = []; let qn = 0, xn = 0, en = 0;
     (v.chapters || []).forEach((c, ci) => {
       chapters.push({ t: c.t, at: scenes.length });
+      if (v.ink) {   // written by the pen (vl-ink.js): short scenes on one board; a scene with `ask` waits for the student, and the scenes after it answer it
+        let q = null; (c.s || []).forEach((x, i) => { const s = Object.assign({ k: 'ink', ch: ci }, x); if (!i) s.clear = 1; if (s.ask) { q = ++qn; Object.assign(s, { clear: 1, phase: 0, qi: q, pause: 1, min: x.min || 5 }); } else if (s.clear) q = null; else if (q) Object.assign(s, { phase: 1, qi: q }); scenes.push(s); }); return;
+      }
       if (!v.bare) scenes.push({ k: 'title', ch: ci, t: c.t, sub: c.sub || '', n: c.n || `Chapter ${ci + 1}. ${c.t}.` });
       (c.s || []).forEach(x => {
         if (x.k === 'q') {   // your turn: the question and a pause, then the answer with every reason
