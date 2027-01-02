@@ -13,7 +13,8 @@ const root = fileURLToPath(new URL('../', import.meta.url)), B = path.join(root,
 const require = createRequire(import.meta.url), katex = require(path.join(B, 'js/katex.min.js'));
 const LECT = {};   // lecture id → topic number, from the course trees
 for (const p of ['ofm-1', 'ofm-2', 'ofm-3']) for (const T of JSON.parse(readFileSync(path.join(B, `data/tree-${p}.json`), 'utf8')).topics) for (const L of T.lectures) LECT[L.id] = +T.n;
-const files = existsSync(D) ? readdirSync(D).filter(f => /^ofm-m\d+\.json$/.test(f)).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))) : [];
+const BP0 = new Set(['bp0-a', 'bp0-b'].flatMap(p => JSON.parse(readFileSync(path.join(B, `data/tree-${p}.json`), 'utf8')).topics.flatMap(T => T.lectures.map(L => L.id))));   // BPhO Round 0: its papers keep the same rules, on its own lessons
+const files = existsSync(D) ? readdirSync(D).filter(f => /^(ofm|bp0)-m\d+\.json$/.test(f)).sort((a, b) => b.slice(0, 3).localeCompare(a.slice(0, 3)) || parseInt(a.slice(5)) - parseInt(b.slice(5))) : [];
 const papers = files.map(f => ({ f, p: JSON.parse(readFileSync(path.join(D, f), 'utf8')) }));
 // what a reader sees of an option: TeX commands and braces removed, so "longest" means longest on the screen
 const seen = s => String(s).replace(/\\(?:text|mathrm|,|;|!|quad|left|right|dfrac|tfrac|frac)\b/g, '').replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}$^_\\]/g, '').replace(/\s+/g, ' ').trim().length;
@@ -32,8 +33,8 @@ for (const { f, p } of papers) test(`${f}: 25 sound questions on the syllabus, w
   const sem = [0, 0, 0], topics = new Set();
   p.q.forEach((x, i) => {
     const w = `${f} Q${i + 1}`;
-    assert.ok(LECT[x.l], `${w}: l must be an OFM lecture id in topics 1–26 (got ${x.l})`);
-    assert.ok(LECT[x.l] >= 1 && LECT[x.l] <= 26, `${w}: topic 1–26`);
+    if (/^bp0/.test(f)) assert.ok(BP0.has(x.l), `${w}: l must be a Round 0 lesson (got ${x.l})`); else assert.ok(LECT[x.l], `${w}: l must be an OFM lecture id in topics 1–26 (got ${x.l})`);
+    if (!/^bp0/.test(f)) assert.ok(LECT[x.l] >= 1 && LECT[x.l] <= 26, `${w}: topic 1–26`);
     assert.ok(typeof x.q === 'string' && x.q.length > 40, `${w}: a full question`);
     assert.ok(Array.isArray(x.o) && x.o.length === 4 && x.o.every(o => typeof o === 'string' && o.trim()), `${w}: four options`);
     assert.equal(new Set(x.o.map(o => o.trim())).size, 4, `${w}: four different options`);
@@ -44,12 +45,12 @@ for (const { f, p } of papers) test(`${f}: 25 sound questions on the syllabus, w
     const L = x.o.map(seen), mx = Math.max(...L), mn = Math.min(...L);
     if (L[x.a] === mx && L.filter(v => v === mx).length === 1) longest++;
     if (L[x.a] === mn && L.filter(v => v === mn).length === 1) shortest++;
-    const t = LECT[x.l]; sem[t <= 12 ? 0 : t <= 19 ? 1 : 2]++; topics.add(t);
+    const t = LECT[x.l] || x.l; sem[t <= 12 ? 0 : t <= 19 ? 1 : 2]++; topics.add(t);
   });
   keys.forEach((k, j) => assert.ok(k >= 4 && k <= 8, `${f}: ${'ABCD'[j]} is the answer ${k} times (keep each letter 4–8)`));
   assert.ok(longest <= 8, `${f}: the right option is the longest in ${longest} of 25 (at most 8)`);
   assert.ok(shortest <= 8, `${f}: the right option is the shortest in ${shortest} of 25 (at most 8)`);
-  assert.ok(sem[0] >= 9 && sem[1] >= 7 && sem[2] >= 6, `${f}: semesters 1/2/3 have ${sem.join('/')} questions (need at least 9/7/6)`);
+  if (!/^bp0/.test(f)) assert.ok(sem[0] >= 9 && sem[1] >= 7 && sem[2] >= 6, `${f}: semesters 1/2/3 have ${sem.join('/')} questions (need at least 9/7/6)`);
   assert.ok(topics.size >= 15, `${f}: ${topics.size} topics (need at least 15)`);
 });
 

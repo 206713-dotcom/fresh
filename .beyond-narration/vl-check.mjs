@@ -43,12 +43,21 @@ function sayOk(s, errs, where) {
   Core.sentences(t).forEach(x => { if (Core.words(x) > 42) errs.push(`${where}: a ${Core.words(x)}-word sentence (keep each under 40): "${x.slice(0, 60)}…"`); });
 }
 
+// a lesson written by the pen (`ink`, FORMAT.md section 7b): the boards themselves, the words, the questions and the length
+function inkCheck(raw, errs, warn) {
+  if (!win.BVLInk) for (const f of ['ink-font', 'vl-ink']) vm.runInContext(readFileSync(ROOT + `beyond/js/${f}.js`, 'utf8'), ctx, { filename: f });
+  (raw.chapters || []).forEach((c, ci) => { if (!c.t || !(c.s || []).length) errs.push(`ch${ci + 1}: needs t and s`); (c.s || []).forEach((s, i) => { const at = `ch${ci + 1}.${i + 1}`; if (!s.n) { errs.push(`${at}: no words (n)`); return; } sayOk(s.n, errs, at); const w = Core.words(s.n); if (w > 40) warn.push(`${at}: ${w} words in one go (8 to 30 is best)`); if (!(s.w || []).length && !s.ask) warn.push(`${at}: the pen does nothing`); (s.w || []).forEach(o => { if (o.ty) inlineOk(o.ty, errs, at); }); if (s.ask) { inlineOk(s.ask.q, errs, at); (s.ask.o || []).forEach(o => inlineOk(o, errs, at)); if (s.ask.o && !(s.ask.c >= 0 && s.ask.c < s.ask.o.length)) errs.push(`${at}: c must name the right answer`); } }); });
+  const v = Core.prepare(raw), q = v.scenes.filter(s => s.ask).length, words = v.scenes.reduce((a, s) => a + Core.words(s.n), 0); errs.push(...win.BVLInk.check(v)); if (v.dur < 480) errs.push(`only ${(v.dur / 60).toFixed(1)} minutes (8 or more)`); if (q < 4) errs.push(`${q} questions to stop at (4 or more)`);
+  const g = mockCanvas(errs, 'pen'); v.scenes.forEach((s, i) => { const B = win.BVLInk.enter(v, i); for (let t = 0; t <= s.d; t += 0.5) { win.BVL_DEBUG.length = 0; win.BVLInk.paint(g, B, t, s.t0 + t, 1); win.BVL_DEBUG.forEach(e => errs.push(`scene ${i}: ${e}`)); } });
+  return `about ${(v.dur / 60).toFixed(1)} min · ${words} words · ${v.chapters.length} chapters · ${v.scenes.length} scenes · ${q} questions · written by the pen`;
+}
 let bad = 0;
 for (const id of ids) {
   const errs = [], warn = [];
   try { vm.runInContext(readFileSync(ROOT + `beyond/vl/${id}.js`, 'utf8'), ctx, { filename: id }); } catch (e) { console.log(`${id}: does not run: ${e.message}`); bad++; continue; }
   const raw = LIB[id]; if (!raw) { console.log(`${id}: BVL.add('${id}', …) not called`); bad++; continue; }
   if (!raw.title) errs.push('no title'); if (!raw.intro) errs.push('no intro');
+  if (raw.ink) { let m = ''; try { m = inkCheck(raw, errs, warn); } catch (e) { errs.push(e.message); } console.log(`${id}: ${m}`); [...new Set(errs)].forEach(e => console.log(`  ✗ ${e}`)); [...new Set(warn)].forEach(e => console.log(`  ! ${e}`)); if (errs.length) bad++; continue; }
   if (!Array.isArray(raw.chapters) || raw.chapters.length < 5) errs.push(`only ${(raw.chapters || []).length} chapters (5 to 9)`);
   const n = { q: 0, mcq: 0, calc: 0, xq: 0, warn: 0, oly: 0, exam: 0, draw: 0, sum: 0, words: 0 };
   (raw.chapters || []).forEach((c, ci) => {

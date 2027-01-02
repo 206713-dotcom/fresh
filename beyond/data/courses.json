@@ -837,6 +837,61 @@
    "section": "olympiad"
   },
   {
+   "id": "bp0",
+   "track": "olympiad",
+   "title": "BPhO Round 0",
+   "short": "BPhO Round 0",
+   "parts": [
+    "bp0-a",
+    "bp0-b"
+   ],
+   "sub": "Round 0 of the British Physics Olympiad: 25 multiple-choice questions in an hour, with no calculator. Every Year 12 topic it draws on, taught for speed and for understanding.",
+   "level": "British Physics Olympiad · Year 12",
+   "section": "olympiad",
+   "films": false,
+   "partTitles": {
+    "bp0-a": "Motion, forces and energy",
+    "bp0-b": "Matter, electricity, waves and quanta"
+   },
+   "mock": true
+  },
+  {
+   "id": "bp1",
+   "track": "olympiad",
+   "title": "BPhO Round 1",
+   "short": "BPhO Round 1",
+   "parts": [
+    "bp1-a",
+    "bp1-b"
+   ],
+   "sub": "Round 1 of the British Physics Olympiad: short questions against the clock, then long ones. A-level physics turned into olympiad problems, each worked step by step.",
+   "level": "British Physics Olympiad · Years 12 and 13",
+   "section": "olympiad",
+   "films": false,
+   "partTitles": {
+    "bp1-a": "Mechanics, gravity and matter",
+    "bp1-b": "Waves, electricity and the quantum"
+   }
+  },
+  {
+   "id": "bp2",
+   "track": "olympiad",
+   "title": "BPhO Round 2",
+   "short": "BPhO Round 2",
+   "parts": [
+    "bp2-a",
+    "bp2-b"
+   ],
+   "sub": "Round 2 of the British Physics Olympiad: three hours and a few long problems. The extended topics, and how to write a solution that earns every mark.",
+   "level": "British Physics Olympiad · towards IPhO",
+   "section": "olympiad",
+   "films": false,
+   "partTitles": {
+    "bp2-a": "Mechanics, gravity and heat",
+    "bp2-b": "Fields, light and modern physics"
+   }
+  },
+  {
    "id": "oly-ps",
    "track": "olympiad",
    "title": "Olympiad Problem Solving",

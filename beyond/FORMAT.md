@@ -151,6 +151,17 @@ Rules for physics lectures (in place of the maths rules in section 1 where they 
   `param` (projectiles, orbits, charged-particle paths), `polar`, `field` (E and B fields), `equation`, `steps`, `compare`, `list`.
 - Never copy STPM textbooks, past papers, OFM papers or Kalda's notes: write your own explanations and your own problems.
 
+### 6b. British Physics Olympiad (`bp0`, `bp1`, `bp2`)
+Asked for by Linze, 2 January 2027: a course for each of Rounds 0, 1 and 2 of the BPhO "like OFM", with a long board video for every lesson.
+67 lessons: `src/bp<round>-<a|b>.txt`, `data/tree-bp<round>-<a|b>.json`, ids `b<round>-<topic>-<n>`. What differs from `ofm`:
+- Round 0 is 25 multiple-choice questions in an hour with no calculator, so every number works out by hand ($g = 10$), and its questions are mostly
+  `C:` with four options. It has no fields and no particle physics. Its three practice papers are `data/mocks/bp0-m<n>.json` (js/practice-sets.js).
+- Round 1 gives marks for working only, so its lessons teach setting out, and have at least six `Q:` questions with marking points.
+- Round 2 is by invitation to students who can be chosen for the UK team. The course says so, and follows the published syllabus (December 2023).
+- Each lesson's video is `vl/<lesson id>.js`, 14 to 16 minutes, in the style of the OFM Semester 2 lessons (section 7). There are no 3D films
+  (`films: false` in courses.json).
+- Never copy a BPhO paper: every problem is our own.
+
 ## 7. Video lessons — `beyond/vl/<lecture id>.js`
 A video lesson is one long narrated lesson (10 minutes or more, aim for 11–14) for a lecture, drawn live by
 `js/video-lessons.js` (scene expansion and timing in `js/vl-core.js`). It is listed in `READY` in `js/video-lessons.js`
@@ -247,6 +258,16 @@ lectures in 12 to 16 minutes. It shows on the topic page and in each of its lect
   When it is finished: `node scripts/vl.mjs list`, and raise `V` in js/video-lessons.js and its `?v=`.
 - Recorded in the voice Linze chose (December 2026), with the 3D films: `node .beyond-narration/plan.mjs <fresh-media>/.beyond-voice/cine.json --long <ids>`.
   Those MP3s are in `beyond/audio/vl3/`.
+
+## 7b. Lessons written by the pen (`ink: 1`)
+Asked for by Linze, 2 January 2027 ("like khan academy style", "faster pace"): a black board and one pen that writes and draws everything live, in colour, while the voice thinks aloud. Engine js/vl-ink.js, letters js/ink-font.js (EMS Tech, licence in fonts/OFL-EMS.txt); the model to copy is vl/b0-4-3.js.
+- `{ ink: 1, wps: 3, title, intro, chapters: [{ t, s: [scene, …] }] }`. A scene is one short thought (8 to 30 words, `n`) and what the pen does meanwhile (`w`, a list). No title cards: the board is wiped at each chapter, at `clear: 1` and at each question. `y: 300` scrolls the board up by that much. Board 960 by 540.
+- The pen does one thing at a time, in order. `at: 'some words'` starts a thing as those words of `n` are said (words in the order they are said, spelled as in `n`); without it, it follows straight on. `id` names a thing for later; `c` is white, yellow, pink, green, blue, orange, purple, grey or red: keep one meaning for each colour all lesson.
+- Writing: `{ w: 'v = \sqrt{gr}', x, y, px }`, `y` the line it stands on, px 30 to 46 (never under 25). It knows `^ _ \frac{}{} \sqrt{} \vec{} \bar{}`, Greek names, `\times \approx \le \propto \to \so \sin`. `rt: id` puts it to the right of a thing, `bl: id` below.
+- Drawing: `ln` [x1,y1,x2,y2], `ar` arrow, `cv` smooth curve through points (`tip`), `pl` corners (`close`), `ci` [x,y,r,ry], `ac` arc [x,y,r,from,to] in degrees anticlockwise from the right (`tip`), `re` box [x,y,w,h], `fn` {f,a,b,ox,oy,sx,sy}, `ax` axes [x,y,w,h,'x name','y name'], `sh` shading [x,y,w,h], `dot` [x,y,r]; `dash: 1`. Marks on a thing: `un` underline, `bx` box, `ro` ring round, `st` strike out, `rub` rub out; `ck` and `cr` tick and cross at [x,y]. `live(K, t)` draws something that moves; `ty` is printed text.
+- A question: `{ ask: { q, o: [3 to 5 answers], c: right one, oy, ow, oh }, n, w }` stops for the student; the scenes after it solve it on the same board and end by ringing the answer (`ro: 'C'`).
+- Voice: one friendly person thinking aloud, contractions, asks before telling, names the usual slip. Everything said is drawn, and nothing is drawn that is not being talked about.
+- `node .beyond-narration/vl-check.mjs <id>` finds overlaps, writing off the board, words that are not said and a pen with too much to do; then look at `node scripts/vl.mjs stills <id> <folder>`.
 
 ## 8. Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, Complex Numbers and Symmetry, The Proof Toolkit and Olympiad Problem Solving
 Courses `linalg` (`src/la*.txt`), `prob` (`src/pr*.txt`), `de` (`src/de*.txt`), `rq` (`src/rq*.txt`), `cx` (`src/cx*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
