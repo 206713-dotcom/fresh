@@ -1,273 +1,115 @@
-// BPhO Round 1, 7.1: Photons that push. Video lesson script (format: beyond/FORMAT.md section 7).
-// Colours: light and photons gold, forces rose, electrons blue, metals and mirrors ink, graphs lime and violet.
+// BPhO Round 1, 7.1: Photons that push. Written by the pen (format: beyond/FORMAT.md section 7b).
+// Colours: light yellow, forces pink, momentum green, electrons and atoms blue, energy orange, mirrors, metals and plain working white, slips red, a result in a box.
 (function () {
-  const PI = Math.PI;
-  const cyc = (T, p = 0) => `(t+${p}-${T}*floor((t+${p})/${T}))`, pos = a => `((${a}+abs(${a}))/2)`, after = (a, b) => `((1+sign(${a}-${b}))/2)`;
-  // a comet on an ellipse round the Sun, with the eccentric anomaly to second order in e = 0.6
-  const SX = 316, SY = 318, CX = 430, e = 0.6, M = '(0.55*t+2.2)', E = `(${M}+${e}*sin(${M})+${e * e / 2}*sin(2*${M}))`;
-  const X = `(${CX}-190*cos(${E}))`, Y = `(${SY}+152*sin(${E}))`, D2 = `((${X}-${SX})^2+(${Y}-${SY})^2)`, K = 980;
-  const tail = (q, w, col) => ({ t: 'line', x1: X, y1: Y, x2: `${X}+((${X}-${SX})-${q}*(${Y}-${SY}))*${K}/${D2}^0.75`, y2: `${Y}+((${Y}-${SY})+${q}*(${X}-${SX}))*${K}/${D2}^0.75`, col, w, at: 0 });
-  const ell = Array.from({ length: 73 }, (_, i) => [CX + 190 * Math.cos(i * PI / 36), SY + 152 * Math.sin(i * PI / 36)]);
-  // a wave packet `n` ripples long, each `l` px, pointing right with its head at 0
-  const wave = (n, l, a = 9) => { let d = `M${-n * l - 14} 0`; for (let i = 0; i < n; i++) d += `q${l / 4} ${-2 * a} ${l / 2} 0q${l / 4} ${2 * a} ${l / 2} 0`; return d + 'L0 0M0 0L-9 -6M0 0L-9 6'; };
-  const photon = (x, y, o = {}) => ({ t: 'art', x, y, rot: o.rot || 0, at: o.at, until: o.until, step: o.step, paths: [{ d: wave(o.n || 3, o.l || 18, o.a), col: o.col || 'gold', w: 2.6 }] });
-  const SAIL = `(360+42*${cyc(9)})`, FALL = `(250/(250+42*${cyc(9)}))^2`;   // the sail drifts out, both forces fall together
-  const rays = Array.from({ length: 16 }, (_, i) => i * PI / 8 + 0.0001);
+  const TAU = Math.PI * 2;
+  // a photon: a wavy line from one place to another, straight at the tip
+  const PH = (x1, y1, x2, y2, o) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, wl = (o && o.wl) || 22, n = Math.max(1, Math.round((L - 20) / wl)), p = []; for (let i = 0; i <= n * 4; i++) { const s = (L - 20) * i / (n * 4), a = 7 * Math.sin(i * Math.PI / 2); p.push(+(x1 + ux * s - uy * a).toFixed(1), +(y1 + uy * s + ux * a).toFixed(1)); } p.push(x2, y2); return { cv: p, tip: 1, c: (o && o.c) || 'yellow', lw: 3.5, ...(o && o.at ? { at: o.at } : {}) }; };
+  // a comet on an ellipse with the Sun at a focus; the tail always points away from the Sun
+  const SUN = [178, 280], AT = E => [280 - 170 * Math.cos(E), 280 + 136 * Math.sin(E)];
+  const TAIL = (x, y) => { const dx = x - SUN[0], dy = y - SUN[1], r = Math.hypot(dx, dy), L = 92 * Math.pow(68 / r, 0.35), a = Math.atan2(dy, dx); return [-0.22, -0.11, 0, 0.11, 0.22].map(d => [x + 10 * Math.cos(a + d * 2), y + 10 * Math.sin(a + d * 2), x + (10 + L) * Math.cos(a + d), y + (10 + L) * Math.sin(a + d)]); };
+  const COMET = (K, t) => { const M = ((t + 2.5) * TAU / 9) % TAU; let E = M; for (let i = 0; i < 12; i++) E -= (E - 0.6 * Math.sin(E) - M) / (1 - 0.6 * Math.cos(E)); const [x, y] = AT(E); TAIL(x, y).forEach(q => K.line(...q, 'white', 2.5)); K.dot(x, y, 9, 'blue'); };
+  const ORBIT = at => [{ dot: [...SUN, 22], c: 'yellow', at }, { ci: [280, 280, 170, 136], c: 'grey', dash: 1 }];
+  // atoms slowed by light: one atom from x = 60, stopping at x = 330
+  const SLOW = (K, t) => { const T = 4.2, u = Math.min(1, (t % 5.6) / T), x = 70 + 260 * (1 - (1 - u) * (1 - u)); K.circ(x, 150, 16, 'blue', 4); if (u < 0.97) K.arrow(x + 16, 150, x + 32 + 50 * (1 - u), 150, 'green', 5); for (let i = 0; i < 2; i++) { const q = ((t * 1.6 + i / 2) % 1), X = 440 - q * (440 - x - 44 - 50 * (1 - u)); if (u < 0.97) { const P = []; for (let k = 0; k <= 12; k++) P.push([X + k * 3, 150 + 6 * Math.sin(k * Math.PI / 3)]); K.poly(P, 'yellow', 3); } } };
 
   BVL.add('b1-7-1', {
+    ink: 1, wps: 3,
     title: 'Photons that push',
-    intro: 'A comet can fly tail first. Follow the reason through photons, photoelectric data, mirrors and solar sails, then turn it round and give electrons a wavelength.',
+    intro: 'A comet whose tail goes first, a laser that holds up a mirror, a sail that makes the Sun lighter, and atoms stopped in the width of a hand, all from two formulas.',
     chapters: [
-      { t: 'The tail that goes first', sub: 'Sunlight pushes', s: [
-        { k: 'draw', h: 'A comet going round the Sun',
-          n: "Here's a comet going round the Sun. Watch its tail. You'd expect it to stream out behind, like smoke from a train. It doesn't. It points away from the Sun, all the way round. So on the way out, the comet travels tail first. Something is blowing from the Sun, and for the dust, that something is light. Light has no mass, yet it pushes.",
-          items: [
-            { t: 'path', pts: ell, col: 'dim', dash: [5, 7], w: 1.6, close: true, at: 0 },
-            { t: 'circle', x: SX, y: SY, r: 24, fill: 'gold', col: 'gold2', at: 0 },
-            { t: 'text', x: SX, y: 362, s: 'Sun', al: 'c', col: 'gold2', at: 0 },
-            tail(0.22, 2, 'dim'), tail(-0.22, 2, 'dim'), tail(0.11, 3, 'ink'), tail(-0.11, 3, 'ink'), tail(0, 5, 'ink'),
-            { t: 'mover', x: X, y: Y, r: 9, col: 'gold2', at: 0 },
-            { t: 'text', x: 645, y: 150, s: 'tail: away from the Sun', col: 'ink', px: 19, at: 4 },
-            { t: 'text', x: 645, y: 184, s: 'not behind the comet', col: 'dim', px: 19, at: 5 } ] },
-        { k: 'pts', h: 'By the end you can',
-          p: ['Count photons in a beam', "Get $h$ out of two photoelectric readings", 'Find the push of light on a sheet or a mirror', 'Show why a solar sail works as well at Pluto', 'Give an electron a wavelength'],
-          n: "So how hard does light push, and when does that push beat gravity? By the end you'll have the answer in two lines, and a strange thing will drop out: the distance from the Sun won't matter. First, we count photons." },
+      { t: 'The tail goes first', s: [
+        { n: 'Here\'s a comet going round the Sun. Keep an eye on its tail.', w: [...ORBIT('Sun'), { live: COMET, id: 'L', at: 'tail' }] },
+        { n: 'On the way in, the tail streams out behind. Fine. But on the way out, look! The tail goes in front.', w: [{ w: 'coming in: behind', x: 530, y: 100, px: 36, c: 'white', at: 'behind' }, { w: 'going out: in front?!', x: 530, y: 156, px: 36, c: 'yellow', at: 'in front' }] },
+        { n: 'So it isn\'t a trail, like smoke from a train. There\'s no air up there. Something is pushing that dust straight away from the Sun.', w: [{ rub: 'L', at: 'So it' }, { dot: [335, 409, 9], c: 'blue', at: 'trail' }, ...TAIL(335, 409).map(q => ({ ln: q.map(v => +v.toFixed(1)), c: 'white' })), { ar: [335, 409, 400, 391], c: 'green', lw: 5 }, { w: 'v', x: 410, y: 394, px: 32, c: 'green' }, PH(205, 312, 300, 372, { at: 'pushing' })] },
+        { n: 'It\'s the sunlight. Light pushes. But gravity pulls on the dust too, and a pebble up there just stays in orbit.', w: [{ w: 'sunlight pushes out', x: 530, y: 260, px: 36, c: 'yellow', at: 'sunlight' }, { w: 'gravity pulls in', x: 530, y: 316, px: 36, c: 'pink', at: 'gravity' }] },
+        { n: 'So how small does a grain have to be before light wins? You\'ll work that out yourself, and you need two formulas.', w: [{ w: 'how small?', x: 530, y: 410, px: 44, c: 'white', id: 'q', at: 'how small' }, { un: 'q', c: 'yellow' }] }
       ] },
-
-      { t: 'Light in lumps', sub: 'E = hf', s: [
-        { k: 'draw', h: 'One lamp, one eye',
-          n: "Light is given out in lumps, called photons. Each carries energy h f, or h c over the wavelength. So a lamp is a sprinkler, throwing drops of light in every direction. To count the drops, divide the power by the energy of one. Now put an eye some way off. It catches only the photons that pass through its pupil. That's a tiny disc, out of a huge sphere.",
-          items: [
-            { t: 'circle', x: 300, y: 312, r: 185, col: 'dim', dash: [4, 7], at: 0 },
-            ...rays.map((a, i) => ({ t: 'mover', x: `300+${(185 * Math.cos(a)).toFixed(2)}*${cyc(2.6, i * 0.7 % 2.6)}/2.6`, y: `312-${(185 * Math.sin(a)).toFixed(2)}*${cyc(2.6, i * 0.7 % 2.6)}/2.6`, r: 4.5, col: 'gold2', at: 0 })),
-            { t: 'circle', x: 300, y: 312, r: 20, fill: 'gold', col: 'gold2', at: 0 },
-            { t: 'text', x: 590, y: 160, s: '$E = hf = \\dfrac{hc}{\\lambda}$', col: 'gold', px: 27, at: 1 },
-            { t: 'text', x: 590, y: 245, s: '$N = \\dfrac{P}{hf}$ a second', px: 24, at: 3 },
-            { t: 'circle', x: 503, y: 312, r: 18, fill: '#dfe7e4', col: 'ink', at: 4 },
-            { t: 'circle', x: 492, y: 312, r: 8, fill: '#3b78ab', col: '#24567c', at: 4 },
-            { t: 'circle', x: 489, y: 312, r: 3, fill: '#10201c', col: '#10201c', at: 4 },
-            { t: 'text', x: 590, y: 345, s: 'caught: $\\dfrac{\\pi a^2}{4\\pi d^2}$', col: 'lime', px: 24, at: 6 },
-            { t: 'text', x: 590, y: 410, s: '$a$: radius of the pupil', col: 'dim', px: 18, at: 6 } ] },
-        { k: 'calc', h: 'A street lamp ten kilometres away', q: 'A lamp gives out $50\\,\\text{W}$ of light at $589\\,\\text{nm}$, evenly in all directions. How many photons a second enter an eye $10\\,\\text{km}$ away, with a pupil of radius $3.0\\,\\text{mm}$? Take $h = 6.63\\times10^{-34}\\,\\text{J s}$.',
-          qn: 'A lamp gives out fifty watts of yellow light, at five hundred and eighty nine nanometres. How many photons a second enter your eye from ten kilometres away? Your pupil has a radius of three millimetres.',
-          fig: [
-            { t: 'circle', x: 620, y: 260, r: 15, fill: 'gold', col: 'gold2' },
-            { t: 'line', x1: 638, y1: 256, x2: 884, y2: 250, col: 'gold', w: 1.6 },
-            { t: 'line', x1: 638, y1: 264, x2: 884, y2: 270, col: 'gold', w: 1.6 },
-            { t: 'circle', x: 905, y: 260, r: 24, fill: '#dfe7e4', col: 'ink' },
-            { t: 'circle', x: 890, y: 260, r: 10, fill: '#3b78ab', col: '#24567c' },
-            { t: 'circle', x: 886, y: 260, r: 4, fill: '#10201c', col: '#10201c' },
-            { t: 'mover', x: `640+240*${cyc(1.6)}/1.6`, y: 260, r: 4.5, col: 'gold2' },
-            { t: 'mover', x: `640+240*${cyc(1.6, 0.8)}/1.6`, y: 260, r: 4.5, col: 'gold2' },
-            { t: 'text', x: 750, y: 316, s: '$10\\,\\text{km}$', al: 'c' } ],
-          steps: [
-            { s: '$E = \\dfrac{hc}{\\lambda} = 3.38\\times10^{-19}\\,\\text{J}$', why: 'one photon', n: 'One photon carries three point three eight times ten to the minus nineteen joules.' },
-            { s: '$\\dfrac PE = 1.48\\times10^{20}$ a second', why: 'the whole lamp', n: 'So the lamp fires one point four eight times ten to the twenty of them every second.' },
-            { s: '$\\dfrac{\\pi(0.0030)^2}{4\\pi(10^4)^2} = 2.25\\times10^{-14}$', why: 'pupil over sphere: the pi cancels', n: 'Your pupil catches a tiny fraction: area of a disc, over area of a sphere.' },
-            { s: '$3.3\\times10^6$ photons a second', why: 'multiply', n: "Three million a second. That's why light looks smooth. You'd have to go nearly two thousand kilometres off before they came in at a hundred a second." } ] },
-        { k: 'q', q: 'A radio transmitter at $100\\,\\text{MHz}$ and a green laser at $5.6\\times10^{14}\\,\\text{Hz}$ each give out $1\\,\\text{W}$. Which sends out more photons a second?',
-          qn: 'A radio transmitter at one hundred megahertz and a green laser each give out one watt. Which one sends out more photons each second?',
-          o: ['the radio, $5.6\\times10^6$ times more', 'the laser, $5.6\\times10^6$ times more', 'the same number', 'the radio, $5.6$ times more'], c: 0, a: 'The radio, by $5.6\\times10^6$',
-          w: ['$N = \\dfrac{P}{hf}$: same power, so $N \\propto \\dfrac1f$', '$\\dfrac{5.6\\times10^{14}}{1.0\\times10^{8}} = 5.6\\times10^6$', 'Small lumps, so you need more of them'],
-          an: "The radio, by over five million times. Same power, smaller lumps, so more of them. Each radio photon is so feeble that nobody has to think about it. That's why radio behaves like a smooth wave." },
+      { t: 'Light comes in lumps', s: [
+        { n: 'Light arrives in lumps called photons. Each one carries energy h f, or h c over lambda.', w: [PH(50, 110, 330, 110, { wl: 40, at: 'photons' }), { ar: [115, 88, 152, 88], both: 1, c: 'yellow' }, { w: '\\lambda', x: 124, y: 74, px: 32, c: 'yellow' }, { w: 'E = hf = \\frac{hc}{\\lambda}', x: 50, y: 210, px: 42, c: 'orange', id: 'E', at: 'energy' }, { bx: 'E', c: 'orange' }] },
+        { n: 'And here\'s the surprise. It has no mass, but it does have momentum. h over lambda, which is the same as E over c.', w: [{ w: 'p = \\frac{h}{\\lambda} = \\frac{E}{c}', x: 50, y: 330, px: 42, c: 'green', id: 'p', at: 'h over' }, { bx: 'p', c: 'green' }] },
+        { n: 'That\'s all the new physics there is. The rest is two habits. Count the photons. Then treat each one as a tiny ball in a collision.', w: [{ w: '1. count them', x: 515, y: 90, px: 36, c: 'white', at: 'Count' }, { w: '2. each one is a tiny ball', x: 515, y: 142, px: 36, c: 'white', at: 'tiny ball' }] },
+        { n: 'Take a laser pointer. One milliwatt, five hundred nanometres. In electronvolts, a photon\'s energy is about twelve forty over the nanometres. Two and a half.', w: [{ w: 'E = \\frac{1240}{500} = 2.5 eV', x: 540, y: 230, px: 36, c: 'orange', at: 'twelve forty' }] },
+        { n: 'That\'s four times ten to the minus nineteen joules. Each second it sends a millijoule. So divide, and you get two and a half thousand million million photons a second.', w: [{ w: '= 4.0 \\times 10^{-19} J', x: 564, y: 300, px: 34, c: 'orange', at: 'minus nineteen' }, { w: '\\frac{10^{-3}}{4.0 \\times 10^{-19}} = 2.5 \\times 10^{15}', x: 540, y: 390, px: 36, c: 'yellow', at: 'divide' }, { w: 'photons each second', x: 600, y: 446, px: 32, c: 'yellow' }] },
+        { n: 'With that many you never notice the lumps. It\'s like sand pouring from a truck. But a detector in the dark hears them one by one.', w: [{ w: 'too many to notice', x: 60, y: 450, px: 36, c: 'white', at: 'never' }] },
+        { ask: { q: 'A red beam and a violet beam have the same power. Each one is soaked up by a black wall. Which one pushes harder on its wall?', o: ['Red: it has more photons', 'Violet: each photon hits harder', 'Neither: the push is the same', 'None: light can\'t push'], c: 2, oy: 180, ow: 440, oh: 62 }, n: 'Your turn. A red beam and a violet beam, same power, and each one hits a black wall. Which wall gets pushed harder?', w: [{ ln: [880, 170, 880, 300], c: 'white', lw: 7, at: 'red' }, PH(560, 235, 870, 235, { wl: 58, c: 'red' }), { ln: [880, 330, 880, 460], c: 'white', lw: 7, at: 'violet' }, PH(560, 395, 870, 395, { wl: 30, c: 'purple' })] },
+        { n: 'Red has more photons, yes. Violet photons carry more momentum each. But look at p. It\'s E over c, whatever the colour.', w: [{ w: 'each: p = \\frac{E}{c}', x: 560, y: 318, px: 34, c: 'green', at: 'E over' }] },
+        { n: 'So add them up. The momentum is the energy over c. Same power, same push. C.', w: [{ w: 'total: same E, same p', x: 540, y: 512, px: 34, c: 'green', at: 'Same power' }, { ro: 'C', c: 'green', m: 0, at: 'C' }] }
       ] },
-
-      { t: 'What the electrons tell you', sub: 'Reading photoelectric data', s: [
-        { k: 'draw', h: 'Turning the electrons back',
-          n: "Shine ultraviolet on a clean metal plate, and electrons jump out. One photon pays for one electron. Part of its energy gets the electron out of the metal. That's the work function. The rest is kinetic energy. Now make the other plate negative, so the electrons have to climb. Turn the voltage up until even the fastest one turns back, just before it arrives. That's the stopping voltage.",
-          items: [
-            { t: 'line', x1: 130, y1: 130, x2: 130, y2: 440, col: 'ink', w: 9, at: 0 },
-            { t: 'text', x: 130, y: 470, s: 'metal', al: 'c', at: 0 },
-            photon(`330-95*${cyc(2)}`, `128+45*${cyc(2)}`, { rot: 154.7, l: 15, at: 0 }), photon(`330-95*${cyc(2, 1)}`, `238+45*${cyc(2, 1)}`, { rot: 154.7, l: 15, at: 0 }),
-            { t: 'mover', x: `142+70*${cyc(2.4)}`, y: 225, q: -1, r: 9, at: 1, until: 5 },
-            { t: 'mover', x: `142+110*${cyc(2.4)}`, y: 340, q: -1, r: 9, at: 1, until: 5 },
-            { t: 'line', x1: 470, y1: 130, x2: 470, y2: 440, col: 'blue', w: 9, at: 5 },
-            { t: 'text', x: 470, y: 470, s: 'negative', al: 'c', col: 'blue', at: 5 },
-            { t: 'mover', x: `142+190*${cyc(4)}-47.5*${cyc(4)}^2`, y: 225, q: -1, r: 9, at: 5 },
-            { t: 'mover', x: `142+310*${cyc(4)}-77.5*${cyc(4)}^2`, y: 340, q: -1, r: 9, at: 5 },
-            { t: 'text', x: 560, y: 190, s: '$hf = \\phi + K_{max}$', col: 'gold', px: 27, at: 3 },
-            { t: 'text', x: 560, y: 250, s: '$\\phi$: work function', px: 20, col: 'dim', at: 3 },
-            { t: 'text', x: 560, y: 340, s: '$eV_s = K_{max}$', col: 'blue', px: 27, at: 6 },
-            { t: 'text', x: 560, y: 400, s: '$V_s$: stopping voltage', px: 20, col: 'dim', at: 7 } ] },
-        { k: 'draw', h: 'Two metals, one slope',
-          n: "Do it for many colours, and plot stopping voltage against frequency. You get a straight line. Try a second metal. Another straight line, and it's parallel to the first! The metal only decides where the line starts. The slope is h over e, for every metal there is. You can pull one of the deepest numbers in nature out of a graph with a ruler.",
-          items: [
-            { t: 'graph', x: 130, y: 130, w: 620, h: 330, xr: [0, 14], yr: [0, 3.4], at: 0, xt: [[5.55, '5.5'], [10.4, '10.4']], yt: [[1, '1'], [2, '2'], [3, '3']], fns: [] },
-            { t: 'text', x: 146, y: 122, s: 'stopping voltage in volts', col: 'dim', px: 18, at: 0 },
-            { t: 'text', x: 750, y: 512, s: 'frequency in $10^{14}\\,\\text{Hz}$', al: 'r', col: 'dim', px: 18, at: 0 },
-            { t: 'line', x1: 375.8, y1: 460, x2: 705.7, y2: 161.4, col: 'lime', w: 4, at: 1 },
-            { t: 'text', x: 560, y: 245, s: 'sodium', al: 'r', col: 'lime', at: 1 },
-            { t: 'line', x1: 590.7, y1: 460, x2: 750, y2: 315.9, col: 'violet', w: 4, at: 3 },
-            { t: 'text', x: 715, y: 405, s: 'zinc', col: 'violet', at: 3 },
-            { t: 'text', x: 190, y: 215, s: 'slope $= \\dfrac he$', col: 'gold', px: 25, at: 5 },
-            { t: 'text', x: 190, y: 285, s: 'for both', col: 'gold', px: 20, at: 5 } ] },
-        { k: 'calc', h: 'h from two readings', q: 'For one metal the stopping voltage is $0.60\\,\\text{V}$ at $7.0\\times10^{14}\\,\\text{Hz}$ and $1.84\\,\\text{V}$ at $1.00\\times10^{15}\\,\\text{Hz}$. Find $h$ and the work function.',
-          qn: 'The stopping voltage is zero point six volts at seven times ten to the fourteen hertz. It is one point eight four volts at ten times ten to the fourteen hertz. Find h, and the work function.',
-          fig: [
-            { t: 'graph', x: 620, y: 150, w: 280, h: 220, xr: [4.5, 11], yr: [0, 2.4], fns: [{ f: '0.41333*x-2.2933', a: 5.55, b: 10.6, col: 'lime' }], xt: [[7, '7'], [10, '10']], yt: [[0.6, '0.60'], [1.84, '1.84']], pts: [{ x: 7, y: 0.6 }, { x: 10, y: 1.84 }] },
-            { t: 'text', x: 634, y: 142, s: '$V_s$ / V', px: 17, col: 'dim' },
-            { t: 'text', x: 900, y: 420, s: '$f$ / $10^{14}\\,\\text{Hz}$', al: 'r', px: 17, col: 'dim' } ],
-          steps: [
-            { s: '$e(V_2-V_1) = h(f_2-f_1)$', why: 'subtract: the work function goes', n: "Two readings, two unknowns. Subtract one equation from the other, and the work function disappears." },
-            { s: '$\\dfrac he = \\dfrac{1.24}{3.0\\times10^{14}} = 4.13\\times10^{-15}$', why: 'the slope', n: 'One point two four volts, over three times ten to the fourteen hertz. That is the slope.' },
-            { s: '$h = 6.6\\times10^{-34}\\,\\text{J s}$', why: 'times $e$', n: 'Multiply by e, and there it is: six point six times ten to the minus thirty four.' },
-            { s: '$\\phi = 2.89-0.60 = 2.29\\,\\text{eV}$', why: '$hf$ at the first reading, in eV', n: 'Put the first reading back. The photon brings two point eight nine electronvolts, zero point six is left over, so two point two nine was spent getting out.' } ] },
-        { k: 'q', q: 'The light is changed to a shorter wavelength, with the same power. Each photon still has the same chance of freeing an electron. Then',
-          qn: 'You change the light to a shorter wavelength, but keep the same power. Each photon has the same chance of freeing an electron. What happens to the stopping voltage, and to the largest current?',
-          o: ['both go up', 'voltage up, current the same', 'voltage down, current up', 'voltage up, current down'], c: 3, a: 'Voltage up, current down',
-          w: ['Bigger lumps: each electron gets more energy', 'Same power, so there are fewer lumps', 'Fewer photons, fewer electrons, smaller current'],
-          an: "Voltage up, current down. Each photon is bigger, so the electrons are faster. But the same power now buys fewer photons, so you get fewer electrons. Same current is the tempting one. It forgets that power is number times size." },
+      { t: 'One photon, one electron', s: [
+        { n: 'Now let light hit a metal. An electron takes one photon, just one, and uses its energy to climb out.', w: [{ sh: [50, 250, 360, 70], c: 'grey', gap: 14, at: 'metal' }, { ln: [50, 250, 410, 250], c: 'white', lw: 5 }, { dot: [230, 272, 9], c: 'blue', at: 'electron' }, PH(80, 90, 218, 248, { at: 'photon' }), { ar: [236, 262, 350, 120], c: 'blue', at: 'climb' }, { w: 'hf', x: 82, y: 190, px: 34, c: 'yellow' }] },
+        { n: 'Getting out costs phi, the work function. What\'s left is its kinetic energy. So h f is phi plus K.', w: [{ w: '\\phi', x: 284, y: 236, px: 34, c: 'orange', at: 'phi' }, { w: 'K', x: 330, y: 190, px: 34, c: 'orange', at: 'left' }, { w: 'hf = \\phi + K', x: 520, y: 90, px: 42, c: 'orange', id: 'k', at: 'h f is' }, { bx: 'k', c: 'orange' }] },
+        { n: 'Make the light brighter, and more electrons come out. But none of them is any faster. It\'s still one photon each.', w: [{ w: 'brighter: more, not faster', x: 50, y: 52, px: 32, c: 'yellow', at: 'more' }] },
+        { n: 'How do you measure K? Push back with a voltage until even the fastest one turns round. Then e times V s is K.', w: [{ w: 'eV_s = K', x: 520, y: 180, px: 38, c: 'blue', at: 'e times' }] },
+        { n: 'So V s is h over e, times f, minus phi over e. That\'s a straight line, and its slope is the same for every metal.', w: [{ w: 'V_s = \\frac{h}{e} f - \\frac{\\phi}{e}', x: 520, y: 270, px: 40, c: 'white', at: 'V s is' }, { ax: [80, 500, 340, 130, 'f', 'V_s'], c: 'grey', at: 'line' }, { ln: [180, 500, 380, 392], c: 'blue', lw: 5 }, { ln: [110, 500, 300, 397.4], c: 'blue', dash: 1, at: 'every' }] },
+        { n: 'Try it with data. Frequency seven times ten to the fourteen, and it stops at nought point seven volts. At twelve times ten to the fourteen, two point seven seven.', w: [{ w: '7.0 \\times 10^{14} Hz:  0.70 V', x: 520, y: 350, px: 32, c: 'white', at: 'seven times' }, { w: '12.0 \\times 10^{14} Hz:  2.77 V', x: 506, y: 396, px: 32, c: 'white', at: 'twelve' }] },
+        { n: 'Subtract, and phi\'s gone. Two point oh seven volts over five times ten to the fourteen. Times e, and there\'s Planck\'s constant.', w: [{ w: '\\frac{h}{e} = \\frac{2.07}{5.0 \\times 10^{14}}', x: 500, y: 480, px: 34, c: 'blue', at: 'Two point' }, { w: 'h = 6.6 \\times 10^{-34}', x: 732, y: 480, px: 30, c: 'yellow', at: 'Planck' }] },
+        { ask: { q: 'Light of 400 nm frees electrons from a metal with up to 1.0 eV. You change to 200 nm. What is their greatest kinetic energy now? (Use $E = 1240/\\lambda$ in eV and nm.)', o: ['2.0 eV', '4.1 eV', '3.1 eV', '0.5 eV'], c: 1, oy: 190, ow: 260, oh: 62 }, n: 'Your turn. Four hundred nanometres gives electrons with one electronvolt. Now halve the wavelength. How much do they get?', w: [{ ln: [470, 470, 910, 470], c: 'grey', at: 'electrons' }, { re: [500, 315, 80, 155], c: 'yellow', at: 'electronvolt' }, { w: '3.1', x: 514, y: 300, px: 32, c: 'yellow' }, { ln: [488, 365, 900, 365], c: 'orange', dash: 1 }, { w: '1.0', x: 592, y: 350, px: 30, c: 'blue' }] },
+        { n: 'A photon at four hundred has three point one. One is left, so getting out costs two point one.', w: [{ w: '\\phi = 2.1', x: 592, y: 430, px: 32, c: 'orange', at: 'costs' }] },
+        { n: 'At two hundred it brings six point two. The price hasn\'t changed. So four point one is left. B. Two is the trap. Double the photon isn\'t double the leftover.', w: [{ re: [740, 180, 80, 290], c: 'yellow', at: 'six' }, { w: '6.2', x: 752, y: 214, px: 32, c: 'yellow' }, { w: '4.1', x: 836, y: 290, px: 36, c: 'blue', at: 'four point one' }, { ro: 'B', c: 'green', m: 0, at: 'B' }] }
       ] },
-
-      { t: 'Light that pushes', sub: 'Momentum E over c', s: [
-        { k: 'draw', h: 'Black sheet, mirror sheet',
-          n: "Now the push. A photon has momentum, its energy over c. Fire a beam at a black sheet, and the light just stops. All its momentum goes into the sheet. Force is momentum per second, so that's the power over c. Now use a mirror. The light doesn't stop. It comes back the other way, so its momentum changes by twice as much. Twice the change, twice the push.",
-          items: [
-            { t: 'line', x1: 430, y1: 120, x2: 430, y2: 280, col: 'dim', w: 12, at: 1 },
-            { t: 'line', x1: 430, y1: 330, x2: 430, y2: 490, col: 'ink', w: 6, at: 4 },
-            ...[0, 1, 2].map(i => photon(`150+${274 / 3}*${cyc(3, i)}`, [160, 200, 240][i], { at: 1, l: 16 })),
-            { t: 'arrow', x1: 440, y1: 200, x2: 510, y2: 200, col: 'rose', w: 5, at: 3 },
-            { t: 'text', x: 560, y: 200, s: 'absorbed: $F = \\dfrac Pc$', col: 'rose', px: 26, at: 3 },
-            ...[0, 1].map(i => ({ ...photon(`190+80*${cyc(3, i * 1.5)}`, 372, { at: 4, l: 16 }) })),
-            ...[0, 1].map(i => ({ ...photon(`390-80*${cyc(3, i * 1.5)}`, 442, { at: 5, l: 16, rot: 180 }) })),
-            { t: 'arrow', x1: 440, y1: 407, x2: 580, y2: 407, col: 'rose', w: 5, at: 7 },
-            { t: 'text', x: 620, y: 407, s: 'reflected: $F = \\dfrac{2P}{c}$', col: 'rose', px: 26, at: 7 } ] },
-        { k: 'eq', h: 'How big is that?',
-          lines: ['p = \\frac Ec = \\frac h\\lambda', 'F = \\frac Pc \\;\\;\\text{or}\\;\\; \\frac{2P}{c}', 'P = \\frac{mgc}{2}', 'm = 1\\,\\text{mg}: \\quad P = 1.5\\,\\text{kW}'], box: 1,
-          note: 'To hold up a small mirror, set $\\dfrac{2P}{c} = mg$.',
-          n: "How big is it? That c underneath is brutal. Suppose you want to hold up a tiny mirror with a laser. Set the push equal to the weight, and the power is m g c over two. For one milligram, a grain of sand, that's one and a half kilowatts. That's a kettle, switched on. So light only wins when things are very light, or when it has a very long time." },
-        { k: 'draw', h: 'Tilt the mirror',
-          n: "What if the light comes in at an angle? Split its momentum in two. The part along the mirror carries on, untouched. The part along the normal gets turned round. So the force is straight into the mirror, two P cos theta over c. And if the mirror sits in sunlight, tilting it also makes it a smaller target. That brings in a second cosine.",
-          items: [
-            { t: 'line', x1: 110, y1: 430, x2: 530, y2: 430, col: 'ink', w: 7, at: 0 },
-            { t: 'line', x1: 320, y1: 424, x2: 320, y2: 125, col: 'dim', dash: [6, 7], w: 1.8, at: 0 },
-            { t: 'arrow', x1: 136, y1: 150, x2: 313, y2: 420, col: 'gold', w: 3, at: 0 },
-            { t: 'arrow', x1: 327, y1: 420, x2: 504, y2: 150, col: 'gold', w: 3, at: 1 },
-            photon(`136+59*${cyc(3)}`, `150+90*${cyc(3)}`, { at: 0, rot: 56.8, l: 16 }),
-            photon(`327+59*${cyc(3)}`, `420-90*${cyc(3)}`, { at: 1, rot: -56.8, l: 16 }),
-            { t: 'text', x: 287, y: 262, s: '$\\theta$', col: 'violet', al: 'c', px: 22, at: 0 },
-            { t: 'angle', x: 320, y: 430, r: 120, a0: PI / 2, a1: PI - 0.991, col: 'violet', at: 0 },
-            { t: 'text', x: 590, y: 180, s: 'along mirror: the same', px: 20, at: 2 },
-            { t: 'text', x: 590, y: 225, s: 'along normal: reversed', px: 20, at: 3 },
-            { t: 'arrow', x1: 320, y1: 436, x2: 320, y2: 512, col: 'rose', w: 5, at: 4 },
-            { t: 'text', x: 590, y: 310, s: '$F = \\dfrac{2P\\cos\\theta}{c}$', col: 'rose', px: 27, at: 4 },
-            { t: 'text', x: 590, y: 390, s: 'in sunlight:', px: 20, at: 5 },
-            { t: 'text', x: 590, y: 450, s: '$F = \\dfrac{2IA}{c}\\cos^2\\theta$', col: 'rose', px: 27, at: 6 } ] },
-        { k: 'q', q: 'A mirror sail faces the Sun. It is then turned until its normal makes $60^\\circ$ with the light. The force on it becomes',
-          qn: 'A mirror sail faces the Sun. Then it turns, until its normal makes sixty degrees with the light. What happens to the force on it?',
-          o: ['$\\tfrac12$ as large', '$\\tfrac14$ as large', '$\\tfrac{\\sqrt3}2$ as large', '$\\tfrac18$ as large'], c: 1, a: '$\\tfrac14$ as large',
-          w: ['It catches $\\cos60^\\circ$ of the light', 'Only $\\cos60^\\circ$ of each momentum is along the normal', '$\\tfrac12\\times\\tfrac12 = \\tfrac14$'],
-          an: "A quarter. One half because it catches less light, and another half because only part of the momentum is reversed. If you said a half, you had one of the two. Most people do." },
+      { t: 'The push of a beam', s: [
+        { n: 'Right, the push. A beam with power P brings momentum P over c every second. And force is momentum per second.', w: [PH(50, 110, 280, 110, { at: 'power' }), PH(50, 150, 280, 150), { ln: [290, 70, 290, 190], c: 'white', lw: 7 }, { w: 'force = momentum each second', x: 425, y: 64, px: 32, c: 'pink', at: 'force' }] },
+        { n: 'Write that sentence on the paper, in words. It\'s worth a mark, before you\'ve done any sums.', w: [{ ck: [396, 60], c: 'yellow', at: 'worth' }] },
+        { n: 'If a black surface swallows the light, all of it stops. So the force is P over c.', w: [{ w: 'black', x: 306, y: 140, px: 30, c: 'white', at: 'black' }, { w: 'F = \\frac{P}{c}', x: 480, y: 150, px: 40, c: 'pink', at: 'P over' }] },
+        { n: 'But a mirror sends it back. The momentum\'s turned right round, and that\'s twice the change. Two P over c. Forgetting that two is the usual slip.', w: [PH(50, 270, 280, 270, { at: 'mirror' }), PH(280, 310, 50, 310), { ln: [290, 230, 290, 350], c: 'white', lw: 4 }, { ln: [297, 230, 297, 350], c: 'white', lw: 2 }, { w: 'mirror', x: 310, y: 300, px: 30, c: 'white' }, { w: 'F = \\frac{2P}{c}', x: 480, y: 300, px: 42, c: 'pink', id: 'F', at: 'Two P' }, { bx: 'F', c: 'pink' }] },
+        { n: 'So can you float a mirror on a laser? Say it\'s one milligram. A grain of sand, really. Then two P over c has to be m g.', w: [{ ln: [110, 430, 230, 430], c: 'white', lw: 6, at: 'float' }, PH(150, 530, 150, 436), PH(190, 440, 190, 534), { ar: [170, 422, 170, 370], c: 'pink', at: 'two P' }, { w: '\\frac{2P}{c} = mg', x: 480, y: 410, px: 38, c: 'white' }] },
+        { n: 'P is m g c over two. One and a half kilowatts. To hold up a grain of sand! Light\'s push is real, but it\'s tiny.', w: [{ w: 'P = \\frac{mgc}{2} = 1500 W', x: 480, y: 500, px: 38, c: 'yellow', at: 'm g c' }] },
+        { clear: 1, n: 'Now tilt the mirror. Light comes in at angle theta to the normal, and it bounces off at the same angle.', w: [{ ln: [185, 395, 295, 205], c: 'white', lw: 5, at: 'mirror' }, { ln: [240, 300, 84, 210], dash: 1, c: 'grey' }, PH(40, 300, 232, 300, { at: 'comes in' }), PH(236, 292, 140, 126, { at: 'bounces' }), { w: '\\theta', x: 130, y: 276, px: 32, c: 'white' }, { w: '\\theta', x: 140, y: 218, px: 32, c: 'white' }] },
+        { n: 'The part of its momentum along the mirror doesn\'t change. Only the part along the normal turns round. So you get two P over c, times cos theta, straight into the mirror.', w: [{ ar: [248, 305, 352, 365], c: 'pink', lw: 6, at: 'Only' }, { w: 'F', x: 362, y: 386, px: 34, c: 'pink' }, { w: 'F = \\frac{2P cos\\theta}{c}', x: 510, y: 110, px: 40, c: 'pink', at: 'two P' }] },
+        { n: 'But in wide sunlight there\'s a second cosine. Tilt it, and the mirror catches less light. P is the intensity I times A cos theta.', w: [{ w: 'it catches less:', x: 510, y: 210, px: 34, c: 'white', at: 'catches' }, { w: 'P = IA cos\\theta', x: 510, y: 264, px: 38, c: 'yellow', at: 'intensity' }] },
+        { n: 'So in sunlight the force goes with cos squared.', w: [{ w: 'F = \\frac{2IA}{c} cos^2\\theta', x: 510, y: 380, px: 42, c: 'pink', id: 'c2', at: 'cos squared' }, { bx: 'c2', c: 'pink' }] },
+        { ask: { q: 'A mirror sail faces the Sun. You turn it until its normal makes 45° with the sunlight. What fraction of the first force is left?', o: ['0.71', '0.25', '0.35', '0.50'], c: 3, oy: 180, ow: 240, oh: 62 }, n: 'Your turn. A sail faces the Sun, and you turn it by forty five degrees. What fraction of the push is left?', w: [{ ln: [700, 210, 700, 410], c: 'grey', dash: 1, at: 'sail' }, PH(440, 230, 620, 230, { at: 'Sun' }), PH(440, 310, 620, 310), PH(440, 390, 620, 390), { ln: [629, 381, 771, 239], c: 'white', lw: 6, at: 'turn' }] },
+        { n: 'It catches nought point seven one of the light. And nought point seven one of that pushes along the normal. Multiply, and it\'s a half. D.', w: [{ w: 'cos^2 45° = 0.71 \\times 0.71 = 0.50', x: 430, y: 490, px: 34, c: 'pink', at: 'Multiply' }, { ro: 'D', c: 'green', m: 0, at: 'D' }] }
       ] },
-
-      { t: 'A sail against the Sun', sub: 'Why distance drops out', s: [
-        { k: 'draw', h: 'Two forces, one law',
-          n: "Put a mirror sail near the Sun, facing it. Light pushes it out, and gravity pulls it in. Now let it drift away. The light spreads out, so the push falls as one over r squared. And gravity falls as one over r squared as well. Watch the two arrows shrink together. Their ratio never changes. Whichever one wins here also wins at Pluto.",
-          items: [
-            { t: 'circle', x: 110, y: 300, r: 56, fill: 'gold', col: 'gold2', at: 0 },
-            { t: 'text', x: 110, y: 384, s: 'Sun', al: 'c', col: 'gold2', at: 0 },
-            { t: 'line', x1: 360, y1: 235, x2: 360, y2: 365, col: 'ink', w: 7, at: 0, until: 1 },
-            { t: 'line', x1: SAIL, y1: 235, x2: SAIL, y2: 365, col: 'ink', w: 7, at: 1, dur: 0.1 },
-            { t: 'arrow', x1: `${SAIL}+9`, y1: 270, x2: `${SAIL}+18+140*${FALL}`, y2: 270, col: 'gold', w: 5, at: 1 },
-            { t: 'arrow', x1: `${SAIL}-9`, y1: 330, x2: `${SAIL}-18-165*${FALL}`, y2: 330, col: 'rose', w: 5, at: 1 },
-            { t: 'text', x: 230, y: 160, s: 'push of light $\\propto \\dfrac1{r^2}$', col: 'gold', px: 24, at: 3 },
-            { t: 'text', x: 560, y: 160, s: 'gravity $\\propto \\dfrac1{r^2}$', col: 'rose', px: 24, at: 4 },
-            { t: 'text', x: 480, y: 470, s: 'ratio: the same at every distance', al: 'c', col: 'lime', px: 24, at: 6 } ] },
-        { k: 'eq', h: 'Divide them',
-          lines: ['F = \\frac{2IA}{c} = \\frac{2A}{c}\\cdot\\frac{L}{4\\pi r^2}', 'F_g = \\frac{GMm}{r^2}', '\\frac{F}{F_g} = \\frac{L}{2\\pi GMc}\\cdot\\frac{A}{m}', '\\frac mA = 1.5\\,\\text{g m}^{-2} \\;\\text{for a draw}'], box: 2,
-          note: '$L = 3.83\\times10^{26}\\,\\text{W}$: power of the Sun. Printer paper: about $80\\,\\text{g m}^{-2}$.',
-          n: "Let's do it properly. The intensity at distance r is the Sun's power over the area of a sphere. Double it over c for a mirror. Divide by gravity, and r squared cancels. What's left is the area per kilogram. For a draw, you need a sail of one and a half grams per square metre. Printer paper is about eighty. And now the comet makes sense: a dust grain less than a fifth of a micrometre in radius is thin enough to lose that fight." },
-        { k: 'calc', h: 'A small sail, a long time', q: 'A $5.0\\,\\text{kg}$ craft has a mirror sail of $80\\,\\text{m}^2$ facing the Sun, where $I = 1361\\,\\text{W m}^{-2}$. Find the push, and compare it with the Sun\'s gravity there, $5.9\\times10^{-3}\\,\\text{N kg}^{-1}$. What speed would the push alone give in $30$ days?',
-          qn: 'A five kilogram craft has a mirror sail of eighty square metres, facing the Sun at our distance. Find the push. Compare it with the gravity of the Sun, five point nine millinewtons per kilogram. And what speed would the push alone give it in thirty days?',
-          fig: [
-            { t: 'art', x: 760, y: 250, paths: [{ d: 'M0 -100L100 0L0 100L-100 0Z', fill: 'rgba(220,230,235,.22)', col: 'ink', w: 3 }, { d: 'M0 -100V100M-100 0H100', col: 'dim', w: 2 }, { d: 'M-11 -11H11V11H-11Z', fill: '#8a6d2f', col: 'gold', w: 2 }] },
-            { t: 'text', x: 760, y: 385, s: '$80\\,\\text{m}^2$, $5.0\\,\\text{kg}$', al: 'c' } ],
-          steps: [
-            { s: '$F = \\dfrac{2IA}{c} = \\dfrac{2(1361)(80)}{3.00\\times10^8}$', why: 'a mirror, so $2$', n: 'Two I A over c. The two is there because it is a mirror.' },
-            { s: '$F = 7.3\\times10^{-4}\\,\\text{N}$', why: 'the weight of a few grains of rice', n: 'Zero point seven three millinewtons. The weight of a few grains of rice.' },
-            { s: '$a = \\dfrac Fm = 1.45\\times10^{-4}\\,\\text{m s}^{-2}$', why: '$2.5\\%$ of the gravity', n: 'Divide by five kilograms. That is two and a half percent of the pull of the Sun, so it cannot hover.' },
-            { s: '$v = at = 1.45\\times10^{-4}\\times2.59\\times10^6$', why: '$30$ days in seconds', n: 'But it never switches off. Thirty days is two point six million seconds.' },
-            { s: '$v = 380\\,\\text{m s}^{-1}$', why: 'no fuel used', n: 'Three hundred and eighty metres a second. Faster than sound in air, from a push you could not feel. And not a drop of fuel.' } ] },
-        { k: 'q', q: 'The push of sunlight on a black dust grain is $30\\%$ of gravity. A grain of the same stuff has half the radius. For this one the push is',
-          qn: 'On a black dust grain, the push of sunlight is thirty percent of gravity. Another grain of the same stuff has half the radius. What is it for that one?',
-          o: ['$15\\%$ of gravity', '$30\\%$ of gravity', '$7.5\\%$ of gravity', '$60\\%$ of gravity'], c: 3, a: '$60\\%$ of gravity',
-          w: ['Push $\\propto$ area $\\propto a^2$', 'Gravity $\\propto$ volume $\\propto a^3$', 'Ratio $\\propto \\dfrac1a$: half the radius, twice the ratio'],
-          an: "Sixty percent. The push goes as the area, and gravity as the volume, so the ratio goes as one over the radius. Halve it, and the ratio doubles. Halve it twice more and light wins. So that's the tail: the smallest dust." },
-        { k: 'tip', warn: true, h: 'The sail trap', wrong: 'Far from the Sun the light is too weak, so gravity must win out there.',
-          p: 'The light is weaker, and so is gravity, by the same factor. Compare two forces by their ratio before you say which wins.',
-          n: "The trap. Far from the Sun the light is too weak, so gravity must win out there. It sounds right, doesn't it? But gravity gets weaker by exactly the same factor. Before you say which force wins, write the ratio.", strikeAt: 2 },
+      { t: 'A sail against the Sun', s: [
+        { n: 'Put a flat mirror in space, facing the Sun. Light pushes it out. Gravity pulls it in. Who wins?', w: [{ dot: [60, 200, 26], c: 'yellow', at: 'space' }, { ln: [330, 130, 330, 270], c: 'white', lw: 6 }, PH(110, 160, 318, 160, { at: 'Light' }), { ar: [338, 200, 420, 200], c: 'pink', lw: 5 }, { ar: [322, 220, 240, 220], c: 'pink', lw: 5, at: 'Gravity' }] },
+        { n: 'The Sun\'s power L spreads over a sphere. So at distance r, the intensity is L over four pi r squared.', w: [{ ar: [60, 310, 328, 310], both: 1, c: 'white', at: 'distance' }, { w: 'r', x: 186, y: 298, px: 32, c: 'white' }, { w: 'I = \\frac{L}{4\\pi r^2}', x: 510, y: 90, px: 38, c: 'yellow', at: 'L over' }] },
+        { n: 'The push is two I A over c. And gravity is G M m over r squared. Look at the r in both of them.', w: [{ w: 'out: \\frac{2IA}{c} = \\frac{LA}{2\\pi cr^2}', x: 510, y: 190, px: 38, c: 'pink', at: 'two I' }, { w: 'in: \\frac{GMm}{r^2}', x: 510, y: 290, px: 38, c: 'pink', at: 'G M' }] },
+        { n: 'Divide one by the other, and r squared cancels! So the distance doesn\'t matter at all. A sail that floats here floats anywhere.', w: [{ w: '\\frac{out}{in} = \\frac{L}{2\\pi GMc} \\times \\frac{A}{m}', x: 500, y: 410, px: 40, c: 'white', id: 'b', at: 'Divide' }, { bx: 'b', c: 'yellow' }, { w: 'closer isn\'t better', x: 60, y: 390, px: 36, c: 'yellow', at: 'matter' }] },
+        { n: 'All that counts is the mass on each square metre. Put the numbers in, and they balance at one and a half grams. Paper\'s about eighty.', w: [{ w: 'balance: 1.53 g on each m^2', x: 60, y: 490, px: 36, c: 'orange', at: 'balance' }, { w: '(paper: 80)', x: 530, y: 490, px: 32, c: 'grey', at: 'Paper' }] },
+        { clear: 1, n: 'So here\'s a real one. A sail craft has four grams on each square metre. It faces the Sun, in a circle the size of the Earth\'s orbit. How long\'s its year?', w: [{ ci: [210, 270, 140], c: 'grey', dash: 1, at: 'sail craft' }, { dot: [210, 270, 20], c: 'yellow' }, { ln: [350, 235, 350, 305], c: 'yellow', lw: 6, id: 'sl' }, { w: '4.0 g on each m^2', x: 90, y: 476, px: 34, c: 'orange', at: 'four' }] },
+        { n: 'First the ratio. One point five three over four. The push is nought point three eight of gravity, at every distance.', w: [{ w: '\\beta = \\frac{1.53}{4.0} = 0.38', x: 480, y: 90, px: 38, c: 'pink', at: 'One point' }] },
+        { n: 'So what does the sail feel? Gravity, but only sixty two percent of it. As if the Sun had lost over a third of its mass.', w: [{ w: 'it feels (1 - \\beta) \\frac{GMm}{r^2}', x: 480, y: 190, px: 38, c: 'pink', at: 'Gravity' }] },
+        { n: 'And that\'s an orbit you know. Kepler\'s third law, with a lighter Sun. T goes as one over the root of the mass.', w: [{ w: 'T = 2\\pi \\sqrt{\\frac{r^3}{(1 - \\beta)GM}}', x: 480, y: 310, px: 38, c: 'white', at: 'Kepler' }] },
+        { n: 'So one year, over the root of nought point six two. One point two seven years. Same circle, but it\'s slower than we are.', w: [{ w: '\\frac{1 year}{\\sqrt{0.62}} = 1.27 years', x: 480, y: 430, px: 40, c: 'yellow', id: 'T', at: 'one year' }, { bx: 'T', c: 'yellow' }, { rub: 'sl', at: 'slower' }, { live(K, t) { const a = -t * 0.9, b = -t * 0.9 / 1.27; K.dot(210 + 140 * Math.cos(a), 270 + 140 * Math.sin(a), 9, 'blue'); const x = 210 + 140 * Math.cos(b), y = 270 + 140 * Math.sin(b); K.line(x + 20 * Math.sin(b), y - 20 * Math.cos(b), x - 20 * Math.sin(b), y + 20 * Math.cos(b), 'yellow', 6); } }] },
+        { ask: { q: 'A sail is so light that the push of sunlight exactly equals gravity. You let it go from a craft that circles the Sun at 30 km/s. It always faces the Sun. What does it do?', o: ['flies off in a straight line', 'keeps circling', 'hangs still', 'falls into the Sun'], c: 0, oy: 190, ow: 360, oh: 62 }, n: 'Now this one\'s lovely. A sail where push and gravity are exactly equal. Let it go from something in orbit. What does it do?', w: [{ ac: [600, 400, 150, -8, 110], c: 'grey', dash: 1, at: 'orbit' }, { dot: [600, 400, 18], c: 'yellow' }, { dot: [741, 349, 10], c: 'white' }] },
+        { n: 'Equal and opposite, so the total force is zero. And it\'s zero everywhere, because r cancelled.', w: [{ w: 'total force = 0', x: 620, y: 500, px: 34, c: 'pink', at: 'zero' }] },
+        { n: 'No force, no turning. It keeps its thirty kilometres a second, in a straight line, for ever. A. Zero force never means zero speed.', w: [{ ar: [741, 349, 690, 208], c: 'green', lw: 5, at: 'straight' }, { w: '30 km/s', x: 730, y: 250, px: 32, c: 'green' }, { ro: 'A', c: 'green', m: 0, at: 'A' }] }
       ] },
-
-      { t: 'Now turn it round', sub: 'Electrons with a wavelength', s: [
-        { k: 'draw', h: 'Rings made of electrons',
-          n: "A photon's momentum is h over its wavelength. So does anything with momentum have a wavelength? Fire electrons through thin graphite, and look at the screen. Rings. Electrons, making an interference pattern. Now turn the voltage up to four times as much. The electrons have twice the momentum, so half the wavelength. And the rings shrink to half the size.",
-          items: [
-            { t: 'rect', x: 70, y: 285, w: 90, h: 50, col: 'ink', at: 1 },
-            { t: 'text', x: 115, y: 362, s: 'electron gun', al: 'c', px: 18, at: 1 },
-            { t: 'line', x1: 270, y1: 240, x2: 270, y2: 380, col: 'violet', w: 6, at: 1 },
-            { t: 'text', x: 270, y: 216, s: 'graphite', al: 'c', px: 18, col: 'violet', at: 1 },
-            { t: 'flow', pts: [[165, 310], [262, 310]], speed: 90, n: 5, col: 'blue', at: 1 },
-            { t: 'circle', x: 640, y: 310, r: 185, col: 'dim', fill: 'rgba(0,0,0,.25)', at: 1 },
-            { t: 'text', x: 845, y: 480, s: 'screen', px: 18, col: 'dim', at: 1 },
-            { t: 'circle', x: 640, y: 310, r: 9, fill: 'lime', col: 'lime', at: 2 },
-            { t: 'circle', x: 640, y: 310, r: 92, col: 'lime', w: 7, at: 2, until: 4 },
-            { t: 'circle', x: 640, y: 310, r: 159, col: 'lime', w: 5, at: 2, until: 4 },
-            { t: 'circle', x: 640, y: 310, r: `46+46*exp(-1.2*t)`, col: 'lime', w: 7, at: 4, dur: 0.1 },
-            { t: 'circle', x: 640, y: 310, r: `79.5+79.5*exp(-1.2*t)`, col: 'lime', w: 5, at: 4, dur: 0.1 },
-            { t: 'text', x: 115, y: 255, s: '$2\\,\\text{kV}$', al: 'c', col: 'gold', px: 24, at: 1, until: 4 },
-            { t: 'text', x: 115, y: 255, s: '$8\\,\\text{kV}$', al: 'c', col: 'gold', px: 24, at: 4 },
-            { t: 'text', x: 70, y: 462, s: '$\\lambda = \\dfrac hp = \\dfrac{h}{\\sqrt{2m_eeV}}$', col: 'blue', px: 26, at: 5 } ] },
-        { k: 'q', q: 'A photon and an electron both have a wavelength of $0.10\\,\\text{nm}$. Which statement is right?',
-          qn: 'A photon and an electron have the same wavelength, zero point one nanometres. Which statement is right?',
-          o: ['they have equal energies', 'the electron has more momentum', 'equal momenta, but the photon has far more energy', 'equal momenta, but the electron has more energy'], c: 2, a: 'Equal momenta, and the photon has more energy',
-          w: ['$p = h/\\lambda$ for both', 'Photon: $pc = 12.4\\,\\text{keV}$', 'Electron: $\\dfrac{p^2}{2m} = 0.15\\,\\text{keV}$', '$E = hc/\\lambda$ is for photons only'],
-          an: "Equal momenta, but the photon has about eighty times the energy. For the electron you must go through momentum, then p squared over two m. Putting an electron into h c over lambda is the most popular mistake in this topic. Don't feed it." },
-        { k: 'draw', h: 'A photon bounces off an electron',
-          n: "One more, and it's a snooker shot. An X-ray photon hits an electron at rest. The electron is knocked one way, and the photon goes off another. The electron has taken some energy. So the photon has less, and its wavelength is longer. Not weaker. Longer. No wave on water does that. Two laws do all the work here: conserve energy, and conserve momentum.",
-          items: [
-            { t: 'line', x1: 90, y1: 300, x2: 560, y2: 300, col: 'dim', dash: [5, 8], w: 1.5, at: 1 },
-            { ...photon(`(1-${after(cyc(4), 2)})*(110+105*${cyc(4)})-600*${after(cyc(4), 2)}`, 300, { at: 1, n: 4, l: 20 }) },
-            { ...photon(`-600+(1010+30*${pos(`(${cyc(4)}-2)`)})*${after(cyc(4), 2)}`, `300-98*${after(cyc(4), 2)}-50*${pos(`(${cyc(4)}-2)`)}`, { at: 1, n: 3, l: 31, rot: -60 }) },
-            { t: 'mover', x: `334+48*${pos(`(${cyc(4)}-2)`)}`, y: `300+55*${pos(`(${cyc(4)}-2)`)}`, q: -1, r: 12, at: 1 },
-            { t: 'text', x: 110, y: 250, s: 'short $\\lambda_1$', col: 'gold', at: 1 },
-            { t: 'text', x: 340, y: 140, s: 'longer $\\lambda_2$', al: 'r', col: 'gold', at: 4 },
-            { t: 'text', x: 372, y: 420, s: 'electron', al: 'r', col: 'blue', at: 3 },
-            { t: 'text', x: 610, y: 185, s: 'energy', px: 19, col: 'dim', at: 8 },
-            { t: 'text', x: 610, y: 245, s: '$\\dfrac{hc}{\\lambda_1} = \\dfrac{hc}{\\lambda_2} + K$', px: 25, at: 8 },
-            { t: 'text', x: 610, y: 335, s: 'momentum', px: 19, col: 'dim', at: 8 },
-            { t: 'text', x: 610, y: 385, s: '$\\vec p_1 = \\vec p_2 + \\vec p_e$', px: 25, at: 8 } ] },
-        { k: 'tip', oly: true, h: 'A photon cannot do it alone',
-          p: 'A photon above $2m_ec^2 = 1.02\\,\\text{MeV}$ has the energy to make an electron and a positron. In empty space it never does: the pair moves slower than light, so it cannot carry the momentum $E/c$. A nucleus must take the rest.',
-          n: "Going further. A photon above about one million electronvolts has enough energy to make an electron and a positron. In empty space, it never happens. The pair always moves slower than light, so it can't carry all that momentum. A heavy nucleus has to stand nearby and take the spare. When energy says yes, ask momentum too." },
+      { t: 'Brakes made of light', s: [
+        { n: 'You can stop an atom with light. Here comes a lithium atom, at eight hundred and fifty metres per second. And we shine a red laser straight at it.', w: [{ live: SLOW, at: 'atom' }, { ln: [480, 110, 480, 190], c: 'white', lw: 5, at: 'laser' }, { w: '850 m/s', x: 60, y: 96, px: 32, c: 'green' }, { w: '671 nm', x: 380, y: 96, px: 32, c: 'yellow' }] },
+        { n: 'It swallows a photon from the front, and that\'s a little kick backwards. Then it spits one out, in any direction at all.', w: [{ w: 'in: always from the front', x: 540, y: 80, px: 32, c: 'yellow', at: 'front' }, { w: 'out: any direction', x: 540, y: 130, px: 32, c: 'yellow', at: 'any' }] },
+        { n: 'So the kicks from going out cancel, on average. Only the ones coming in add up. How far does it get? Let\'s write it in symbols first.', w: [{ w: 'out: cancels', x: 600, y: 184, px: 32, c: 'grey', at: 'cancel' }] },
+        { n: 'Each kick is h over lambda, and m delta v is that. So delta v is h over m lambda.', w: [{ w: 'm\\Delta v = \\frac{h}{\\lambda}', x: 60, y: 290, px: 36, c: 'green', at: 'm delta' }, { w: '\\Delta v = \\frac{h}{m\\lambda}', x: 300, y: 290, px: 36, c: 'green', id: 'dv', at: 'So delta' }, { bx: 'dv', c: 'green' }] },
+        { n: 'With a mass of seven atomic units, that\'s eight and a half centimetres per second. From one photon! It\'d take ten thousand of them.', w: [{ w: '= 0.085 m/s', x: 500, y: 290, px: 34, c: 'green', at: 'eight and' }, { w: '\\frac{850}{0.085} = 10^4 photons', x: 60, y: 390, px: 34, c: 'yellow', at: 'ten thousand' }] },
+        { n: 'The atom can take eighteen million a second. So its deceleration is that, times nought point nought eight five.', w: [{ w: '1.8 \\times 10^7 each second', x: 540, y: 350, px: 32, c: 'yellow', at: 'eighteen' }, { w: 'a = 1.8 \\times 10^7 \\times 0.085 = 1.5 \\times 10^6 m/s^2', x: 410, y: 420, px: 32, c: 'pink', at: 'times nought' }] },
+        { n: 'A hundred and fifty thousand g! So v squared over two a. Twenty four centimetres. About the width of a page, and it\'s standing still.', w: [{ w: 's = \\frac{v^2}{2a} = \\frac{850^2}{2 \\times 1.53 \\times 10^6} = 0.24 m', x: 200, y: 496, px: 36, c: 'white', id: 's', at: 'v squared' }, { bx: 's', c: 'yellow', m: 8 }] },
+        { ask: { q: 'Same laser, same speed, same number of photons each second. But this atom is twice as heavy. How far does it go before it stops?', o: ['the same', 'twice as far', 'four times as far', 'half as far'], c: 1, oy: 190, ow: 300, oh: 62 }, n: 'Now you. Same laser, same speed, same photons every second. But the atom\'s twice as heavy. How far does it go?', w: [{ ci: [500, 250, 16], c: 'blue', at: 'speed' }, { ar: [520, 250, 620, 250], c: 'green' }, PH(900, 250, 780, 250, { at: 'photons' }), { ci: [500, 350, 26], c: 'blue', lw: 5, at: 'twice' }, { ar: [530, 350, 630, 350], c: 'green' }, PH(900, 350, 780, 350)] },
+        { n: 'Each photon brings the same momentum. So on double the mass, the kick in speed is half as big, and the deceleration is half as big.', w: [{ w: 'm \\times 2:  a \\times \\frac{1}{2}', x: 480, y: 440, px: 36, c: 'pink', at: 'half' }] },
+        { n: 'And the distance has a on the bottom. So it goes twice as far. B. There\'s no square here, because the speed was the same.', w: [{ w: 's = \\frac{v^2}{2a}: \\times 2', x: 480, y: 515, px: 36, c: 'white', at: 'bottom' }, { ro: 'B', c: 'green', m: 0, at: 'B' }] }
       ] },
-
-      { t: 'Round 1, in your own hand', sub: 'A full question, then the summary', s: [
-        { k: 'tip', h: 'Round 1: name the principle, then cancel',
-          p: 'Write "force $=$ momentum of the light each second" before $2P/c$. Keep letters to the end: when $r$ or $m$ cancels, say so. That is often the whole point of the question.',
-          n: "Round 1 tip. Say what the force is before you write it: the momentum of the light each second. Keep the letters to the end. When something cancels, point at it. That's usually what they wanted you to find." },
-        { k: 'xq', ctx: 'In the style of Round 1. A metal ball of radius $5.00\\,\\text{cm}$ and work function $4.30\\,\\text{eV}$ hangs on a glass thread in a vacuum, uncharged. Light of $200\\,\\text{nm}$ shines on it. ($\\varepsilon_0 = 8.85\\times10^{-12}\\,\\text{F m}^{-1}$)',
-          ctxn: 'A metal ball, five centimetres in radius, hangs on a glass thread in a vacuum. It starts uncharged. Its work function is four point three electronvolts, and light of two hundred nanometres shines on it.',
-          fig: [
-            { t: 'line', x1: 800, y1: 262, x2: 800, y2: 334, col: 'dim', w: 2 },
-            { t: 'circle', x: 800, y: 384, r: 50, col: 'ink', fill: '#5b6a6c' },
-            photon(`660+42*${cyc(2)}`, `456-16*${cyc(2)}`, { rot: -21, l: 15 }),
-            { t: 'mover', x: `854+22*${cyc(3)}`, y: `360-20*${cyc(3)}`, q: -1, r: 8 } ],
-          parts: [
-            { q: 'Find the greatest kinetic energy of the electrons.', qn: 'Find the greatest kinetic energy of the electrons.', m: 2,
-              a: ['M1 $hc/\\lambda = 9.95\\times10^{-19}\\,\\text{J} = 6.22\\,\\text{eV}$', 'A1 $6.22-4.30 = 1.92\\,\\text{eV}$'],
-              an: 'The photon carries six point two two electronvolts. Take away the work function, and one point nine two is left.' },
-            { q: 'Why does the loss of electrons stop?', qn: 'Explain why the ball stops losing electrons.', m: 2,
-              a: ['B1 The ball becomes positive and pulls electrons back', 'B1 It stops when $eV$ equals the greatest kinetic energy'],
-              an: 'Every electron that goes makes the ball more positive. Once its potential reaches one point nine two volts, even the fastest electron is pulled back.' },
-            { q: 'How many electrons are lost?', qn: 'How many electrons has it lost by then?', m: 3,
-              a: ['M1 $V = \\dfrac{Q}{4\\pi\\varepsilon_0R} = 1.92\\,\\text{V}$', 'M1 $Q = 1.07\\times10^{-11}\\,\\text{C}$', 'A1 $N = Q/e = 6.7\\times10^7$'],
-              an: 'The potential of a ball is Q over four pi epsilon nought R. That gives ten point seven picocoulombs, so about sixty seven million electrons. It sounds a lot. The ball would not notice.' },
-            { q: 'The light is made twice as bright. What changes?', qn: 'Make the light twice as bright. What changes?', m: 2,
-              a: ['B1 The final potential is the same', 'B1 It is reached in half the time'],
-              an: 'Same photons, so the same final potential. There are twice as many each second, so you get there in half the time.' } ] },
-        { k: 'sum', p: ['$E = hf$, and $N = \\dfrac{P}{hf}$ photons a second', '$V_s$ against $f$: slope $\\dfrac he$ for every metal', 'Push: $\\dfrac Pc$ absorbed, $\\dfrac{2P}{c}$ reflected', 'Sail: $\\dfrac F{F_g} = \\dfrac{L}{2\\pi GMc}\\cdot\\dfrac Am$, with no $r$', '$\\lambda = \\dfrac hp$ for anything that moves'],
-          n: "Let's put it together. Count photons by dividing power by h f. The slope gives you h. Light pushes with P over c, or twice that on a mirror. Against gravity, distance cancels, and only thinness counts. And anything with momentum has a wavelength. So if you ever see a comet, find the Sun first. Then you'll know which way the tail points, whichever way it's going." },
+      { t: 'The wave in everything', s: [
+        { n: 'Turn the formula round. If momentum is h over lambda, then anything with momentum should have a wavelength. And it does.', w: [{ w: '\\lambda = \\frac{h}{p}', x: 60, y: 110, px: 46, c: 'blue', id: 'l', at: 'wavelength' }, { bx: 'l', c: 'blue' }] },
+        { n: 'Take an electron, and let it fall through a voltage V. It gains e V. And p squared over two m is that energy, so p is the root of two m e V.', w: [{ w: '\\frac{p^2}{2m} = eV', x: 60, y: 230, px: 38, c: 'orange', at: 'p squared' }, { w: 'p = \\sqrt{2meV}', x: 60, y: 310, px: 38, c: 'green', at: 'p is' }] },
+        { n: 'A hundred volts gives about an eighth of a nanometre. That\'s the size of an atom. So a crystal spreads electrons out in rings, just like light.', w: [{ w: '100 V: \\lambda = 0.12 nm', x: 60, y: 400, px: 36, c: 'blue', at: 'eighth' }, { ci: [700, 180, 46], c: 'blue', at: 'rings' }, { ci: [700, 180, 92], c: 'blue' }, { ci: [700, 180, 140], c: 'blue' }, { dot: [700, 180, 8], c: 'blue' }] },
+        { n: 'One trap here. E is h c over lambda, for photons only. For an electron, go through the momentum, every time.', w: [{ w: 'electron: E = \\frac{hc}{\\lambda}', x: 60, y: 490, px: 36, c: 'white', id: 'no', at: 'h c' }, { st: 'no', at: 'only' }, { w: 'use p = \\frac{h}{\\lambda}', x: 480, y: 490, px: 36, c: 'green', at: 'momentum' }] },
+        { ask: { q: 'Electrons that fell through 100 V have a wavelength of 0.12 nm. What voltage would give them 0.06 nm?', o: ['50 V', '200 V', '400 V', '10 000 V'], c: 2, oy: 160, ow: 260, oh: 62 }, n: 'Your turn. A hundred volts gives nought point one two nanometres. What voltage gives half of that?', w: [{ cv: [470, 220, 500, 180, 530, 220, 560, 260, 590, 220, 620, 180, 650, 220, 680, 260, 710, 220], c: 'blue', at: 'hundred' }, { w: '100 V', x: 760, y: 230, px: 34, c: 'white' }, { cv: [470, 340, 485, 300, 500, 340, 515, 380, 530, 340, 545, 300, 560, 340, 575, 380, 590, 340, 605, 300, 620, 340, 635, 380, 650, 340, 665, 300, 680, 340, 695, 380, 710, 340], c: 'blue', at: 'half' }, { w: '? V', x: 760, y: 350, px: 34, c: 'white' }] },
+        { n: 'Half the wavelength is twice the momentum. And the energy goes as p squared, so four times. Four hundred volts. C. Two hundred forgets the square.', w: [{ w: 'half the \\lambda:  p \\times 2,  V \\times 4', x: 480, y: 460, px: 36, c: 'green', at: 'twice' }, { ro: 'C', c: 'green', m: 0, at: 'C' }] },
+        { clear: 1, n: 'And if a photon hits a free electron, it\'s snooker. The electron flies off with some of the energy, so the photon that leaves has less.', w: [PH(40, 230, 230, 230, { wl: 24, at: 'photon' }), { ci: [252, 230, 15], c: 'blue' }, { ar: [266, 242, 380, 340], c: 'blue', at: 'flies' }, PH(262, 214, 390, 80, { wl: 40, at: 'leaves' }), { ac: [252, 230, 70, 0, 46], c: 'white' }, { w: '\\theta', x: 330, y: 216, px: 32, c: 'white' }] },
+        { n: 'Less energy means a longer wavelength. A paper gives you this formula. The shift depends only on the angle, and it\'s never more than five picometres.', w: [{ w: '\\Delta\\lambda = \\frac{h}{m_e c}(1 - cos\\theta)', x: 470, y: 120, px: 40, c: 'yellow', id: 'C', at: 'formula' }, { bx: 'C', c: 'yellow' }, { w: 'at most 5 \\times 10^{-12} m', x: 480, y: 220, px: 34, c: 'white', at: 'five' }] },
+        { n: 'For green light that\'s one part in a hundred thousand. You\'d never see it. But a five picometre gamma ray that comes straight back has doubled its wavelength. Half its energy is gone!', w: [{ w: 'green: 500 nm, no change', x: 470, y: 330, px: 34, c: 'white', at: 'hundred' }, { w: 'gamma: 5 pm, 2 \\times \\lambda', x: 470, y: 400, px: 34, c: 'yellow', at: 'doubled' }, { w: 'half its energy gone', x: 500, y: 456, px: 34, c: 'orange', at: 'Half' }] }
       ] },
-    ],
+      { t: 'Back to the comet', s: [
+        { n: 'So now weigh the dust. It\'s black, so it swallows the light. That\'s P over c, half of what a mirror gets.', w: [{ dot: [50, 190, 26], c: 'yellow', at: 'dust' }, { ci: [300, 190, 60], c: 'white', lw: 4 }, { ln: [300, 190, 342, 148], c: 'white' }, { w: 'a', x: 302, y: 164, px: 30, c: 'white' }, PH(95, 155, 234, 155, { at: 'swallows' }), PH(95, 225, 234, 225), { w: 'black: half the push', x: 480, y: 80, px: 34, c: 'pink', at: 'half' }] },
+        { n: 'Half the push balances half the mass. So nought point seven seven grams on each square metre.', w: [{ w: 'balance: \\frac{1.53}{2} = 0.77 g on each m^2', x: 430, y: 160, px: 32, c: 'orange', at: 'nought point seven' }] },
+        { n: 'A round grain of radius a has mass four thirds pi a cubed rho. And it catches light on a disc, pi a squared.', w: [{ w: '\\frac{mass}{disc} = \\frac{\\frac{4}{3}\\pi a^3 \\rho}{\\pi a^2} = \\frac{4}{3}a\\rho', x: 480, y: 270, px: 38, c: 'white', at: 'four thirds' }] },
+        { n: 'Say rho is two thousand. Then a is nought point two nine micrometres. That\'s smoke. It\'s only an estimate, as the grain is as small as the light waves.', w: [{ w: 'a = \\frac{3 \\times 7.7 \\times 10^{-4}}{4 \\times 2000} = 0.29 \\mu m', x: 440, y: 390, px: 38, c: 'yellow', id: 'a', at: 'a is' }, { bx: 'a', c: 'yellow' }] },
+        { n: 'Bigger grains fall round the Sun. Smaller ones get pushed away. So the tail points away from the Sun, whichever way the comet goes.', w: [{ w: 'bigger: gravity wins', x: 50, y: 330, px: 32, c: 'pink', at: 'Bigger' }, { w: 'smaller: light wins', x: 50, y: 380, px: 32, c: 'yellow', at: 'Smaller' }, { w: 'so the tail leads on the way out', x: 50, y: 496, px: 38, c: 'white', at: 'tail' }] },
+        { clear: 1, n: 'One page, then. A photon has energy h c over lambda, and momentum h over lambda. Count them, and treat them as balls.', w: [{ w: '1. photon:  E = \\frac{hc}{\\lambda},  p = \\frac{h}{\\lambda} = \\frac{E}{c}', x: 60, y: 90, px: 36, c: 'green', at: 'energy' }] },
+        { n: 'One photon, one electron. h f is phi plus K. Brighter gives more of them, never faster ones.', w: [{ w: '2. hf = \\phi + K.  Brighter: more, not faster', x: 60, y: 180, px: 36, c: 'orange', at: 'h f' }] },
+        { n: 'The push is P over c, or twice that off a mirror. Against gravity, r cancels.', w: [{ w: '3. push \\frac{P}{c}, mirror \\frac{2P}{c}.  In space r cancels', x: 60, y: 274, px: 36, c: 'pink', at: 'P over' }] },
+        { n: 'And anything with momentum has a wavelength, h over p. Now try the questions under here, symbols first, numbers last.', w: [{ w: '4. matter:  \\lambda = \\frac{h}{p},  p = \\sqrt{2mK}', x: 60, y: 368, px: 36, c: 'blue', at: 'wavelength' }, { w: 'symbols first, numbers last', x: 230, y: 480, px: 44, c: 'yellow', id: 'z', at: 'symbols' }, { un: 'z', c: 'yellow' }] }
+      ] }
+    ]
   });
 })();

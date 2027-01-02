@@ -1,238 +1,121 @@
-// BPhO Round 2, 4.1: The first law and gas processes. Video lesson script (format: beyond/FORMAT.md section 7).
-// Colours: the gas blue, heat and temperature rose, pushes and work gold, answers lime, walls ink, distances dim.
+// BPhO Round 2, 4.1: The first law and gas processes. Written by the pen (format: beyond/FORMAT.md section 7b).
+// Colours: gas and its pressure blue, work orange, internal energy and temperature pink, heat red, things outside grey, speeds and the one to remember yellow, results green.
 (function () {
-  const PI = Math.PI, f1 = x => +x.toFixed(2), f4 = x => +x.toFixed(4);
-  // a straight-line table as one expression in u
-  const table = (ts, xs, u) => {
-    const s = ts.slice(1).map((t, i) => (xs[i + 1] - xs[i]) / (t - ts[i])), n = s.length, c = s.slice(1).map((v, i) => (v - s[i]) / 2), b = (s[0] + s[n - 1]) / 2;
-    const a = xs[0] - b * ts[0] - c.reduce((q, v, i) => q + v * Math.abs(ts[0] - ts[i + 1]), 0);
-    return `(${f4(a)}+(${f4(b)})*${u}` + c.map((v, i) => `+(${f4(v)})*abs(${u}-${f4(ts[i + 1])})`).join('') + ')';
-  };
-  const loop = T => `(t-${f4(T)}*floor(t/${f4(T)}))`;
-  const pos = z => `((${z}+abs(${z}))/2)`;
-  // a number that runs to and fro between 0 and 1: v crossings a second, starting at p
-  const tri = (v, p) => `abs(${f4(v)}*t+${f4(p)}-2*floor((${f4(v)}*t+${f4(p)})/2)-1)`;
-  const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
-  const dot = (x, y, o = {}) => ({ t: 'circle', x, y, r: 5, fill: 'blue', col: 'blue', dur: .1, ...o });
-  // n molecules in a box whose walls may be expressions
-  const gas = (n, x0, y0, w, h, o = {}, v = .5, seed = 1) => Array.from({ length: n }, (_, i) => dot(`${x0}+(${w})*${tri(v * (.6 + .8 * rnd(i, seed)), 2 * rnd(i, seed + 1))}`, `${y0}+(${h})*${tri(v * (.6 + .8 * rnd(i, seed + 2)), 2 * rnd(i, seed + 3))}`, o));
-  const thermo = (x, y, h, ex, o = {}) => [{ t: 'rect', x: x - 11, y, w: 22, h, col: 'dim', ...o }, { t: 'line', x1: x, y1: y + h - 3, x2: x, y2: ex, col: 'rose', w: 14, dur: .1, ...o }];
-
-  // the empty bottle fills: each molecule falls from outside, through the neck, and then flies about
-  const BT = 13, BU = loop(BT), fillers = (n, o) => Array.from({ length: n }, (_, i) => {
-    const t0 = 1.2 + i * .13, x0 = 250 + 300 * rnd(i, 5), y0 = 118 + 66 * rnd(i, 6), ts = [0, t0, t0 + .5, t0 + .8], xs = [x0, x0, 385 + 30 * rnd(i, 7), 385 + 30 * rnd(i, 8)], ys = [y0, y0, 205, 262];
-    for (let k = 0, t = t0 + .8; t < BT; k++) { t += .55 + .3 * rnd(i, 20 + k); ts.push(t); xs.push(275 + 250 * rnd(i, 40 + k)); ys.push(282 + 206 * rnd(i, 60 + k)); }
-    return dot(table(ts, xs, BU), table(ts, ys, BU), o);
-  });
-  const bottle = (o = {}) => [{ t: 'path', pts: [[375, 200], [375, 265], [262, 265], [262, 500], [538, 500], [538, 265], [425, 265], [425, 200]], col: 'ink', w: 5, ...o }];
-
-  // the lump of air outside is pushed in through the neck (the lump's far side moves at 30 px a second)
-  const LT = 13, LU = loop(LT), LS = 30, lump = (n, o, u = LU) => Array.from({ length: n }, (_, i) => {
-    const d = 12 + 268 * (i + .5) / n, x0 = 560 + d, y0 = 200 + 220 * rnd(i, 11), t1 = d / LS, ts = [0, Math.max(.05, t1 - .5), t1 + .1, t1 + .6], yn = 300 + 26 * rnd(i, 12), xs = [x0, 560 + Math.max(4, d - LS * Math.max(.05, t1 - .5)), 556, 480], ys = [y0, y0, yn, yn];
-    for (let k = 0, t = t1 + .6; t < LT; k++) { t += .6 + .4 * rnd(i, 80 + k); ts.push(t); xs.push(150 + 300 * rnd(i, 100 + k)); ys.push(214 + 196 * rnd(i, 120 + k)); }
-    return dot(table(ts, xs, u), table(ts, ys, u), o);
-  });
-  const LX = `(840-${LS}*${table([0, 9, 9.4, LT], [0, 9, 9.33, 9.33], LU)})`;
-
-  // sound: a piston starts to move at U; the squeeze runs ahead at V. Every slice of gas moves only when the news arrives
-  const U = 13, V = 78, SU = loop(9.4), slices = (o, u = SU) => Array.from({ length: 52 }, (_, i) => { const x0 = 126 + i * 14.6, x = `${f1(x0)}+${U}*${pos(`(${u}-${f4((x0 - 120) / V)})`)}`; return { t: 'line', x1: x, y1: 224, x2: x, y2: 376, col: 'blue', w: 2.2, dur: .1, ...o }; });
-
-  // two cylinders: sand poured slowly, and a brick dropped (heights from the sums: 0.610 and 0.643 of the start)
-  const BL = 490, H0 = 250, brickT = loop(9), bh = (() => { const ts = [0], hs = [H0]; for (let t = .7; t < 6; t += .16) { const q = t - .7; ts.push(t); hs.push(H0 * (.643 + .357 * Math.exp(-.95 * q) * Math.cos(4.2 * q))); } ts.push(6.2, 9.1); hs.push(H0 * .643, H0 * .643); return table(ts, hs, brickT); })();
-  const sh = table([0, .7, 6, 9.1], [H0, H0, H0 * .61, H0 * .61], brickT);
-  const cyl = (x, h, o) => [{ t: 'path', pts: [[x - 85, 200], [x - 85, BL + 4], [x + 85, BL + 4], [x + 85, 200]], col: 'ink', w: 4, ...o }, ...gas(12, x - 74, `${BL - 8}-(${h})+20`, 148, `(${h})-26`, o, .6, x), { t: 'line', x1: x - 78, y1: `${BL}-${h}`, x2: x + 78, y2: `${BL}-${h}`, col: 'gold2', w: 14, dur: .1, ...o }];
-
-  // the mountain: a lump of air climbs the left slope and grows
-  const MU = loop(11), mx = table([0, 1, 9, 11.1], [110, 110, 345, 345], MU), my = table([0, 1, 9, 11.1], [440, 440, 168, 168], MU), mr = table([0, 1, 9, 11.1], [19, 19, 37, 37], MU);
-  const MY = z => 480 - 128 * z, MX = T => 625 + 9 * T;   // the graph: height in km, temperature in degrees
+  const tri = u => { const k = ((u % 2) + 2) % 2; return k < 1 ? k : 2 - k; };
+  // molecules in a box x..x+w, y..y+h; sp is how fast they go
+  const MOL = (K, x, y, w, h, n, t, sp, c) => { for (let i = 0; i < n; i++) { const a = 0.5 + 0.8 * ((i * 0.618) % 1), b = 0.45 + 0.8 * ((i * 0.7549 + 0.3) % 1); K.dot(x + 8 + (w - 16) * tri(i * 0.731 + a * sp * t), y + 8 + (h - 16) * tri(i * 0.417 + b * sp * t), 5, c || 'blue'); } };
+  const GAS = (x, y, w, h, n, sp, at, c) => ({ at, live(K, t) { MOL(K, x, y, w, h, n, t, sp, c); } });
+  // a bottle lying with its tap on the right
+  const BOTTLE = (x, y, w, h, at) => ({ pl: [x + w + 30, y + h / 2 - 14, x + w, y + h / 2 - 14, x + w, y, x, y, x, y + h, x + w, y + h, x + w, y + h / 2 + 14, x + w + 30, y + h / 2 + 14], c: 'white', lw: 4, at });
 
   BVL.add('b2-4-1', {
+    ink: 1, wps: 3,
     title: 'The first law and gas processes',
-    intro: 'An empty bottle, filled with ordinary room air, gets hotter than boiling water. One energy account explains it, and the same account gives a ball that bounces on air, the speed of sound, and the cold at the top of a mountain.',
+    intro: 'An empty bottle that heats itself, a ball that bounces on air, the speed of sound and the cold on a mountain, all from one energy account.',
     chapters: [
-      { t: 'The bottle that heats itself', sub: 'Nobody lit a flame', s: [
-        { k: 'draw', h: 'Fill an empty bottle with room air',
-          n: "Here's a strong bottle with nothing in it. Not even air. The room is at twenty degrees. Open the tap, and the air rushes in. Look at the thermometer. A hundred and thirty seven degrees! Hot enough to boil water, and all we did was let room air in. So where did the heat come from?",
-          items: [
-            ...bottle({ at: 0 }), { t: 'text', x: 400, y: 385, s: 'nothing', al: 'c', px: 22, col: 'dim', at: .4, until: 2.9 },
-            ...fillers(26, { at: 2.9 }),
-            { t: 'text', x: 150, y: 150, s: 'room air', al: 'c', px: 19, col: 'blue', at: 2 }, { t: 'text', x: 150, y: 178, s: '$20{}^\\circ\\text{C}$', al: 'c', px: 22, at: 2 },
-            ...thermo(690, 180, 320, table([0, 1.2, 5, BT + .1], [452, 452, 226, 226], BU), { at: 2.9 }),
-            { t: 'text', x: 716, y: 452, s: '$20{}^\\circ\\text{C}$', px: 20, at: 3 }, { t: 'text', x: 716, y: 292, s: '$100{}^\\circ\\text{C}$', px: 20, col: 'dim', at: 4 }, { t: 'text', x: 716, y: 226, s: '$137{}^\\circ\\text{C}$', px: 28, col: 'rose', at: 5 } ] },
-        { k: 'pts', h: 'By the end of this lesson you can', at: [0, .5, 1, 1.5, 2],
-          p: ['Keep an energy account for a gas: heat, work, internal energy', 'Handle a change with no heat', 'Explain the bottle', 'Find the period of a ball on air, and the speed of sound', 'Say how cold it is up a mountain'],
-          n: "It takes one law, and one habit: draw a line round some gas, and keep an account of what crosses it." } ] },
-
-      { t: 'One account', sub: 'Heat in, work out, and what stays', s: [
-        { k: 'draw', h: 'Two ways in',
-          n: "How do you give energy to a gas? Put something hot against it, and heat flows in. Or move a wall. Watch the piston come in. The molecules hit a wall that's coming towards them, and bounce off faster, like a ball off a racket. The gas gets hotter, with no heat at all. When it backs away, they come off slower, and the gas cools.",
-          items: [
-            { t: 'path', pts: [[640, 200], [90, 200], [90, 430], [640, 430]], col: 'ink', w: 5, at: 0 },
-            ...gas(20, 102, 212, '(390+110*cos(0.8*t))', 206, { at: 0 }, .55, 3),
-            { t: 'line', x1: '510+110*cos(0.8*t)', y1: 206, x2: '510+110*cos(0.8*t)', y2: 424, col: 'gold2', w: 18, at: 0, dur: .1 }, { t: 'line', x1: '520+110*cos(0.8*t)', y1: 315, x2: '640+110*cos(0.8*t)', y2: 315, col: 'gold2', w: 7, at: 0, dur: .1 },
-            { t: 'arrow', x1: 200, y1: 500, x2: 200, y2: 440, col: 'rose', at: 1 }, { t: 'text', x: 220, y: 488, s: 'heat in, $Q$', px: 22, col: 'rose', at: 1 },
-            { t: 'text', x: 470, y: 488, s: 'work, $W$', px: 22, col: 'gold', at: 2 }, { t: 'text', x: 410, y: 150, s: 'a wall that comes towards you sends you back faster', al: 'c', px: 20, at: 3.5 },
-            { t: 'text', x: 800, y: 480, s: 'slower: it cools', al: 'c', px: 20, col: 'blue', at: 6 } ] },
-        { k: 'eq', h: 'The first law', lines: ['Q = \\Delta U + W', 'W = \\int p\\,dV', 'U = nC_VT = \\frac{pV}{\\gamma - 1}'], box: 2, note: '$W$: work done by the gas. $\\gamma = \\tfrac75$ for air (two atoms), $\\tfrac53$ for helium (one).',
-          n: "So here's the account. The heat you put in goes two ways. Some stays, as internal energy. Some leaves, as work done by the gas. Work is the area under a graph of pressure against volume. And internal energy has a short form: p V, over gamma minus one. For air, that's two and a half times p V. No temperature needed, and no moles." },
-        { k: 'q', q: 'For a sample of air, $pV$ goes from $300\\,\\text{J}$ to $500\\,\\text{J}$. Its internal energy rises by',
-          qn: 'For a sample of air, p V goes from three hundred joules to five hundred. By how much does its internal energy rise?',
-          o: ['$80\\,\\text{J}$', '$200\\,\\text{J}$', '$500\\,\\text{J}$', '$700\\,\\text{J}$'], c: 2, a: '$500\\,\\text{J}$',
-          w: ['$\\Delta U = \\dfrac{\\Delta(pV)}{\\gamma-1} = \\dfrac{200}{0.4}$', '$700\\,\\text{J}$ would be the heat needed at constant pressure', '$80\\,\\text{J}$ multiplies by $0.4$'],
-          an: 'Five hundred joules. The change in p V is two hundred, and dividing by nought point four gives two and a half times as much.' } ] },
-
-      { t: 'Too quick for heat', sub: 'The adiabatic change', s: [
-        { k: 'draw', h: 'Two ways to expand',
-          n: "Let a gas expand. First slowly, in a metal can, so heat leaks in and the temperature stays put. The pressure falls like one over V. Now do it quickly, or with insulated walls. No heat gets in. The gas still does work, so it pays from its own energy, and cools. Its pressure falls faster. That's called an adiabatic change, and its line is steeper, by a factor gamma.",
-          items: [
-            { t: 'graph', x: 130, y: 130, w: 520, h: 340, xr: [0, 4.4], yr: [0, 2.5], fns: [{ f: '2/x', col: 'blue', from: .8 }], at: 1 }, ...[[248, '$V$'], [366, '$2V$'], [603, '$4V$']].map(([x, q]) => ({ t: 'text', x, y: 490, s: q, al: 'c', px: 18, at: 1 })), { t: 'text', x: 118, y: 198, s: '$2p$', al: 'r', px: 18, at: 1 }, { t: 'text', x: 118, y: 334, s: '$p$', al: 'r', px: 18, at: 1 },
-            { t: 'text', x: 690, y: 490, s: 'volume', al: 'c', px: 19, at: 1 }, { t: 'text', x: 116, y: 118, s: 'pressure', px: 19, at: 1 },
-            { t: 'graph', x: 130, y: 130, w: 520, h: 340, xr: [0, 4.4], yr: [0, 2.5], fns: [{ f: '2/x^1.4', col: 'rose', from: .86 }], at: 3 },
-            { t: 'text', x: 390, y: 296, s: 'steady temperature', px: 20, col: 'blue', at: 2 }, { t: 'text', x: 246, y: 424, s: 'no heat', px: 20, col: 'rose', al: 'c', at: 4 },
-            { t: 'circle', x: `130+520/4.4*(1+2.9*(1-cos(0.9*t))/2)`, y: `470-340/2.5*2/(1+2.9*(1-cos(0.9*t))/2)`, r: 9, fill: 'blue', col: 'blue', at: 2, until: 5 }, { t: 'circle', x: `130+520/4.4*(1+2.9*(1-cos(0.9*t))/2)`, y: `470-340/2.5*2/(1+2.9*(1-cos(0.9*t))/2)`, r: 9, fill: 'blue', col: 'blue', at: 5 },
-            { t: 'circle', x: `130+520/4.4*(1+2.9*(1-cos(0.9*t))/2)`, y: `470-340/2.5*2*exp(-1.4*ln(1+2.9*(1-cos(0.9*t))/2))`, r: 9, fill: 'rose', col: 'rose', at: 5 },
-            { t: 'text', x: 805, y: 210, s: 'slow: heat leaks in', al: 'c', px: 20, col: 'blue', at: 1 }, { t: 'text', x: 805, y: 250, s: '$pV = $ constant', al: 'c', px: 24, at: 2 },
-            { t: 'text', x: 805, y: 350, s: 'quick: $Q = 0$', al: 'c', px: 20, col: 'rose', at: 3 }, { t: 'text', x: 805, y: 390, s: '$pV^\\gamma = $ constant', al: 'c', px: 24, at: 7 } ] },
-        { k: 'eq', h: 'Where the power gamma comes from', lines: ['dU = -p\\,dV', '\\frac{p\\,dV + V\\,dp}{\\gamma-1} = -p\\,dV', '\\frac{dp}{p} = -\\gamma\\,\\frac{dV}{V}', 'pV^\\gamma = \\text{const.}, \\qquad TV^{\\gamma-1} = \\text{const.}'], box: 2, note: 'Needs: no heat, and slow enough for the gas to have one pressure.',
-          n: "No heat, so the rise in U is minus p d V. Write U as p V over gamma minus one, and tidy up. Squeeze the volume by one per cent, and the pressure goes up by gamma per cent. Remember that line. It does the rest of the lesson. Add up the small changes, and you get p V to the gamma." },
-        { k: 'calc', h: 'The fire piston', q: 'Air in a narrow tube is at $295\\,\\text{K}$, $1.0\\times10^5\\,\\text{Pa}$, volume $4.0\\,\\text{cm}^3$. A plunger is slammed in, to one twentieth of the volume. Find the temperature, and the work done on the air.',
-          qn: 'Slam a plunger into a tube of room air, to one twentieth of the volume. How hot does it get, and how much work does it take?',
-          fig: [ { t: 'path', pts: [[690, 130], [690, 480], [770, 480], [770, 130]], col: 'ink', w: 5 }, { t: 'art', x: 730, y: `140+315*${table([0, 2, 2.35, 6, 7, 8.1], [0, 0, 1, 1, 0, 0], loop(8))}`, paths: [{ d: 'M-36 0 L36 0 L36 -24 L6 -24 L6 -110 L-6 -110 L-6 -24 L-36 -24 Z', fill: 'gold2', col: 'gold' }], dur: .1 }, { t: 'circle', x: 730, y: 470, r: 7, fill: 'rose', col: 'rose' }, { t: 'text', x: 790, y: 470, s: 'cotton', px: 19, col: 'rose' }, { t: 'text', x: 790, y: 300, s: '$295\\,\\text{K}$', px: 21 }, { t: 'text', x: 790, y: 340, s: '$978\\,\\text{K}$', px: 25, col: 'rose', step: 1 } ],
-          steps: [
-            { s: 'Quick, so $Q = 0$: $\\;TV^{\\gamma-1}$ is constant', why: 'no time for heat to leave', n: 'Slammed means quick, so no heat. Then T times V to the gamma minus one stays constant.' },
-            { s: '$T = 295\\times20^{0.4} = 978\\,\\text{K}$', why: '$\\gamma - 1 = 0.4$', n: 'Twenty to the power nought point four is three point three. That gives nine hundred and seventy eight kelvin.' },
-            { s: '$p_1V_1 = 10^5\\times4.0\\times10^{-6} = 0.40\\,\\text{J}$', why: 'the short form of $U$ needs only $pV$', n: 'For the work, start with p V. It is nought point four of a joule.' },
-            { s: '$W_{\\text{on}} = \\Delta U = 2.5\\times0.40\\times2.31 = 2.3\\,\\text{J}$', why: '$pV \\propto T$, so it rises by $3.31 - 1$ times', n: 'And p V goes up with temperature. So the work is two point three joules. Cotton in the tube bursts into flame, for about the energy it takes to lift an apple over your head.' } ] } ] },
-
-      { t: 'Back to the bottle', sub: 'Who did the work?', s: [
-        { k: 'draw', h: 'Draw the line round the right air',
-          n: "Now, the bottle. The gas in it keeps changing. So draw the line round all the air that's going to end up inside. At first it sits out in the room. Then it goes in. But look what's behind it. The rest of the atmosphere, following it all the way, and pushing. That's a piston. It does work on our air, and nothing inside pushes back.",
-          items: [
-            { t: 'path', pts: [[560, 292], [480, 292], [480, 200], [130, 200], [130, 426], [480, 426], [480, 334], [560, 334]], col: 'ink', w: 5, at: 0 },
-            ...lump(26, { at: 2, until: 4 }, '0'), { t: 'line', x1: 840, y1: 188, x2: 840, y2: 438, col: 'gold', w: 3, at: 2, until: 4 }, { t: 'line', x1: 560, y1: 188, x2: 840, y2: 188, col: 'gold', w: 3, at: 2, until: 4 }, { t: 'line', x1: 560, y1: 438, x2: 840, y2: 438, col: 'gold', w: 3, at: 2, until: 4 },
-            ...lump(26, { at: 4 }),
-            { t: 'line', x1: 560, y1: 188, x2: LX, y2: 188, col: 'gold', w: 3, dur: .1, at: 4 }, { t: 'line', x1: 560, y1: 438, x2: LX, y2: 438, col: 'gold', w: 3, dur: .1, at: 4 }, { t: 'line', x1: LX, y1: 188, x2: LX, y2: 438, col: 'gold', w: 3, dur: .1, at: 4 }, { t: 'line', x1: 560, y1: 188, x2: 560, y2: 292, col: 'gold', w: 3, at: 2 }, { t: 'line', x1: 560, y1: 334, x2: 560, y2: 438, col: 'gold', w: 3, at: 2 },
-            { t: 'text', x: 700, y: 150, s: 'the air that will end up inside', al: 'c', px: 20, col: 'gold', at: 2 },
-            ...[230, 313, 396].map(y => ({ t: 'arrow', x1: `${LX}+84`, y1: y, x2: `${LX}+8`, y2: y, col: 'rose', at: 4, dur: .1 })), { t: 'text', x: 760, y: 490, s: 'the atmosphere pushes: $p_0$', al: 'c', px: 21, col: 'rose', at: 6 },
-            { t: 'text', x: 305, y: 490, s: 'vacuum: no push back', al: 'c', px: 20, at: 7.5 } ] },
-        { k: 'eq', h: 'The account for that air', lines: ['W_{\\text{on}} = p_0V_{\\text{out}} = nRT_0', 'nC_V(T - T_0) = nRT_0', 'T = \\frac{C_V + R}{C_V}\\,T_0 = \\gamma T_0', '1.4\\times293\\,\\text{K} = 410\\,\\text{K} = 137{}^\\circ\\text{C}'], box: 2, note: 'No size of bottle in it, and no pressure. Real walls soon take the heat away.',
-          n: "The atmosphere pushes with pressure p nought, through the volume our air had outside. That's p V, so it's n R T nought. No heat, no work on a vacuum. So all of it becomes internal energy. And out comes gamma times the room temperature. Four hundred and ten kelvin. The size of the bottle doesn't matter. Real glass soaks that heat up within seconds, so you have to be quick to catch it." },
-        { k: 'tip', warn: true, h: 'Is it not a free expansion?', wrong: 'Air rushing into a vacuum does no work, so its temperature stays the same.', strikeAt: 1,
-          p: 'In a free expansion, a fixed amount of gas spreads inside a closed box. Nothing outside moves, so $W = 0$ and $Q = 0$. Here the atmosphere comes in behind the gas and does work $nRT_0$ on it.',
-          n: "Air rushing into a vacuum does no work, so the temperature can't change. Wrong account. That's gas spreading inside a closed box, where nothing outside moves. Here the whole sky is pushing from behind." },
-        { k: 'q', q: 'The same bottle is filled inside a tent full of helium at $300\\,\\text{K}$. The helium in the bottle is at',
-          qn: 'Do it again, in a tent full of helium at three hundred kelvin. How hot is the helium in the bottle?',
-          o: ['$420\\,\\text{K}$', '$500\\,\\text{K}$', '$300\\,\\text{K}$', '$750\\,\\text{K}$'], c: 1, a: '$500\\,\\text{K}$',
-          fig: [ { t: 'path', pts: [[590, 480], [750, 170], [910, 480]], close: true, fill: 'rgba(232,189,98,.08)', col: 'gold', w: 4 }, { t: 'path', pts: [[738, 330], [738, 360], [690, 360], [690, 466], [810, 466], [810, 360], [762, 360], [762, 330]], col: 'ink', w: 4 }, ...gas(9, 696, 366, 108, 94, {}, .5, 4), { t: 'text', x: 750, y: 290, s: 'helium', al: 'c', px: 20, col: 'blue' } ],
-          w: ['One atom: $\\gamma = \\tfrac53$, so $T = \\tfrac53\\times300$', 'The same work per mole, but fewer ways to hold energy, so it gets hotter', '$420\\,\\text{K}$ uses the $\\gamma$ of air'],
-          an: 'Five hundred kelvin. Gamma is five thirds for single atoms. Same work per mole, but no spinning to share it with.' } ] },
-
-      { t: 'A spring made of air', sub: 'Measure gamma with a clock', s: [
-        { k: 'draw', h: 'A ball that bounces on air',
-          n: "Take a big jar of air, with a glass tube in its neck. Drop in a steel ball that just fits. It bobs up and down, slowly, on the air. Push it down, and the air is squeezed, so the pressure goes up and throws it back. Too high, and the pressure drops, so it falls again. The air is a spring. And we already know how pressure answers a small squeeze.",
-          items: [
-            { t: 'path', pts: [[300, 112], [300, 290], [180, 290], [180, 500], [470, 500], [470, 290], [350, 290], [350, 112]], col: 'ink', w: 5, at: 0 }, ...gas(20, 194, 304, 262, 182, { at: 0 }, .4, 9),
-            { t: 'circle', x: 325, y: '205+42*cos(1.9*t)', r: 23, fill: 'gold2', col: 'gold', at: 1, until: 3, dur: .1 }, { t: 'circle', x: 325, y: '205+42*cos(1.9*t)', r: 23, fill: 'gold2', col: 'gold', at: 3, dur: .1 },
-            { t: 'line', x1: 372, y1: 205, x2: 450, y2: 205, col: 'dim', dash: [6, 6], w: 2, at: 3 }, { t: 'arrow', x1: 410, y1: 205, x2: 410, y2: '205+42*cos(1.9*t)', col: 'lime', hs: 9, at: 3, dur: .1 }, { t: 'text', x: 426, y: 230, s: '$x$', px: 22, col: 'lime', at: 3 },
-            { t: 'text', x: 145, y: 400, s: '$V$', al: 'c', px: 26, col: 'blue', at: 3 }, { t: 'text', x: 280, y: 128, s: 'area $A$', al: 'r', px: 19, at: 3 },
-            { t: 'text', x: 720, y: 220, s: 'pushed down by $x$', al: 'c', px: 21, at: 3 }, { t: 'text', x: 720, y: 262, s: 'volume falls by $Ax$', al: 'c', px: 21, at: 3.5 },
-            { t: 'text', x: 720, y: 340, s: '$\\dfrac{\\delta p}{p} = \\gamma\\,\\dfrac{Ax}{V}$', al: 'c', px: 28, col: 'gold', at: 6 } ] },
-        { k: 'eq', h: 'The stiffness of air', lines: ['p = p_0 + \\frac{mg}{A} \\quad\\text{(at rest)}', 'F = A\\,\\delta p = \\frac{\\gamma pA^2}{V}\\,x', 'T = 2\\pi\\sqrt{\\frac mk} = 2\\pi\\sqrt{\\frac{mV}{\\gamma pA^2}}'], box: 2, note: 'A force proportional to $x$ and back towards the middle: simple harmonic motion.',
-          n: "At rest, the air holds up the atmosphere, and the ball. Move by x, and the extra force is the area times the change in pressure. It's proportional to x, and it pushes back. Simple harmonic motion, with gamma p A squared over V as the spring constant. So a clock can measure gamma." },
-        { k: 'calc', h: 'Gamma from ten swings', q: 'Jar $6.0$ litres, tube $16\\,\\text{mm}$ across, ball $16.6\\,\\text{g}$, $p_0 = 1.01\\times10^5\\,\\text{Pa}$. Ten swings take $8.3\\,\\text{s}$. Find $\\gamma$.',
-          qn: 'A six litre jar, a tube sixteen millimetres across, and a ball of sixteen point six grams. Ten swings take eight point three seconds. Find gamma.',
-          fig: [ { t: 'path', pts: [[725, 130], [725, 270], [640, 270], [640, 460], [860, 460], [860, 270], [775, 270], [775, 130]], col: 'ink', w: 4 }, { t: 'circle', x: 750, y: `200+30*cos(${f4(2 * PI / .83)}*t)`, r: 22, fill: 'gold2', col: 'gold', dur: .1 }, { t: 'text', x: 750, y: 370, s: '$6.0$ litres', al: 'c', px: 20, col: 'blue' }, { t: 'text', x: 800, y: 200, s: '$0.83\\,\\text{s}$', px: 20, col: 'lime' } ],
-          steps: [
-            { s: '$A = \\pi(0.0080)^2 = 2.01\\times10^{-4}\\,\\text{m}^2$', why: 'half the diameter, in metres', n: 'The area first. Two point nought one times ten to the minus four square metres.' },
-            { s: '$p = p_0 + \\dfrac{mg}{A} = 1.018\\times10^5\\,\\text{Pa}$', why: 'the ball adds less than one per cent', n: 'The pressure at rest. The ball adds under one per cent.' },
-            { s: '$\\gamma = \\dfrac{4\\pi^2mV}{pA^2T^2}$', why: 'square the period and turn it round', n: 'Square the period, and turn it round for gamma.' },
-            { s: '$\\gamma = 1.39$', why: '$T = 0.83\\,\\text{s}$; air should give $1.40$', n: 'One point three nine. The area is squared, so the diameter comes in to the fourth power. Measure that best.' } ] },
-        { k: 'q', q: 'The same mass of ball, a jar of four times the volume, a tube twice as wide. The period becomes',
-          qn: 'Use a jar four times as big, and a tube twice as wide, with the same mass of ball. What happens to the period?',
-          o: ['half', 'the same', 'double', '4 times'], c: 0, a: 'half as long',
-          fig: [ { t: 'path', pts: [[624, 260], [624, 370], [597, 370], [597, 446], [673, 446], [673, 370], [646, 370], [646, 260]], col: 'ink', w: 4 }, { t: 'circle', x: 635, y: '315+28*cos(3*t)', r: 8, fill: 'gold2', col: 'gold', dur: .1 }, { t: 'path', pts: [[788, 180], [788, 290], [732, 290], [732, 446], [888, 446], [888, 290], [832, 290], [832, 180]], col: 'ink', w: 4 }, { t: 'circle', x: 810, y: '235+28*cos(6*t)', r: 19, fill: 'gold2', col: 'gold', dur: .1 }, { t: 'text', x: 635, y: 480, s: '$V$', al: 'c', px: 21, col: 'blue' }, { t: 'text', x: 810, y: 480, s: '$4V$', al: 'c', px: 21, col: 'blue' } ],
-          w: ['$T \\propto \\dfrac{\\sqrt V}{A}$', '$\\sqrt4 = 2$, and the area is $4$ times as large', '$2\\div4 = \\tfrac12$'],
-          an: 'Half as long. Root four gives two. But twice as wide is four times the area, and the area wins.' } ] },
-
-      { t: 'How fast does a push travel?', sub: "Newton's wrong answer", s: [
-        { k: 'draw', h: 'Push one end of a tube of air',
-          n: "Here's air in a tube, marked in slices. Start pushing the piston, gently. Does all the air move at once? No. The far end hasn't heard yet. The squeeze runs along the tube, and each slice moves only when it arrives. So there are two speeds. The piston, and the air behind the front, move slowly, at u. The front runs at v. And v is the speed of sound.",
-          items: [
-            { t: 'line', x1: 80, y1: 218, x2: 900, y2: 218, col: 'ink', w: 4, at: 0 }, { t: 'line', x1: 80, y1: 382, x2: 900, y2: 382, col: 'ink', w: 4, at: 0 },
-            ...slices({ at: 0, until: 1 }, '0'), { t: 'line', x1: 112, y1: 226, x2: 112, y2: 374, col: 'gold2', w: 14, at: 0, until: 1 },
-            ...slices({ at: 1, until: 5 }), { t: 'line', x1: `112+${U}*${SU}`, y1: 226, x2: `112+${U}*${SU}`, y2: 374, col: 'gold2', w: 14, at: 1, until: 5, dur: .1 },
-            ...slices({ at: 5 }), { t: 'line', x1: `112+${U}*${SU}`, y1: 226, x2: `112+${U}*${SU}`, y2: 374, col: 'gold2', w: 14, at: 5, dur: .1 },
-            { t: 'line', x1: `120+${V}*${SU}`, y1: 200, x2: `120+${V}*${SU}`, y2: 400, col: 'rose', w: 4, at: 5, dur: .1 },
-            { t: 'arrow', x1: 120, y1: 430, x2: 180, y2: 430, col: 'gold', at: 7 }, { t: 'text', x: 196, y: 430, s: 'piston and squeezed air: $u$', px: 21, col: 'gold', at: 7 },
-            { t: 'arrow', x1: 560, y1: 165, x2: 720, y2: 165, col: 'rose', at: 8 }, { t: 'text', x: 740, y: 165, s: 'the front: $v$', px: 21, col: 'rose', at: 8 },
-            { t: 'text', x: 480, y: 490, s: '$v$ is the speed of sound', al: 'c', px: 24, col: 'lime', at: 9 } ] },
-        { k: 'eq', h: 'Two views of one push', lines: ['A\\,\\delta p\\;t = (\\rho Avt)\\,u \\;\\Rightarrow\\; \\delta p = \\rho vu', '\\delta p = \\gamma p\\,\\frac uv', 'v = \\sqrt{\\frac{\\gamma p}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}'], box: 2, note: 'First line: impulse is momentum. Second: in a time $t$ the gas in a length $vt$ loses $ut$.',
-          n: "First, momentum. In a time t, all the air up to v t is set moving at u, so the extra pressure is rho v u. Second, the squeeze. Air that filled v t has lost u t of it, so its volume fell by the fraction u over v. And pressure answers with gamma. Set them equal, and the speed of the piston cancels." },
-        { k: 'draw', h: 'What Newton missed',
-          n: "Newton got there first, but without the gamma. He thought the temperature stays the same. His answer for cold air was two hundred and eighty metres per second. The true one is three hundred and thirty one. In a sound wave, squeezed air is warm and stretched air is cool. But they're far apart, and they swap places hundreds of times a second. Heat has no time to cross.",
-          items: [
-            { t: 'line', x1: 80, y1: 268, x2: 880, y2: 268, col: 'ink', w: 4, at: 0 }, { t: 'line', x1: 80, y1: 412, x2: 880, y2: 412, col: 'ink', w: 4, at: 0 },
-            ...Array.from({ length: 50 }, (_, i) => { const x0 = 92 + i * 15.8, x = `${f1(x0)}+22*sin(${f4(2 * PI * x0 / 264)}-1.5*t)`; return { t: 'line', x1: x, y1: 276, x2: x, y2: 404, col: 'blue', w: 2.4, at: 0, dur: .1 }; }),
-            { t: 'text', x: 270, y: 150, s: "Newton: $\\sqrt{p/\\rho} = 280\\,\\text{m s}^{-1}$", al: 'c', px: 23, at: 2 }, { t: 'strike', x1: 110, y1: 152, x2: 430, y2: 146, at: 3 }, { t: 'text', x: 690, y: 150, s: '$\\sqrt{\\gamma p/\\rho} = 331\\,\\text{m s}^{-1}$', al: 'c', px: 25, col: 'lime', at: 3 },
-            { t: 'circle', x: `132+264*(${loop(4.18879)}/4.18879)`, y: 448, r: 8, fill: 'rose', col: 'rose', at: 0, dur: .1 }, { t: 'circle', x: `396+264*(${loop(4.18879)}/4.18879)`, y: 448, r: 8, fill: 'rose', col: 'rose', at: 0, dur: .1 }, { t: 'circle', x: `264+264*(${loop(4.18879)}/4.18879)`, y: 448, r: 8, col: 'blue', at: 0, dur: .1 }, { t: 'circle', x: `528+264*(${loop(4.18879)}/4.18879)`, y: 448, r: 8, col: 'blue', at: 0, dur: .1 },
-            { t: 'text', x: 300, y: 494, s: 'squeezed: warm', al: 'c', px: 20, col: 'rose', at: 4 }, { t: 'text', x: 640, y: 494, s: 'stretched: cool', al: 'c', px: 20, col: 'blue', at: 4.5 } ] },
-        { k: 'q', q: 'Half the air is pumped out of a tank, at constant temperature. The speed of sound in it is',
-          qn: 'Pump half the air out of a tank, and keep the temperature the same. What happens to the speed of sound in it?',
-          o: ['halved', '$\\div\\sqrt2$', '$\\times\\sqrt2$', 'unchanged'], c: 3, a: 'unchanged',
-          fig: [ { t: 'rect', x: 590, y: 200, w: 150, h: 220, col: 'ink', lw: 4 }, { t: 'rect', x: 780, y: 200, w: 150, h: 220, col: 'ink', lw: 4 }, ...gas(20, 600, 210, 130, 200, {}, .4, 2), ...gas(10, 790, 210, 130, 200, {}, .4, 7), { t: 'text', x: 665, y: 450, s: 'before', al: 'c', px: 20 }, { t: 'text', x: 855, y: 450, s: 'after', al: 'c', px: 20 } ],
-          w: ['$p$ halves and $\\rho$ halves, so $\\dfrac p\\rho$ is the same', '$\\dfrac p\\rho = \\dfrac{RT}{M}$: only the temperature and the gas matter'],
-          an: 'Unchanged. Pressure and density both halve, and only their ratio counts. On a high mountain sound is slower, but that is because it is cold.' } ] },
-
-      { t: 'Cold at the top', sub: 'Air pays for height', s: [
-        { k: 'draw', h: 'Follow one lump of air',
-          n: "Why is it cold up there? The top is nearer the Sun, after all. Follow one lump of air as it's blown up the slope. The pressure round it falls. So it swells, and pushes its neighbours out of the way. That's work. Who pays? Air hardly conducts, so nobody outside. It pays from its own energy, and it cools. By how much? Nine point eight degrees for every kilometre.",
-          items: [
-            { t: 'path', pts: [[40, 500], [130, 478], [240, 352], [330, 232], [380, 214], [430, 260], [500, 400], [560, 500]], close: true, fill: 'rgba(160,180,160,.16)', col: 'ink', w: 3, at: 0 },
-            { t: 'path', pts: [[322, 242], [380, 214], [424, 254], [392, 268], [366, 252], [344, 266]], close: true, fill: 'rgba(240,244,250,.75)', col: 'ink', w: 1.5, at: 0 },
-            { t: 'circle', x: mx, y: my, r: mr, fill: 'rgba(140,200,255,.35)', col: 'blue', w: 3, at: 2, until: 8, dur: .1 }, { t: 'circle', x: mx, y: my, r: mr, fill: 'rgba(140,200,255,.35)', col: 'blue', w: 3, at: 8, dur: .1 },
-            { t: 'line', x1: 625, y1: 480, x2: 890, y2: 480, col: 'dim', w: 2.4, at: 8 }, { t: 'line', x1: 625, y1: 480, x2: 625, y2: 140, col: 'dim', w: 2.4, at: 8 },
-            { t: 'text', x: 890, y: 522, s: 'temperature / °C', al: 'r', px: 18, at: 8 }, { t: 'text', x: 612, y: 122, s: 'height / km', px: 18, at: 8 },
-            ...[0, 10, 20].map(T => ({ t: 'text', x: MX(T), y: 500, s: String(T), al: 'c', px: 17, at: 8 })), ...[1, 2].map(z => ({ t: 'text', x: 612, y: MY(z), s: String(z), al: 'r', px: 17, at: 8 })),
-            { t: 'line', x1: MX(20), y1: MY(0), x2: f1(MX(0.4)), y2: MY(2), col: 'rose', w: 4, at: 8 }, { t: 'circle', x: table([0, 1, 9, 11.1], [MX(20), MX(20), MX(.4), MX(.4)], MU), y: table([0, 1, 9, 11.1], [MY(0), MY(0), MY(2), MY(2)], MU), r: 9, fill: 'blue', col: 'blue', at: 8, dur: .1 },
-            { t: 'text', x: 935, y: 300, s: '$-9.8\\,\\text{K per km}$', al: 'r', px: 22, col: 'rose', at: 9 } ] },
-        { k: 'eq', h: 'How much per kilometre', lines: ['dp = -\\rho g\\,dz', 'c_p\\,dT = \\frac{dp}{\\rho} \\quad\\text{(no heat, one kilogram)}', '\\frac{dT}{dz} = -\\frac{g}{c_p} = -\\frac{9.81}{1005}\\,\\text{K m}^{-1}'], box: 2, note: 'Same as $c_p\\,dT + g\\,dz = 0$: warmth is traded for height.',
-          n: "Pressure falls with height, because each layer holds up the one above. And for a kilogram of air with no heat, c p times the change in temperature is the change in pressure over density. The density cancels, and the slope is g over c p. Air trades warmth for height." },
-        { k: 'calc', h: 'The warm side of the mountain', q: 'Air at $20{}^\\circ\\text{C}$ blows from the sea up a $2500\\,\\text{m}$ mountain. Above $500\\,\\text{m}$ cloud forms, and there it cools at only $5.0\\,\\text{K}$ per km. All the rain falls. Find the temperature at sea level on the far side.',
-          qn: 'Sea air at twenty degrees blows over a mountain two and a half kilometres high. Above five hundred metres it makes cloud, and cools at only five degrees per kilometre. The rain all falls. How warm is the far side, at sea level?',
-          fig: [ { t: 'path', pts: [[580, 470], [750, 190], [920, 470]], close: true, fill: 'rgba(160,180,160,.14)', col: 'ink', w: 3 }, { t: 'line', x1: 590, y1: 414, x2: 640, y2: 414, col: 'dim', dash: [5, 5], w: 2 }, { t: 'text', x: 584, y: 500, s: '$20{}^\\circ\\text{C}$', px: 20, al: 'c' }, { t: 'text', x: 750, y: 400, s: '$2500\\,\\text{m}$', al: 'c', px: 19, col: 'dim' }, { t: 'text', x: 596, y: 392, s: '$15.1$', px: 20, al: 'c', col: 'blue', step: 0 }, { t: 'text', x: 750, y: 164, s: '$5.1{}^\\circ\\text{C}$', px: 21, al: 'c', col: 'blue', step: 1 }, { t: 'text', x: 896, y: 500, s: '$29.6{}^\\circ\\text{C}$', px: 23, al: 'c', col: 'rose', step: 2 } ],
-          steps: [
-            { s: 'Dry, up $0.5\\,\\text{km}$: $\\;20 - 4.9 = 15.1{}^\\circ\\text{C}$', why: '$9.8\\,\\text{K}$ per km', n: 'The first half kilometre is dry, so it loses four point nine degrees.' },
-            { s: 'Cloud, up $2.0\\,\\text{km}$: $\\;15.1 - 10.0 = 5.1{}^\\circ\\text{C}$', why: 'condensing water gives back latent heat', n: 'Then two kilometres in cloud. Water condenses and gives out its latent heat, so it loses only ten.' },
-            { s: 'Dry, down $2.5\\,\\text{km}$: $\\;5.1 + 24.5 = 29.6{}^\\circ\\text{C}$', why: 'squeezed again, with the water gone', n: 'Down the far side the air is dry all the way, and squeezed again. It gains twenty four and a half degrees. Nearly thirty! The far side keeps the heat from rain that fell on somebody else.' } ] } ] },
-
-      { t: 'Gently, or all at once?', sub: 'Olympiad corner and exam practice', s: [
-        { k: 'draw', h: 'Sand or a brick',
-          n: "Two insulated cylinders, the same air in each. Let's double the pressure. On the left, pour sand, grain by grain. On the right, drop a brick of the same weight. It crashes down, bounces, and settles. Same final pressure. But is it the same final gas? No. The brick's gas is hotter, and stands a little higher.",
-          items: [
-            ...cyl(250, String(H0), { at: 0, until: 2 }), ...cyl(640, String(H0), { at: 0, until: 2 }), ...cyl(250, sh, { at: 2 }), ...cyl(640, bh, { at: 2 }),
-            { t: 'art', x: 250, y: `${BL - 7}-${sh}`, s: table([0, .7, 6, 9.1], [.02, .02, 1, 1], brickT), paths: [{ d: 'M-62 0 L62 0 L38 -26 L14 -44 L-10 -46 L-36 -28 Z', fill: 'gold', col: 'gold' }], at: 2, dur: .1 },
-            { t: 'art', x: 640, y: `${BL - 7}-${bh}-${table([0, .5, .7, 9.1], [110, 110, 0, 0], brickT)}`, paths: [{ d: 'M-46 0 L46 0 L46 -40 L-46 -40 Z M-46 -20 L46 -20 M0 0 L0 -20 M-20 -20 L-20 -40 M24 -20 L24 -40', fill: '#a8503c', col: 'rose', w: 2 }], at: 2, dur: .1 },
-            { t: 'text', x: 250, y: 522, s: 'slowly: sand', al: 'c', px: 20, at: 2 }, { t: 'text', x: 640, y: 522, s: 'all at once: a brick', al: 'c', px: 20, at: 3 },
-            { t: 'text', x: 448, y: 330, s: '$T = 1.22\\,T_1$', al: 'c', px: 22, col: 'gold', at: 7 }, { t: 'text', x: 448, y: 370, s: '$V = 0.61\\,V_1$', al: 'c', px: 22, col: 'gold', at: 7 }, { t: 'text', x: 840, y: 330, s: '$T = 1.29\\,T_1$', al: 'c', px: 22, col: 'rose', at: 7 }, { t: 'text', x: 840, y: 370, s: '$V = 0.64\\,V_1$', al: 'c', px: 22, col: 'rose', at: 7 } ] },
-        { k: 'tip', oly: true, h: 'When it is sudden, drop the power law',
-          p: 'Nothing is steady inside, so $pV^\\gamma$ fails. The outside push is steady: $\\;\\tfrac52nR(T_2 - T_1) = 2p_1(V_1 - V_2) = 2nRT_1 - nRT_2$, so $T_2 = \\tfrac97T_1$. Take the brick off as suddenly: $T_3 = \\tfrac67T_2 = \\tfrac{54}{49}T_1$. Same pressure as at first, but $10\\%$ hotter.',
-          n: "While the brick crashes down, the gas has no single pressure, so p V to the gamma is no use. But the account still holds. The outside pushes with a steady two p one, all the way. That gives nine sevenths. Now whip the brick off. The gas doesn't come back: it's ten per cent hotter than when we began. With sand, it would come back exactly. Something's been lost for good, and it isn't energy. That's the next lesson." },
-        { k: 'q', q: 'A weight that doubles the pressure is dropped on a gas in an insulated cylinder. To find the final temperature, use',
-          qn: 'A dropped weight doubles the pressure of a gas. Which line gives the final temperature?',
-          o: ['$pV^\\gamma$ is constant', '$pV$ is constant', '$\\Delta U = 0$', '$\\Delta U = -2p_1\\,\\Delta V$'], c: 3, a: '$\\Delta U = -2p_1\\,\\Delta V$',
-          w: ['Sudden: only the outside pressure is known all the way', '$pV^\\gamma$ needs a slow change', 'The gas heats up, so $pV$ and $U$ are not constant'],
-          an: 'The last one. Outside pressure times change in volume. The power law needs a slow change.' },
-        { k: 'tip', h: 'Round 2: three short answers first', p: 'For each stage write: what is my system? Is $Q$ zero, and why? What does $W$ push on? Then the equations. "Quick, so adiabatic" in words can earn a mark of its own.',
-          n: "In a long Round 2 question, answer three things for each stage. What is my system? Is the heat zero, and why? What does the work push on?" },
-        { k: 'xq', ctx: 'An insulated cylinder is cut in two by an insulating piston that slides freely. Each side holds $1.0$ litre of air at $1.0\\times10^5\\,\\text{Pa}$ and $300\\,\\text{K}$. A heater warms the left side slowly until the right side has half its volume. ($\\gamma = 1.40$)',
-          ctxn: 'In the style of Round 2. An insulated cylinder is cut in two by a free insulating piston. Each side holds one litre of air, at ten to the five pascals and three hundred kelvin. A heater slowly warms the left side, until the right side has half its volume.',
-          fig: [ { t: 'rect', x: 590, y: 340, w: 330, h: 130, col: 'ink', lw: 4 }, { t: 'line', x1: 837, y1: 348, x2: 837, y2: 462, col: 'gold2', w: 13 }, { t: 'line', x1: 755, y1: 348, x2: 755, y2: 462, col: 'dim', w: 3, dash: [6, 6] }, { t: 'path', pts: [[610, 442], [625, 424], [640, 442], [655, 424], [670, 442], [685, 424]], col: 'rose', w: 4 }, { t: 'text', x: 700, y: 380, s: 'left', al: 'c', px: 20, col: 'blue' }, { t: 'text', x: 878, y: 405, s: 'right', al: 'c', px: 18, col: 'blue' } ],
-          parts: [
-            { q: 'Find the final pressure and temperature on the right.', qn: 'Find the pressure and temperature on the right.', m: 3, a: ['M1 no heat reaches it: $pV^\\gamma$ constant', 'A1 $p = 2^{1.4}p_1 = 2.64\\times10^5\\,\\text{Pa}$', 'A1 $T = 2^{0.4}\\times300 = 396\\,\\text{K}$'], an: 'No heat, and slow, so p V to the gamma. The pressure goes up two point six four times, and the temperature is three hundred and ninety six kelvin.' },
-            { q: 'Find the temperature on the left.', m: 2, a: ['M1 free piston, same pressure; volume $1.5$ litres', 'A1 $T = 300\\times2.64\\times1.5 = 1190\\,\\text{K}$'], an: 'The piston is free, so the pressures match. One and a half litres gives about eleven hundred and ninety kelvin.' },
-            { q: 'Find the heat supplied.', m: 2, a: ['M1 both sides as one system: $W = 0$, so $Q = \\Delta U$', 'A1 $Q = \\dfrac{\\Delta p\\times2V}{0.4} = 820\\,\\text{J}$'], w: 'With the left side alone you would first need the work on the piston.', an: 'Draw the line round both sides. The outer walls never move, so there is no work, and the heat is the change in U. Eight hundred and twenty joules, in one line.' } ] },
-        { k: 'sum', p: ['$Q = \\Delta U + W$, with $U = \\dfrac{pV}{\\gamma-1}$', 'No heat, slowly: $\\dfrac{dp}{p} = -\\gamma\\dfrac{dV}{V}$, so $pV^\\gamma$ is constant', 'Empty bottle: the atmosphere pushes, $T = \\gamma T_0$', 'Ball on air: $k = \\gamma pA^2/V$. Sound: $v = \\sqrt{\\gamma p/\\rho}$', 'Dry air cools by $g/c_p = 9.8\\,\\text{K}$ per km', 'Sudden: use the outside pressure'],
-          n: "So, that bottle. The heat came from the sky, pushing its way in. Draw a line round the right gas, and keep the account. When something's sudden, trust the outside pressure. Now try the questions, and then find out what that brick really cost us." } ] },
-    ],
+      { t: 'The bottle that heats itself', s: [
+        { n: 'Take a strong bottle and pump out everything. No air in there at all.', w: [BOTTLE(90, 170, 210, 180), { ln: [330, 236, 330, 284], c: 'yellow', lw: 6, at: 'pump', id: 'tap' }, { w: 'nothing', x: 130, y: 272, px: 34, c: 'grey', at: 'No air', id: 'no' }] },
+        { n: 'The room is at twenty degrees. Open the tap. Air rushes in, and you shut the tap again.', w: [{ w: 'room: 20 °C', x: 430, y: 90, px: 36, c: 'grey', at: 'twenty' }, { rub: ['tap', 'no'], at: 'Open' }, { live(K, t) { if (t < 3) for (let i = 0; i < 8; i++) { const u = (t * 0.7 + i / 8) % 1; K.dot(560 - 260 * u, 260 + 26 * (1 - u) * Math.sin(i * 2.4), 5, 'blue'); } MOL(K, 94, 174, 202, 172, Math.min(18, Math.floor(1 + t * 6)), t + 3, 1.3, t < 3 ? 'blue' : 'pink'); }, at: 'Air' }, { ln: [330, 236, 330, 284], c: 'yellow', lw: 6, at: 'shut' }] },
+        { n: 'How warm is the air inside now? Still twenty? Or colder, because it spread out?', w: [{ w: 'now?', x: 430, y: 150, px: 40, c: 'yellow', at: 'How warm' }] },
+        { n: 'It\'s at a hundred and thirty seven degrees. Hot enough to boil water. And nobody lit anything.', w: [{ w: '137 °C', x: 430, y: 400, px: 60, c: 'pink', id: 'a', at: 'hundred' }, { un: 'a', two: 1, c: 'pink' }] },
+        { n: 'It doesn\'t matter how big the bottle is, either. So where did that heat come from? We\'ll need one law, and one good habit.', w: [{ w: 'where from?', x: 430, y: 490, px: 38, c: 'yellow', at: 'where did' }] }
+      ] },
+      { t: 'Draw a line round the gas', s: [
+        { n: 'Here\'s the habit. Pick some gas, and draw a line round it. Then ask what energy crosses the line.', w: [{ pl: [330, 130, 70, 130, 70, 290, 330, 290], c: 'white', lw: 4 }, { ln: [270, 134, 270, 286], c: 'white', lw: 7 }, GAS(74, 134, 190, 152, 14, 1), { re: [56, 114, 226, 192], c: 'yellow', at: 'draw a line' }] },
+        { n: 'There are only two ways across. Heat can leak in through the walls. We call that Q.', w: [{ ar: [160, 390, 160, 316], c: 'red', at: 'Heat' }, { w: 'Q', x: 176, y: 372, px: 36, c: 'red' }] },
+        { n: 'Or the gas can push something back, and that\'s work, W. The heat you put in goes up in those two places.', w: [{ ar: [284, 210, 372, 210], c: 'orange', at: 'push something' }, { w: 'W', x: 340, y: 196, px: 36, c: 'orange' }] },
+        { n: 'So Q equals the rise in internal energy, plus the work done by the gas. By the gas. Write that in your first line, and never swap the sign halfway.', w: [{ w: 'Q = \\Delta U + W', x: 480, y: 90, px: 48, c: 'yellow', id: 'f', at: 'Q equals' }, { bx: 'f', c: 'yellow' }, { w: 'W = work BY the gas', x: 480, y: 150, px: 32, c: 'orange', at: 'By the gas' }] },
+        { n: 'How big is the work? Force is p times A. Move a tiny bit, and it\'s p times the tiny change in volume.', w: [{ w: 'W = pA \\times \\Delta x = p \\Delta V', x: 480, y: 230, px: 38, c: 'orange', at: 'Force' }] },
+        { n: 'And the internal energy? Molecules of an ideal gas don\'t pull on each other. All they have is motion, so only temperature counts.', w: [{ w: 'U = \\frac{f}{2} nRT', x: 480, y: 330, px: 42, c: 'pink', at: 'motion' }] },
+        { n: 'The f counts the ways to move. Three for single atoms. Five for air, because its molecules can also spin two ways.', w: [{ w: 'atoms: f = 3, \\gamma = 5/3', x: 480, y: 410, px: 32, c: 'white', at: 'Three' }, { w: 'air: f = 5, \\gamma = 7/5', x: 480, y: 456, px: 32, c: 'white', at: 'Five' }] },
+        { n: 'But n R T is just p V! So you never need the moles. U is p V over gamma minus one. For air, two and a half p V.', w: [{ w: 'U = \\frac{pV}{\\gamma-1}', x: 60, y: 480, px: 46, c: 'green', id: 'u', at: 'U is' }, { bx: 'u', c: 'green' }, { w: 'air: 2.5 pV', x: 280, y: 480, px: 34, c: 'pink', at: 'two and' }] },
+        { ask: { q: 'Helium at a steady $1.0\\times10^5\\ \\text{Pa}$ swells from $2.0$ to $5.0$ litres. How much heat went in?', o: ['$300\\ \\text{J}$', '$450\\ \\text{J}$', '$750\\ \\text{J}$', '$1050\\ \\text{J}$'], c: 2, oy: 130, ow: 290, oh: 62 }, n: 'Your turn. Helium, single atoms, swells from two litres to five at a steady pressure. How much heat did it need?', w: [{ ax: [460, 330, 330, 190, 'V', 'p'], c: 'grey', at: 'swells' }, { ar: [540, 200, 740, 200], c: 'blue', at: 'steady' }, { w: '2 L', x: 520, y: 366, px: 28, c: 'blue' }, { w: '5 L', x: 696, y: 366, px: 28, c: 'blue' }] },
+        { n: 'Work is the area under the line. Ten to the five, times three thousandths of a cubic metre. Three hundred joules.', w: [{ sh: [540, 206, 196, 120], c: 'orange', gap: 16, at: 'area' }, { w: 'W = 300 J', x: 440, y: 430, px: 36, c: 'orange', at: 'Three hundred' }] },
+        { n: 'p V went up by three hundred too. Gamma minus one is two thirds, so delta U is four hundred and fifty.', w: [{ w: '\\Delta U = 1.5 \\times 300 = 450 J', x: 440, y: 482, px: 36, c: 'pink', at: 'so delta' }] },
+        { n: 'Add them. Seven hundred and fifty, C. If you got ten fifty, you used the two and a half for air.', w: [{ w: 'Q = 750 J', x: 700, y: 430, px: 38, c: 'green', at: 'Seven' }, { ro: 'C', c: 'green', m: 0, at: 'C' }] }
+      ] },
+      { t: 'Too quick for heat', s: [
+        { n: 'Now shove the piston in fast. A molecule hits a wall that\'s coming at it, like a tennis ball meeting a racket.', w: [{ pl: [420, 90, 60, 90, 60, 250, 420, 250], c: 'white', lw: 4 }, { live(K, t) { const q = 0.5 - 0.5 * Math.cos(t * 1.1), x = 380 - 190 * q; K.line(x, 94, x, 246, 'white', 8); K.line(x, 170, 440, 170, 'white', 6); MOL(K, 64, 94, x - 68, 152, 14, t, 1 + 0.35 * q, 'blue'); }, at: 'shove' }] },
+        { n: 'It leaves faster than it came. So the gas gets hotter, and no heat went in at all.', w: [{ w: 'faster: hotter', x: 50, y: 310, px: 34, c: 'pink', at: 'hotter' }, { w: 'Q = 0', x: 330, y: 310, px: 38, c: 'red', at: 'no heat' }] },
+        { n: 'We call that adiabatic. It\'s either too quick for heat, or very well wrapped up. Say which one in your answer, it\'s often a mark.', w: [{ w: 'adiabatic: "quick, so Q = 0"', x: 480, y: 64, px: 32, c: 'yellow', at: 'adiabatic' }] },
+        { n: 'With no heat, U can only change by work. So d U is minus p d V.', w: [{ w: 'dU = -p dV', x: 480, y: 130, px: 40, c: 'pink', at: 'd U' }] },
+        { n: 'And U is p V over gamma minus one. Both p and V change, so there are two bits on top.', w: [{ w: '\\frac{p dV + V dp}{\\gamma - 1} = -p dV', x: 480, y: 216, px: 40, c: 'white', at: 'two bits' }] },
+        { n: 'Multiply up. There\'s a p d V on both sides, and it goes. What\'s left is V d p equals minus gamma p d V.', w: [{ w: 'V dp = -\\gamma p dV', x: 480, y: 296, px: 40, c: 'white', at: 'V d p' }] },
+        { n: 'Divide by p V, and look how simple it is. Squeeze the volume by one percent, and the pressure rises by gamma percent.', w: [{ w: '\\frac{dp}{p} = -\\gamma \\frac{dV}{V}', x: 480, y: 390, px: 44, c: 'green', id: 's', at: 'Divide' }, { bx: 's', c: 'green' }, { w: '1% in, \\gamma% up', x: 740, y: 390, px: 30, c: 'blue', at: 'one percent' }] },
+        { n: 'Add up lots of little squeezes, and p V to the gamma stays constant. Swap p for T, and it\'s T V to the gamma minus one.', w: [{ w: 'pV^{\\gamma} = const', x: 60, y: 420, px: 44, c: 'green', at: 'p V to' }, { w: 'TV^{\\gamma-1} = const', x: 60, y: 500, px: 44, c: 'green', at: 'T V' }] },
+        { n: 'Try it. Squeeze air to a thirty second of its volume. Thirty two to the nought point four is four. So room air goes to twelve hundred kelvin. That\'s how a diesel lights its fuel.', w: [{ w: '32^{0.4} = 4:  300 K to 1200 K', x: 440, y: 500, px: 34, c: 'pink', at: 'Thirty two' }] },
+        { clear: 1, n: 'Here it is on a graph. This is steady temperature, and this is no heat. Same start, but the second one drops faster.', w: [{ ax: [80, 440, 420, 360, 'V', 'p'], c: 'grey', at: 'graph' }, { fn: { f: x => 1 / x, a: 0.75, b: 3.6, ox: 80, oy: 440, sx: 110, sy: 220 }, c: 'white', at: 'steady' }, { fn: { f: x => Math.pow(x, -1.667), a: 0.8, b: 3.6, ox: 80, oy: 440, sx: 110, sy: 220 }, c: 'green', at: 'no heat', lw: 4.5 }, { dot: [190, 220, 8], c: 'yellow', at: 'Same start' }, { w: 'same T', x: 330, y: 310, px: 30, c: 'white' }, { w: 'Q = 0', x: 196, y: 410, px: 30, c: 'green' }] },
+        { n: 'Why? It pushes things back, nothing pays it, so it cools. Cooler gas pushes less. It\'s gamma times as steep.', w: [{ w: 'slope: \\gamma times as steep', x: 540, y: 130, px: 36, c: 'green', at: 'gamma' }, { w: 'it cools as it spreads', x: 540, y: 190, px: 32, c: 'pink' }] },
+        { ask: { q: 'Outside a jet the air is at $-50^\\circ\\text{C}$ and a quarter of cabin pressure. A pump squeezes it, fast, to cabin pressure. How hot is it then? ($T \\propto p^{2/7}$)', o: ['$-50^\\circ\\text{C}$', '$58^\\circ\\text{C}$', '$115^\\circ\\text{C}$', '$-74^\\circ\\text{C}$'], c: 1, oy: 150, ow: 290, oh: 62 }, n: 'Your turn. Outside a jet it\'s minus fifty. The air there is squeezed four times, fast, for you to breathe. What temperature does it come in at?', w: [{ cv: [420, 250, 470, 205, 760, 195, 900, 235, 900, 270, 760, 300, 470, 295, 420, 250], c: 'white', at: 'jet' }, { pl: [610, 304, 700, 386, 736, 386, 690, 304], c: 'white' }, { pl: [455, 212, 425, 158, 462, 158, 520, 200], c: 'white' }, { w: '-50 °C', x: 620, y: 170, px: 34, c: 'pink', at: 'minus fifty' }, { w: 'p \\times 4', x: 600, y: 258, px: 36, c: 'blue', at: 'four times' }] },
+        { n: 'Kelvin first. Minus fifty is two hundred and twenty three. Four to the two sevenths is one point four nine.', w: [{ w: '223 \\times 4^{2/7} = 331 K', x: 420, y: 446, px: 38, c: 'pink', at: 'Four to' }] },
+        { n: 'That\'s three hundred and thirty one kelvin, so fifty eight degrees. B. In the freezing sky, a plane has to cool the air for you!', w: [{ w: '= 58 °C', x: 760, y: 446, px: 38, c: 'green', at: 'fifty eight' }, { ro: 'B', c: 'green', m: 0, at: 'B' }] }
+      ] },
+      { t: 'Who pushed the air in?', s: [
+        { n: 'Back to the bottle. Which gas do you draw the line round? Not the gas in the bottle, because that keeps changing.', w: [BOTTLE(50, 120, 180, 150), { w: 'empty', x: 92, y: 206, px: 32, c: 'grey' }] },
+        { n: 'Draw it round the air that\'s going to end up inside. Say that\'s n moles. Right now it\'s sitting out here.', w: [{ re: [264, 110, 170, 170], c: 'yellow', at: 'Draw it' }, GAS(268, 114, 162, 162, 14, 1, 'sitting'), { w: 'n, T_0', x: 300, y: 318, px: 32, c: 'blue' }] },
+        { n: 'What pushes on it? The whole atmosphere behind it. It follows the air in, like a piston, at a steady p nought.', w: [{ ar: [490, 150, 442, 150], c: 'orange', at: 'atmosphere' }, { ar: [490, 195, 442, 195], c: 'orange' }, { ar: [490, 240, 442, 240], c: 'orange' }, { w: 'p_0', x: 498, y: 204, px: 34, c: 'orange', at: 'steady' }] },
+        { n: 'It sweeps out the whole volume the air used to fill. So it does work p nought V, and that\'s n R T nought.', w: [{ w: 'work in = p_0V_{out} = nRT_0', x: 560, y: 90, px: 32, c: 'orange', at: 'work p' }] },
+        { n: 'At the front there\'s only a vacuum. Nothing to push on, so nothing is given back. And it\'s quick, so no heat.', w: [{ w: 'quick, so Q = 0', x: 560, y: 148, px: 34, c: 'red', at: 'quick' }] },
+        { n: 'So all that work went into the air. The rise in U is n C v times the rise in temperature.', w: [{ w: 'nC_V(T - T_0) = nRT_0', x: 560, y: 260, px: 36, c: 'pink', at: 'rise in U' }] },
+        { n: 'The n cancels. C v plus R is C p, and C p over C v is gamma. The air ends at gamma T nought!', w: [{ w: 'T = \\frac{C_V + R}{C_V} T_0 = \\gamma T_0', x: 480, y: 370, px: 44, c: 'green', id: 'g', at: 'C v plus' }, { bx: 'g', c: 'green' }] },
+        { n: 'One point four times two hundred and ninety three is four hundred and ten kelvin. There\'s your hundred and thirty seven degrees.', w: [{ w: '1.4 \\times 293 = 410 K = 137 °C', x: 400, y: 480, px: 38, c: 'pink', at: 'One point' }] },
+        { n: 'Look, no volume in it, and no pressure. The sky did the work.', w: [{ w: 'any bottle!', x: 80, y: 440, px: 36, c: 'yellow', at: 'no volume' }] },
+        { n: 'Here\'s what most people write. It expands into a vacuum, that\'s a free expansion, so the temperature stays the same. No!', w: [{ w: 'free expansion', x: 60, y: 390, px: 32, c: 'white', id: 'x', at: 'free' }, { st: 'x', at: 'No' }] },
+        { ask: { q: 'A sealed, wrapped box has air at $300\\ \\text{K}$ on one side of a thin wall and nothing on the other. The wall breaks. What is the temperature in the end?', o: ['$300\\ \\text{K}$', '$420\\ \\text{K}$', '$227\\ \\text{K}$', '$150\\ \\text{K}$'], c: 0, oy: 150, ow: 290, oh: 62 }, n: 'So when is it a free expansion? Your turn. A closed box, gas on one side, nothing on the other. The wall breaks. What\'s the temperature at the end?', w: [{ re: [460, 180, 400, 170], c: 'white', at: 'A closed' }, { ln: [660, 182, 660, 348], c: 'yellow', id: 'p' }, { live(K, t) { const w = 196 + 200 * Math.min(1, Math.max(0, (t - 6) / 1.5)); MOL(K, 464, 184, w, 162, 16, t, 1); }, at: 'gas on' }, { rub: 'p', at: 'breaks' }] },
+        { n: 'Draw the line round the box. Nothing outside moves, so there\'s no work. It\'s wrapped, so no heat.', w: [{ w: 'W = 0,  Q = 0', x: 480, y: 420, px: 38, c: 'white', at: 'no work' }] },
+        { n: 'Then U can\'t change, and the temperature can\'t either. Three hundred, A. The bottle was different, because something was pushing from behind.', w: [{ w: '\\Delta U = 0', x: 480, y: 490, px: 40, c: 'pink', at: 'U can' }, { ro: 'A', c: 'green', m: 0, at: 'A' }] }
+      ] },
+      { t: 'A spring made of air', s: [
+        { n: 'Drop a well fitting piston into a tube that\'s shut at the bottom. It doesn\'t fall. It bounces!', w: [{ pl: [110, 80, 110, 440, 250, 440, 250, 80], c: 'white', lw: 4 }, { live(K, t) { const y = 190 + 26 * Math.cos(t * 3.2); K.g.fillStyle = '#060708'; for (let i = 0; i < 2; i++) K.line(116, y + i * 26, 244, y + i * 26, 'white', 4); K.line(116, y, 116, y + 26, 'white', 4); K.line(244, y, 244, y + 26, 'white', 4); MOL(K, 114, y + 30, 132, 406 - y, 14, t, 1); }, at: 'It bounces' }] },
+        { n: 'The air is the spring. How stiff is it? Push down by x, and the volume drops by A x.', w: [{ ar: [290, 190, 290, 250], c: 'yellow', at: 'Push' }, { w: 'x', x: 304, y: 230, px: 34, c: 'yellow' }, { w: '\\Delta V = Ax', x: 480, y: 80, px: 38, c: 'white', at: 'A x' }] },
+        { n: 'It\'s quick, so use gamma percent for one percent. The extra pressure is gamma p, times A x over V.', w: [{ w: '\\Delta p = \\gamma p \\frac{Ax}{V}', x: 480, y: 160, px: 40, c: 'blue', at: 'extra' }] },
+        { n: 'Times A for the force. And it\'s proportional to x, pushing back. That\'s simple harmonic motion, with this stiffness.', w: [{ w: 'F = \\frac{\\gamma pA^2}{V} x', x: 480, y: 260, px: 42, c: 'white', at: 'force' }, { w: 'k = \\frac{\\gamma pA^2}{V}', x: 740, y: 260, px: 40, c: 'green', at: 'stiffness' }] },
+        { n: 'Numbers. The piston is half a kilogram, twenty square centimetres, on a column of air thirty centimetres tall. V is A h, so one A cancels.', w: [{ w: 'm = 0.50 kg, A = 20 cm^2, h = 0.30 m', x: 330, y: 340, px: 28, c: 'grey', at: 'half' }, { w: 'k = \\frac{\\gamma pA}{h}', x: 330, y: 420, px: 38, c: 'white', at: 'V is' }] },
+        { n: 'Careful with p. The air holds up the atmosphere, and the piston as well. That\'s one point oh two times ten to the five.', w: [{ w: 'p = p_0 + \\frac{mg}{A} = 1.02 \\times 10^5 Pa', x: 540, y: 420, px: 32, c: 'blue', at: 'atmosphere' }] },
+        { n: 'So k is about nine hundred and sixty newtons per metre, and the period is nought point one four seconds. Seven bounces a second.', w: [{ w: 'k = 960 N/m', x: 330, y: 505, px: 36, c: 'white', at: 'nine' }, { w: 'T = 2\\pi\\sqrt{\\frac{m}{k}} = 0.14 s', x: 590, y: 505, px: 36, c: 'green', at: 'period' }] },
+        { ask: { q: 'You swap the air under the piston for helium, at the same pressure and volume. The bouncing is now', o: ['slower, as helium is thin', 'exactly the same', 'about 3 times faster', 'about 9% faster'], c: 3, oy: 150, ow: 380, oh: 62 }, n: 'Your turn. Same piston, same pressure, but now there\'s helium underneath. What happens to the bouncing?', w: [{ pl: [700, 150, 700, 400, 820, 400, 820, 150], c: 'white', at: 'piston' }, { re: [706, 210, 108, 24], c: 'white' }, GAS(704, 238, 112, 158, 12, 1.5, 'helium'), { w: 'He', x: 740, y: 440, px: 34, c: 'blue' }] },
+        { n: 'Helium is light, but the piston is what\'s moving, so that doesn\'t matter. Only gamma changed. Seven fifths became five thirds.', w: [{ w: '\\gamma: \\frac{7}{5} to \\frac{5}{3}', x: 460, y: 220, px: 38, c: 'green', at: 'Only gamma' }] },
+        { n: 'Take the root of the ratio. It\'s one point oh nine, nine percent faster. D. You can tell two gases apart with a stopwatch.', w: [{ w: '\\sqrt{\\frac{25}{21}} = 1.09', x: 460, y: 340, px: 38, c: 'green', at: 'root' }, { ro: 'D', c: 'green', m: 0, at: 'D' }] }
+      ] },
+      { t: 'How fast does a push travel?', s: [
+        { n: 'Newton worked out the speed of sound from pure thought. He got two hundred and eighty metres per second. It\'s really three hundred and thirty one.', w: [{ w: 'Newton: 280 m/s', x: 480, y: 70, px: 36, c: 'white', at: 'two hundred' }, { w: 'really: 331 m/s', x: 480, y: 122, px: 36, c: 'yellow', at: 'three hundred' }] },
+        { n: 'Let\'s find his mistake. Push a piston into a long tube of air, at a small speed u.', w: [{ ln: [50, 170, 910, 170], c: 'white', at: 'Push' }, { ln: [50, 270, 910, 270], c: 'white' }, { live(K, t) { const q = (t % 5) / 5, x = 90 + 90 * q, f = 90 + 760 * q; K.line(x, 174, x, 266, 'white', 9); K.arrow(x - 50, 220, x - 8, 220, 'yellow'); for (let i = 0; i < 46; i++) { const X0 = 100 + i * 18, X = X0 < f ? x + (X0 - 90) * (f - x) / (f - 90) : X0; K.line(X, 182, X, 258, X0 < f ? 'pink' : 'blue', 2.4); } }, at: 'small speed' }] },
+        { n: 'The air near it gets squeezed and starts moving. And the front of that squeeze runs ahead, at a speed v. That front is sound.', w: [{ w: 'piston: u', x: 50, y: 312, px: 32, c: 'yellow' }, { w: 'front: v', x: 760, y: 312, px: 32, c: 'yellow', at: 'front' }] },
+        { n: 'After a time t, a length v t of air has started to move. Its mass is rho A v t, and it all goes at u.', w: [{ w: 'momentum = \\rho Avt \\times u', x: 50, y: 378, px: 34, c: 'white', at: 'mass' }] },
+        { n: 'The extra force, A times delta p, acted for t. Force times time is momentum, and A and t cancel.', w: [{ w: 'A \\Delta p t = \\rho Avtu', x: 50, y: 434, px: 34, c: 'white', at: 'Force times' }, { w: '\\Delta p = \\rho vu', x: 50, y: 496, px: 38, c: 'green', at: 'cancel' }] },
+        { n: 'Now the squeeze. Air that filled v t lost u t of it. That\'s a fraction u over v, so the pressure is up by gamma times that.', w: [{ w: '\\Delta p = \\gamma p \\frac{u}{v}', x: 330, y: 496, px: 38, c: 'green', at: 'pressure' }] },
+        { n: 'Set them equal. u cancels, so loud and quiet sounds travel together. And v is the root of gamma p over rho.', w: [{ w: 'v = \\sqrt{\\frac{\\gamma p}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}', x: 590, y: 440, px: 40, c: 'green', id: 'v', at: 'root' }, { bx: 'v', c: 'green' }] },
+        { n: 'Newton left out gamma. He thought the air stays at one temperature. But sound is far too quick for heat. Root one point four, and he\'d have had it.', w: [{ w: '280 \\times \\sqrt{1.4} = 331', x: 50, y: 110, px: 38, c: 'pink', at: 'Root' }] },
+        { ask: { q: 'Sound goes at $347\\ \\text{m s}^{-1}$ in air at $27^\\circ\\text{C}$. How fast does it go in an oven at $127^\\circ\\text{C}$?', o: ['$347\\ \\text{m s}^{-1}$', '$401\\ \\text{m s}^{-1}$', '$463\\ \\text{m s}^{-1}$', '$753\\ \\text{m s}^{-1}$'], c: 1, oy: 130, ow: 290, oh: 62 }, n: 'Your turn. Sound does three hundred and forty seven at twenty seven degrees. What about in an oven, at a hundred and twenty seven?', w: [{ re: [480, 160, 130, 130], c: 'grey', at: 'twenty seven degrees' }, { w: '27 °C', x: 498, y: 238, px: 32, c: 'pink' }, { re: [720, 160, 130, 130], c: 'red', at: 'oven' }, { w: '127 °C', x: 732, y: 238, px: 32, c: 'pink' }] },
+        { n: 'Kelvin again! Three hundred to four hundred. Up by four thirds, then take the root.', w: [{ w: '300 K', x: 500, y: 340, px: 32, c: 'pink', at: 'Three' }, { w: '400 K', x: 740, y: 340, px: 32, c: 'pink' }, { w: '347 \\times \\sqrt{\\frac{4}{3}} = 401', x: 480, y: 430, px: 40, c: 'green', at: 'four thirds' }] },
+        { n: 'Four hundred and one. B. Seven fifty three is what you get from Celsius, and it\'s a trap in every gas question.', w: [{ ro: 'B', c: 'green', m: 0, at: 'B' }, { w: 'not °C!', x: 480, y: 500, px: 36, c: 'red', at: 'Celsius' }] }
+      ] },
+      { t: 'Why mountain tops are cold', s: [
+        { n: 'The top of a mountain is nearer the Sun. So why is there snow on it?', w: [{ pl: [40, 480, 230, 150, 290, 210, 330, 180, 480, 480], c: 'white', lw: 4 }, { pl: [172, 250, 210, 230, 230, 256, 262, 232, 300, 250, 340, 220, 352, 224], c: 'white', at: 'snow' }] },
+        { n: 'Follow one big lump of air as it blows up the slope. The pressure round it drops, so it swells, and pushes its neighbours back.', w: [{ live(K, t) { const q = Math.min(1, (t % 6) / 4.6), x = 20 + 180 * q, y = 430 - 312 * q; K.circ(x + 20, y, 16 + 16 * q, q > 0.6 ? 'blue' : 'pink', 4); }, at: 'Follow' }] },
+        { n: 'That\'s work. Nobody pays for it, since air hardly conducts. So it pays out of its own warmth. It cools.', w: [{ w: 'no heat in: it cools', x: 520, y: 80, px: 36, c: 'pink', at: 'its own' }] },
+        { n: 'For one mole going up by d z, the heat is zero. C p d T equals V d p. And the pressure falls by rho g d z.', w: [{ w: 'C_p dT = V dp', x: 520, y: 160, px: 38, c: 'white', at: 'C p d T' }, { w: 'dp = -\\rho g dz', x: 520, y: 226, px: 38, c: 'blue', at: 'rho' }] },
+        { n: 'V times rho is just the mass of the mole. So per kilogram, c p d T is minus g d z. Warmth pays for height.', w: [{ w: '\\frac{dT}{dz} = -\\frac{g}{c_p}', x: 520, y: 330, px: 44, c: 'green', id: 'z', at: 'per kilogram' }, { bx: 'z', c: 'green' }] },
+        { n: 'Nine point eight one over a thousand and five. That\'s nine point eight degrees for each kilometre, as long as the air is dry.', w: [{ w: '\\frac{9.81}{1005} = 9.8 K per km', x: 520, y: 440, px: 38, c: 'pink', at: 'Nine point' }] },
+        { n: 'So a warm beach at twenty five, and a dry summit at eighteen hundred metres. Take away nearly eighteen. Seven degrees. Bring a coat.', w: [{ w: '25 - 18 = 7 °C at 1800 m', x: 520, y: 508, px: 34, c: 'yellow', at: 'Take away' }] }
+      ] },
+      { t: 'Let go suddenly', s: [
+        { n: 'Now a proper Round Two one. Helium at three hundred kelvin is under a latched piston, in a wrapped cylinder. Its pressure is three times the air outside.', w: [{ pl: [420, 100, 60, 100, 60, 250, 420, 250], c: 'white', lw: 4, at: 'Helium' }, { ln: [190, 104, 190, 246], c: 'white', lw: 8, id: 'pi' }, { live(K, t) { MOL(K, 64, 104, 120, 142, 16, t, 1.2); }, id: 'ga' }, { w: '3p_0', x: 66, y: 78, px: 34, c: 'blue', at: 'three times' }, { w: 'p_0', x: 376, y: 184, px: 34, c: 'orange' }] },
+        { n: 'You pull the latch. It slams out, rattles a bit, and stops. How cold is the helium?', w: [{ rub: ['pi', 'ga'], at: 'slams' }, { live(K, t) { const x = 337 - 147 * Math.exp(-0.9 * t) * Math.cos(5 * t); K.line(x, 104, x, 246, 'white', 8); MOL(K, 64, 104, x - 70, 142, 16, t, 1); }, at: 'slams' }, { w: 'T = ?', x: 200, y: 310, px: 38, c: 'pink', at: 'How cold' }] },
+        { n: 'The tempting thing is p V to the gamma. Don\'t! While it slams, the gas has no single pressure, so that law isn\'t true.', w: [{ w: 'pV^{\\gamma}', x: 480, y: 80, px: 40, c: 'white', id: 'g', at: 'p V to' }, { st: 'g', at: 'Don' }, { w: 'not when it\'s sudden', x: 590, y: 80, px: 32, c: 'red' }] },
+        { n: 'But the energy account always works. What\'s the gas pushing on? The air outside, at a steady p nought. So that\'s the pressure to use.', w: [{ w: '\\Delta U = -p_0 (V_2 - V_1)', x: 480, y: 160, px: 40, c: 'orange', id: 'e', at: 'steady' }, { bx: 'e', c: 'orange' }] },
+        { n: 'Helium has U equal to three halves n R T. At the end, p nought V two is n R T two.', w: [{ w: 'p_0V_2 = nRT_2', x: 480, y: 240, px: 36, c: 'blue', at: 'At the end' }] },
+        { n: 'At the start the pressure was three times as big, so p nought V one is only a third of n R T one.', w: [{ w: 'p_0V_1 = \\frac{1}{3} nRT_1', x: 480, y: 306, px: 36, c: 'blue', at: 'only a third' }] },
+        { n: 'Put them in, and every n R goes. Three halves of T two minus T one, equals a third of T one minus T two.', w: [{ w: '\\frac{3}{2} (T_2 - T_1) = \\frac{1}{3} T_1 - T_2', x: 60, y: 390, px: 40, c: 'white', at: 'Three halves' }] },
+        { n: 'Collect them up. T two is eleven fifteenths of T one. Two hundred and twenty kelvin.', w: [{ w: 'T_2 = \\frac{11}{15} T_1 = 220 K', x: 60, y: 490, px: 42, c: 'green', id: 't', at: 'eleven' }] },
+        { n: 'And if you\'d let it out slowly? Then the old law is fine, and you\'d get a hundred and ninety three. Colder, because it did more work on the way.', w: [{ w: 'slowly: 300 \\times 3^{-0.4} = 193 K', x: 500, y: 490, px: 32, c: 'grey', at: 'slowly' }] },
+        { n: 'That\'s your check, too. Sudden should always come out warmer than slow. If it doesn\'t, look for a sign.', w: [{ w: 'sudden is warmer', x: 560, y: 400, px: 34, c: 'yellow', at: 'Sudden' }, { ck: [860, 388] }] },
+        { clear: 1, n: 'So, one page. Draw a line round some gas. Then three short questions.', w: [{ w: 'Q = \\Delta U + W', x: 50, y: 80, px: 46, c: 'yellow', at: 'Draw' }, { w: 'U = \\frac{pV}{\\gamma-1}', x: 420, y: 80, px: 40, c: 'pink' }] },
+        { n: 'What\'s my gas? Is Q zero, and why? What does it push on? Write those down and the marks follow.', w: [{ w: 'which gas?   Q = 0?   pushing on what?', x: 50, y: 160, px: 34, c: 'white', at: 'What' }] },
+        { n: 'Quick and smooth, p V to the gamma. Sudden, use the pressure outside.', w: [{ w: 'quick, smooth: pV^{\\gamma} = const', x: 50, y: 236, px: 36, c: 'green', at: 'Quick' }, { w: 'sudden: \\Delta U = -p_0 \\Delta V', x: 50, y: 300, px: 36, c: 'orange', at: 'Sudden' }] },
+        { n: 'And gamma percent for one percent gives you the bouncing piston, and sound.', w: [{ w: '\\frac{dp}{p} = -\\gamma \\frac{dV}{V}', x: 50, y: 396, px: 40, c: 'green', at: 'gamma' }, { w: 'k = \\frac{\\gamma pA^2}{V}', x: 360, y: 396, px: 38, c: 'white', at: 'bouncing' }, { w: 'v = \\sqrt{\\frac{\\gamma p}{\\rho}}', x: 620, y: 396, px: 38, c: 'white', at: 'sound' }] },
+        { n: 'The bottle got hot because the sky pushed the air in. Whenever gas surprises you, ask who did the pushing.', w: [{ w: 'who did the pushing?', x: 260, y: 496, px: 46, c: 'yellow', id: 'w', at: 'who did' }, { un: 'w', c: 'yellow' }] }
+      ] }
+    ]
   });
 })();
