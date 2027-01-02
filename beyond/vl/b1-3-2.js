@@ -1,287 +1,118 @@
-// BPhO Round 1, 3.2: Binaries, slingshots and starlight. Video lesson script (format: beyond/FORMAT.md section 7).
-// Colours: heavy star and planet gold, light star and craft blue, results in the Sun's frame rose, centre of mass red.
+// BPhO Round 1, 3.2: Binaries, slingshots and starlight. Written by the pen (format: beyond/FORMAT.md section 7b).
+// Colours: the light fast star orange, the heavy partner or planet blue, velocity yellow, forces pink, starlight purple, results green.
 (function () {
-  const PI = Math.PI, E = 1.4, A = 70, CY = 315, SUN = '#d9a441', GIANT = '#b98a4e', EARTH = '#24567c';
-  const at = (cx, cy, r, w, p = 0) => ({ x: `${cx}+${r}*cos(${w}*t+${p})`, y: `${cy}-${r}*sin(${w}*t+${p})` });
-  // a flyby of eccentricity 1.4 (turned through 91 degrees): s = sinh H solves 1.4 s - asinh s = M, the hyperbolic Kepler equation
-  const T = '(t-5.6*floor(t/5.6)-2.8)', M = `(0.786*${T})`, S = `(1.02*${M}+0.6*(1-2/(exp(4.4*${M})+1)))`;
-  const FX = `${A}*(${E}-sqrt(1+${S}^2))`, FY = `${CY}-${A * 0.98}*${S}`, U = 40;
-  const sh = m => { let s = m > 0 ? 1 : -1; for (let i = 0; i < 60; i++) s -= (E * s - Math.asinh(s) - m) / (E - 1 / Math.sqrt(1 + s * s)); return s; };
-  const way = (cx, u) => Array.from({ length: 81 }, (_, i) => { const t = -2.8 + 5.6 * i / 80, s = sh(0.786 * t); return [cx + A * (E - Math.sqrt(1 + s * s)) - u * t, CY - A * 0.98 * s]; });
-  // ball and train: x = k(-30 tau - 40 |tau|) is 10 to the right before the bounce and 70 to the left after it
-  const B = '(t-4.6*floor(t/4.6)-2.5)';
-  const train = 'M0 -6L22 -40L170 -40L170 14L0 14Z';
-  // wave fronts from a moving star, drawn by a camera that moves with it
-  const age = i => `((t+${(i * 0.5).toFixed(1)})-3.5*floor((t+${(i * 0.5).toFixed(1)})/3.5))`;
-  const bb = (l) => `${(142.3 * l ** 5).toFixed(6)}/(x^5*(exp(${(4.965 * l).toFixed(4)}/x)-1))`;
-  const g = '(1+t/30)';
-  const gal = []; for (let i = -3; i <= 3; i++) for (let j = -1; j <= 1; j++) if (i || j) gal.push([i * 60 + (j ? 22 : 0), j * 62]);
-  const spec = ['#5a3fa0', '#3f56b8', '#2f86b8', '#2f9a78', '#6aa544', '#c0b23e', '#cf8a3a', '#b9473a'];
+  const PAIR = (x, y, r1, r2, w, g0 = 0) => ({ live(K, g) { const a = w * g + g0; K.dot(x + r1 * Math.cos(a), y - r1 * Math.sin(a), 11, 'orange'); K.dot(x - r2 * Math.cos(a), y + r2 * Math.sin(a), 18, 'blue'); } });
+  const EYE = (x, y) => [{ cv: [x - 26, y, x, y - 15, x + 26, y], c: 'white' }, { cv: [x - 26, y, x, y + 15, x + 26, y], c: 'white' }, { dot: [x + 2, y, 7], c: 'white' }];
+
+  // light from a still star and from one moving away: crests leave at the same rate and all travel at one speed
+  const CRESTS = { live(K, g) { const t = g % 7, c = 92, tau = 0.62; [[105, 0], [215, 42]].forEach(([y, v]) => { const xs = u => 590 + v * u, x = xs(t); K.dot(x, y, 12, 'orange'); if (v) K.arrow(x + 18, y, x + 70, y, 'yellow'); K.g.strokeStyle = K.C.purple; K.g.lineWidth = 3.2; for (let i = -12; i * tau < t; i++) { const X = xs(i * tau) - c * (t - i * tau); if (X > 120 && X < x - 16) { K.g.beginPath(); K.g.arc(X + 40, y, 40, Math.PI - 0.6, Math.PI + 0.6); K.g.stroke(); } } }); } };
 
   BVL.add('b1-3-2', {
+    ink: 1, wps: 3,
     title: 'Binaries, slingshots and starlight',
-    intro: 'The Sun circles a point outside itself. From that wobble to weighing stars, finding hidden ones, borrowing speed from a planet, and reading temperatures and the age of the universe out of light.',
+    intro: 'Weigh two stars from one flickering spectrum, steal speed from a planet, and find out what a star is circling when there is nothing there to see. All worked out by hand on the board.',
     chapters: [
-      { t: 'The Sun goes round empty space', sub: 'How a wobble gives a planet away', s: [
-        { k: 'draw', h: 'Who goes round whom?',
-          n: "Jupiter goes round the Sun. Everyone knows that, and it isn't quite true. Here's the Sun, drawn to scale, and here's the point it really circles. Look where it is: just outside the Sun, in empty space. Jupiter is on the other side, much further off than I can draw it. They both go round that point once in twelve years. The Sun does it at about twelve metres a second, the pace of a top sprinter.",
-          items: [
-            { t: 'circle', ...at(330, 315, 94, 0.5, PI), r: 88, fill: SUN, col: 'gold2', at: 2 },
-            { t: 'circle', x: 330, y: 315, r: 94, col: 'dim', dash: [4, 6], at: 2.5 },
-            { t: 'line', x1: 320, y1: 305, x2: 340, y2: 325, col: 'red', w: 4, at: 2.5 },
-            { t: 'line', x1: 340, y1: 305, x2: 320, y2: 325, col: 'red', w: 4, at: 2.5 },
-            { t: 'text', x: 600, y: 190, s: 'the point: $742\\,000\\,\\text{km}$', col: 'red', px: 21, at: 3 },
-            { t: 'text', x: 600, y: 228, s: 'from the centre of the Sun', col: 'red', px: 18, at: 3 },
-            { t: 'text', x: 600, y: 278, s: "Sun's radius: $696\\,000\\,\\text{km}$", col: 'gold2', px: 21, at: 3.5 },
-            { t: 'mover', ...at(330, 315, 200, 0.5), r: 11, col: 'rose', at: 2 },
-            { t: 'text', x: 600, y: 338, s: 'Jupiter (not to scale)', col: 'rose', px: 18, at: 4 },
-            { t: 'text', x: 600, y: 410, s: '$v_{\\text{Sun}} = 12\\,\\text{m s}^{-1}$', col: 'gold', px: 26, at: 6 } ] },
-        { k: 'pts', h: 'By the end you can',
-          p: ['Weigh two stars from one spectrum', 'Work out a flyby with vectors, in two frames', 'Get temperature, size and distance from starlight', 'Put a number on the age of the universe'],
-          n: "Now turn that round. Someone on another star, measuring twelve metres a second in sunlight, would know Jupiter exists without ever seeing it. That's today: masses, speeds, temperatures, even an age, all from light and Newton." },
+      { t: 'A star that circles nothing', s: [
+        { n: 'There are stars out there that go round nothing. Round and round, once a day, and in the middle there\'s just black.', w: [{ ci: [240, 290, 170], c: 'grey', dash: 1 }, { live(K, g) { const a = 1.1 * g; K.dot(240 + 170 * Math.cos(a), 290 - 170 * Math.sin(a), 13, 'orange'); } }, { w: '?', x: 222, y: 312, px: 64, c: 'white', at: 'black' }] },
+        { n: 'And this one\'s moving at three hundred and fifty kilometres every second. Something is pulling it hard.', w: [{ w: 'v = 350 km/s', x: 520, y: 120, px: 38, c: 'yellow', at: 'three hundred' }, { w: 'T = 1 day', x: 520, y: 180, px: 38, c: 'white' }, { w: 'pulled by what?', x: 520, y: 270, px: 38, c: 'pink', at: 'pulling' }] },
+        { n: 'Those two numbers are all you get. And by the end you\'ll use them to weigh the thing in the middle. So let\'s learn how to weigh stars.', w: [{ w: 'how heavy is it?', x: 520, y: 380, px: 42, c: 'green', id: 'h', at: 'weigh the' }, { un: 'h', c: 'green' }] }
       ] },
-
-      { t: 'Weighing two stars', sub: 'One centre, one period', s: [
-        { k: 'draw', h: 'Always on opposite sides',
-          n: "Two stars, one heavier. Here's their centre of mass. They pull each other equally, and they stay on opposite sides of this point, so they share one period. But their circles differ. The lighter star has the bigger circle, and it has to run faster. Mass times radius is the same for both.",
-          items: [
-            { t: 'circle', x: 320, y: 315, r: 84, col: 'gold', dash: [5, 6], at: 3 },
-            { t: 'circle', x: 320, y: 315, r: 186, col: 'blue', dash: [5, 6], at: 3 },
-            { t: 'line', x1: '320+84*cos(0.7*t)', y1: '315-84*sin(0.7*t)', x2: '320-186*cos(0.7*t)', y2: '315+186*sin(0.7*t)', col: 'dim', w: 1.8, at: 0 },
-            { t: 'mover', ...at(320, 315, 84, 0.7), r: 23, col: 'gold', at: 0 },
-            { t: 'mover', ...at(320, 315, 186, 0.7, PI), r: 14, col: 'blue', at: 0 },
-            { t: 'line', x1: 311, y1: 306, x2: 329, y2: 324, col: 'red', w: 3.6, at: 1 },
-            { t: 'line', x1: 329, y1: 306, x2: 311, y2: 324, col: 'red', w: 3.6, at: 1 },
-            { t: 'text', x: 590, y: 190, s: 'same period for both', px: 22, at: 2 },
-            { t: 'text', x: 590, y: 260, s: '$m_1r_1 = m_2r_2$', col: 'gold2', px: 26, at: 5 },
-            { t: 'text', x: 590, y: 348, s: '$\\dfrac{v_1}{v_2} = \\dfrac{r_1}{r_2} = \\dfrac{m_2}{m_1}$', col: 'gold2', px: 26, at: 5.5 } ] },
-        { k: 'eq', h: 'Adding the two equations',
-          lines: ['\\frac{Gm_1m_2}{d^2} = m_1r_1\\omega^2 \\;\\Rightarrow\\; r_1\\omega^2 = \\frac{Gm_2}{d^2}', 'r_2\\omega^2 = \\frac{Gm_1}{d^2}', '(r_1+r_2)\\,\\omega^2 = \\frac{G(m_1+m_2)}{d^2}', 'm_1+m_2 = \\frac{4\\pi^2d^3}{GT^2}'], box: 3,
-          note: 'The force uses the separation $d$. The acceleration uses $r_1$. Two letters, never one.',
-          n: "Write Newton for star one. Careful: the force uses the whole separation, d, but the circle has radius r one. Do the same for star two, and add. The two radii make d again, and out comes Kepler's law with the total mass in the middle. Mixing up d and r one is the mistake that costs the most marks in this topic." },
-        { k: 'q', q: 'One star in a pair has three times the mass of the other. The lighter star moves',
-          qn: 'In a pair of stars, one has three times the mass of the other. How fast does the lighter one move?',
-          o: ['at the same speed', '$\\sqrt3$ times as fast', '$3$ times as fast', '$9$ times as fast'], c: 2, a: '$3$ times as fast',
-          w: ['$m_1r_1 = m_2r_2$: the light star has $3$ times the radius', 'Same $\\omega$ and $v = r\\omega$, so $3$ times the speed', '$\\sqrt3$ comes from $v = \\sqrt{GM/r}$, which is for a small body round a fixed one'],
-          an: "Three times as fast. It has three times the radius and the same period. Root three comes from the single satellite formula, and that assumes the other body stays put. Here, nobody stays put." },
+      { t: 'Two bodies, one period', s: [
+        { n: 'We say that Jupiter goes round the Sun. It doesn\'t, quite. Jupiter pulls on the Sun just as hard as the Sun pulls on Jupiter.', w: [{ ci: [120, 290, 46], c: 'orange', at: 'Sun' }, { w: 'Sun', x: 92, y: 390, px: 30, c: 'orange' }, { ci: [460, 290, 20], c: 'blue' }, { w: 'Jupiter', x: 412, y: 390, px: 30, c: 'blue' }, { ar: [170, 276, 250, 276], c: 'pink', at: 'pulls on' }, { ar: [434, 276, 354, 276], c: 'pink' }, { w: 'F', x: 200, y: 256, px: 32, c: 'pink' }, { w: 'F', x: 380, y: 256, px: 32, c: 'pink' }] },
+        { n: 'So they both move. They circle the point where they\'d balance, the centre of mass. And that point sits just outside the Sun, in empty space!', w: [{ cr: [178, 310], px: 30, c: 'green', at: 'balance' }, { w: 'centre of mass', x: 150, y: 460, px: 34, c: 'green', at: 'centre of mass' }, { ln: [178, 330, 200, 420], c: 'green' }] },
+        { n: 'So the Sun wobbles, at twelve metres a second. A sprinter\'s pace. That wobble is how we find planets we can\'t see.', w: [{ w: 'Sun: 12 m/s', x: 560, y: 120, px: 38, c: 'yellow', at: 'twelve' }, { w: 'a wobble gives', x: 560, y: 210, px: 34, c: 'white', at: 'That wobble' }, { w: 'the planet away', x: 560, y: 254, px: 34, c: 'white' }] },
+        { clear: 1, n: 'Now two real stars, one light and one heavy. They always stay on opposite sides of that point. So they have to share one period.', w: [{ ci: [220, 300, 160], c: 'grey', dash: 1 }, { ci: [220, 300, 80], c: 'grey', dash: 1 }, { cr: [220, 300], px: 26, c: 'green' }, { ...PAIR(220, 300, 160, 80, 0.9), at: 'opposite' }, { w: 'same T, same \\omega', x: 470, y: 90, px: 38, c: 'white', at: 'share' }] },
+        { n: 'And each star\'s pull is the same size. So m one r one omega squared equals m two r two omega squared, and omega cancels.', w: [{ w: 'm_1 r_1 = m_2 r_2', x: 470, y: 180, px: 42, c: 'green', id: 'c', at: 'm one' }, { bx: 'c', c: 'green' }] },
+        { n: 'Speed is omega r, so the speeds go the same way. The light one runs fast round the big circle. The heavy one strolls round the small one.', w: [{ w: '\\frac{v_1}{v_2} = \\frac{r_1}{r_2} = \\frac{m_2}{m_1}', x: 470, y: 310, px: 42, c: 'yellow', at: 'speeds' }, { w: 'light: big circle, fast', x: 470, y: 410, px: 34, c: 'orange', at: 'light one' }, { w: 'heavy: small circle, slow', x: 470, y: 460, px: 34, c: 'blue', at: 'heavy one' }] },
+        { ask: { q: 'Two stars, of mass $M$ and $3M$, are a distance $d$ apart. What is the radius of the heavier star\'s circle?', o: ['$\\tfrac14d$', '$\\tfrac13d$', '$\\tfrac12d$', '$\\tfrac34d$'], c: 0, oy: 150, ow: 260, oh: 62 }, n: 'Your turn. One star has three times the mass of the other, and they\'re d apart. How big is the heavy one\'s circle?', w: [{ dot: [460, 270, 12], c: 'orange' }, { w: 'M', x: 444, y: 234, px: 32, c: 'orange' }, { dot: [840, 270, 22], c: 'blue' }, { w: '3M', x: 818, y: 226, px: 32, c: 'blue' }, { ar: [464, 320, 838, 320], both: 1, c: 'white', at: 'd apart' }, { w: 'd', x: 640, y: 362, px: 34, c: 'white' }] },
+        { n: 'The radii go the other way round, three to one. So cut d into four parts. The heavy one gets one of them.', w: [{ ln: [460, 270, 818, 270], c: 'grey' }, { cr: [745, 270], px: 26, c: 'green', at: 'three to one' }, { w: '3 parts', x: 560, y: 254, px: 30, c: 'orange' }, { w: '1', x: 776, y: 254, px: 30, c: 'blue' }, { w: 'r = \\frac{1}{4} d', x: 560, y: 450, px: 42, c: 'green', at: 'heavy one' }] },
+        { n: 'A quarter of d, so A. A third is the ratio of the two circles, not a share of d.', w: [{ ro: 'A', c: 'green', m: 0, at: 'A' }] }
       ] },
-
-      { t: 'Starlight with a shift', sub: 'The Doppler effect', s: [
-        { k: 'draw', h: 'A star that moves while it shines',
-          n: "A star sends out wave after wave. This one is moving to the right, and we ride along with it. Ahead of it the crests are bunched up, so the light is bluer. Behind it they're stretched, so it's redder. The fraction by which the wavelength changes is just v over c.",
-          items: [
-            ...Array.from({ length: 7 }, (_, i) => ({ t: 'circle', x: `520-17*${age(i)}`, y: 300, r: `51*${age(i)}`, col: 'gold', at: 0 })),
-            { t: 'circle', x: 520, y: 300, r: 13, fill: 'gold2', col: 'gold2', at: 0 },
-            { t: 'arrow', x1: 330, y1: 508, x2: 430, y2: 508, col: 'ink', w: 3.4, at: 1 },
-            { t: 'text', x: 445, y: 508, s: 'the star moves at $v$', px: 19, at: 1 },
-            { t: 'text', x: 820, y: 290, s: 'bunched', al: 'c', col: 'blue', px: 22, at: 2 },
-            { t: 'text', x: 820, y: 322, s: 'bluer', al: 'c', col: 'blue', px: 22, at: 2 },
-            { t: 'text', x: 140, y: 290, s: 'stretched', al: 'c', col: 'rose', px: 22, at: 3 },
-            { t: 'text', x: 140, y: 322, s: 'redder', al: 'c', col: 'rose', px: 22, at: 3 },
-            { t: 'text', x: 820, y: 440, s: '$\\dfrac{\\Delta\\lambda}{\\lambda} = \\dfrac{v}{c}$', al: 'c', col: 'gold', px: 28, at: 4 } ] },
-        { k: 'draw', h: 'Two stars, one spectrum',
-          n: "Now put our pair of stars side on, with us far away to the right. Each star draws a dark line across its rainbow. Blue comes towards us, and its line slides to the short wavelengths. Gold goes the other way. The lines split, merge, and split again, twice in every orbit. No telescope has to separate the two stars. This one wobbling spectrum is enough.",
-          items: [
-            { t: 'circle', x: 230, y: 315, r: 66, col: 'gold', dash: [4, 6], at: 0 },
-            { t: 'circle', x: 230, y: 315, r: 150, col: 'blue', dash: [4, 6], at: 0 },
-            { t: 'mover', ...at(230, 315, 66, 0.8, PI), r: 17, col: 'gold', at: 0 },
-            { t: 'mover', ...at(230, 315, 150, 0.8), r: 11, col: 'blue', at: 0 },
-            { t: 'arrow', x1: 405, y1: 315, x2: 490, y2: 315, col: 'ink', w: 3, at: 0 },
-            { t: 'text', x: 448, y: 342, s: 'to us', al: 'c', px: 19, at: 0 },
-            ...spec.map((c, i) => ({ t: 'rect', x: 540 + i * 46, y: 235, w: 46, h: 130, fill: c, col: c, at: 0 })),
-            { t: 'line', x1: '724+75*sin(0.8*t)', y1: 237, x2: '724+75*sin(0.8*t)', y2: 300, col: '#0a1914', w: 7, at: 0 },
-            { t: 'line', x1: '724-33*sin(0.8*t)', y1: 300, x2: '724-33*sin(0.8*t)', y2: 363, col: '#0a1914', w: 7, at: 0 },
-            { t: 'text', x: 724, y: 212, s: 'line from the blue star', al: 'c', col: 'blue', px: 18, at: 2 },
-            { t: 'text', x: 724, y: 390, s: 'line from the gold star', al: 'c', col: 'gold', px: 18, at: 3 },
-            { t: 'text', x: 724, y: 450, s: 'shift not to scale: really about $0.1\\,\\text{nm}$', al: 'c', col: 'dim', px: 17, at: 5 } ] },
-        { k: 'calc', h: 'Weighing a pair from its lines', q: 'A pair of stars is seen edge-on. Their copies of a $500.0\\,\\text{nm}$ line swing by $\\pm0.10\\,\\text{nm}$ and $\\pm0.15\\,\\text{nm}$, with period $20.0$ days. Find the two masses. Take $G = 6.67\\times10^{-11}$ in SI units.',
-          qn: 'Two stars, seen edge on. Their copies of a five hundred nanometre line swing by zero point one zero, and zero point one five nanometres, each way. The period is twenty days. Find both masses.',
-          fig: [
-            { t: 'graph', x: 590, y: 150, w: 310, h: 280, xr: [0, 1.8], yr: [-120, 120], fns: [{ f: '60*sin(2*pi*x)', a: 0, b: 1.5, col: 'gold' }, { f: '-90*sin(2*pi*x)', a: 0, b: 1.5, col: 'blue' }], xt: [], yt: [[60, '60'], [90, '90'], [-60, '-60'], [-90, '-90']] },
-            { t: 'text', x: 604, y: 128, s: 'speed away, km/s', col: 'dim', px: 17 },
-            { t: 'text', x: 900, y: 315, s: 'time', al: 'r', col: 'dim', px: 17 } ],
-          steps: [
-            { s: '$v_1 = \\tfrac{0.10}{500}c = 60\\,\\text{km s}^{-1}$, $v_2 = 90\\,\\text{km s}^{-1}$', why: '$\\Delta\\lambda/\\lambda = v/c$', n: 'Shift over wavelength, times c. Sixty kilometres a second for one, ninety for the other.' },
-            { s: '$d = r_1+r_2 = \\dfrac{(v_1+v_2)T}{2\\pi} = 4.13\\times10^{10}\\,\\text{m}$', why: 'each circle: $2\\pi r = vT$', n: 'Speed times period is a circumference, so each speed gives a radius. Add them: d is four point one three times ten to the ten metres.' },
-            { s: '$m_1+m_2 = \\dfrac{4\\pi^2d^3}{GT^2} = 1.39\\times10^{31}\\,\\text{kg}$', why: 'Kepler, with the total mass', n: 'Kepler gives the total: one point three nine times ten to the thirty one kilograms, seven Suns.' },
-            { s: '$m_1 = \\tfrac{90}{150}\\times1.39\\times10^{31} = 8.3\\times10^{30}\\,\\text{kg}$', why: '$m_1v_1 = m_2v_2$: the slow one is heavy', n: 'Now share it out. Masses go the opposite way to speeds, so the slow star gets ninety parts in a hundred and fifty. Eight point three.' },
-            { s: '$m_2 = 5.6\\times10^{30}\\,\\text{kg}$', why: 'what is left', n: 'And the fast one gets the rest: five point six times ten to the thirty kilograms. Two stars weighed, from tenths of a nanometre.' } ] },
-        { k: 'q', q: 'A star in a circular orbit is watched from the side. Its lines have their longest wavelength when the star is',
-          qn: 'A star goes round in a circle, and we watch from the side. When do its lines have their longest wavelength?',
-          o: ['at its furthest from us', 'moving straight away from us', 'at its nearest to us', 'moving across our view'], c: 1, a: 'Moving straight away from us',
-          w: ['The shift depends on velocity, not on distance', 'At the furthest and nearest points it moves sideways: no shift', 'Halfway between them its whole speed points away or towards us'],
-          an: "When it moves straight away. The shift cares about velocity, not distance. At the furthest point the star is moving sideways, and sideways motion gives no shift at all." },
+      { t: 'Weigh the pair', s: [
+        { n: 'Now let\'s weigh them both at once. Watch out, because there are two different distances in the first line.', w: [{ ln: [80, 250, 420, 250], c: 'grey' }, { dot: [80, 250, 12], c: 'orange' }, { dot: [420, 250, 20], c: 'blue' }, { cr: [296, 250], px: 26, c: 'green' }, { w: '1', x: 72, y: 300, px: 30, c: 'orange' }, { w: '2', x: 412, y: 308, px: 30, c: 'blue' }, { ar: [84, 200, 292, 200], both: 1, c: 'orange', at: 'two different' }, { w: 'r_1', x: 176, y: 184, px: 32, c: 'orange' }, { ar: [84, 340, 416, 340], both: 1, c: 'white' }, { w: 'd', x: 240, y: 380, px: 34, c: 'white' }] },
+        { n: 'The pull depends on how far apart they are. That\'s d. But star one turns in its own circle. That\'s r one.', w: [{ w: '\\frac{Gm_1 m_2}{d^2} = m_1 r_1\\omega^2', x: 500, y: 100, px: 40, c: 'white', at: 'pull' }] },
+        { n: 'If you use one letter for both, you\'re lost already. It\'s the slip that costs the most here.', w: [{ w: 'r and r', x: 130, y: 90, px: 36, c: 'white', id: 'r', at: 'one letter' }, { st: 'r', at: 'lost' }] },
+        { n: 'm one cancels. Then write the same line for star two.', w: [{ w: 'r_1\\omega^2 = \\frac{Gm_2}{d^2}', x: 500, y: 200, px: 38, c: 'orange', at: 'cancels' }, { w: 'r_2\\omega^2 = \\frac{Gm_1}{d^2}', x: 500, y: 290, px: 38, c: 'blue', at: 'star two' }] },
+        { n: 'Now the nice bit. Add them. r one plus r two is just d.', w: [{ w: 'd\\omega^2 = \\frac{G(m_1 + m_2)}{d^2}', x: 500, y: 384, px: 38, c: 'white', at: 'Add' }] },
+        { n: 'And omega is two pi over T. So the total mass is four pi squared d cubed over G T squared. Kepler again, but with both masses in it.', w: [{ w: 'm_1 + m_2 = \\frac{4\\pi^2 d^3}{GT^2}', x: 500, y: 486, px: 42, c: 'green', id: 'k', at: 'total' }, { bx: 'k', c: 'green', m: 9 }] },
+        { n: 'Is it sensible? Make one mass tiny, and it\'s the law for a planet and a star. Good.', w: [{ w: 'one tiny: planet and star', x: 50, y: 486, px: 30, c: 'grey', at: 'tiny' }, { ck: [420, 474], at: 'Good' }] }
       ] },
-
-      { t: 'Stealing speed from a planet', sub: 'The slingshot, in two frames', s: [
-        { k: 'draw', h: 'First, a tennis ball and a train',
-          n: "How can a planet throw a spacecraft forwards, when gravity gives back exactly what it takes? Start with a tennis ball. You throw it at ten metres a second, at a train coming at thirty. Sit with the driver. The ball arrives at forty, and bounces off at forty. Now stand by the track. The train adds its own thirty, so the ball comes back at seventy.",
-          items: [
-            { t: 'text', x: 60, y: 118, s: "driver's frame", col: 'dim', px: 20, at: 3 },
-            { t: 'line', x1: 60, y1: 250, x2: 900, y2: 250, col: 'dim', w: 2, at: 3 },
-            { t: 'art', x: 640, y: 232, s: 1.15, at: 3, paths: [{ d: train, fill: '#7d4a3c', col: 'rose', w: 2 }, { d: 'M40 -30L150 -30L150 -14L32 -14Z', fill: '#24404a', col: 'dim', w: 1.4 }] },
-            { t: 'mover', x: `630-88*abs(${B})`, y: 215, r: 9, col: 'lime', at: 3 },
-            { t: 'text', x: 330, y: 150, s: 'in at $40$, out at $40$', col: 'lime', px: 22, at: 4 },
-            { t: 'text', x: 60, y: 318, s: 'by the track', col: 'dim', px: 20, at: 1 },
-            { t: 'line', x1: 60, y1: 450, x2: 900, y2: 450, col: 'dim', w: 2, at: 1 },
-            { t: 'art', x: `580-66*${B}`, y: 432, s: 1.15, at: 2, paths: [{ d: train, fill: '#7d4a3c', col: 'rose', w: 2 }, { d: 'M40 -30L150 -30L150 -14L32 -14Z', fill: '#24404a', col: 'dim', w: 1.4 }] },
-            { t: 'mover', x: `570+2.2*(-30*${B}-40*abs(${B}))`, y: 415, r: 9, col: 'lime', at: 2 },
-            { t: 'text', x: 330, y: 350, s: 'in at $10$, out at $70$', col: 'gold', px: 22, at: 6 } ] },
-        { k: 'draw', h: 'Now with gravity instead of a bounce',
-          n: "Swap the train for a planet. On the left, we ride with the planet. The craft swings round and leaves at the same speed, turned through a right angle. On the right, we sit with the Sun. Same flyby, same moment, but now the planet is moving too. Watch the craft after the turn. It races away much faster than it came.",
-          items: [
-            { t: 'text', x: 230, y: 118, s: "planet's frame", al: 'c', col: 'dim', px: 20, at: 1 },
-            { t: 'circle', x: 230, y: CY, r: 15, fill: GIANT, col: 'gold', at: 1 },
-            { t: 'path', pts: way(230, 0), col: 'blue', dash: [5, 6], w: 1.8, at: 1, dur: 2 },
-            { t: 'mover', x: `230+${FX}`, y: FY, r: 7, col: 'blue', at: 1, until: 3 },
-            { t: 'mover', x: `230+${FX}`, y: FY, r: 7, col: 'blue', at: 3 },
-            { t: 'text', x: 290, y: 330, s: 'same speed', col: 'blue', px: 19, at: 2 },
-            { t: 'line', x1: 430, y1: 120, x2: 430, y2: 515, col: 'dim', w: 1.4, dash: [3, 7], at: 3 },
-            { t: 'text', x: 700, y: 118, s: "Sun's frame", al: 'c', col: 'dim', px: 20, at: 3 },
-            { t: 'circle', x: `720-${U}*${T}`, y: CY, r: 15, fill: GIANT, col: 'gold', at: 3 },
-            { t: 'path', pts: way(720, U), col: 'rose', dash: [5, 6], w: 1.8, at: 4, dur: 2 },
-            { t: 'mover', x: `720+${FX}-${U}*${T}`, y: FY, r: 7, col: 'rose', at: 3 },
-            { t: 'text', x: 765, y: 450, s: 'in: slow', col: 'rose', px: 19, at: 5 },
-            { t: 'text', x: 622, y: 170, s: 'out: fast', col: 'rose', px: 19, at: 6 } ] },
-        { k: 'calc', h: 'The sum, with vectors', q: "A craft moves at $10.0\\,\\text{km s}^{-1}$ at right angles to a planet's path. The planet moves at $13.0\\,\\text{km s}^{-1}$. In the planet's frame the flyby turns the craft through $90^\\circ$, towards the planet's direction of motion. Find its final speed in the Sun's frame.",
-          qn: "A craft moves at ten kilometres a second, at right angles to the path of a planet, which moves at thirteen. In the planet's frame the craft is turned through ninety degrees, towards the planet's motion. How fast does it leave, in the frame of the Sun?",
-          fig: [
-            { t: 'arrow', x1: 870, y1: 260, x2: 870, y2: 150, col: 'gold', w: 3.4 },
-            { t: 'text', x: 882, y: 205, s: '$10$', col: 'gold' },
-            { t: 'arrow', x1: 870, y1: 150, x2: 727, y2: 150, col: 'dim', w: 2.6, step: 0 },
-            { t: 'text', x: 800, y: 130, s: 'take off $13$', al: 'c', col: 'dim', px: 18, step: 0 },
-            { t: 'arrow', x1: 870, y1: 260, x2: 727, y2: 150, col: 'blue', w: 3.4, step: 0 },
-            { t: 'text', x: 772, y: 222, s: '$16.4$', al: 'r', col: 'blue', step: 0 },
-            { t: 'arrow', x1: 743, y1: 460, x2: 853, y2: 317, col: 'blue', w: 3.4, step: 1 },
-            { t: 'text', x: 815, y: 405, s: '$16.4$', col: 'blue', step: 1 },
-            { t: 'arrow', x1: 600, y1: 460, x2: 743, y2: 460, col: 'dim', w: 2.6, step: 2 },
-            { t: 'text', x: 670, y: 484, s: 'add $13$', al: 'c', col: 'dim', px: 18, step: 2 },
-            { t: 'arrow', x1: 600, y1: 460, x2: 853, y2: 317, col: 'rose', w: 4, step: 3 },
-            { t: 'text', x: 700, y: 368, s: '$26.4$', al: 'r', col: 'rose', px: 23, step: 3 } ],
-          steps: [
-            { s: "Planet's frame, in: $(0,10)-(13,0) = (-13,\\,10)$", why: "take off the planet's velocity; size $16.4$", n: "Go into the planet's frame: take off the planet's velocity. The craft comes in at minus thirteen along, ten across. That's sixteen point four, and that number can't change." },
-            { s: 'Out: $(10,\\,13)$, size still $16.4$', why: 'turned through $90^\\circ$: dot product $-130+130 = 0$', n: 'Turn it through a right angle. Swap the components and mend the sign: ten along, thirteen across. Same size, at right angles to before.' },
-            { s: "Sun's frame: $(10,13)+(13,0) = (23,\\,13)$", why: "put the planet's velocity back", n: "Come home to the Sun's frame by adding the planet back. Twenty three along, thirteen across." },
-            { s: '$v = \\sqrt{23^2+13^2} = 26.4\\,\\text{km s}^{-1}$', why: 'about $7$ times the kinetic energy', n: 'Pythagoras: twenty six point four kilometres a second. Seven times the kinetic energy, with the engine off.' } ] },
-        { k: 'tip', warn: true, h: 'Free energy?', wrong: "The planet's gravity gives the craft energy for nothing.",
-          p: 'In the planet\'s frame the speed is unchanged. In the Sun\'s frame the planet loses exactly the energy the craft gains. It is so heavy that nobody could ever measure it.',
-          n: "Don't write that gravity gives the craft energy for nothing. The craft pulls back on the planet, and the planet loses exactly what the craft gains. Each probe that took speed from Jupiter slowed it by a hair. It hasn't complained.", strikeAt: 1 },
-        { k: 'q', q: 'A craft at $8\\,\\text{km s}^{-1}$ meets a planet head-on. The planet moves at $13\\,\\text{km s}^{-1}$, and the craft goes back the way it came. Its final speed in the Sun\'s frame is',
-          qn: 'A craft at eight kilometres a second meets a planet head on. The planet moves at thirteen. The craft makes a full U turn. How fast does it leave, in the frame of the Sun?',
-          o: ['$34\\,\\text{km s}^{-1}$', '$21\\,\\text{km s}^{-1}$', '$18\\,\\text{km s}^{-1}$', '$5\\,\\text{km s}^{-1}$'], c: 0, a: '$34\\,\\text{km s}^{-1}$',
-          w: ["Planet's frame: in at $8+13 = 21$, out at $21$", "Sun's frame: $21+13 = 34$, which is $v+2U$", "$21$ is the right speed in the wrong frame"],
-          an: "Thirty four. In the planet's frame it comes in at twenty one and goes out at twenty one. Then add thirteen for the planet. Twenty one on its own is the right speed in the wrong frame, and that's the option most people fall for." },
+      { t: 'Starlight that stretches', s: [
+        { n: 'But how do you measure the speed of a star? Starlight has dark lines in it, at wavelengths we know from the lab. Watch what happens when the star moves away.', w: [...EYE(70, 160), { w: 'still', x: 720, y: 116, px: 32, c: 'grey', at: 'star' }, { ...CRESTS, at: 'Watch' }] },
+        { n: 'It sends out a crest. Before it sends the next one, it\'s moved back by v times T. So the gap between crests gets longer by that much.', w: [{ w: '\\lambda\' = \\lambda + vT', x: 60, y: 340, px: 42, c: 'purple', at: 'longer' }] },
+        { n: 'And T is just lambda over c. So the stretch, as a fraction, is v over c.', w: [{ w: 'T = \\frac{\\lambda}{c}', x: 420, y: 340, px: 38, c: 'white', at: 'lambda over' }, { w: '\\frac{\\Delta\\lambda}{\\lambda} = \\frac{v}{c}', x: 640, y: 344, px: 46, c: 'green', id: 'd', at: 'fraction' }, { bx: 'd', c: 'green' }] },
+        { n: 'Away means longer, so redder. Towards means shorter, so bluer. And sideways motion doesn\'t count.', w: [{ w: 'away: longer   towards: shorter', x: 60, y: 440, px: 34, c: 'white', at: 'Away' }, { w: 'sideways: nothing', x: 60, y: 496, px: 34, c: 'grey', at: 'sideways' }] },
+        { clear: 1, n: 'So for a pair seen from the side, each speed swings to and fro. When one star comes at us, the other one goes away.', w: [...EYE(920, 180), { ax: [80, 280, 480, 210, '', 'v'] }, { ln: [80, 180, 550, 180], c: 'grey', dash: 1 }, { fn: { f: x => Math.sin(x), a: 0, b: 12.2, ox: 84, oy: 180, sx: 37, sy: 80 }, c: 'orange', at: 'swings' }, { fn: { f: x => -Math.sin(x), a: 0, b: 12.2, ox: 84, oy: 180, sx: 37, sy: 45 }, c: 'blue', at: 'the other' }, { w: 'time', x: 490, y: 318, px: 28, c: 'white' }, { live(K, g) { const a = (0.9 * g) % 12.2, X = 84 + 37 * a; K.dot(X, 180 - 80 * Math.sin(a), 9, 'orange'); K.dot(X, 180 + 45 * Math.sin(a), 9, 'blue'); K.circ(760, 180, 110, 'grey', 1.6); K.circ(760, 180, 62, 'grey', 1.6); K.dot(760 + 110 * Math.cos(a), 180 - 110 * Math.sin(a), 11, 'orange'); K.dot(760 - 62 * Math.cos(a), 180 + 62 * Math.sin(a), 16, 'blue'); } }] },
+        { n: 'Here\'s some data. A line that\'s five hundred nanometres in the lab swings between four nine nine point nine, and five hundred point two.', w: [{ w: 'lab 500.0 nm,  seen 499.9 to 500.2', x: 60, y: 372, px: 34, c: 'purple', at: 'five hundred' }] },
+        { n: 'Split it in two. The middle is shifted by nought point nought five. That\'s the whole pair drifting away, at thirty kilometres a second.', w: [{ w: 'middle: +0.05 nm,  drift 30 km/s', x: 60, y: 436, px: 34, c: 'white', at: 'middle' }] },
+        { n: 'And half the swing is nought point one five. That\'s the speed in orbit, ninety. Average for the drift, half the range for the orbit.', w: [{ w: 'half swing: 0.15 nm,  orbit 90 km/s', x: 60, y: 500, px: 34, c: 'green', at: 'half the' }] },
+        { ask: { q: 'You watch a star from far off to the left, in the plane of its orbit. It goes round anticlockwise. At which point is its light stretched the most?', o: ['P', 'Q', 'R', 'S'], c: 2, oy: 180, ow: 200, oh: 62 }, n: 'Your turn. We\'re watching from the left, and the star goes round anticlockwise. Where is its light stretched the most?', w: [...EYE(350, 340), { ci: [680, 340, 110], c: 'grey' }, { dot: [570, 340, 9], c: 'orange' }, { w: 'P', x: 534, y: 352, px: 32, c: 'orange' }, { dot: [680, 230, 9], c: 'orange' }, { w: 'Q', x: 670, y: 216, px: 32, c: 'orange' }, { dot: [680, 450, 9], c: 'orange' }, { w: 'R', x: 670, y: 492, px: 32, c: 'orange' }, { dot: [790, 340, 9], c: 'orange' }, { w: 'S', x: 806, y: 352, px: 32, c: 'orange' }, { ac: [680, 340, 70, 20, 70], c: 'yellow', tip: 1, at: 'anticlockwise' }] },
+        { n: 'Don\'t ask how far away it is. Ask which way it\'s going. At R it\'s heading straight away from us.', w: [{ ar: [690, 450, 800, 450], c: 'yellow', at: 'At R' }, { ar: [670, 230, 560, 230], c: 'yellow' }] },
+        { n: 'So C. At S it\'s furthest away, but it\'s moving sideways, so there\'s no shift at all.', w: [{ ro: 'C', c: 'green', m: 0, at: 'C' }, { ar: [790, 330, 790, 236], c: 'grey', at: 'sideways' }] },
+        { clear: 1, n: 'Put it together. A pair seen edge on, with a period of twenty days. One star does ninety kilometres a second, the other sixty. What are the masses?', w: [{ w: 'T = 20 days = 1.73 \\times 10^6 s', x: 50, y: 64, px: 34, c: 'white', at: 'twenty' }, { w: 'v_1 = 90 km/s', x: 600, y: 64, px: 34, c: 'orange', at: 'ninety' }, { w: 'v_2 = 60 km/s', x: 600, y: 112, px: 34, c: 'blue', at: 'sixty' }, { ci: [790, 340, 105], c: 'grey', dash: 1 }, { ci: [790, 340, 70], c: 'grey', dash: 1 }, PAIR(790, 340, 105, 70, 0.9)] },
+        { n: 'Each circle is v T round. So r one plus r two, which is d, is the sum of the speeds times T over two pi.', w: [{ w: 'd = \\frac{(v_1 + v_2)T}{2\\pi} = 4.13 \\times 10^{10} m', x: 50, y: 190, px: 38, c: 'white', at: 'r one' }] },
+        { n: 'Then the total mass, one point three nine times ten to the thirty one kilograms. That\'s seven Suns.', w: [{ w: 'm_1 + m_2 = \\frac{4\\pi^2 d^3}{GT^2} = 1.39 \\times 10^{31} kg', x: 50, y: 300, px: 38, c: 'white', at: 'total' }] },
+        { n: 'Now share it out, the opposite way to the speeds. The slow one is heavy. It gets ninety parts out of a hundred and fifty.', w: [{ w: 'm_2 = \\frac{90}{150} \\times 1.39 \\times 10^{31} = 8.3 \\times 10^{30} kg', x: 50, y: 406, px: 36, c: 'blue', at: 'slow one' }] },
+        { n: 'And the fast one gets the rest. Two stars weighed, and we never even saw them as two dots.', w: [{ w: 'm_1 = 5.6 \\times 10^{30} kg', x: 50, y: 496, px: 36, c: 'orange', at: 'the rest' }, { ck: [420, 484], at: 'weighed' }] }
       ] },
-
-      { t: 'Reading a star', sub: 'Flux, size and colour', s: [
-        { k: 'draw', h: 'Why far stars are faint',
-          n: "Here's the light leaving one star through a small window. Twice as far away, the same light covers four windows. Three times as far, nine. Nothing is lost, it's just spread thinner. So the flux, the power through each square metre, is the star's power over four pi d squared.",
-          items: [
-            { t: 'circle', x: 110, y: 290, r: 17, fill: 'gold2', col: 'gold2', at: 0 },
-            { t: 'line', x1: 110, y1: 290, x2: 622, y2: 209, col: 'gold', w: 1.6, at: 0 },
-            { t: 'line', x1: 110, y1: 290, x2: 622, y2: 371, col: 'gold', w: 1.6, at: 0 },
-            { t: 'rect', x: 281, y: 263, w: 54, h: 54, col: 'gold', fill: 'rgba(232,189,98,.55)', at: 0 },
-            { t: 'text', x: 308, y: 420, s: '$d$', al: 'c', px: 22, at: 0 },
-            { t: 'rect', x: 452, y: 236, w: 108, h: 108, col: 'gold', fill: 'rgba(232,189,98,.26)', at: 1 },
-            { t: 'line', x1: 506, y1: 236, x2: 506, y2: 344, col: 'gold', w: 1.4, at: 1 },
-            { t: 'line', x1: 452, y1: 290, x2: 560, y2: 290, col: 'gold', w: 1.4, at: 1 },
-            { t: 'text', x: 506, y: 420, s: '$2d$', al: 'c', px: 22, at: 1 },
-            { t: 'rect', x: 622, y: 209, w: 162, h: 162, col: 'gold', fill: 'rgba(232,189,98,.12)', at: 2 },
-            ...[1, 2].flatMap(i => [{ t: 'line', x1: 622 + 54 * i, y1: 209, x2: 622 + 54 * i, y2: 371, col: 'gold', w: 1.4, at: 2 }, { t: 'line', x1: 622, y1: 209 + 54 * i, x2: 784, y2: 209 + 54 * i, col: 'gold', w: 1.4, at: 2 }]),
-            { t: 'text', x: 703, y: 420, s: '$3d$', al: 'c', px: 22, at: 2 },
-            { t: 'text', x: 480, y: 485, s: '$F = \\dfrac{L}{4\\pi d^2}$', al: 'c', col: 'gold', px: 27, at: 4 } ] },
-        { k: 'draw', h: 'Colour is a thermometer',
-          n: "And colour tells you temperature. Here's the light of a cool star, at three thousand kelvin. It peaks in the infrared, so it looks red. The Sun peaks here, in the middle of what we can see. A star at ten thousand kelvin peaks in the ultraviolet, and looks blue white. Multiply the peak wavelength by the temperature, and you always get the same number. That's Wien's law.",
-          items: [
-            ...spec.map((c, i) => ({ t: 'rect', x: 120 + (0.4 + i * 0.0375) * 400, y: 476, w: 15.2, h: 14, fill: c, col: c, at: 0 })),
-            { t: 'text', x: 340, y: 508, s: 'what we see', al: 'c', col: 'dim', px: 17, at: 0 },
-            { t: 'graph', x: 120, y: 145, w: 640, h: 300, xr: [0, 1.6], yr: [0, 1.1], fns: [{ f: bb(0.967), a: 0.18, b: 1.6, col: 'red' }], xt: [[0.4, '0.4'], [0.8, '0.8'], [1.2, '1.2'], [1.6, '1.6']], yt: [], at: 1 },
-            { t: 'text', x: 800, y: 492, s: 'wavelength, micrometres', al: 'r', col: 'dim', px: 17, at: 1 },
-            { t: 'text', x: 136, y: 126, s: 'brightness, each curve to its own scale', col: 'dim', px: 17, at: 1 },
-            { t: 'text', x: 610, y: 185, s: '$3000\\,\\text{K}$', col: 'red', px: 21, at: 1 },
-            { t: 'graph', x: 120, y: 145, w: 640, h: 300, xr: [0, 1.6], yr: [0, 1.1], fns: [{ f: bb(0.503), a: 0.09, b: 1.6, col: 'gold' }], xt: [], yt: [], at: 3 },
-            { t: 'text', x: 352, y: 158, s: '$5770\\,\\text{K}$', col: 'gold', px: 21, at: 3 },
-            { t: 'graph', x: 120, y: 145, w: 640, h: 300, xr: [0, 1.6], yr: [0, 1.1], fns: [{ f: bb(0.29), a: 0.05, b: 1.6, col: 'blue' }], xt: [], yt: [], at: 4 },
-            { t: 'text', x: 205, y: 190, s: '$10\\,000\\,\\text{K}$', al: 'r', col: 'blue', px: 19, at: 4 },
-            { t: 'text', x: 930, y: 300, s: '$\\lambda_{max}T =$', al: 'r', col: 'gold', px: 22, at: 5 },
-            { t: 'text', x: 930, y: 340, s: '$2.9\\times10^{-3}\\,\\text{m K}$', al: 'r', col: 'gold', px: 22, at: 5 } ] },
-        { k: 'eq', h: 'A ruler made of light',
-          lines: ['T = \\frac{2.90\\times10^{-3}}{\\lambda_{max}}', 'L = 4\\pi d^2F', 'L = 4\\pi R^2\\sigma T^4', 'R = \\sqrt{\\frac{L}{4\\pi\\sigma T^4}}'], box: 3,
-          note: '$\\sigma = 5.67\\times10^{-8}\\,\\text{W m}^{-2}\\,\\text{K}^{-4}$. Temperatures in kelvin, always.',
-          n: "Put it in a chain. The peak gives the temperature. Flux and distance give the total power. Then Stefan's law, sigma T to the fourth for each square metre, leaves just one unknown: the radius. That's how you measure the size of something that's only ever a dot." },
-        { k: 'q', q: 'Star X has twice the radius of star Y and half its surface temperature. The power of X compared with Y is',
-          qn: 'Star X has twice the radius of star Y, and half its surface temperature. How does its total power compare?',
-          o: ['the same', '$\\tfrac12$ of it', '$\\tfrac18$ of it', '$\\tfrac14$ of it'], c: 3, a: '$\\tfrac14$',
-          w: ['$L \\propto R^2T^4$', '$2^2\\times\\left(\\tfrac12\\right)^4 = \\tfrac4{16} = \\tfrac14$', '$\\tfrac18$ forgets to square the radius'],
-          an: "A quarter. Twice the radius is four times the surface. Half the temperature is one sixteenth of the power from each square metre. Four sixteenths is a quarter. Temperature nearly always wins, because of that fourth power." },
+      { t: 'Steal speed from a planet', s: [
+        { n: 'Spacecraft often fly past a planet and come out faster, with the engine off. But gravity gives back just what it takes. So where does the speed come from?', w: [{ ci: [238, 224, 42], c: 'blue', at: 'planet' }, { ar: [284, 224, 340, 224], c: 'blue' }, { cv: [60, 480, 140, 360, 166, 240, 200, 150, 270, 146, 330, 196, 440, 330], c: 'orange', tip: 1, at: 'faster' }, { w: 'engine off, but faster?', x: 480, y: 90, px: 36, c: 'white', at: 'engine' }] },
+        { n: 'Think of a tennis ball hitting a train. You throw it at ten, and the train comes at thirty.', w: [{ re: [700, 200, 180, 90], c: 'blue', at: 'train' }, { ar: [690, 320, 600, 320], c: 'blue', at: 'thirty' }, { w: '30', x: 626, y: 362, px: 32, c: 'blue' }, { dot: [500, 250, 10], c: 'orange' }, { ar: [514, 250, 590, 250], c: 'orange' }, { w: '10', x: 530, y: 232, px: 32, c: 'orange' }] },
+        { n: 'The driver sees it arrive at forty and bounce off at forty. Nothing odd. But the driver\'s moving at thirty. So you see it come back at seventy!', w: [{ w: 'driver: in 40, out 40', x: 480, y: 430, px: 34, c: 'blue', at: 'forty' }, { w: 'you: 40 + 30 = 70', x: 480, y: 484, px: 38, c: 'green', at: 'seventy' }] },
+        { clear: 1, n: 'A planet does the same. Go into its frame, and the craft leaves as fast as it came. Only the direction changes. Then add the planet\'s velocity back, as an arrow.', w: [{ w: '1. go to the planet\'s frame', x: 60, y: 80, px: 36, c: 'blue', at: 'its frame' }, { w: '2. same speed, new direction', x: 60, y: 140, px: 36, c: 'orange', at: 'as fast' }, { w: '3. add U back, as an arrow', x: 60, y: 200, px: 36, c: 'green', at: 'add' }] },
+        { n: 'Let\'s do a real one. In the Sun\'s frame the craft goes up the page at nine kilometres a second. The planet goes right at twelve.', w: [{ ar: [720, 330, 720, 204], c: 'orange', at: 'up the page' }, { w: '9', x: 736, y: 274, px: 34, c: 'orange' }, { ar: [680, 390, 848, 390], c: 'blue', at: 'right' }, { w: 'U = 12', x: 714, y: 432, px: 34, c: 'blue' }] },
+        { n: 'Say the planet turns it through ninety degrees, towards the way the planet\'s going.', w: [{ w: 'turned by 90°', x: 60, y: 300, px: 36, c: 'white', at: 'ninety' }] },
+        { clear: 1, n: 'Planet\'s frame first. Take away twelve to the right. So it comes in at minus twelve, nine. That\'s a three four five triangle, so the speed is fifteen.', w: [{ ar: [240, 480, 72, 354], c: 'orange', at: 'minus twelve' }, { w: '15', x: 112, y: 440, px: 34, c: 'orange', at: 'fifteen' }, { w: 'in: (-12, 9),  size 15', x: 540, y: 90, px: 36, c: 'orange' }] },
+        { n: 'Turn that by ninety degrees, and keep the length. It\'s now nine, twelve.', w: [{ ar: [240, 480, 366, 312], c: 'yellow', at: 'Turn' }, { pl: [221, 466, 235, 446, 255, 460], c: 'white' }, { w: '15', x: 256, y: 390, px: 34, c: 'yellow' }, { w: 'out: (9, 12),  size 15', x: 540, y: 160, px: 36, c: 'yellow', at: 'nine, twelve' }] },
+        { n: 'Now go back to the Sun\'s frame. Add twelve to the right. Twenty one, twelve.', w: [{ ar: [368, 312, 534, 312], c: 'blue', at: 'Add' }, { w: 'U', x: 440, y: 296, px: 34, c: 'blue' }, { ar: [240, 480, 532, 316], c: 'green', lw: 5, at: 'Twenty one' }, { w: 'Sun\'s frame: (21, 12)', x: 540, y: 400, px: 36, c: 'green' }] },
+        { n: 'And the size of that is twenty four. It came in at nine! Seven times the kinetic energy, for free.', w: [{ w: 'v = \\sqrt{21^2 + 12^2} = 24 km/s', x: 480, y: 474, px: 36, c: 'green', at: 'twenty four' }] },
+        { n: 'Well, not free. The planet slowed down a bit. It\'s just far too heavy to notice.', w: [{ w: 'the planet pays', x: 60, y: 90, px: 36, c: 'blue', at: 'planet slowed' }, { w: '(far too heavy to notice)', x: 60, y: 140, px: 30, c: 'grey', at: 'heavy' }] },
+        { ask: { q: 'A craft moves at 6 km/s straight at a planet that is coming towards it at 11 km/s. It swings right round and goes back the way it came. How fast is it now, in the Sun\'s frame?', o: ['5 km/s', '17 km/s', '22 km/s', '28 km/s'], c: 3, oy: 180, ow: 280, oh: 62 }, n: 'Your turn. The craft does six, the planet comes at it at eleven, and it makes a full U turn. How fast does it leave?', w: [{ ar: [480, 300, 570, 300], c: 'orange', at: 'six' }, { w: '6', x: 514, y: 284, px: 34, c: 'orange' }, { ci: [840, 300, 40], c: 'blue' }, { ar: [792, 300, 650, 300], c: 'blue', at: 'eleven' }, { w: '11', x: 706, y: 284, px: 34, c: 'blue' }] },
+        { n: 'In the planet\'s frame it comes in at six plus eleven, seventeen, and goes out at seventeen.', w: [{ w: 'planet\'s frame: 17 in, 17 out', x: 420, y: 400, px: 34, c: 'blue', at: 'planet\'s frame' }] },
+        { n: 'Add the planet\'s eleven again. Twenty eight, D. Seventeen is right, but you forgot to come home to the Sun\'s frame.', w: [{ w: '17 + 11 = 28 km/s', x: 420, y: 470, px: 38, c: 'green', at: 'Twenty eight' }, { ro: 'D', c: 'green', m: 0, at: 'D' }] }
       ] },
-
-      { t: 'How warm is a planet?', sub: 'A disc in, a sphere out', s: [
-        { k: 'draw', h: 'Light in, heat out',
-          n: "A planet sits in starlight. It blocks a disc of light, the size of its shadow: pi R squared. But it glows with its own heat from every side, and that's the whole sphere, four pi R squared. It warms up until the two balance. Both have R squared in them, so the planet's size drops out. A pebble and a giant at the same distance end up at the same temperature.",
-          items: [
-            ...[215, 255, 295, 335, 375].map(y => ({ t: 'flow', pts: [[60, y], [335 + (y === 295 ? 0 : Math.abs(y - 295) === 40 ? 9 : 40), y]], speed: 70, n: 8, col: 'gold', r: 3, at: 0 })),
-            { t: 'circle', x: 430, y: 295, r: 96, fill: EARTH, col: 'blue', at: 0 },
-            { t: 'line', x1: 430, y1: 199, x2: 430, y2: 391, col: 'gold', w: 3, dash: [7, 6], at: 1 },
-            { t: 'text', x: 200, y: 440, s: 'in: $F\\times\\pi R^2$', al: 'c', col: 'gold', px: 23, at: 1 },
-            ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * PI / 4 + PI / 8; return { t: 'arrow', x1: 430 + 104 * Math.cos(a), y1: 295 - 104 * Math.sin(a), x2: 430 + 150 * Math.cos(a), y2: 295 - 150 * Math.sin(a), col: 'rose', w: 3, at: 2 }; }),
-            { t: 'text', x: 620, y: 440, s: 'out: $\\sigma T^4\\times4\\pi R^2$', col: 'rose', px: 23, at: 2 },
-            { t: 'text', x: 620, y: 240, s: '$F = 4\\sigma T^4$', px: 28, at: 3 },
-            { t: 'text', x: 620, y: 295, s: 'no $R$ left', col: 'green', px: 22, at: 4 } ] },
-        { k: 'calc', h: 'A planet of an orange star', q: 'A star has surface temperature $4400\\,\\text{K}$ and radius $4.9\\times10^8\\,\\text{m}$. A planet $7.5\\times10^{10}\\,\\text{m}$ away spins fast and reflects $30\\%$ of the light. Find its temperature.',
-          qn: 'A star at four thousand four hundred kelvin has a radius of four point nine times ten to the eight metres. A planet, seven point five times ten to the ten metres away, reflects thirty percent of the light. How warm is it?',
-          fig: [
-            { t: 'circle', x: 640, y: 290, r: 62, fill: '#c9793a', col: 'gold' },
-            { t: 'text', x: 640, y: 290, s: '$4400\\,\\text{K}$', al: 'c' },
-            { t: 'circle', x: 890, y: 290, r: 12, fill: EARTH, col: 'blue' },
-            { t: 'text', x: 890, y: 325, s: '$T_p$?', al: 'c', col: 'blue' },
-            { t: 'brace', x1: 640, y1: 385, x2: 890, y2: 385 },
-            { t: 'text', x: 765, y: 410, s: '$d$', al: 'c' },
-            { t: 'flow', pts: [[712, 290], [870, 290]], speed: 60, n: 5, col: 'gold' } ],
-          steps: [
-            { s: '$F = \\dfrac{4\\pi R_s^2\\,\\sigma T_s^4}{4\\pi d^2} = \\sigma T_s^4\\,\\dfrac{R_s^2}{d^2}$', why: 'the power of the star, spread over a sphere', n: "First the flux at the planet: the star's whole power, spread over a sphere of radius d." },
-            { s: '$0.70\\,F\\,\\pi R^2 = 4\\pi R^2\\,\\sigma T_p^4$', why: 'seven tenths is absorbed', n: 'Then the balance. Seven tenths of what falls on the disc equals what leaves the sphere.' },
-            { s: '$T_p = T_s\\sqrt{\\dfrac{R_s}{2d}}\\times0.70^{1/4}$', why: '$\\sigma$ and $R$ cancel', n: 'Sigma cancels. R cancels. You never needed a constant at all.' },
-            { s: '$= 4400\\times0.0572\\times0.915 = 230\\,\\text{K}$', why: 'about −43 °C', n: 'Two hundred and thirty kelvin, about minus forty three Celsius. Cold, unless it has an atmosphere that holds heat in. The same sum gives two hundred and fifty five for the Earth. The thirty degrees we get on top of that is the greenhouse effect.' } ] },
-        { k: 'q', q: 'A planet is moved to four times its distance from its star. Its temperature in kelvin becomes',
-          qn: 'A planet is moved to four times its distance from its star. What happens to its temperature, in kelvin?',
-          o: ['$\\tfrac14$ of it', '$\\tfrac12$ of it', '$\\tfrac1{16}$ of it', '$\\tfrac1{\\sqrt2}$ of it'], c: 1, a: '$\\tfrac12$ of it',
-          w: ['Flux: $F \\propto 1/d^2$, so $\\tfrac1{16}$', '$T \\propto F^{1/4}$: the fourth root of $\\tfrac1{16}$ is $\\tfrac12$', 'Or at once: $T_p \\propto 1/\\sqrt d$'],
-          an: "It halves. The flux drops to a sixteenth, and temperature goes as the fourth root of flux. The fourth root of sixteen is two." },
-        { k: 'tip', h: 'Round 1: use the last answer, and keep moving',
-          p: 'Long questions come as a chain. Keep four figures on the way. Stuck on "show that"? Use the stated result and go on: later parts still count. Name your frame, or your area, in words.',
-          n: "For Round one: the long questions are a chain, and each part feeds the next. Carry four figures. If a part says show that, and you can't, take the stated result and move on. And say it in words: in the planet's frame, or, the area of the disc. That's where method marks come from." },
+      { t: 'Size and warmth from light', s: [
+        { n: 'Starlight tells you more than speed. Colour gives temperature. The peak wavelength times T is a constant, so hotter means bluer.', w: [{ w: '\\lambda_{max} T = 2.90 \\times 10^{-3} m K', x: 50, y: 70, px: 38, c: 'purple', at: 'peak' }] },
+        { n: 'And each square metre of a star pours out sigma T to the four. Times the whole surface, and that\'s the star\'s power.', w: [{ w: 'L = 4\\pi R^2 \\times \\sigma T^4', x: 50, y: 144, px: 38, c: 'purple', at: 'sigma' }, { ci: [780, 110, 56], c: 'orange', at: 'whole' }, { w: 'R', x: 770, y: 120, px: 30, c: 'orange' }] },
+        { n: 'Now put a planet out here. How warm does it get? It blocks a flat disc of light, its shadow. So use pi r squared, not the whole ball.', w: [{ ci: [780, 390, 34], c: 'blue', at: 'planet' }, { ar: [740, 190, 740, 340], c: 'purple', at: 'disc' }, { ar: [780, 190, 780, 340], c: 'purple' }, { ar: [820, 190, 820, 340], c: 'purple' }, { w: 'in: \\frac{L}{4\\pi d^2} \\times \\pi r^2', x: 50, y: 240, px: 38, c: 'purple', at: 'pi r squared' }] },
+        { n: 'But it glows from all of its surface. At a steady temperature, in equals out. Look, the planet\'s own size cancels!', w: [{ w: 'out: 4\\pi r^2 \\sigma T_p^4', x: 50, y: 330, px: 38, c: 'blue', at: 'glows' }, { w: 'r cancels!', x: 400, y: 330, px: 32, c: 'white', at: 'cancels' }] },
+        { n: 'Put the star\'s L in, sigma goes as well, and take a fourth root. The planet\'s T is the star\'s T, times the root of R over two d.', w: [{ w: 'T_p = T_s\\sqrt{\\frac{R}{2d}}', x: 50, y: 450, px: 44, c: 'green', id: 't', at: 'planet\'s T' }, { bx: 't', c: 'green' }] },
+        { n: 'I\'ve assumed it soaks up all the light, and it\'s equally warm all over. Say so in your answer, that\'s a mark.', w: [{ w: 'assume: absorbs it all,', x: 360, y: 440, px: 30, c: 'grey', at: 'soaks' }, { w: 'same T all over', x: 360, y: 480, px: 30, c: 'grey', at: 'equally' }] },
+        { ask: { q: 'Star X has 3 times the radius of star Y, but only half its surface temperature. What is the power of X divided by the power of Y?', o: ['$\\tfrac{3}{16}$', '$\\tfrac{9}{16}$', '$\\tfrac94$', '$\\tfrac92$'], c: 1, oy: 150, ow: 260, oh: 62 }, n: 'Two quick ones. Star X is three times as wide as Y, but half as hot. Which one is brighter, and by how much?', w: [{ ci: [560, 270, 96], c: 'orange', at: 'Star X' }, { w: 'X', x: 548, y: 284, px: 34, c: 'orange' }, { ci: [800, 270, 32], c: 'blue' }, { w: 'Y', x: 790, y: 282, px: 32, c: 'blue' }] },
+        { n: 'The area goes up by three squared, nine. T to the four goes down by two to the four, sixteen. Nine sixteenths, B. The small hot one wins!', w: [{ w: '\\frac{L_X}{L_Y} = 3^2 \\times (\\frac{1}{2})^4 = \\frac{9}{16}', x: 360, y: 460, px: 42, c: 'green', at: 'nine' }, { ro: 'B', c: 'green', m: 0, at: 'B' }] },
+        { ask: { q: 'A planet is moved to 9 times its distance from its star. Its temperature, in kelvin, becomes', o: ['$\\tfrac1{81}$ of what it was', '$\\tfrac19$ of what it was', '$\\tfrac13$ of what it was', '$\\tfrac1{\\sqrt3}$ of what it was'], c: 2, oy: 130, ow: 360, oh: 62 }, n: 'And this one. Take a planet nine times as far from its star. What happens to its temperature?', w: [{ dot: [470, 220, 18], c: 'orange' }, { dot: [512, 220, 8], c: 'blue' }, { ar: [524, 220, 834, 220], c: 'white', at: 'nine' }, { dot: [848, 220, 8], c: 'blue' }, { w: '9d', x: 650, y: 204, px: 32, c: 'white' }] },
+        { n: 'T goes like one over root d. Root nine is three, so it\'s a third. C. One over eighty one is the light it gets, not its temperature.', w: [{ w: 'T_p \\propto \\frac{1}{\\sqrt{d}},  \\frac{1}{\\sqrt{9}} = \\frac{1}{3}', x: 470, y: 340, px: 42, c: 'green', at: 'one over' }, { ro: 'C', c: 'green', m: 0, at: 'C' }] }
       ] },
-
-      { t: 'The whole universe is moving', sub: 'Hubble, a hidden star and exam practice', s: [
-        { k: 'draw', h: 'Raisins in a rising loaf',
-          n: "The light of distant galaxies is stretched too, and the further off they are, the more it's stretched. Think of raisins in a rising loaf. We're the gold one. A raisin twice as far away moves off twice as fast. But now sit on any other raisin. You'd see exactly the same thing. So nobody is in the middle. Speed over distance is H nought, and one over H nought is a time: fourteen billion years.",
-          items: [
-            ...gal.map(([x, y]) => ({ t: 'mover', x: `330+${x}*${g}*0.78`, y: `300+${y}*${g}`, r: 7, col: 'rose', at: 1 })),
-            { t: 'circle', x: 330, y: 300, r: 9, fill: 'gold2', col: 'gold2', at: 2 },
-            { t: 'text', x: 330, y: 480, s: 'we are the gold one', al: 'c', col: 'gold2', px: 19, at: 2 },
-            { t: 'text', x: 680, y: 200, s: '$v = H_0d$', col: 'gold', px: 28, at: 7 },
-            { t: 'text', x: 680, y: 270, s: '$\\dfrac1{H_0} = 4.4\\times10^{17}\\,\\text{s}$', col: 'gold', px: 23, at: 7.3 },
-            { t: 'text', x: 680, y: 340, s: '$= 14$ billion years', col: 'gold', px: 23, at: 7.6 } ] },
-        { k: 'tip', oly: true, h: 'Weighing what you cannot see',
-          p: 'One star swings at $v_1$, period $T$, with no partner in sight. Combine $r_1 = \\dfrac{m_2d}{m_1+m_2}$ with Kepler: $\\dfrac{m_2^3}{(m_1+m_2)^2} = \\dfrac{v_1^3T}{2\\pi G}$. The left side is less than $m_2$, so $m_2 > \\dfrac{v_1^3T}{2\\pi G}$.',
-          n: "Last trick. A star swings round nothing at all. We know its speed and its period. Combine the centre of mass with Kepler, and its own unknown mass can be pushed aside. The partner must weigh more than v cubed T over two pi G. Put in four hundred kilometres a second and half a day, and that's over three Suns. Something that heavy, and dark? That's how you find a black hole." },
-        { k: 'xq', ctx: 'In the style of Round 1, Section 2. A star like the Sun (radius $6.96\\times10^8\\,\\text{m}$, surface $5770\\,\\text{K}$) swells into a giant of radius $1.10\\times10^{11}\\,\\text{m}$ with a surface at $3100\\,\\text{K}$. A rocky planet orbits at $1.50\\times10^{11}\\,\\text{m}$.',
-          ctxn: 'A star like the Sun swells into a red giant, a hundred and ten million kilometres in radius, with its surface at three thousand one hundred kelvin. A rocky planet is still there, a hundred and fifty million kilometres out.',
-          parts: [
-            { q: 'Find the peak wavelength of the giant, and say where in the spectrum it lies.', qn: 'Find the peak wavelength, and say where it lies.', m: 2,
-              a: ['A1 $\\lambda_{max} = \\dfrac{2.90\\times10^{-3}}{3100} = 9.4\\times10^{-7}\\,\\text{m}$', 'B1 In the near infrared, just past red'],
-              an: 'Wien gives nine point four times ten to the minus seven metres. That is just past red, in the infrared.' },
-            { q: 'By what factor has its luminosity grown?', qn: 'By what factor has its luminosity grown?', m: 3,
-              a: ['M1 $L \\propto R^2T^4$', 'M1 $\\left(\\dfrac{1.10\\times10^{11}}{6.96\\times10^8}\\right)^2\\left(\\dfrac{3100}{5770}\\right)^4$', 'A1 $= 2.1\\times10^3$'],
-              w: 'A ratio: no $\\sigma$ and no $4\\pi$ anywhere.',
-              an: 'Use a ratio. The radius squared gives twenty five thousand, and the cooler surface takes most of that back. Two thousand one hundred times brighter.' },
-            { q: 'Estimate the temperature of the planet, if it absorbs all the light, and comment.', qn: "Estimate the planet's temperature, and comment.", m: 4,
-              a: ['M1 Power absorbed $\\pi R_p^2F$ equals power radiated $4\\pi R_p^2\\sigma T_p^4$', 'M1 $T_p = T_s\\sqrt{R_s/2d}$', 'A1 $T_p = 3100\\sqrt{\\dfrac{1.10\\times10^{11}}{3.00\\times10^{11}}} = 1.9\\times10^3\\,\\text{K}$', 'B1 Hot enough to melt rock. Only rough: the star now fills much of the sky'],
-              an: 'The balance, the formula, then one thousand nine hundred kelvin. That melts rock. And a good comment says it is rough, because so near a giant star the light no longer comes in parallel.' } ] },
-        { k: 'sum', p: ['Two bodies: one period, $m_1r_1 = m_2r_2$, $\\;m_1+m_2 = \\dfrac{4\\pi^2d^3}{GT^2}$', '$\\Delta\\lambda/\\lambda = v/c$, along the line of sight', "Flyby: planet's frame, turn, add $U$ back", '$F = \\dfrac{L}{4\\pi d^2}$, $\\;L = 4\\pi R^2\\sigma T^4$, $\\;\\lambda_{max}T$ constant', 'Planet: disc in, sphere out; age $\\approx 1/H_0$'],
-          n: "So, from the top. Two bodies share one period and one centre. A shifted line gives a speed. For a flyby, change frame, turn, and change back. Colour gives temperature, flux gives power, and together they give size. And a planet takes in a disc and gives out a sphere. All of that from dots of light. The questions are waiting, and the one with the dimming star is worth your time." },
+      { t: 'A planet nobody has seen', s: [
+        { n: 'A long one, as in Section Two. A star of two times ten to the thirty kilograms wobbles at fifty metres a second, every thirty days. And each time its light drops by nought point eight one per cent.', w: [{ w: 'M = 2.0 \\times 10^{30} kg', x: 40, y: 60, px: 32, c: 'orange', at: 'two times' }, { w: 'R = 7.0 \\times 10^8 m', x: 40, y: 104, px: 32, c: 'orange' }, { w: 'v = 50 m/s', x: 380, y: 60, px: 32, c: 'yellow', at: 'fifty' }, { w: 'T = 30 days', x: 380, y: 104, px: 32, c: 'white' }, { pl: [620, 60, 710, 60, 724, 100, 800, 100, 814, 60, 920, 60], c: 'purple', at: 'light drops' }, { w: '-0.81 %', x: 704, y: 142, px: 30, c: 'purple' }] },
+        { n: 'So something crosses in front of it. That means we\'re looking along the orbit, edge on. What is it?', w: [{ w: 'edge on', x: 40, y: 164, px: 32, c: 'green', at: 'edge on' }] },
+        { n: 'First, how far out? The planet\'s mass is tiny next to the star, so it\'s plain Kepler. Two point eight three times ten to the ten metres.', w: [{ w: 'a^3 = \\frac{GMT^2}{4\\pi^2},  a = 2.83 \\times 10^{10} m', x: 40, y: 244, px: 36, c: 'white', at: 'Kepler' }] },
+        { n: 'So the planet\'s speed is two pi a over T. That\'s sixty nine thousand metres a second.', w: [{ w: 'v_p = \\frac{2\\pi a}{T} = 6.86 \\times 10^4 m/s', x: 40, y: 332, px: 36, c: 'yellow', at: 'two pi a' }] },
+        { n: 'Heavy times slow equals light times fast. Planet mass times planet speed is star mass times fifty. That gives one and a half times ten to the twenty seven kilograms.', w: [{ w: 'm = \\frac{Mv}{v_p} = 1.46 \\times 10^{27} kg', x: 40, y: 420, px: 36, c: 'blue', id: 'm', at: 'Planet mass' }] },
+        { n: 'Now its size. The light lost is the ratio of the two discs, areas, so take the root. It\'s nought point nought nine of the star\'s radius.', w: [{ w: '(\\frac{r}{R})^2 = 0.0081,  r = 0.09R = 6.3 \\times 10^7 m', x: 40, y: 504, px: 36, c: 'blue', at: 'ratio' }] },
+        { n: 'Mass over volume gives fourteen hundred. That\'s hardly more than water. So it isn\'t rock. It\'s a ball of gas, like Jupiter.', w: [{ w: '\\rho = \\frac{m}{\\frac{4}{3}\\pi r^3}', x: 680, y: 260, px: 36, c: 'green', at: 'Mass over' }, { w: '= 1400 kg/m^3', x: 680, y: 340, px: 34, c: 'green', at: 'fourteen' }, { w: 'a gas giant!', x: 680, y: 410, px: 36, c: 'green', at: 'ball of gas' }] },
+        { n: 'Look at how each line used the one before. If you\'re stuck on one, take the value they give you and carry on. Those marks still count.', w: [{ un: 'm', c: 'yellow', at: 'each line' }, { w: 'stuck? carry on', x: 690, y: 480, px: 32, c: 'yellow', at: 'carry' }] }
       ] },
-    ],
+      { t: 'The whole universe', s: [
+        { n: 'Look at galaxies, and nearly every one is stretched towards red. They\'re all going away. And twice as far means twice as fast.', w: [{ ax: [80, 400, 380, 300, 'd', 'v'] }, ...[[140, 348], [190, 322], [235, 270], [290, 246], [340, 190], [395, 158]].map(p => ({ dot: [p[0], p[1], 7], c: 'purple' })), { ln: [80, 400, 440, 124], c: 'yellow', at: 'twice as fast' }] },
+        { n: 'So v is a constant times d. H nought, the Hubble constant. Two point three times ten to the minus eighteen, per second.', w: [{ w: 'v = H_0 d', x: 540, y: 100, px: 44, c: 'yellow', at: 'constant' }, { w: 'H_0 = 2.3 \\times 10^{-18} per s', x: 540, y: 170, px: 34, c: 'white', at: 'Two point' }] },
+        { n: 'Per second! So one over H is a time. Distance over speed, and it\'s the same for every galaxy. It\'s how long since they were all together.', w: [{ w: 'time = \\frac{d}{v} = \\frac{1}{H_0}', x: 540, y: 270, px: 40, c: 'green', at: 'one over' }] },
+        { n: 'That\'s four point three times ten to the seventeen seconds. Fourteen billion years. The age of everything, in one line.', w: [{ w: '= 4.3 \\times 10^{17} s', x: 540, y: 360, px: 38, c: 'green', at: 'four point three' }, { w: '= 14 billion years', x: 540, y: 420, px: 38, c: 'green', id: 'b', at: 'Fourteen' }, { un: 'b', c: 'green' }] },
+        { n: 'It does assume the speeds never changed. And no, we\'re not in the middle. Every galaxy sees the same thing.', w: [{ w: 'if the speeds never changed', x: 540, y: 484, px: 28, c: 'grey', at: 'never' }] }
+      ] },
+      { t: 'What is in the middle?', s: [
+        { n: 'Back to our star going round nothing. We\'ve got v and T. Call the hidden mass m two. And we don\'t know m one, so let\'s be clever.', w: [{ ci: [150, 220, 100], c: 'grey', dash: 1 }, { live(K, g) { const a = 1.1 * g; K.dot(150 + 100 * Math.cos(a), 220 - 100 * Math.sin(a), 11, 'orange'); } }, { w: 'm_2?', x: 124, y: 232, px: 36, c: 'blue', at: 'm two' }] },
+        { n: 'The star\'s own circle is smaller than d, by its partner\'s share of the mass. And d cubed comes from Kepler.', w: [{ w: 'r_1 = \\frac{m_2}{m_1 + m_2} d', x: 330, y: 80, px: 36, c: 'orange', at: 'share' }, { w: 'd^3 = \\frac{G(m_1 + m_2)T^2}{4\\pi^2}', x: 620, y: 80, px: 36, c: 'white', at: 'Kepler' }] },
+        { n: 'Cube the first one, put the second in, and swap r one for v T over two pi. This falls out.', w: [{ w: '\\frac{m_2^3}{(m_1 + m_2)^2} = \\frac{v^3 T}{2\\pi G}', x: 330, y: 210, px: 42, c: 'green', at: 'This' }] },
+        { n: 'The right side we\'ve measured. And the left side is always less than m two, because m two is only part of the total.', w: [{ w: 'left side < m_2', x: 690, y: 210, px: 34, c: 'blue', at: 'less' }] },
+        { n: 'So whatever the star weighs, m two is bigger than v cubed T over two pi G. Put the numbers in. Eight point eight times ten to the thirty. Over four Suns!', w: [{ w: 'm_2 > \\frac{v^3 T}{2\\pi G} = 8.8 \\times 10^{30} kg', x: 330, y: 330, px: 40, c: 'green', id: 'z', at: 'm two is bigger' }, { bx: 'z', c: 'green', m: 9 }, { w: 'over 4 Suns', x: 720, y: 410, px: 34, c: 'yellow', at: 'Over' }] },
+        { n: 'A star that heavy would blaze. This is dark. And a neutron star is thought to collapse above about three Suns. So what\'s left? A black hole.', w: [{ w: 'star? too dark', x: 50, y: 420, px: 32, c: 'white', at: 'blaze' }, { w: 'neutron star? too heavy', x: 50, y: 470, px: 32, c: 'white', at: 'neutron' }, { w: 'black hole', x: 480, y: 478, px: 44, c: 'yellow', id: 'bh', at: 'black hole' }, { un: 'bh', two: 1, c: 'yellow' }] },
+        { ask: { q: 'We took the orbit to be edge-on. Suppose it is really tilted, so that the Doppler shift shows only part of the star\'s speed. The hidden mass must then be', o: ['smaller than we said', 'even bigger than we said', 'the same', 'impossible to limit'], c: 1, oy: 180, ow: 400, oh: 62 }, n: 'Last one. What if the orbit\'s tilted, so we only saw part of its speed? What does that do to the hidden mass?', w: [{ ci: [700, 320, 150, 50], c: 'grey', at: 'tilted' }, { dot: [850, 320, 11], c: 'orange' }, { ar: [850, 306, 850, 220], c: 'yellow' }] },
+        { n: 'Then the true speed is bigger than the one we measured. v is cubed, so m two goes up. B. The case for a black hole only gets stronger.', w: [{ w: 'true v bigger, so m_2 bigger', x: 470, y: 440, px: 34, c: 'green', at: 'true speed' }, { ro: 'B', c: 'green', m: 0, at: 'B' }] },
+        { clear: 1, n: 'Here\'s the page to keep. Two bodies share one period, and the light one goes faster.', w: [{ w: '1. m_1 r_1 = m_2 r_2,  same T', x: 50, y: 70, px: 36, c: 'orange', at: 'Two bodies' }, { w: '2. m_1 + m_2 = \\frac{4\\pi^2 d^3}{GT^2}', x: 50, y: 156, px: 36, c: 'white' }] },
+        { n: 'Light gives the speed along our line of sight, and the size, and the warmth.', w: [{ w: '3. \\frac{\\Delta\\lambda}{\\lambda} = \\frac{v}{c}', x: 50, y: 254, px: 36, c: 'purple', at: 'speed' }, { w: 'L = 4\\pi R^2 \\sigma T^4', x: 360, y: 254, px: 36, c: 'purple', at: 'size' }] },
+        { n: 'For a flyby, change frame, turn, change back. And say which frame you\'re in, every time. That sentence earns the method mark.', w: [{ w: '4. flyby: planet\'s frame, turn, add U back', x: 50, y: 350, px: 36, c: 'blue', at: 'change frame' }, { w: '"in the planet\'s frame ..."', x: 250, y: 450, px: 42, c: 'yellow', id: 'l', at: 'say which' }, { un: 'l', two: 1, c: 'yellow' }] }
+      ] }
+    ]
   });
 })();
