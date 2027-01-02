@@ -1,0 +1,208 @@
+== b2-2-2
+S: Put a cotton reel on the table with the thread coming off the underside, and pull gently. The reel rolls towards your hand, winding up its own thread as it comes. Pull more steeply and it rolls away from you. One idea explains both, and yo-yos, doors that hurt your hand and stars that spin hundreds of times a second as well: choose the point about which the awkward force has no moment.
+<<<
+## Which way does the reel go?
+A reel stands on a table. Its rims have radius $R$, and thread is wound on a thinner middle part of radius $r$. The thread comes off at the bottom of that middle part, and you pull it gently and level, to the right. Most people say that the reel must unwind, so it has to turn anticlockwise and roll away to the left.
+It comes to you. If the reel does not slip, the point of the rim that touches the table is at rest, so the reel is turning about that point. Your thread passes above it. A pull to the right, above the turning point, tips the reel to the right.
+!fig {"t":"draw","h":262,"e":["line 20 222 300 222 ink","ring 150 132 90 ink","ring 150 132 54 t","arrow 150 186 320 186 gold |","text 376 186 gold |comes to you","dash 150 222 282.6 45.2 dim","arrow 193.2 164.4 276 54 red |","text 372 52 red |cos θ = r/R: stays","arrow 204 132 204 8 green","text 300 14 green |steeper: rolls away","disc 150 222 6 ink","text 150 246 ink |P, at rest","text 110 126 t |r","text 114 76 ink |R","line 150 132 150 78 t","line 150 132 86.4 68.4 ink"]} | Three ways to pull the same reel. What counts is the side of P on which the line of the thread passes.
+Now raise your hand. The line of the thread drops towards the contact point P. At one special angle it goes straight through P, and then the pull has no moment about P at all: the reel will not roll either way. Steeper still, and the line passes on the other side of P. The reel rolls away from you.
+The thread touches the circle of radius $r$ and its line passes through P, so the picture holds a right-angled triangle with hypotenuse $R$ and side $r$: the special angle above the table is given by $\cos\theta = r/R$. No forces were needed. You only had to pick the point.
+## Rolling without slipping
+!def Rolling without slipping | The point of the body that touches the ground is at rest at that instant. In one turn the centre moves one circumference, so $v = \omega R$, and while this goes on $a = \alpha R$.
+The velocity of any other point is the velocity of the centre plus that of the turning: the top of a wheel goes at $2v$. Or say it in one step: at each instant the whole wheel turns about P at $\omega$, and the top is $2R$ from P. A plank laid on rollers sits on their tops, so it moves two metres for every metre the rollers go, and that is why you keep having to carry rollers round to the front.
+The kinetic energy can be read both ways too. With $I$ the moment of inertia about the centre,
+$$K = \tfrac12Mv^2 + \tfrac12I\omega^2 = \tfrac12(I+MR^2)\omega^2 = \tfrac12I_P\,\omega^2.$$
+The middle step is the parallel axis theorem. It is handy to write $I = kMR^2$: $k = 1$ for a hoop, $\tfrac23$ for a thin hollow sphere, $\tfrac12$ for a solid cylinder, $\tfrac25$ for a solid sphere. Then $K = \tfrac12(1+k)Mv^2$. A rolling body behaves as if its mass were $(1+k)M$. The extra $kM$ is the price of turning.
+!key Friction on a body that rolls without slipping acts at a point that is not moving, so it does no work. It is there, it can be large, and it takes nothing. Energy is conserved.
+## Moments about the contact point
+There are always two ways to do a rolling problem.
+**Two equations.** $F_{\text{net}} = Ma$ for the centre, and $\tau = I\alpha$ about the centre. The friction is in both, and you must get rid of it.
+**One equation.** $\tau_P = I_P\alpha$ about the contact point, with $I_P = (1+k)MR^2$. Friction and the normal force both act at P and drop out.
+!warn $\tau = I\alpha$ holds about a fixed axle and about the centre of mass. About another moving point it can fail. The contact point of a rolling body is allowed when the body is round with its centre of mass in the middle. For a lopsided wheel, go back to the centre of mass.
+On a slope at angle $\theta$ the weight has a moment $MgR\sin\theta$ about P, so at once
+$$a = \frac{g\sin\theta}{1+k}.$$
+Neither the mass nor the radius is in it. The friction then comes from $Mg\sin\theta - f = Ma$: it is $f = \dfrac{k}{1+k}Mg\sin\theta$, up the slope. The body rolls only if this is no more than $\mu Mg\cos\theta$, that is
+$$\mu \ge \frac{k}{1+k}\tan\theta.$$
+### Worked example 1: by how much does the ball win?
+A solid ball and a hoop are let go together at the top of a slope. Both roll. How far has the hoop gone when the ball has gone $2.0\ \text{m}$?
+The slope and $g$ are not given, so look for a ratio. Both start from rest, so $s = \tfrac12at^2$ with the same $t$: distances are in the ratio of accelerations.
+Ball: $a = \dfrac{g\sin\theta}{1+\frac25} = \tfrac57g\sin\theta$. Hoop: $a = \tfrac12g\sin\theta$.
+Ratio: $\dfrac{1/2}{5/7} = 0.70$, so the hoop has gone $1.4\ \text{m}$.
+That holds on every slope, on the Moon, and for a marble against a hula hoop.
+### The reel, done properly
+The thread pulls with $F$ at an angle $\theta$ above the table. Its line passes P at a distance $R\cos\theta - r$. (Draw the line from P at the same slant: it is $R\cos\theta$ below the centre line, and the thread is $r$ below it.) So
+$$F(R\cos\theta-r) = (1+k)MR^2\,\alpha\quad\Rightarrow\quad a = \frac{F\left(\cos\theta-\dfrac rR\right)}{(1+k)M}.$$
+Positive means towards the hand. With $\cos\theta = r/R$ it is zero, as we saw.
+### Worked example 2: a reel of thread
+A reel has $M = 0.20\ \text{kg}$, $R = 30\ \text{mm}$, $r = 18\ \text{mm}$ and $I = 0.60MR^2$. The thread is pulled with $0.30\ \text{N}$. Find the acceleration when the pull is level, and at $60^\circ$ to the table. What friction acts in the first case?
+$r/R = 0.60$ and $(1+k)M = 1.60\times0.20 = 0.32\ \text{kg}$.
+Level: $a = \dfrac{0.30(1-0.60)}{0.32} = 0.375\ \text{m s}^{-2}$, towards the hand.
+At $60^\circ$: $a = \dfrac{0.30(0.50-0.60)}{0.32} = -0.094\ \text{m s}^{-2}$, away from it.
+Friction in the level case: $F-f = Ma$ gives $f = 0.30-0.20\times0.375 = 0.225\ \text{N}$, to the left.
+While the reel moves $x$, thread of length $x\,r/R$ winds up, so your hand moves only $0.40x$. Check with energy: $0.30\times0.40x = \tfrac12(0.32)v^2$, and with $v^2 = 2ax$ this gives $a = 0.375$ again.
+## The yo-yo
+Turn the picture by a quarter. A yo-yo of mass $m$ hangs from a string wound on an axle of radius $r$. The string is at rest, so the yo-yo "rolls down the string", and the turning point is where the string leaves the axle. Moments about that point:
+$$mgr = (I+mr^2)\alpha\quad\Rightarrow\quad a = \frac{g}{1+I/mr^2},\qquad T = mg-ma.$$
+A yo-yo has a wide heavy body on a thin axle, so $I/mr^2$ is large and it comes down slowly.
+!fig {"t":"draw","h":250,"e":["line 90 14 190 14 ink","ring 124 130 70 t","ring 124 130 16 ink","line 140 14 140 130 gold","arrow 140 130 140 62 gold","text 158 50 gold |T","arrow 124 130 124 226 red","text 104 222 red |mg","disc 140 130 5 ink","dash 145 130 212 130 dim","text 296 130 ink |turns about this point","both 124 168 140 168 dim","text 156 172 dim |r","text 360 40 ink |moment: mg × r","text 360 66 ink |inertia: I + mr^2","text 360 196 t |heavy rim, thin axle:","text 360 218 t |slow fall"]} | The string is at rest, so it plays the part of the ground.
+### Worked example 3: how slow is a yo-yo?
+A yo-yo is close to a uniform disc of mass $60\ \text{g}$ and radius $30\ \text{mm}$ on an axle of radius $3.0\ \text{mm}$. It falls $0.90\ \text{m}$. Find its acceleration, the time, the tension and how fast it is spinning at the bottom.
+$\dfrac{I}{mr^2} = \dfrac12\left(\dfrac{30}{3.0}\right)^2 = 50$, so $a = \dfrac{9.81}{51} = 0.192\ \text{m s}^{-2}$.
+Time: $t = \sqrt{\dfrac{2\times0.90}{0.192}} = 3.06\ \text{s}$. A stone takes $0.43\ \text{s}$.
+Tension: $T = mg\left(1-\tfrac1{51}\right) = 0.577\ \text{N}$, which is 98% of the weight.
+Speed: $v = at = 0.588\ \text{m s}^{-1}$, so $\omega = \dfrac{v}{r} = 196\ \text{rad s}^{-1}$, about 31 turns a second.
+Only $\tfrac1{51}$ of the energy is in the falling. All the rest is spin. At the bottom the spin has nowhere to go except back up the string.
+Going up, the forces are the same two, so the acceleration is the same $0.192\ \text{m s}^{-2}$ **downwards**, and the tension is again less than the weight. Only during the sharp turn at the bottom does the string pull harder.
+## Angular momentum: the quantity that moments change
+!def Angular momentum about an axis | For a rigid body on the axis, $L = I\omega$. For a particle with momentum $mv$ whose line of motion passes the axis at distance $d$, $L = mvd$. Choose one sense of rotation as positive.
+Force is rate of change of momentum. In the same way $\tau = \dfrac{dL}{dt}$, and for a short blow: moment of the impulse $=$ change in $L$.
+!thm Conservation of angular momentum | If the external forces have no total moment about an axis, $L$ about that axis does not change.
+Notice what it does **not** ask. There may be large external forces, as long as they act through the axis.
+### Worked example 4: a pellet and a hanging rod
+A uniform rod of mass $0.80\ \text{kg}$ and length $0.60\ \text{m}$ hangs from a smooth pivot at its top. A $5.0\ \text{g}$ pellet moving level at $240\ \text{m s}^{-1}$ hits it $0.45\ \text{m}$ below the pivot and stays in. How far does the rod swing?
+!fig {"t":"draw","h":250,"e":["line 60 24 130 24 ink","disc 95 24 6 ink","line 95 24 95 216 t","disc 30 168 5 red","arrow 38 168 84 168 red","text 46 150 red |mv","both 122 24 122 168 dim","text 144 98 dim |d","text 95 238 ink |before","line 240 24 310 24 ink","disc 275 24 6 ink","dash 275 24 275 216 dim","line 275 24 453.5 94.7 t","disc 408.9 77 5 red","arc 275 24 52 270 338.4 gold |φ","text 275 238 ink |highest point"]} | During the hit the pivot pushes on the rod. That push has no moment about the pivot.
+**The hit.** Take the pivot as axis. The pellet brings $L = mvd = 0.0050\times240\times0.45 = 0.540\ \text{kg m}^2\,\text{s}^{-1}$.
+Moment of inertia afterwards: $\tfrac13(0.80)(0.60)^2+0.0050(0.45)^2 = 0.0960+0.0010 = 0.0970\ \text{kg m}^2$.
+$\omega = \dfrac{0.540}{0.0970} = 5.57\ \text{rad s}^{-1}$.
+Kinetic energy now: $\tfrac12L\omega = 1.50\ \text{J}$. The pellet had $144\ \text{J}$, so 99% has become heat.
+**The swing.** Now energy is conserved. The centre of the rod is $0.30\ \text{m}$ down and the pellet $0.45\ \text{m}$ down:
+$1.50 = (0.80\times0.30+0.0050\times0.45)(9.81)(1-\cos\phi) = 2.377(1-\cos\phi)$.
+$\cos\phi = 0.368$, so $\phi = 68^\circ$.
+!warn Two traps in one problem. Momentum is not conserved in the hit, because the pivot pushes. Energy is not conserved in the hit, because the pellet tears its way in. Use angular momentum for the hit and energy for the swing, and never let one equation cover both.
+## Where to hit so that the pivot feels nothing
+Hit a hanging rod with a level impulse $J$ at a depth $x$ below the pivot. Let the pivot give an impulse $P$ in the same direction. The centre of mass is at depth $h$.
+About the pivot: $Jx = I\omega$. For the centre of mass: $J+P = Mh\omega$.
+Put the first in the second:
+$$P = J\left(\frac{Mhx}{I}-1\right).$$
+Hit near the pivot and $P$ is against the blow. Hit far down and $P$ is along it: the top of the rod tries to kick back, and the pivot has to hold it. In between there is a depth where nothing is needed:
+$$x_0 = \frac{I}{Mh}.$$
+This is the **centre of percussion**. For a uniform rod about its end, $x_0 = \dfrac{ML^2/3}{ML/2} = \tfrac23L$. It is why a bat stings when the ball hits the wrong spot. It is also exactly the length of the simple pendulum that swings in time with the body, so you can find the sweet spot of a bat with a stopwatch.
+### Worked example 5: where does a door stop belong?
+A uniform door of mass $18\ \text{kg}$ and width $0.84\ \text{m}$ swings at $2.0\ \text{rad s}^{-1}$ into a stop, and comes to rest. Find the sideways impulse on the hinges if the stop is at the outer edge, and the best place for it.
+$I = \tfrac13(18)(0.84)^2 = 4.23\ \text{kg m}^2$, so $L = 8.47\ \text{kg m}^2\,\text{s}^{-1}$.
+Stop at the edge: $J\times0.84 = 8.47$, so $J = 10.08\ \text{N s}$.
+The door loses the momentum $Mh\omega = 18\times0.42\times2.0 = 15.12\ \text{N s}$. The stop takes $10.08$, so the hinges take $5.04\ \text{N s}$: half as much as the stop.
+Best place: $\tfrac23\times0.84 = 0.56\ \text{m}$ from the hinges. There the stop takes all $15.12\ \text{N s}$ and the hinges are left in peace.
+## From sliding to rolling
+A cue ball is struck through its centre and sets off at $v_0$ without spin. It slides. Friction slows it, and the same friction turns it, until $v = R\omega$. From then on no friction is needed and it rolls on.
+!fig {"t":"chart","x":[0,1.7],"y":[0,8],"h":270,"lx":"time","ly":"speed","xt":[[1,"rolls from here"]],"yt":[[5,"5/7 v₀"],[7,"v₀"]],"fill":[{"f":"7-2*x","g":"5*x","from":0,"to":1,"col":"red"}],"c":[{"p":[[0,7],[1,5],[1.6,5]],"col":"t","lab":"v","at":0.62,"dy":-16},{"p":[[0,0],[1,5]],"col":"gold","lab":"Rω","at":0.5,"dx":20,"dy":16}]} | A ball that starts without spin. The gap between the lines is the speed of slipping, and the shaded area is the length of the skid mark.
+You could write two equations in time. Or take a line along the table as the axis. Friction acts along that line, and weight and normal force cancel. So $L$ about that line is conserved through the whole skid:
+$$mv_0R = mvR+I\omega = (1+k)mvR\quad\Rightarrow\quad v = \frac{v_0}{1+k}.$$
+For a ball, $\tfrac57v_0$. The coefficient of friction does not matter. It decides only how long it takes.
+With spin at the start, just add it: if the ball begins with $\omega_0$ in the rolling sense, $(1+k)mvR = mv_0R+kmR^2\omega_0$. Backspin is a negative $\omega_0$. A ball with enough of it ends with $v<0$. Snooker players call that screwing back.
+Energy lost in the skid: $\dfrac{k}{1+k}\cdot\tfrac12mu^2$, where $u = v_0-R\omega_0$ is the slipping speed at the start. Only the slipping counts.
+### Worked example 6: a spinning wheel set down
+A uniform solid wheel of radius $0.30\ \text{m}$ spins at $40\ \text{rad s}^{-1}$ and is set down gently on a floor with $\mu = 0.25$. Find its final speed, how long and how far it skids, and the energy lost.
+About a line on the floor: $\tfrac12mR^2\omega_0 = \tfrac32mRv$, so $v = \tfrac13R\omega_0 = \tfrac13(12) = 4.0\ \text{m s}^{-1}$.
+Friction drives it forward: $a = \mu g = 2.45\ \text{m s}^{-2}$, so $t = 4.0/2.45 = 1.63\ \text{s}$.
+Distance: $\tfrac12vt = 3.26\ \text{m}$.
+Energy: it had $\tfrac12\left(\tfrac12m\right)(12)^2 = 36m$ and keeps $\tfrac34m(4.0)^2 = 12m$. Two thirds is lost.
+## Pulling inwards: skaters and stars
+A skater who pulls in her arms has no moment acting on her. $I$ falls, so $\omega$ rises: $I_1\omega_1 = I_2\omega_2$. Her kinetic energy can be written
+$$K = \tfrac12I\omega^2 = \frac{L^2}{2I},$$
+with $L$ fixed. So $K$ goes **up** when $I$ goes down. She pays for it: her arms want to fly outwards, and she pulls them in against that.
+For a star that shrinks and keeps its shape and mass, $I\propto R^2$. So $\omega\propto\dfrac1{R^2}$ and the period $T\propto R^2$.
+### Worked example 7: a core collapses
+The core of a dying star has radius $2000\ \text{km}$ and turns once in $30$ minutes. It collapses to a neutron star of radius $11\ \text{km}$ and loses no mass. Find the new period and the factor by which the energy of rotation grows.
+$\dfrac{R_2}{R_1} = \dfrac{11}{2000} = 5.5\times10^{-3}$, and the square is $3.03\times10^{-5}$.
+$T_2 = 1800\times3.03\times10^{-5} = 0.054\ \text{s}$: some 18 turns a second, by a body the size of a city.
+$K = L^2/2I$ grows by $1/(3.03\times10^{-5}) = 33\,000$. Gravity did that work, pulling the matter in. It released far more than this, and most of the rest left the star.
+!exam Round 2 questions are long, and the first marks go to the choice of axis. Write "about the pivot, where the unknown force acts" or "about a line on the table, so friction has no moment". One sentence, and the unknown you were afraid of never appears.
+!exam Keep two checks ready. Put $k = 0$: every rolling answer must turn into that of a body sliding without friction. And ask which energy is larger before you trust a collision: it may never rise unless somebody pulls.
+### Olympiad corner
+#### Two wheels that rub
+Two wheels turn on fixed parallel axles. The first, with $I_1$ and radius $R_1$, spins at $\omega_0$. The second is at rest. Their rims are pressed together until they no longer slip. Is $I_1\omega_0$ shared between them?
+No. Each axle has to hold its wheel in place against the friction at the rim, and those forces have a moment about any axis you choose. Angular momentum is not conserved for the pair.
+Go back to impulses. The friction at the rims gives both wheels the same impulse $J$:
+$$JR_1 = I_1(\omega_0-\omega_1),\qquad JR_2 = I_2\omega_2,\qquad R_1\omega_1 = R_2\omega_2.$$
+For two equal wheels, $\omega_1 = \omega_2 = \tfrac12\omega_0$. They turn in opposite senses, so the total angular momentum has gone from $I\omega_0$ to zero. The bench took it, and passed it to the Earth.
+Compare a disc dropped on a disc on the **same** axle. There every force acts at the axle or between the discs, and $L$ is conserved. Ask about the axles first.
+### Worked example 8: a roller meets a step
+A solid cylinder of radius $0.30\ \text{m}$ rolls towards a step of height $0.060\ \text{m}$. It does not bounce or slip at the edge. How fast must it roll to get up?
+!fig {"t":"draw","h":240,"e":["line 20 212 218 212 ink","line 218 212 218 196 ink","line 218 196 440 196 ink","ring 170 132 80 t","disc 170 132 4 ink","arrow 170 132 268 132 gold |v","disc 218 196 6 red","text 240 218 red |E","dash 170 132 218 196 red","both 196 132 196 196 dim","text 378 160 dim |arm of mv about E: R − h","both 110 212 110 196 dim","text 92 224 dim |h"]} | At the hit, everything turns about the edge E.
+The edge gives a blow of unknown size and direction. So take the edge E as axis.
+Before: the centre moves level at $v$, and its line passes E at a distance $R-h$. $L = Mv(R-h)+\tfrac12MR^2\dfrac vR$.
+After: it turns about E at $\omega'$. $L = \tfrac32MR^2\omega'$. Write $v' = R\omega'$.
+$v' = \dfrac{\frac32R-h}{\frac32R}\,v = \dfrac{0.45-0.06}{0.45}\,v = 0.867v$.
+Climb: $\tfrac34Mv'^2 \ge Mgh$, so $v'^2 \ge \tfrac43(9.81)(0.060) = 0.785$ and $v' \ge 0.886\ \text{m s}^{-1}$.
+$v \ge \dfrac{0.886}{0.867} = 1.02\ \text{m s}^{-1}$.
+A quarter of the energy goes in the bump ($1-0.867^2 = 0.25$), even though the step is only a fifth of the radius.
+!note Going further, and not required: in general, angular momentum is a vector along the axis, and that is how a leaning top stays up. For Round 2 the axis is fixed, or keeps its direction, and plus and minus are enough.
+!key Before you write an equation, look for the force you know least about: friction, a pivot, an edge, a thread. Put the axis where that force acts.
+>>>
+F: $v = \omega R,\quad a = \alpha R$ :: rolling without slipping
+F: $K = \tfrac12(1+k)Mv^2,\quad I = kMR^2$ :: kinetic energy of a rolling body
+F: $a = \dfrac{g\sin\theta}{1+k},\quad \mu \ge \dfrac{k}{1+k}\tan\theta$ :: rolling down a slope, and the friction it needs
+F: $a = \dfrac{F(\cos\theta - r/R)}{(1+k)M}$ :: reel pulled by a thread from the underside
+F: $a = \dfrac{g}{1+I/mr^2}$ :: yo-yo with an axle of radius $r$
+F: $L = I\omega,\quad L = mvd,\quad \tau = \dfrac{dL}{dt}$ :: angular momentum about an axis
+F: $x_0 = \dfrac{I}{Mh}$ :: centre of percussion, $h$ from the pivot to the centre of mass
+F: $v = \dfrac{v_0 + kR\omega_0}{1+k}$ :: final speed after a skid
+W: Using conservation of momentum for a body on a pivot. The pivot pushes during the hit. Only the angular momentum about the pivot is conserved.
+W: Using energy for a hit in which something sticks. Energy comes back only for the swing afterwards.
+W: Writing $f = \mu N$ for a body that rolls without slipping. That friction is only as large as it needs to be, and it does no work.
+W: Saying that the reel must roll away because the thread has to unwind. Look at the contact point: a pull that passes above it brings the reel to you.
+W: Adding the angular momenta of wheels on different fixed axles and keeping the sum constant. The axles push, and those pushes have moments.
+C: [1] A heavy plank lies on two equal round logs that roll on level ground. Nothing slips. While the logs move forward by $1.0\ \text{m}$, the plank moves forward by | $0.5\ \text{m}$ | $1.0\ \text{m}$ | *$2.0\ \text{m}$ | $3.1\ \text{m}$ | The plank moves with the top of each log, which goes at twice the speed of its centre.
+C: [2] A reel has rims of radius $40\ \text{mm}$. Thread comes off the underside of its middle part, of radius $20\ \text{mm}$, and is pulled gently at $60^\circ$ above the table. The reel | *does not roll | rolls towards the hand | rolls away from the hand | rolls one way and then back | $\cos60^\circ = \tfrac12 = r/R$, so the line of the thread passes through the contact point and has no moment about it. Pulled hard enough it will slip where it stands.
+C: [2] A pellet hits a rod that hangs from a pivot, and stays in it. During the hit, which quantity of rod and pellet together is conserved? | momentum | kinetic energy | angular momentum about the middle of the rod | *angular momentum about the pivot | The pivot pushes on the rod with an unknown force. That force has no moment about the pivot itself, and about every other point it has.
+C: [2] What is the least coefficient of friction that lets a thin hoop roll without slipping down a slope of angle $\theta$? | $\tan\theta$ | *$\tfrac12\tan\theta$ | $\tfrac13\tan\theta$ | $\tfrac27\tan\theta$ | $\mu \ge \dfrac{k}{1+k}\tan\theta$ with $k = 1$. A third is for a solid cylinder and two sevenths for a solid ball.
+N: [1] A solid cylinder of mass $2.0\ \text{kg}$ rolls along at $3.0\ \text{m s}^{-1}$. Find its total kinetic energy. Give your answer in J to 3 s.f. = 13.5 ~ 0.05
+N: [2] A solid cylinder and a thin hoop are released together at the top of a slope and roll. How far has the hoop gone when the cylinder has gone $2.40\ \text{m}$? Give your answer in m to 3 s.f. = 1.80 ~ 0.01
+N: [2] A yo-yo of mass $80\ \text{g}$ has a moment of inertia of $3.2\times10^{-5}\ \text{kg m}^2$ and an axle of radius $4.0\ \text{mm}$. Using $g = 9.81\ \text{m s}^{-2}$, find its acceleration as it runs down its string. Give your answer in m s⁻² to 3 s.f. = 0.377 ~ 0.002
+N: [2] A reel of mass $0.50\ \text{kg}$ has rims of radius $50\ \text{mm}$ and $I = 0.50MR^2$. Thread comes off the underside of its middle part, of radius $20\ \text{mm}$, and is pulled level with $2.0\ \text{N}$. It rolls without slipping. Find its acceleration. Give your answer in m s⁻² to 3 s.f. = 1.60 ~ 0.01
+X: [2] A solid cylinder of mass $M$ falls while a string wound round it unrolls. The top of the string is fixed. Find the tension in the string. (in M,g) = M*g/3
+N: [2] A uniform door of mass $12\ \text{kg}$ and width $0.90\ \text{m}$ hangs still on smooth hinges. An $8.0\ \text{g}$ pellet at $300\ \text{m s}^{-1}$ hits it at right angles, $0.70\ \text{m}$ from the hinges, and stays in. Find the angular speed of the door. Give your answer in rad s⁻¹ to 3 s.f. = 0.518 ~ 0.003
+C: [3] The core of a star shrinks to $\tfrac1{100}$ of its radius, with the same mass and the same inner shape, and no moment acts on it. Its energy of rotation | stays the same | grows $100$ times | *grows $10^4$ times | grows $10^8$ times | $L$ is fixed and $I$ falls by $10^4$, so $K = L^2/2I$ grows by $10^4$. The factor $10^8$ squares $\omega$ and forgets that $I$ fell.
+C: [3] A solid ball is sent along a table at $v_0$ with backspin $\omega_0$. After the skid it stands quite still. Then $R\omega_0$ was | *$\tfrac52v_0$ | $v_0$ | $\tfrac25v_0$ | $\tfrac75v_0$ | About a line on the table, $mv_0R - \tfrac25mR^2\omega_0 = 0$. With $R\omega_0 = v_0$ the ball would still roll on, at $\tfrac37v_0$.
+X: [3] A uniform rod of mass $M$ and length $L$ is at rest and free to turn about one end. A pellet of mass $m$ and speed $v$ hits it at right angles, a distance $d$ from that end, and stays in. Find the angular speed just afterwards. (in M,L,m,v,d) = m*v*d/(M*L^2/3+m*d^2)
+N: [3] A uniform rod of mass $0.50\ \text{kg}$ and length $1.2\ \text{m}$ hangs from a smooth pivot at its top. A $0.10\ \text{kg}$ lump of clay moving level at $9.0\ \text{m s}^{-1}$ hits its lowest end and sticks. Using $g = 9.81\ \text{m s}^{-2}$, find the greatest angle the rod makes with the vertical. Give your answer in degrees to 3 s.f. = 50.8 ~ 0.3
+N: [3] A solid cylinder slides on to a level floor at $6.0\ \text{m s}^{-1}$ without turning, its axis at right angles to its motion. The coefficient of friction is $0.20$ and $g = 9.81\ \text{m s}^{-2}$. How long does it take until it rolls without slipping? Give your answer in s to 3 s.f. = 1.02 ~ 0.01
+N: [3] The core of a star has radius $4.0\times10^6\ \text{m}$ and turns once in $20$ minutes. It collapses to a radius of $12\ \text{km}$, keeping its mass and the way it is spread out. Find the new period. Give your answer in ms to 3 s.f. = 10.8 ~ 0.1
+X: [3] A reel of mass $M$, rim radius $R$ and moment of inertia $I$ rolls without slipping. Thread comes off the top of its middle part, of radius $r$, and is pulled level with a force $F$. Find its acceleration. (in F,M,I,R,r) = F*(1+r/R)/(M+I/R^2)
+Q: [3] Thread comes off the underside of the middle part (radius $r$) of a reel with rims of radius $R$ and is pulled with a force $F$ at an angle $\theta$ above a level table. The reel has mass $M$ and moment of inertia $I$ about its axis and does not slip. Find its acceleration, and say for which angles it rolls towards the hand.
++ takes moments about the contact point, where friction and the normal force have none :: contact point|point of contact|instantaneous|about P
++ moment of the pull is F(R cos θ − r) :: R cos θ - r|R cosθ - r|Rcosθ - r|R cos θ − r|Rcosθ−r|R cosθ − r
++ moment of inertia about the contact point is I + MR^2 :: I + MR|I+MR|parallel axis
++ uses a = Rα to get a = FR(R cos θ − r)/(I + MR^2) :: a = Rα|a = R α|a = αR|α = a/R|acceleration
++ rolls towards the hand if cos θ > r/R, away if cos θ < r/R :: cos θ > r/R|cosθ > r/R|towards|greater than r/R
+A: Take moments about the contact point. It is at rest, and friction and the normal force act there, so neither has a moment. The line of the thread is $r$ from the centre, and the parallel line through the contact point is $R\cos\theta$ from the centre, so the moment of the pull is $F(R\cos\theta - r)$. By the parallel axis theorem the moment of inertia about the contact point is $I + MR^2$. So $F(R\cos\theta - r) = (I+MR^2)\alpha$, and with $a = R\alpha$, $a = \dfrac{FR(R\cos\theta - r)}{I+MR^2}$ towards the hand. It is positive when $\cos\theta > r/R$: the reel comes to the hand. For steeper pulls it rolls away, and at $\cos\theta = r/R$ it does not roll.
+C: [4] Two equal discs turn on fixed parallel axles. One spins with angular momentum $L_0$ and the other is at rest. Their rims are pressed together until slipping stops. The total angular momentum is then | $L_0$ | $\tfrac12L_0$ | $\tfrac14L_0$ | *$0$ | Equal and opposite impulses at the rims leave them turning at $\tfrac12\omega_0$ each, in opposite senses. The forces at the axles have a moment, so $L_0$ is not kept.
+C: [4] A thin hoop spins fast about its axis and is set down gently on a rough floor with no forward speed. By the time it rolls, what fraction of its kinetic energy has been lost? | $\tfrac14$ | *$\tfrac12$ | $\tfrac23$ | $\tfrac34$ | $mR^2\omega_0 = 2mRv$ gives $v = \tfrac12R\omega_0$. The energy falls from $\tfrac12mR^2\omega_0^2$ to $mv^2 = \tfrac14mR^2\omega_0^2$. Two thirds is for a solid disc.
+N: [4] A thin hoop of radius $0.35\ \text{m}$ rolls towards a step $0.10\ \text{m}$ high. It does not slip or bounce at the edge. Using $g = 9.81\ \text{m s}^{-2}$, find the least speed at which it gets up the step. Give your answer in m s⁻¹ to 3 s.f. = 1.16 ~ 0.01
+X: [4] Two wheels turn on fixed parallel axles. The first has radius $a$ and moment of inertia $A$ and spins at $w$. The second has radius $b$ and moment of inertia $B$ and is at rest. Their rims are pressed together until slipping stops. Find the final angular speed of the first wheel. (in A,B,a,b,w) = w*A*b^2/(A*b^2+B*a^2)
+Q: [4] A solid ball of mass $m$ and radius $R$ is sent along a rough level table at $v_0$ without spin. (a) Show that it finally rolls at $\tfrac57v_0$, whatever the coefficient of friction $\mu$. (b) Find the fraction of its energy that is lost. (c) Find how far it slides.
++ about a line on the table along the path, friction has no moment, so L is conserved :: no moment|no torque|angular momentum is conserved|conserved
++ m v0 R = m v R + (2/5) m R^2 ω :: 2/5|0.4|\frac25|7/5
++ with v = Rω this gives v = 5v0/7 :: v = Rω|v = ωR|v=Rω|5/7
++ final energy is (7/10) m v^2 = (5/7) of the initial energy :: 7/10|0.7|7/5
++ fraction lost is 2/7 :: 2/7|0.286|29%
++ deceleration μg, so v0^2 − v^2 = 2μg s and s = 12 v0^2/(49 μg) :: 12|μg|v^2 = u^2|24/49
+A: (a) Take moments about a line on the table along which the ball moves. Friction acts along this line, and the weight and the normal force cancel, so the angular momentum about it is conserved: $mv_0R = mvR + \tfrac25mR^2\omega$. When it rolls, $v = R\omega$, so $v_0 = \tfrac75v$ and $v = \tfrac57v_0$. The coefficient $\mu$ does not appear. (b) Finally $K = \tfrac12mv^2(1+\tfrac25) = \tfrac7{10}m\cdot\tfrac{25}{49}v_0^2 = \tfrac57\left(\tfrac12mv_0^2\right)$, so $\tfrac27$ is lost. (c) The ball slows at $\mu g$: $v_0^2-\tfrac{25}{49}v_0^2 = 2\mu gs$, so $s = \dfrac{12v_0^2}{49\mu g}$.
+Q: [4] A rigid body of mass $M$ hangs at rest from a smooth pivot. Its centre of mass is $h$ below the pivot, and its moment of inertia about the pivot is $I$. It is struck by a level impulse $J$ at a depth $x$. (a) Find the impulse that the pivot gives. (b) Show that it is zero at one depth, and find it for a uniform rod of length $L$. (c) Explain why a door stop should not be put at the outer edge of a door.
++ moment of impulse about the pivot: J x = I ω :: Jx = Iω|J x = I ω|Jx=Iω|moment of the impulse|angular momentum
++ momentum of the centre of mass: J + P = M h ω :: Mhω|M h ω|centre of mass|momentum
++ P = J(Mhx/I − 1) :: Mhx/I|M h x/I|Mhx
++ P = 0 at x = I/(Mh) :: I/(Mh)|I/Mh|zero
++ uniform rod: x = 2L/3 :: 2L/3|2/3|two thirds
++ a stop at the edge is not at this depth, so the hinges take a large impulse each time :: hinge|hinges|loosen|damage
+A: (a) About the pivot only $J$ has a moment: $Jx = I\omega$. The centre of mass moves at $h\omega$, so with a pivot impulse $P$ in the direction of $J$: $J+P = Mh\omega$. Hence $P = J\left(\dfrac{Mhx}{I}-1\right)$. (b) $P = 0$ when $x = \dfrac{I}{Mh}$. For a uniform rod $I = \tfrac13ML^2$ and $h = \tfrac12L$, so $x = \tfrac23L$. (c) A door is like a rod seen from above. A stop at two thirds of its width stops it with no sideways blow at the hinges. At the outer edge, $x = L$ and $P = \tfrac12J$, so every bang pulls at the hinges with half the impulse of the stop, and in time they work loose.
+Q: [5] A uniform rod of mass $M$ and length $L$ hangs from a smooth pivot at its top. A pellet of mass $m$ moving level at $v$ hits its lowest end and stays in. (a) Explain why momentum is not conserved in the hit, and what is. (b) Find the angular speed just after it. (c) Show that the fraction of the kinetic energy that is left is $\dfrac{3m}{M+3m}$. (d) Find the least $v$ that carries the rod right over the top, for $m$ much less than $M$.
++ the pivot exerts an external force during the hit, so momentum is not conserved :: pivot|external force
++ that force has no moment about the pivot, so angular momentum about the pivot is conserved :: angular momentum|no moment|no torque
++ m v L = (M L^2/3 + m L^2) ω :: ML^2/3|M/3|\frac13|1/3
++ ω = 3mv/((M + 3m)L) :: 3mv|3 m v
++ kinetic energy after is L²/2I, and the ratio to ½mv² is 3m/(M + 3m) :: 3m/(M|ratio|fraction
++ to go over the top it needs the energy to lift the centre by L: ½ I ω² = M g L :: MgL|M g L|energy is conserved
++ v = (M/m) sqrt(2gL/3) :: 2gL/3|sqrt|√
+A: (a) The pivot pushes on the rod during the hit, and this external force changes the momentum. It acts at the pivot, so it has no moment about the pivot, and the angular momentum about the pivot is conserved. (b) $mvL = \left(\tfrac13ML^2+mL^2\right)\omega$, so $\omega = \dfrac{3mv}{(M+3m)L}$. (c) Afterwards $K = \dfrac{(mvL)^2}{2I} = \dfrac{m^2v^2L^2}{2L^2(M+3m)/3} = \dfrac{3m}{M+3m}\cdot\tfrac12mv^2$. (d) From now on energy is conserved. For $m\ll M$ the centre of the rod must rise by $L$: $\tfrac12\cdot\tfrac13ML^2\omega^2 = MgL$, so $\omega^2 = 6g/L$. With $\omega = 3mv/(ML)$, $v = \dfrac Mm\sqrt{\dfrac{2gL}{3}}$.
+Q: [5] The core of a star has mass $2.8\times10^{30}\ \text{kg}$ and radius $3.0\times10^6\ \text{m}$ and turns once in $900\ \text{s}$. It collapses to a uniform ball of radius $12\ \text{km}$. Treat it as a uniform ball throughout, and take $G = 6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$. (a) Find the new period. (b) Find the new energy of rotation and the factor by which it has grown. (c) Say where this energy came from, and compare it with $GM^2/R$. (d) Show that matter at the equator is not thrown off.
++ no external moment, so I ω is conserved :: angular momentum|conserved|no moment|no torque
++ I is proportional to R^2, so the period is proportional to R^2 :: R^2|R²|squared
++ T = 900 × (12/3000)^2 = 0.0144 s :: 0.0144|0.014|14.4 ms|14 ms
++ ω = 436 rad/s and I = 1.61 × 10^38 kg m² :: 436|1.61
++ K = 1.5 × 10^43 J :: 1.5 × 10^43|1.53|10^43|10^{43}
++ it has grown by (R1/R2)^2 = 62 500 :: 62 500|62500|6.25|6.3
++ work done by gravity as the matter falls in, about 4 × 10^46 J, is thousands of times more :: gravity|gravitational|10^46|10^{46}
++ needed ω²R = 2.3 × 10^9, available g = GM/R² = 1.3 × 10^12 m/s² :: 10^12|10^{12}|10^9|10^{9}|less than g|centripetal
+A: (a) Nothing exerts a moment on the star, so $I\omega$ is conserved. With $I = \tfrac25MR^2$, $\omega\propto1/R^2$ and $T\propto R^2$: $T = 900\left(\dfrac{12}{3000}\right)^2 = 0.0144\ \text{s}$. (b) $\omega = 2\pi/T = 436\ \text{rad s}^{-1}$ and $I = 0.4(2.8\times10^{30})(1.2\times10^4)^2 = 1.61\times10^{38}\ \text{kg m}^2$, so $K = \tfrac12I\omega^2 = 1.5\times10^{43}\ \text{J}$. Since $K = L^2/2I$, it grew by $(R_1/R_2)^2 = 250^2 = 62\,500$. (c) Gravity did the work as the matter fell inwards. $GM^2/R = 4.4\times10^{46}\ \text{J}$, about three thousand times as much, so the spin took only a tiny share. (d) At the equator the matter needs $\omega^2R = 2.3\times10^9\ \text{m s}^{-2}$, and gravity can supply $GM/R^2 = 1.3\times10^{12}\ \text{m s}^{-2}$, over five hundred times more.

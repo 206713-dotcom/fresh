@@ -1,0 +1,185 @@
+== b1-6-3
+S: Charge two plates from a twelve-volt battery, take the battery away, pull the plates apart, and the voltage climbs past a thousand. Nothing was plugged in. Questions on capacitors look like circuit questions, but the good ones are about energy: who pushed, who paid, and where the rest went. This lesson keeps those accounts for moving plates, for capacitors that share, for leaks, and for the slow climb and sudden drop that makes a lamp flash.
+<<<
+## Twelve volts becomes twelve hundred
+Two metal plates, each of area $0.020\ \text{m}^2$, lie $0.10\ \text{mm}$ apart. Touch them for a moment to a $12\ \text{V}$ battery. Take the battery away. Now lift one plate by an insulating handle until the gap is $10\ \text{mm}$. A voltmeter that draws no charge now reads about $1200\ \text{V}$.
+No charge was added: the plates have been alone since the battery left. What changed is how far apart the charges are. Early experimenters used this trick to detect voltages far too small for their instruments: charge the plates while they nearly touch, then pull.
+Energy has gone up by a hundred times as well. There is only one place it can have come from, and that is the arm that lifted the plate. We will check that to three figures below.
+## Where ε₀A/d comes from
+!def Capacitance | The charge stored for each volt, $C=\dfrac{Q}{V}$, in farads. $Q$ is the charge on one plate; the other carries $-Q$.
+A large sheet with charge spread evenly gives a uniform field $\dfrac{Q}{2\varepsilon_0A}$ on each side of it. Between two plates with $+Q$ and $-Q$ the two fields point the same way and add. Outside they cancel. So in the gap
+$$E=\frac{Q}{\varepsilon_0A},\qquad V=Ed=\frac{Qd}{\varepsilon_0A},\qquad C=\frac{\varepsilon_0A}{d}.$$
+Here $\varepsilon_0=8.85\times10^{-12}\ \text{F m}^{-1}$, and the gap must be small compared with the width of the plates, so that the edges do not matter. An insulator that fills the gap multiplies $C$ by its relative permittivity $\varepsilon_r$.
+!key For a fixed charge the field in the gap does not depend on the distance between the plates. Move them apart and $E$ stays put while $V=Ed$ grows.
+### Worked example 1: the plates of an old radio
+A tuning capacitor has $11$ thin plates, $0.50\ \text{mm}$ apart. Every second plate is joined to one terminal and the rest to the other. Turning a knob makes them overlap by up to $12\ \text{cm}^2$. Find the greatest capacitance.
+Count gaps, not plates: $11$ plates have $10$ gaps.
+Each gap lies between a plate of one terminal and a plate of the other, so the gaps are in parallel and add.
+$C=\dfrac{10\varepsilon_0A}{d}=\dfrac{10(8.85\times10^{-12})(12\times10^{-4})}{0.50\times10^{-3}}=2.1\times10^{-10}\ \text{F}$, or $210\ \text{pF}$.
+## The pull between the plates
+Opposite charges attract, so the plates pull on each other. How hard? The tempting answer is $QE$. It is twice too big. The field $E$ in the gap comes from both plates, and a plate does not pull itself. Each plate sits in the field of the other one alone, which is $\tfrac12E$:
+$$F=Q\cdot\tfrac12E=\frac{Q^2}{2\varepsilon_0A}=\tfrac12\varepsilon_0A\frac{V^2}{d^2}.$$
+The first form has no $d$ in it. If the plates are isolated, the force stays the same however far you pull (until the gap is no longer small). So the work is just force times distance.
+Check it with the opening puzzle. $C=\dfrac{\varepsilon_0A}{d}=1.77\times10^{-9}\ \text{F}$ and $Q=12C=2.12\times10^{-8}\ \text{C}$. The force is $F=\dfrac{Q^2}{2\varepsilon_0A}=1.27\times10^{-3}\ \text{N}$, and over $9.9\ \text{mm}$ the work is $1.26\times10^{-5}\ \text{J}$. The stored energy, $\tfrac12QV$, goes from $1.27\times10^{-7}$ to $1.27\times10^{-5}\ \text{J}$, a rise of $1.26\times10^{-5}\ \text{J}$. The arm paid for all of it.
+!fig {"t":"draw","h":240,"e":["line 60 70 240 70 red","line 60 120 240 120 blue","text 150 52 red |+Q","text 150 140 blue |−Q","arrow 90 74 90 116 green","arrow 130 74 130 116 green","arrow 170 74 170 116 green","arrow 210 74 210 116 green","text 150 190 ink |E, V","line 280 30 460 30 red","line 280 180 460 180 blue","text 370 14 red |+Q","text 370 198 blue |−Q","arrow 310 34 310 176 green","arrow 350 34 350 176 green","arrow 390 34 390 176 green","arrow 430 34 430 176 green","text 370 224 ink |same E, 3V"]} | Isolated plates pulled to three times the gap. The field lines only get longer, so the voltage grows in step.
+### Worked example 2: weighing with volts
+One plate of area $0.010\ \text{m}^2$ hangs from a balance $4.0\ \text{mm}$ above a fixed plate. $2.0\ \text{kV}$ is put across them. By how much does the balance reading change?
+$E=\dfrac{V}{d}=\dfrac{2000}{4.0\times10^{-3}}=5.0\times10^5\ \text{V m}^{-1}$.
+$F=\tfrac12\varepsilon_0AE^2=\tfrac12(8.85\times10^{-12})(0.010)(5.0\times10^5)^2=1.11\times10^{-2}\ \text{N}$.
+Divide by $g$: the reading rises by $1.1\ \text{g}$. An ordinary kitchen balance could measure $\varepsilon_0$.
+## The same pull with the battery left on
+Leave the battery joined and the story changes. Now $V$ is fixed. Pull the plates to twice the distance: $C$ halves, so $Q=CV$ halves, and the stored energy $\tfrac12CV^2$ also halves.
+That looks wrong. You pulled, you did work, and the store went down. Keep the accounts for all three.
+### Worked example 3: who paid whom?
+A capacitor $C$ stays joined to a battery $V$ while its plates are pulled slowly from $d$ to $2d$. Find the work done by the hand.
+Stored energy: from $\tfrac12CV^2$ to $\tfrac14CV^2$, a fall of $\tfrac14CV^2$.
+Battery: charge $\tfrac12CV$ is pushed back into it at voltage $V$, so the battery receives $\tfrac12CV^2$.
+Energy is conserved: hand $=$ gain of battery $+$ gain of store $=\tfrac12CV^2-\tfrac14CV^2=\tfrac14CV^2$.
+Check with the force, which now falls as the gap grows: $\displaystyle\int_d^{2d}\frac{\varepsilon_0AV^2}{2x^2}\,dx=\frac{\varepsilon_0AV^2}{2}\left(\frac1d-\frac1{2d}\right)=\frac{\varepsilon_0AV^2}{4d}=\tfrac14CV^2$.
+| From $d$ to $2d$ | isolated | battery on |
+| charge | same | halves |
+| voltage | doubles | same |
+| field | same | halves |
+| stored energy | doubles | halves |
+| work by the hand | $\tfrac12CV^2$ | $\tfrac14CV^2$ |
+!warn Before you write a formula, ask which quantity is fixed. Isolated: use $\dfrac{Q^2}{2C}$. Battery on: use $\tfrac12CV^2$. Using the wrong one turns "doubles" into "halves".
+!fig {"t":"chart","x":[0,3.4],"y":[0,1.25],"h":270,"lx":"gap","ly":"force","xt":[[1,"d"],[2,"2d"],[3,"3d"]],"yt":[[1,"F"],[0.25,"¼F"]],"c":[{"f":"1","from":1,"col":"blue","lab":"isolated","at":2.6,"dx":0,"dy":-12},{"f":"1/x^2","from":1,"col":"red","lab":"battery on","at":2.6,"dx":8,"dy":-18}],"fill":[{"f":"1/x^2","from":1,"to":2,"col":"red"}],"pts":[{"x":1,"y":1,"col":"ink"},{"x":2,"y":0.25,"col":"red","drop":1}]} | The pull between the plates as they move apart. The area under a line is the work done by the hand.
+### Sliding in an insulator
+An insulator between the plates is pulled in by the field. Its molecules stretch a little, and the near side of the slab takes the sign opposite to the plate beside it. Those surface charges cancel part of the field, so for the same $Q$ the voltage falls by the factor $\varepsilon_r$.
+Keep the same two accounts. Isolated: $C$ grows, $\dfrac{Q^2}{2C}$ shrinks, and the lost energy is work done on whoever lets the slab in gently. Battery on: the battery sends extra charge $(\varepsilon_r-1)CV$ and gives $(\varepsilon_r-1)CV^2$. Half of that goes into the store and half into pulling the slab. In both cases the slab is drawn in, not pushed out.
+## Sharing always costs energy
+Join two charged capacitors and charge runs until their voltages agree. Charge is conserved. Energy is not kept in the capacitors: some always goes to heat in the wires, or into a spark.
+Join $C_1$ at $V_1$ to $C_2$ at $V_2$, plus to plus. The common voltage is $V=\dfrac{C_1V_1+C_2V_2}{C_1+C_2}$. Put that into the energies and tidy up:
+$$\text{energy lost}=\frac12\,\frac{C_1C_2}{C_1+C_2}\,(V_1-V_2)^2.$$
+Two lumps of clay of masses $m_1$ and $m_2$ that collide and stick lose $\tfrac12\dfrac{m_1m_2}{m_1+m_2}(u_1-u_2)^2$. It is the same equation: charge plays the part of momentum, capacitance of mass, and voltage of velocity. The loss does not contain the resistance of the wires. A thin wire only makes it happen more slowly.
+### Worked example 4: the wrong way round
+A $4.0\ \mu\text{F}$ capacitor at $50\ \text{V}$ is joined to a $6.0\ \mu\text{F}$ capacitor at $30\ \text{V}$, with the plus of each to the minus of the other. Find the final voltage and the energy lost.
+Charges on the two plates that are joined: $+200\ \mu\text{C}$ and $-180\ \mu\text{C}$. The total is $+20\ \mu\text{C}$.
+It is shared by $10\ \mu\text{F}$ in parallel: $V=\dfrac{20}{10}=2.0\ \text{V}$.
+Energy before: $\tfrac12(4.0)(50)^2+\tfrac12(6.0)(30)^2=5000+2700=7700\ \mu\text{J}$.
+Energy after: $\tfrac12(10)(2.0)^2=20\ \mu\text{J}$.
+Lost: $7680\ \mu\text{J}$. The formula agrees, with $V_2=-30\ \text{V}$: $\tfrac12(2.4)(80)^2=7680\ \mu\text{J}$. A head-on crash, with almost everything gone.
+## Networks: look for the island
+Part of a circuit that is joined to the rest only through capacitors is an island. No charge can get on or off it, so its total charge stays what it was at the start, usually zero. Together with symmetry that settles most networks.
+!fig {"t":"draw","h":268,"e":["line 40 125 90 125 ink","line 90 125 150 65 ink","line 90 125 150 185 ink","line 168 47 240 20 ink","line 168 203 240 230 ink","line 240 20 300 47 ink","line 240 230 300 203 ink","line 318 65 380 125 ink","line 318 185 380 125 ink","line 380 125 430 125 ink","line 240 20 240 115 dim","line 240 135 240 230 dim","line 222 115 258 115 t","line 222 135 258 135 t","text 280 126 t |C_5","box 145 40 28 30 ink |C","box 145 180 28 30 ink |C","box 295 40 28 30 ink |C","box 295 180 28 30 ink |C","disc 240 20 5 red","disc 240 230 5 red","text 222 12 red |P","text 240 250 red |Q","text 30 110 ink |A","text 440 110 ink |B"]} | The bridge. With four equal capacitors round the outside, P and Q are at the same potential, so nothing sits on the fifth.
+In the bridge above, the top pair and the bottom pair divide the voltage in the same ratio, so P and Q are level. The middle capacitor has no voltage across it and no charge. Take it out, whatever its size. What is left is two branches of $\tfrac12C$ in parallel: $C$.
+The general test is $\dfrac{C_1}{C_2}=\dfrac{C_3}{C_4}$ for the two branches, the same as for a balanced bridge of resistors.
+### Worked example 5: a cube of capacitors
+Twelve equal capacitors $C$ form the edges of a cube. Find the capacitance between two opposite corners.
+Put charge $Q$ in at the first corner. Three alike edges leave it, so each takes $\tfrac13Q$.
+At the next corners each edge meets two alike, so those take $\tfrac16Q$ each: six edges in the middle layer. (The corner is an island. It started neutral, so what arrives on one plate must be matched by the others.)
+The last three edges carry $\tfrac13Q$ each.
+Walk along any path and add voltages: $V=\dfrac{Q}{3C}+\dfrac{Q}{6C}+\dfrac{Q}{3C}=\dfrac{5Q}{6C}$.
+So $C_{\text{cube}}=\dfrac QV=\dfrac65C$. The cube of resistors gives $\tfrac56R$, and capacitors turn the fraction over, because they add the other way.
+## Charging through a resistor
+Close the switch on a supply $\mathcal{E}$, a resistor $R$ and an empty capacitor $C$. Two sentences describe everything: at first the capacitor has no voltage, so the current is $\mathcal{E}/R$, and at the end there is no current, so the capacitor has all of $\mathcal{E}$. In between, $\mathcal{E}=IR+V$ with $I=C\dfrac{dV}{dt}$:
+$$\frac{dV}{dt}=\frac{\mathcal{E}-V}{RC}.$$
+The rate is proportional to what is left to go. So the gap $\mathcal{E}-V$ decays exponentially:
+$$\mathcal{E}-V=(\mathcal{E}-V_0)\,e^{-t/RC}.$$
+This one line covers charging, discharging ($\mathcal{E}=0$) and everything that starts part way ($V_0$). In every stretch of $0.69RC$ the gap halves.
+!key Write exponentials as "the gap to the final value". Time to go from $V_1$ to $V_2$ on the way to $\mathcal{E}$: $\;t=RC\ln\dfrac{\mathcal{E}-V_1}{\mathcal{E}-V_2}$.
+In a circuit with more parts, look at the two ends before you write any exponential. Just after the switch closes, an empty capacitor behaves like a piece of wire. A long time later, every capacitor behaves like a break. Those two pictures need only Ohm's law, they often answer the whole question, and they check the formula if you do need one.
+### Worked example 6: a straight line from a curve
+A $220\ \mu\text{F}$ capacitor is discharged through an unknown resistor. Find the resistance.
+| $t$ / s | $0$ | $20$ | $40$ | $60$ | $80$ |
+| $V$ / V | $9.00$ | $6.65$ | $4.91$ | $3.63$ | $2.68$ |
+| $\ln(V/\text{V})$ | $2.197$ | $1.895$ | $1.591$ | $1.289$ | $0.986$ |
+$V=V_0e^{-t/RC}$, so $\ln V=\ln V_0-\dfrac{t}{RC}$: a straight line of gradient $-\dfrac1{RC}$.
+Each step of $20\ \text{s}$ lowers $\ln V$ by about $0.303$, so the points do lie on a line.
+Gradient $=\dfrac{0.986-2.197}{80}=-0.01514\ \text{s}^{-1}$, so $RC=66.1\ \text{s}$.
+$R=\dfrac{66.1}{220\times10^{-6}}=3.0\times10^5\ \Omega$.
+!fig {"t":"chart","x":[0,90],"y":[0,2.6],"h":260,"lx":"t / s","ly":"ln V","xt":[[20,"20"],[40,"40"],[60,"60"],[80,"80"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"2.197-0.01514*x","col":"t"}],"pts":[{"x":0,"y":2.197,"col":"red"},{"x":20,"y":1.895,"col":"red"},{"x":40,"y":1.591,"col":"red"},{"x":60,"y":1.289,"col":"red"},{"x":80,"y":0.986,"col":"red"}]} | The discharge as a straight line. Use the whole length of the line for the gradient.
+## Filling at a steady current
+Not every source is a battery behind a resistor. A solar cell in steady light gives a nearly constant current. Then the charge is $Q=It$ and the voltage climbs in a straight line, $V=V_0+\dfrac{It}{C}$, with no exponential anywhere.
+Emptying can be different again. A circuit that takes constant power $P$ needs more current as the voltage falls, since $I=P/V$. Do not hunt for a formula for $V$. Use energy: the time it runs is $\dfrac{C(V_1^2-V_2^2)}{2P}$.
+Suppose $22\ \text{F}$ is filled from $0.90\ \text{V}$ to $2.70\ \text{V}$ at $0.11\ \text{A}$. That takes $\dfrac{22\times1.80}{0.11}=360\ \text{s}$. Emptied again at a steady $4.0\ \text{mW}$ it gives $\tfrac12(22)(2.70^2-0.90^2)=71\ \text{J}$, which lasts nearly five hours. Notice how little is thrown away by stopping at a third of the voltage: only one ninth of the energy is left behind.
+## A capacitor that leaks into itself
+No insulator is perfect. Fill the gap with material of resistivity $\rho$ and relative permittivity $\varepsilon_r$. It is a capacitor $C=\dfrac{\varepsilon_r\varepsilon_0A}{d}$ with its own resistor $R=\dfrac{\rho d}{A}$ across it. Multiply:
+$$RC=\rho\,\varepsilon_r\,\varepsilon_0.$$
+Area and thickness have gone. A thumbnail and a football pitch of the same plastic lose their charge in the same time.
+### Worked example 7: overnight
+A plastic film has $\rho=1.0\times10^{15}\ \Omega\,\text{m}$ and $\varepsilon_r=2.2$. About how long does a capacitor made of it hold its charge?
+$RC=(1.0\times10^{15})(2.2)(8.85\times10^{-12})=1.9\times10^4\ \text{s}$, a little over five hours.
+To fall to one tenth takes $RC\ln10=2.3RC$, about twelve and a half hours. Left overnight, it is nearly flat by morning, whatever its size.
+## Slow up, sudden down
+Put a neon lamp across a capacitor that charges through a large resistor. Below its striking voltage the lamp is an open switch. At that voltage it conducts well, empties the capacitor in a moment, and goes out when the voltage has dropped to a lower value. Then the climb begins again. The voltage against time looks like the teeth of a saw.
+!fig {"t":"chart","x":[0,3.3],"y":[0,160],"h":280,"lx":"time","ly":"V / V","yt":[[60,"60"],[90,"90"],[150,"150"]],"c":[{"f":"150","col":"dim","dash":1},{"f":"150-90*exp(-0.405*x)","to":1,"col":"t"},{"p":[[1,90],[1.03,60]],"col":"red"},{"f":"150-90*exp(-0.405*(x-1.03))","from":1.03,"to":2.03,"col":"t"},{"p":[[2.03,90],[2.06,60]],"col":"red"},{"f":"150-90*exp(-0.405*(x-2.06))","from":2.06,"to":3.06,"col":"t"},{"p":[[3.06,90],[3.09,60]],"col":"red"},{"f":"150-90*exp(-0.405*x)","from":1,"to":3.1,"col":"dim","dash":1}]} | The lamp strikes at 90 V and goes out at 60 V. The dashed curve is where the voltage would have gone.
+### Worked example 8: how often does it flash?
+The supply is $150\ \text{V}$, $R=1.0\ \text{M}\Omega$ and $C=0.47\ \mu\text{F}$. The lamp strikes at $90\ \text{V}$ and goes out at $60\ \text{V}$. Find the number of flashes per second and the energy of each.
+On the way up the capacitor is heading for $150\ \text{V}$. The gap goes from $150-60=90\ \text{V}$ to $150-90=60\ \text{V}$.
+$T=RC\ln\dfrac{90}{60}=(0.47)(0.405)=0.19\ \text{s}$, so about $5$ flashes each second.
+Energy of a flash: $\tfrac12C(90^2-60^2)=\tfrac12(0.47\times10^{-6})(4500)=1.1\times10^{-3}\ \text{J}$.
+Check the sense: if the striking voltage were above $150\ \text{V}$ the logarithm would have no value, and the lamp would never flash.
+!exam In Round 1 write the fixed quantity first: "isolated, so $Q$ constant". It costs four words, it is often a mark, and it stops the commonest error in this topic. For a log graph, say what you plot and what the gradient means before you read any numbers.
+### Olympiad corner
+A resistor made of a capacitor. A switch flicks a capacitor $C$ from a supply at voltage $V$ to a load at $0$ and back again, $f$ times a second. Each trip carries charge $CV$. So the mean current is $I=fCV$, and as far as the supply can tell it is feeding a resistance
+$$R=\frac VI=\frac1{fC}.$$
+With $C=10\ \text{pF}$ and $f=100\ \text{kHz}$ that is $1.0\ \text{M}\Omega$, from something too small to see. Chips are full of these, because a tiny capacitor and a clock are easier to make accurately than a large resistor.
+Now look at the energy. In each trip the supply gives $CV^2$. Half becomes heat while charging, and the other half when the capacitor empties. Per second that is $fCV^2=V^2/R$, exactly what a real resistor $R$ would turn to heat. The sharing loss that seemed like a nuisance is what makes the disguise perfect.
+Use it on the lamp above: it takes charge $C(90-60)$ about five times a second, a mean current of some $74\ \mu\text{A}$. Compare that with the current through the resistor, which runs from $90\ \mu\text{A}$ just after a flash down to $60\ \mu\text{A}$ just before the next. The mean fits between them, as it must.
+>>>
+F: $C=\dfrac{\varepsilon_r\varepsilon_0A}{d},\quad E=\dfrac{Q}{\varepsilon_0A}$ (empty gap) :: parallel plates, gap much smaller than the width
+F: $F=\dfrac{Q^2}{2\varepsilon_0A}=\tfrac12\varepsilon_0A\dfrac{V^2}{d^2}$ :: pull between the plates: half of $QE$
+F: $\text{lost}=\dfrac12\,\dfrac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$ :: energy lost when two capacitors are joined, plus to plus
+F: $\mathcal{E}-V=(\mathcal{E}-V_0)e^{-t/RC}$ :: charging or discharging from any start
+F: $t=RC\ln\dfrac{\mathcal{E}-V_1}{\mathcal{E}-V_2}$ :: time from $V_1$ to $V_2$; period of a flashing lamp
+F: $RC=\rho\,\varepsilon_r\varepsilon_0$ :: leak through the insulator itself: no size in it
+F: $I=fCV$ :: mean current through a capacitor switched $f$ times a second
+W: Using $F=QE$ for the pull between plates. Half of $E$ comes from the plate itself, so $F=\tfrac12QE$.
+W: Using $\tfrac12CV^2$ with $V$ fixed when the plates are isolated. Without a battery it is $Q$ that stays the same.
+W: Forgetting the battery in an energy account. Charge pushed back into it at voltage $V$ gives it $QV$.
+W: Adding charges when capacitors are joined plus to minus. Write the signs on the plates that touch.
+W: Saying that a better wire saves the energy lost in sharing. The loss depends on the capacitances and voltages only.
+C: [1] A charged capacitor is isolated, and its plates are moved to three times the distance apart. The stored energy | falls to a third | stays the same | *becomes three times as big | becomes nine times as big | $Q$ is fixed and $U=Q^2/2C$. $C$ falls to a third, so $U$ trebles. The extra comes from whoever pulls the plates.
+N: [1] Two square plates, each of area $0.030\ \text{m}^2$, are $0.20\ \text{mm}$ apart in air. Take $\varepsilon_0=8.85\times10^{-12}\ \text{F m}^{-1}$. Find the capacitance. Give your answer in nF to 3 s.f. = 1.33 ~ 0.01
+C: [1] A capacitor at $8.0\ \text{V}$ is discharged through a resistor. Its voltage falls to $4.0\ \text{V}$ in a time $T$. From the start, how long does it take to reach $1.0\ \text{V}$? | $2T$ | *$3T$ | $4T$ | $1\tfrac34T$ | It halves in every $T$: $8$, $4$, $2$, $1$ is three halvings. $1\tfrac34T$ would be right for a steady fall of $4\ \text{V}$ in each $T$.
+C: [2] A capacitor stays joined to a battery while the gap between its plates is halved. The pull between the plates becomes | *four times as big | twice as big | half as big | the same as before | $V$ is fixed, so $F=\tfrac12\varepsilon_0AV^2/d^2$ grows as $1/d^2$. "The same" is true only for isolated plates.
+N: [2] Isolated plates of area $0.030\ \text{m}^2$ carry $+50\ \text{nC}$ and $-50\ \text{nC}$. Take $\varepsilon_0=8.85\times10^{-12}\ \text{F m}^{-1}$. Find the work needed to move them $2.0\ \text{mm}$ further apart. Give your answer in μJ to 3 s.f. = 9.42 ~ 0.05
+C: [2] Six thin parallel plates, each of area $A$, stand a distance $d$ apart. Plates $1$, $3$ and $5$ are joined to one terminal and $2$, $4$ and $6$ to the other. The capacitance is | $\dfrac{\varepsilon_0A}{5d}$ | $\dfrac{3\varepsilon_0A}{d}$ | $\dfrac{6\varepsilon_0A}{d}$ | *$\dfrac{5\varepsilon_0A}{d}$ | Six plates have five gaps, and each gap lies between opposite terminals, so they are in parallel. $6$ counts plates in place of gaps.
+N: [2] Two plates of area $0.020\ \text{m}^2$ are $5.0\ \text{mm}$ apart with $5.0\ \text{kV}$ across them. Take $\varepsilon_0=8.85\times10^{-12}\ \text{F m}^{-1}$. Find the force on one plate. Give your answer in N to 3 s.f. = 0.0885 ~ 0.0005
+C: [2] Two equal capacitors, one at $V$ and one at $3V$, are joined plus to plus. What fraction of their energy is lost? | $\tfrac12$ | $\tfrac14$ | *$\tfrac15$ | $\tfrac45$ | Before: $\tfrac12C(1+9)V^2=5CV^2$. After: both at $2V$, so $\tfrac12(2C)(2V)^2=4CV^2$. One fifth has gone. A half is right only when one of them starts empty.
+N: [2] An $8.0\ \mu\text{F}$ capacitor at $60\ \text{V}$ is joined to a $12\ \mu\text{F}$ capacitor at $10\ \text{V}$, plus to plus. Find the energy lost. Give your answer in mJ to 3 s.f. = 6.00 ~ 0.03
+X: [2] Isolated plates of area $A$ carry charges $Q$ and $-Q$. Find the work needed to pull them from a gap $d$ to a gap $3d$. Write $p$ for $\varepsilon_0$. (in Q,A,d,p) = Q^2*d/(p*A)
+N: [2] A $470\ \mu\text{F}$ capacitor discharges through a resistor. Its voltage falls from $9.00\ \text{V}$ to $3.50\ \text{V}$ in $40.0\ \text{s}$. Find the resistance. Give your answer in kΩ to 3 s.f. = 90.1 ~ 0.5
+C: [2] A $2.0\ \mu\text{F}$ capacitor is charged to $100\ \text{V}$ and emptied completely through an ammeter, $50$ times a second. The mean current is | $0.20\ \text{mA}$ | *$10\ \text{mA}$ | $4.0\ \mu\text{A}$ | $5.0\ \text{mA}$ | $I=fCV=50\times2.0\times10^{-6}\times100=0.010\ \text{A}$. $0.20\ \text{mA}$ forgets the $50$, and $5.0\ \text{mA}$ puts in a half that belongs to energy.
+N: [3] Twelve capacitors, each of $10.0\ \mu\text{F}$, form the edges of a cube. Find the capacitance between two corners at opposite ends of a diagonal through the middle of the cube. Give your answer in μF to 3 s.f. = 12.0 ~ 0.05
+Q: [4] Two charged plates are isolated and then pulled apart to five times the gap. A sensitive voltmeter shows a voltage five times as big. Explain this, and say where the extra energy comes from.
++ isolated, so the charge stays the same :: charge stays|charge is constant|Q constant|constant charge|same charge|charge is fixed
++ the field between the plates stays the same :: field stays|same field|field is constant|field does not change|E is constant|C falls|capacitance falls
++ V = Ed, so the voltage is five times as big :: V = Ed|V=Ed|Q/C|five times the distance|proportional to
++ the plates attract, so work is done against the pull, and this becomes stored energy :: work|attract|pull
+A: No charge can enter or leave, so $Q$ is constant. The field between the plates is $E=Q/(\varepsilon_0A)$, which does not depend on the gap, so it stays the same. The voltage is $V=Ed$, so five times the gap gives five times the voltage. The plates carry opposite charges and attract each other. Whoever pulls them apart does work against this force, and that work is the extra stored energy.
+C: [3] A capacitor is filled with a slightly conducting plastic, and its charge leaks away with a half-life of one hour. A second capacitor has the same plastic, twice the area and three times the thickness. Its half-life is | $\tfrac23$ hour | $1\tfrac12$ hours | $6$ hours | *$1$ hour | $RC=\dfrac{\rho d}{A}\times\dfrac{\varepsilon_r\varepsilon_0A}{d}=\rho\varepsilon_r\varepsilon_0$: the area and the thickness cancel.
+N: [3] A neon lamp is joined across a $0.20\ \mu\text{F}$ capacitor that charges from a $120\ \text{V}$ supply through $1.5\ \text{M}\Omega$. The lamp strikes at $90\ \text{V}$ and goes out at $60\ \text{V}$. Find the time between flashes. Give your answer in s to 3 s.f. = 0.208 ~ 0.002
+X: [3] A lamp across a capacitor $C$ strikes at voltage $b$ and goes out at voltage $a$. The capacitor charges through a resistor $R$ from a supply of voltage $S$. Find the time between flashes, taking each flash as instant. (in R,C,S,a,b) = R*C*ln((S-a)/(S-b))
+C: [3] A capacitor is charged from a supply through a resistor. It takes a time $T$ to go from empty to half of the supply voltage. How long does it take, from empty, to reach three quarters of it? | *$2T$ | $1\tfrac12T$ | $3T$ | $4T$ | The gap to the final value halves in each $T$: $1$, $\tfrac12$, $\tfrac14$. At three quarters the gap is $\tfrac14$, so two halvings. $1\tfrac12T$ would need a steady rate.
+Q: [5] A capacitor $C_1$ at voltage $V_1$ is joined to a capacitor $C_2$ at voltage $V_2$, plus to plus. Show that the energy lost is $\dfrac{C_1C_2(V_1-V_2)^2}{2(C_1+C_2)}$, and say why the answer does not depend on the resistance of the wires.
++ charge is conserved: C₁V₁ + C₂V₂ = (C₁ + C₂)V :: charge is conserved|conservation of charge|C₁V₁ + C₂V₂|C1V1|total charge
++ energy before minus energy after is written down :: before|after|½C₁V₁²|minus|initial energy
++ put V in and take out a common factor to reach the result :: common denominator|expand|2C₁C₂V₁V₂|(V₁ − V₂)²|(V1-V2)|cancel|simplif
++ the final state is fixed by conservation of charge alone, and so is the energy lost :: fixed by|only on|does not depend|final voltage|same final
++ resistance only changes how long the sharing takes :: time|slower|faster|how long|rate
+A: Charge is conserved, so the final voltage is $V=\dfrac{C_1V_1+C_2V_2}{C_1+C_2}$. Energy lost $=\tfrac12C_1V_1^2+\tfrac12C_2V_2^2-\tfrac12\dfrac{(C_1V_1+C_2V_2)^2}{C_1+C_2}$. Over the common denominator $2(C_1+C_2)$ the top is $(C_1+C_2)(C_1V_1^2+C_2V_2^2)-(C_1V_1+C_2V_2)^2=C_1C_2(V_1^2+V_2^2-2V_1V_2)=C_1C_2(V_1-V_2)^2$. The start and the final state are both fixed by the charges and the capacitances, so the loss is too. The resistance only sets how long the sharing takes: a small one gives a large current for a short time.
+C: [3] An uncharged capacitor $C$ has a resistor $R$ joined across it, and is charged through an equal resistor $R$ from a battery $\mathcal{E}$. A long time later the voltage across it is | $\mathcal{E}$ | $0$ | *$\tfrac12\mathcal{E}$ | $\tfrac14\mathcal{E}$ | When nothing changes any more no current goes into the capacitor. The two resistors are then a divider and share $\mathcal{E}$ equally, and the capacitor has the voltage of the one beside it.
+N: [3] A capacitor filled with a plastic of relative permittivity $2.5$ loses half its charge in $3.0$ minutes, all of it through the plastic. Take $\varepsilon_0=8.85\times10^{-12}\ \text{F m}^{-1}$. Find the resistivity of the plastic. Give your answer in units of 10¹³ Ω m to 3 s.f. = 1.17 ~ 0.01
+X: [3] A charged capacitor $C$ is joined to an uncharged capacitor of capacitance $nC$. Write the fraction of the energy that is lost. (in n) = n/(1+n)
+C: [2] An empty capacitor is charged by a steady current. Which describes its voltage against time? | a curve that levels off at the supply voltage | *a straight line through the origin | a curve that gets steeper and steeper | a horizontal line | $V=Q/C=It/C$ with $I$ and $C$ fixed, so $V$ grows in proportion to time. The levelling curve belongs to a battery behind a resistor, where the current dies away.
+C: [3] A capacitor joined to a battery holds charge $Q$. A slab with $\varepsilon_r=3$ is slid in until it fills the gap, with the battery still joined. How much charge passes through the battery? | none | $\tfrac13Q$ | $3Q$ | *$2Q$ | $V$ is fixed and $C$ trebles, so the charge becomes $3Q$. The plates had $Q$ already, so $2Q$ comes through the battery.
+Q: [5] A capacitor $C$ stays joined to a battery of voltage $V$ while its plates are slowly pushed together from a gap $d$ to a gap $\tfrac12d$. Find the change in the stored energy, the energy given by the battery, and the work done on the plates by the hand. Comment on the sign of the last one.
++ C doubles, V is fixed :: 2C|doubles|V is fixed|V constant|constant voltage
++ stored energy rises by ½CV² :: ½CV²|1/2CV|rises by|CV²/2|0.5CV
++ battery supplies extra charge CV, so it gives CV² :: CV²|gives CV|charge CV|battery supplies|battery gives
++ work by the hand = ½CV² − CV² = −½CV² :: −½CV²|-½CV|−CV²/2|negative|-1/2
++ negative because the plates attract: they pull the hand, which must hold them back :: attract|hold back|hold them back|pull together|work on the hand
+A: The gap halves, so the capacitance becomes $2C$ with $V$ fixed. Stored energy goes from $\tfrac12CV^2$ to $CV^2$, a rise of $\tfrac12CV^2$. The charge rises from $CV$ to $2CV$, so the battery passes an extra $CV$ at voltage $V$ and gives $CV^2$. Energy is conserved: work by the hand $+\,CV^2=\tfrac12CV^2$, so the work by the hand is $-\tfrac12CV^2$. It is negative because the plates attract each other. They would rush together by themselves, and the hand holds them back, so the plates do work on the hand.
+Q: [9] Treat the base of a thundercloud and the ground below it as a parallel-plate capacitor. The base is $1.0\ \text{km}$ up and has an area of $10\ \text{km}^2$. A flash comes when the field reaches $3.0\times10^5\ \text{V m}^{-1}$. ($\varepsilon_0=8.85\times10^{-12}\ \text{F m}^{-1}$) (a) Find the capacitance, and the charge and the energy just before the flash. (b) Find the force with which the cloud's charge and the ground attract each other. (c) The storm brings charge to the cloud at $1.5\ \text{A}$. Find the time between flashes, if each flash empties the cloud. (d) The air is not a perfect insulator: its resistivity is about $3\times10^{13}\ \Omega\,\text{m}$. Find the time constant for the charge to leak away, and say whether the leak matters here. (e) The area used is only a guess. Which of your answers do not depend on it?
++ (a) C = ε₀A/d = 8.9 × 10⁻⁸ F :: 8.85 × 10|8.9 × 10|8.85×10|8.9×10|8.9*10|88.5 nF|89 nF
++ (a) V = Ed = 3.0 × 10⁸ V and Q = CV = 27 C :: 3.0 × 10|3 × 10|26.6|27 C|26.5
++ (a) energy = ½QV = 4.0 × 10⁹ J :: 4.0 × 10|4 × 10|3.98|4.0×10|4 GJ
++ (b) F = ½QE, with half the field because a plate does not pull itself :: ½QE|half|1/2 QE|Q²/2|Q²/(2
++ (b) F = 4.0 × 10⁶ N :: 10⁶|10^6|MN|million
++ (c) t = Q/I = 18 s :: 18 s|17.7|18
++ (d) RC = ρε₀ = 270 s :: 266|270|265|ρε₀
++ (d) much longer than 18 s, so the leak hardly matters :: longer|much greater|hardly|does not matter|negligible|small
++ (e) the voltage and the leak time constant :: voltage|time constant|potential
+A: (a) $C=\dfrac{\varepsilon_0A}{d}=\dfrac{(8.85\times10^{-12})(1.0\times10^7)}{1000}=8.9\times10^{-8}\ \text{F}$. $V=Ed=3.0\times10^8\ \text{V}$, so $Q=CV=27\ \text{C}$, and the energy is $\tfrac12QV=4.0\times10^9\ \text{J}$. (b) Each side sits in the field of the other alone, half of the total: $F=\tfrac12QE=\tfrac12(26.6)(3.0\times10^5)=4.0\times10^6\ \text{N}$. (c) $t=Q/I=26.6/1.5=18\ \text{s}$. (d) $RC=\dfrac{\rho d}{A}\cdot\dfrac{\varepsilon_0A}{d}=\rho\varepsilon_0=270\ \text{s}$. This is about fifteen times the time between flashes, so only a few per cent leaks away in that time and it hardly matters. (e) The voltage $Ed$ and the time constant $\rho\varepsilon_0$ have no area in them. Everything else in (a), (b) and (c) grows with the area.

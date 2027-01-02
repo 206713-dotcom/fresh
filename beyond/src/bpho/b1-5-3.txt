@@ -1,0 +1,185 @@
+== b1-5-3
+S: When the Sun seems to rest on the sea, it has already set. The air has bent its light round the edge of the Earth, and you are looking at a Sun that is below the horizon. Nearly all of this lesson follows from one rule that survives any number of layers, $n\sin\theta$ stays the same, and from one picture of a lens: a stack of thin prisms, each of which turns a ray by an angle $h/f$. With these two you can handle mirages, prisms, telescopes and glass fibres. Take $c = 3.00\times10^8\ \text{m s}^{-1}$, and $n = 1.33$ for water.
+<<<
+## Layers: the rule that survives
+Snell's law at one surface says $n_1\sin\theta_1 = n_2\sin\theta_2$, with angles measured from the normal. Now stack up flat, parallel layers. The angle at which a ray leaves the first surface is the angle at which it meets the next one. So
+$$n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3 = \dots$$
+all the way through. The number $n\sin\theta$ belongs to the ray, like an entry ticket.
+!fig {"t":"draw","h":250,"e":["box 40 70 400 55 blue |","box 40 125 400 55 gold |","line 40 180 440 180 ink","text 84 40 ink 15 |air, n = 1","text 100 97 blue 15 |water, 1.33","text 92 152 gold 15 |glass, 1.5","text 84 205 ink 15 |air, n = 1","arrow 204 0 270 70 red |","path 270 70 303 125 red","path 303 125 331 180 red","arrow 331 180 391 244 red |","dash 270 20 270 125 dim","dash 331 155 331 244 dim","text 256 28 ink |θ","text 347 226 ink |θ"]} | The layers in the middle shift the ray sideways. They cannot change the angle at which it comes out into the first medium again.
+So in a question about the direction in the last layer, the layers between do not matter at all. Only the first and last do.
+!key In flat layers $n\sin\theta$ is the same everywhere on the ray. If a layer would need $\sin\theta>1$, the ray cannot enter it and is totally reflected.
+### Worked example 1: can oil let the light out?
+A lamp at the bottom of a pool sends a ray up at $55^\circ$ to the vertical. It is totally reflected at the surface. You pour a layer of oil ($n = 1.47$) on top. Does the ray get out now?
+The ticket: $n\sin\theta = 1.33\times\sin55^\circ = 1.089$.
+In the oil: $\sin\theta = 1.089/1.47 = 0.741$, so it enters, at $47.8^\circ$.
+In the air it would need $\sin\theta = 1.089$. That is impossible, so it is reflected at the top of the oil.
+No oil, glass or jelly in flat layers can help. The ray was stopped by its own ticket, and only a surface with a different slope can change it.
+### When the layers are thin: mirages
+Hot air is thinner and has a lower $n$. Over a hot road the air near the ground is hottest, so $n$ falls as you go down. A ray coming down at a grazing angle bends away from the normal in every layer, until it is level, and then it bends up again. You see the sky on the road, and your brain calls it water.
+!fig {"t":"draw","h":250,"e":["line 20 190 460 190 ink","curve 40 50 150 176 250 176 red","curve 250 176 350 176 430 90 red","disc 430 90 6 ink","text 430 66 ink 15 |your eye","dash 430 90 312 217 dim","text 300 232 dim 15 |the sky seems to be here","text 112 46 blue 15 |from the sky","text 250 150 gold 15 |level here","text 74 208 ink 15 |hot road","text 250 24 blue 15 |cooler air, higher n"]} | The heights are drawn far too large. The real angles are below half a degree.
+### Worked example 2: how far is the water on the road?
+At the height of your eyes, $1.5\ \text{m}$, the air has $n_1 = 1.000263$. Just above the road it is hotter and $n_2 = 1.000239$. What is the steepest angle to the road at which a ray can still be turned back up? How near can the mirage be?
+At the turning point the ray is level, so $\theta = 90^\circ$ there and the ticket is $n_2$.
+Let $\varphi$ be the angle between the ray and the road up at your eye. Then $\theta = 90^\circ - \varphi$ and $n_1\cos\varphi = n_2$.
+For a small angle $\cos\varphi\approx1 - \tfrac12\varphi^2$, so $\tfrac12\varphi^2 = \dfrac{n_1 - n_2}{n_1} = 2.4\times10^{-5}$.
+$\varphi = \sqrt{4.8\times10^{-5}} = 6.9\times10^{-3}\ \text{rad}$, which is $0.40^\circ$.
+Distance: about $1.5/0.0069 = 220\ \text{m}$. (The ray is nearly straight, except close to the road.)
+Any nearer and the angle is too steep. So the water always keeps its distance, however fast you drive.
+## How deep does it look?
+Look straight down at something at depth $d$ in a medium $n$. Near the vertical all angles are small, so $\sin\theta\approx\tan\theta\approx\theta$, and the rays seem to come from depth $d/n$. For layers, each one counts for itself:
+$$\text{apparent depth} = \frac{d_1}{n_1} + \frac{d_2}{n_2} + \dots$$
+Turn it round for a fish. Something at a height $h$ above the water looks **further** away, at $nh$.
+### Worked example 3: a coin under two liquids
+A coin lies under $4.0\ \text{cm}$ of water with $2.0\ \text{cm}$ of oil ($n = 1.50$) on top. How far does the coin seem to be raised, seen from above?
+Apparent depth: $\dfrac{2.0}{1.50} + \dfrac{4.0}{1.33} = 1.33 + 3.01 = 4.34\ \text{cm}$.
+Real depth: $6.0\ \text{cm}$. It seems raised by $1.7\ \text{cm}$.
+The order of the layers makes no difference, and neither does a gap of air between them: a flat block of thickness $t$ raises what is under it by $t(1 - 1/n)$ wherever it is.
+## Mirrors that move
+The image in a flat mirror is as far behind as the object is in front. Two results follow, both with a factor of 2.
+- Move the **mirror** towards you at $u$: the image comes at $2u$. Walk to a fixed mirror at $u$: you and your image close in at $2u$.
+- Turn the mirror by $\alpha$: the angle of incidence changes by $\alpha$ and so does the angle of reflection. The reflected beam turns by $2\alpha$.
+### Worked example 4: catching light with a mirror
+Light goes from a mirror that spins at $500$ turns per second to a fixed mirror $20\ \text{m}$ away, and comes back. In the meantime the mirror has turned a little. By how much is the returning spot shifted on a scale $10\ \text{m}$ from the spinning mirror?
+Time out and back: $t = 40/(3.00\times10^8) = 1.33\times10^{-7}\ \text{s}$.
+The mirror turns through $\alpha = 2\pi\times500\times1.33\times10^{-7} = 4.19\times10^{-4}\ \text{rad}$.
+The beam turns through $2\alpha = 8.38\times10^{-4}\ \text{rad}$.
+Shift: $10\times8.38\times10^{-4} = 8.4\times10^{-3}\ \text{m}$. You can measure $8\ \text{mm}$ with a ruler. That is how the speed of light was measured on a table top.
+## Prisms
+A ray enters one face of a prism of apex angle $A$ at $\theta_1$, makes $r_1$ with the normal inside, meets the second face at $r_2$ and leaves at $\theta_2$. Two lines of geometry do everything:
+$$r_1 + r_2 = A,\qquad D = \theta_1 + \theta_2 - A.$$
+The first comes from the triangle that the ray cuts off at the apex; the second adds up the two turns, $(\theta_1 - r_1) + (\theta_2 - r_2)$.
+!fig {"t":"draw","h":305,"e":["poly 240 10 78 290 402 290 blue","arrow 30 214 153 160 red |","path 153 160 327 160 red","arrow 327 160 450 214 red |","dash 153 160 420 42 dim","dash 327 160 240 122 dim","dash 153 160 92 125 dim","dash 153 160 226 202 dim","dash 327 160 388 125 dim","dash 327 160 254 202 dim","text 240 54 ink |A","text 105 157 red |θ_1","text 375 157 red |θ_2","text 212 177 ink 15 |r_1","text 268 177 ink 15 |r_2","arc 240 122 165 -23.8 23.8 gold","text 424 122 gold |D"]} | The ray at minimum deviation goes through symmetrically, parallel to the base of an isosceles prism.
+### Derivation: minimum deviation
+Turn the prism slowly and $D$ falls, stops, and rises again.
+Light can run along any path backwards. So if $\theta_1 = 50^\circ$ and $\theta_2 = 40^\circ$ gives some $D$, then $40^\circ$ and $50^\circ$ gives the same $D$.
+If the least $D$ happened at two different angles, it would happen twice, once each way round. But there is only one minimum. So there $\theta_1 = \theta_2$.
+Then $r_1 = r_2 = \tfrac12A$ and $\theta_1 = \tfrac12(A + D)$, and Snell's law gives
+$$n = \frac{\sin\frac12(A + D_{\min})}{\sin\frac12A}.$$
+For a thin prism all the sines are angles, and it becomes $D = (n-1)A$, for any small angle of incidence.
+### Worked example 5: a prism that lets nothing through
+An equilateral prism gives a least deviation of $48.0^\circ$. Find $n$. Could light cross two faces of a prism of this glass if they met at $90^\circ$?
+$n = \dfrac{\sin54.0^\circ}{\sin30.0^\circ} = \dfrac{0.809}{0.500} = 1.62$.
+Critical angle: $\sin C = 1/1.62$, so $C = 38.2^\circ$.
+Inside the glass $r_1$ is at most $C$, because that belongs to light that enters at $90^\circ$. To get out, $r_2$ must be at most $C$ too.
+So $A = r_1 + r_2\le2C = 76.3^\circ$. A right angle is too much. Every ray that enters one of these faces is trapped at the other.
+## A lens is a stack of thin prisms
+Cut a lens into thin slices. Near the axis the two faces are almost parallel, a prism of very small angle. Further out the angle is larger, in proportion to the height $h$. A thin prism turns a ray by $(n-1)A$, whatever its direction. So a lens turns every ray that meets it at height $h$ by
+$$\delta = \frac hf.$$
+!fig {"t":"draw","h":230,"e":["dash 20 130 465 130 dim","curve 200 20 232 130 200 240 blue","curve 200 20 168 130 200 240 blue","disc 60 130 5 ink","disc 420 130 5 ink","path 60 130 200 50 420 130 red","dash 200 50 272 9 dim","both 200 54 200 128 gold |","text 172 100 gold |h","arc 60 130 50 0 30 ink","arc 420 130 70 160 180 ink","text 122 114 ink |α","text 336 117 ink |β","text 276 34 red |δ = h/f","both 62 200 198 200 dim |u","both 202 200 418 200 dim |v"]} | The ray is turned by $\alpha + \beta$. Since $\alpha = h/u$ and $\beta = h/v$ for small angles, the height cancels.
+### Derivation: the lens formula in one line
+The turn is the outside angle of the triangle, $\delta = \alpha + \beta$. So $\dfrac hf = \dfrac hu + \dfrac hv$ and
+$$\frac1f = \frac1u + \frac1v.$$
+$h$ has cancelled, so all rays from the object meet at one place. That is what makes an image. Put two thin lenses in contact and each ray is turned twice at the same height:
+$$\frac1f = \frac1{f_1} + \frac1{f_2},\qquad P = P_1 + P_2\quad\left(P = \tfrac1f\ \text{in dioptres, with}\ f\ \text{in metres}\right).$$
+**Signs (real is positive).** Real objects, real images and converging lenses are positive. A virtual image has $v<0$, and a diverging lens has $f<0$. If light is already converging to a point behind the lens, that point is a virtual object, with $u<0$. The magnification has size $v/u$.
+!warn Cover half of a lens with a card. Half of the image does not vanish. Every part of the lens sends light to every part of the image, so the image is complete, and dimmer.
+### Worked example 6: two sharp pictures
+A lamp and a screen stand $1.00\ \text{m}$ apart. A lens between them gives a sharp image in two positions, $0.40\ \text{m}$ apart. Find $f$ and the two magnifications.
+Light can go backwards, so the two positions are mirror images: $u$ and $v$ change places.
+$u + v = 1.00$ and $v - u = 0.40$, so $v = 0.70\ \text{m}$ and $u = 0.30\ \text{m}$.
+$\dfrac1f = \dfrac1{0.30} + \dfrac1{0.70}$, so $f = \dfrac{0.30\times0.70}{1.00} = 0.21\ \text{m}$.
+Magnifications: $0.70/0.30 = 2.33$ and $0.30/0.70 = 0.43$. Their product is 1.
+In letters, with distance $D$ and shift $s$: $f = \dfrac{D^2 - s^2}{4D}$. The two positions merge when $s = 0$, at $D = 4f$. A screen nearer than $4f$ never gets a sharp image.
+## Two lenses: use the first image as the next object
+Take the lenses one at a time. The image of the first is the object of the second. Measure its distance from the second lens, and check whether it lies in front (real object, $u>0$) or behind (virtual object, $u<0$).
+In a telescope the objective makes a small real image in its focal plane. The size of that image is $f_o\times\alpha$, where $\alpha$ is the angle the object fills in the sky. The eyepiece is a magnifying glass for it, and the angle grows by $f_o/f_e$.
+### Worked example 7: the Sun on a card
+Never look at the Sun through any lens. Project it. A telescope has $f_o = 80\ \text{cm}$ and $f_e = 4.0\ \text{cm}$. The eyepiece is pulled out until a sharp image of the Sun appears on a card $30\ \text{cm}$ behind it. The Sun fills $9.3\times10^{-3}\ \text{rad}$. How far was the eyepiece moved from its usual place, and how wide is the image?
+First image: in the focal plane of the objective, $80\times9.3\times10^{-3} = 0.744\ \text{cm}$ wide.
+Eyepiece: $\dfrac1u = \dfrac1{4.0} - \dfrac1{30}$, so $u = 4.62\ \text{cm}$. Usually this distance is $f_e = 4.0\ \text{cm}$.
+It was pulled out by $0.62\ \text{cm}$.
+Magnification: $30/4.62 = 6.5$, so the image is $0.744\times6.5 = 4.8\ \text{cm}$ wide.
+## Fibres
+A fibre has a core of index $n_1$ in a cladding of slightly lower index $n_2$. A ray at an angle $\varphi$ to the axis meets the wall at $90^\circ - \varphi$ from the normal. It is totally reflected if $\sin(90^\circ - \varphi)\ge n_2/n_1$, that is
+$$\cos\varphi\ge\frac{n_2}{n_1}.$$
+At the flat end, $\sin\theta = n_1\sin\varphi$, so the widest cone of light that gets in and stays in has $\sin\theta_{\max} = \sqrt{n_1^2 - n_2^2}$.
+Rays at an angle have further to go. A ray at $\varphi$ covers $L/\cos\varphi$ instead of $L$. The steepest one that stays in needs $n_1/n_2$ times the time of the straight one:
+$$\Delta t = \frac{n_1L}{c}\left(\frac{n_1}{n_2} - 1\right).$$
+!fig {"t":"draw","h":190,"e":["box 110 50 350 100 blue |","line 110 50 460 50 ink","line 110 150 460 150 ink","dash 110 100 460 100 gold","arrow 34 40 110 100 red |","path 110 100 210 150 410 50 460 75 red","text 62 88 ink |θ","dash 30 100 110 100 dim","text 166 112 ink |φ","text 300 30 dim 15 |cladding, n_2","text 340 128 blue 15 |core, n_1","text 300 172 dim 15 |cladding, n_2"]} | The dashed ray goes straight. The red one zigzags over a longer path in the same glass, and comes late.
+### Worked example 8: how fast can it blink?
+A fibre $2.0\ \text{km}$ long has $n_1 = 1.480$ and $n_2 = 1.465$. Find the half-angle of the cone of light it accepts, the spread of a short flash at the far end, and an estimate of how many flashes a second it can carry.
+$\sin\theta_{\max} = \sqrt{1.480^2 - 1.465^2} = 0.210$, so $\theta_{\max} = 12.1^\circ$.
+Time of the straight ray: $1.480\times2000/(3.00\times10^8) = 9.87\times10^{-6}\ \text{s}$.
+Spread: $9.87\times10^{-6}\times\left(\dfrac{1.480}{1.465} - 1\right) = 1.01\times10^{-7}\ \text{s}$, about $100\ \text{ns}$.
+Flashes closer than this run into each other, so at most about $1/(1.0\times10^{-7}) = 10^7$ flashes a second.
+A smaller difference between $n_1$ and $n_2$ cuts the spread. It also narrows the cone, so less light gets in. That trade is the kind of remark Round 1 asks you to make.
+!exam Draw a large diagram, with a ruler, and mark the normals. Half the marks of an optics question sit in the geometry: $r_1 + r_2 = A$, $90^\circ - \varphi$, a shared height $h$. Label the angles you use, or the examiner cannot give you the credit.
+!exam Say when you use a small angle: "near the axis, so $\sin\theta\approx\tan\theta\approx\theta$". The lens formula and the apparent depth are true only there.
+### Olympiad corner
+#### Fermat: all the ways to an image take the same time
+Light from one point to another takes a path for which the time does not change, to first order, if you shift the path a little. Usually it is the quickest path. Snell's law follows from it. Now ask what it says about an **image**. Many different rays go from the object point to the image point. Neighbouring ones may not differ in time, so they all take exactly the same time.
+Use that to build a lens with no angles at all. Take a lens with one flat face and one curved face of radius $R$.
+The ray through height $h$ has further to go than the straight one. By Pythagoras, for small $h$, the extra distance is $\dfrac{h^2}{2u}$ in front and $\dfrac{h^2}{2v}$ behind.
+The straight ray goes through more glass. At height $h$ the lens is thinner by $t = \dfrac{h^2}{2R}$, and glass costs the straight ray as much extra time as $(n-1)t$ more of air.
+Make them equal: $\dfrac{h^2}{2u} + \dfrac{h^2}{2v} = (n-1)\dfrac{h^2}{2R}$, so
+$$\frac1u + \frac1v = \frac{n-1}{R}.$$
+That is the lens formula and the lens-maker's formula together. The lens is thick in the middle because the short way has to be made slow.
+#### The Sun that has already set
+The air gets denser towards the ground, so light from a low Sun is bent downwards, round the Earth. Flat layers give the size high in the sky: with $n = 1.00029$ at the ground, a star at $45^\circ$ is shifted by only $(n-1)\tan45^\circ = 2.9\times10^{-4}\ \text{rad}$, a sixtieth of a degree. At the horizon the flat picture breaks down, because $\tan90^\circ$ has no value and the layers are curved. Measured there, the shift is about $0.57^\circ$. The Sun is $0.53^\circ$ wide. So when its lower edge seems to touch the sea, the whole Sun is already below the horizon.
+>>>
+F: $n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3$ :: flat parallel layers
+F: $\dfrac{d_1}{n_1} + \dfrac{d_2}{n_2}$ :: apparent depth through layers, seen from above
+F: $n = \dfrac{\sin\frac12(A + D_{\min})}{\sin\frac12A}$ :: prism at minimum deviation; thin prism $D = (n-1)A$
+F: $\dfrac1f = \dfrac1u + \dfrac1v,\quad P = P_1 + P_2$ :: thin lens, real is positive; lenses in contact
+F: $f = \dfrac{D^2 - s^2}{4D}$ :: two sharp positions a distance $s$ apart, object to screen $D$
+F: $M = \dfrac{f_o}{f_e}$ :: telescope, final image at infinity
+F: $\sin\theta_{\max} = \sqrt{n_1^2 - n_2^2}$ :: widest cone into a fibre, from air
+F: $\Delta t = \dfrac{n_1L}{c}\left(\dfrac{n_1}{n_2} - 1\right)$ :: spread between the straight and the steepest ray in a fibre
+W: Measuring angles from the surface. In $n\sin\theta$ the angle is always from the normal.
+W: Thinking that a layer of oil or glass on top lets trapped light out. In flat layers only the first and last media matter.
+W: Turning a mirror by $\alpha$ and the beam by $\alpha$. The beam turns by $2\alpha$.
+W: Giving $u$ a plus sign when the light is already converging on a point behind the second lens. That is a virtual object, and $u$ is negative.
+W: Saying that a half-covered lens gives half an image. The image is whole and dimmer.
+C: [1] A ray in air meets a stack of flat parallel plates at $40^\circ$ to the normal. The plates have indices $1.5$, $1.33$ and $1.6$, and there is air on the other side. At what angle to the normal does it leave? | $25.4^\circ$ | $23.7^\circ$ | $50^\circ$ | *$40^\circ$ | $n\sin\theta$ is the same in every layer, and the first and last media are both air, so the angle is $40^\circ$ again; $25.4$ and $23.7$ are angles inside the plates.
+C: [1] You walk straight towards a large flat mirror at $1.5\ \text{m s}^{-1}$. How fast do you and your image come together? | $1.5\ \text{m s}^{-1}$ | *$3.0\ \text{m s}^{-1}$ | $0.75\ \text{m s}^{-1}$ | $0$ | The image walks towards the mirror as fast as you do, so the gap closes at twice your speed.
+N: [1] A coin lies under $8.0\ \text{cm}$ of water ($n = 1.33$) with $3.0\ \text{cm}$ of oil ($n = 1.50$) floating on top. How deep does the coin seem to be, seen from straight above? Give your answer in cm to 3 s.f. = 8.02 ~ 0.03
+C: [2] A ray in water ($n = 1.33$) goes up at $55^\circ$ to the vertical. On the water floats a layer of oil ($n = 1.47$), with air above it. What happens to the ray? | It is totally reflected where the water meets the oil | It gets out into the air, close to the surface | *It enters the oil and is totally reflected at the top of the oil | It gets out into the air at $55^\circ$ | $1.33\sin55^\circ = 1.089$; in the oil $\sin\theta = 0.741$ is possible, but in air it would have to be $1.089$.
+C: [2] A fish just below a calm surface looks straight up at a bird $3.0\ \text{m}$ above the water. Take $n = \tfrac43$. How far above the water does the bird seem to be? | *$4.0\ \text{m}$ | $3.0\ \text{m}$ | $2.25\ \text{m}$ | $5.3\ \text{m}$ | Small angles in the water are $1/n$ times those in air, so the rays seem to come from $nh = 4.0\ \text{m}$; $2.25$ is the rule for looking down into water.
+N: [2] A prism with an apex angle of $60.0^\circ$ has a least deviation of $51.0^\circ$ for yellow light. Find its refractive index. Give your answer to 3 s.f. = 1.65 ~ 0.01
+C: [2] A laser beam is reflected by a small mirror to a wall. The mirror is turned by $2.0^\circ$, about an axis at right angles to the beams. The reflected beam turns by | $1.0^\circ$ | $2.0^\circ$ | *$4.0^\circ$ | $8.0^\circ$ | The angles of incidence and reflection both change by $2.0^\circ$, so the beam turns by twice the angle of the mirror.
+C: [2] A converging lens makes a real image of a tree on a screen. The top half of the lens is covered with black card. What happens to the image? | The top half of it disappears | The bottom half of it disappears | It becomes half as tall | *It stays complete but gets dimmer | Each part of the lens sends light from every point of the tree to every part of the image, so only the brightness changes.
+N: [2] A lens makes an image on a screen $80\ \text{cm}$ from the object. The image is three times as tall as the object. Find the focal length of the lens. Give your answer in cm to 3 s.f. = 15.0 ~ 0.1
+C: [2] A thin converging lens of focal length $20\ \text{cm}$ is in contact with a thin diverging lens of focal length $50\ \text{cm}$. What is the focal length of the pair? | $14\ \text{cm}$ | *$33\ \text{cm}$ | $70\ \text{cm}$ | $30\ \text{cm}$ | In dioptres $5.0 - 2.0 = 3.0$, so $f = 1/3.0 = 0.33\ \text{m}$; $14$ adds the powers as if both were converging, and $30$ subtracts the focal lengths.
+N: [2] A single converging lens of focal length $2.0\ \text{m}$ throws an image of the Sun onto a card. The Sun fills an angle of $9.3\times10^{-3}\ \text{rad}$. How wide is the image? Give your answer in mm to 3 s.f. = 18.6 ~ 0.1
+X: [2] A coin lies on the bottom of an empty tank. Liquid of refractive index $n$ is let in, and its surface rises at speed $w$. You look from straight above. Find the speed at which the image of the coin rises. (in w,n) = w*(1-1/n)
+C: [2] A telescope has $f_o = 100\ \text{cm}$ and $f_e = 5.0\ \text{cm}$. The final image is at infinity. A parallel beam $60\ \text{mm}$ wide enters along the axis. How wide is the beam that leaves the eyepiece? | *$3.0\ \text{mm}$ | $60\ \text{mm}$ | $12\ \text{mm}$ | $1200\ \text{mm}$ | The two cones meet at the common focus, so the widths are in the ratio of the focal lengths, $60\times5.0/100 = 3.0\ \text{mm}$. All that light gets into your eye.
+Q: [4] A ray passes from a medium of index $n_1$ through any number of flat parallel layers into a medium of index $n_N$. Show that its direction in the last medium does not depend on the layers between.
++ Snell's law at the first surface: n1 sin θ1 = n2 sin θ2 :: snell|n1 sin|n₁ sin|n_1
++ the surfaces are parallel, so the normals are parallel :: parallel|normals
++ the angle of refraction at one surface equals the angle of incidence at the next (alternate angles) :: alternate|angle of incidence at the next|same angle|next surface
++ so n sin θ is the same in all layers, and n1 sin θ1 = nN sin θN holds without the middle indices :: same in all|same in every|constant|does not depend|cancel|n_N|nN
+A: At the first surface Snell's law gives $n_1\sin\theta_1 = n_2\sin\theta_2$. All surfaces are parallel, so their normals are parallel, and the angle $\theta_2$ at which the ray leaves the first surface is also the angle at which it meets the second (alternate angles). There $n_2\sin\theta_2 = n_3\sin\theta_3$, and so on. The product $n\sin\theta$ is therefore the same in every layer, and $n_1\sin\theta_1 = n_N\sin\theta_N$. None of the middle indices is in this equation. If $n\sin\theta$ is larger than the index of some layer, the ray does not get that far: it is totally reflected.
+C: [3] An object and a screen are fixed $60\ \text{cm}$ apart. Which of these converging lenses can not give a sharp image on the screen, wherever it is put between them? | $f = 10\ \text{cm}$ | $f = 12\ \text{cm}$ | *$f = 18\ \text{cm}$ | $f = 15\ \text{cm}$ | The screen must be at least $4f$ from the object, so $f$ can be $15\ \text{cm}$ at most; with $15$ there is just one position, halfway.
+N: [3] An object and a screen are $90\ \text{cm}$ apart. A lens between them gives a sharp image in two positions that are $30\ \text{cm}$ apart. Find its focal length. Give your answer in cm to 3 s.f. = 20.0 ~ 0.1
+X: [3] An object and a screen are a distance $D$ apart. A converging lens between them gives a sharp image in two positions, a distance $s$ apart. Find the focal length. (in D,s) = (D^2-s^2)/(4*D)
+N: [3] Light goes from a mirror that spins at $800$ turns per second to a fixed mirror $15.0\ \text{m}$ away and back. Take $c = 3.00\times10^8\ \text{m s}^{-1}$. Through what angle has the reflected beam been turned because the mirror moved in the meantime? Give your answer in milliradians to 3 s.f. = 1.01 ~ 0.01
+C: [3] Two faces of a glass block ($n = 1.50$) meet at $90^\circ$. The block is in air, and light enters through one of these faces. Can any of it come straight out of the other one? | Yes, if it enters at more than $41.8^\circ$ | Yes, if it enters along the normal | *No, whatever the angle at which it enters | Yes, whatever the angle at which it enters | Inside, $r_1\le41.8^\circ$, so $r_2 = 90^\circ - r_1\ge48.2^\circ$, which is always above the critical angle of $41.8^\circ$.
+N: [3] On a hot day the air at eye height has $n = 1.000270$ and the air just above the road has $n = 1.000240$. What is the largest angle to the road, at eye height, at which a ray can come from the road as a mirage? Give your answer in degrees to 3 s.f. = 0.444 ~ 0.004
+X: [3] A bare glass rod of index $n$ and thickness $d$, in air, is bent into an arc whose inner side has radius $R$. Light enters parallel to the axis, over the whole end. Find the least $R$ for which no light is lost at the outer side. (in d,n) = d/(n-1)
+C: [3] The core of a fibre has $n = 1.50$. The cladding is stripped off, so that the core is in air. What is now the widest angle to the axis at which light entering the flat end from air stays in? | $41.8^\circ$ | $48.2^\circ$ | $56.3^\circ$ | *$90^\circ$ | $\sqrt{1.50^2 - 1^2} = 1.12$ is more than 1, so every ray that can enter stays in; $41.8^\circ$ is the critical angle at the wall, not the angle outside.
+N: [3] A fibre $5.0\ \text{km}$ long has a core of index $1.500$ and a cladding of index $1.485$. Take $c = 3.00\times10^8\ \text{m s}^{-1}$. By how much time is a short flash spread at the far end? Give your answer in ns to 3 s.f. = 253 ~ 2
+Q: [5] Light enters one face of a prism of apex angle $A$, made of glass with critical angle $C$ in air. Show that no light can come out of the second face if $A>2C$.
++ inside, the angle with the normal at the first face is at most C, because sin r1 = sin θ1/n and sin θ1 is at most 1 :: at most C|r1 ≤ C|r₁ ≤ C|less than C|grazing|sin θ1
++ geometry: r1 + r2 = A :: r1 + r2|r₁ + r₂|r_1 + r_2|add up to A|sum
++ so r2 = A − r1 is at least A − C :: A - C|A − C|at least
++ if A > 2C then r2 > C :: r2 > C|r₂ > C|greater than C|greater than the critical|more than C|exceeds
++ the ray is totally reflected at the second face :: totally reflected|total internal|TIR
+A: At the first face $\sin r_1 = \dfrac{\sin\theta_1}{n}\le\dfrac1n = \sin C$, so $r_1\le C$ for every ray that enters. The normals at the two faces meet at an angle that makes $r_1 + r_2 = A$. So $r_2 = A - r_1\ge A - C$. If $A>2C$, then $r_2>2C - C = C$. The ray meets the second face at more than the critical angle and is totally reflected there, whatever $\theta_1$ was.
+N: [3] A converging lens of focal length $30\ \text{cm}$ has a diverging lens of focal length $20\ \text{cm}$ fixed $20\ \text{cm}$ behind it, as in a telephoto lens. A distant tower fills an angle of $0.010\ \text{rad}$. How tall is its final image? Give your answer in mm to 3 s.f. = 6.00 ~ 0.05
+Q: [5] A ray passes through a prism of apex angle $A$ and refractive index $n$ with the least possible deviation $D$. Show that $n = \sin\tfrac12(A + D)/\sin\tfrac12A$, and say why the ray must pass symmetrically.
++ a light ray can be reversed, so swapping the angles of incidence and emergence gives the same deviation :: revers|backwards|swap
++ there is only one minimum, so the two angles must be equal :: only one|single minimum|equal|θ1 = θ2|symmetr
++ geometry: r1 + r2 = A, so r = A/2 :: A/2|½A|half of A|half A
++ deviation D = θ1 + θ2 − A, so θ = (A + D)/2 :: (A + D)/2|(A+D)/2|½(A + D)|θ1 + θ2
++ Snell's law sin θ = n sin r gives the result :: snell|n sin|sin θ = n
+A: A ray can run along its path in either direction. If the angles of incidence and emergence are $\theta_1$ and $\theta_2$, the reversed ray has them the other way round and the same deviation. If the minimum had $\theta_1\ne\theta_2$, there would be two minima. There is only one, so $\theta_1 = \theta_2 = \theta$, and then $r_1 = r_2 = r$. Inside the prism $r_1 + r_2 = A$, so $r = \tfrac12A$. The deviation is $D = (\theta_1 - r_1) + (\theta_2 - r_2) = 2\theta - A$, so $\theta = \tfrac12(A + D)$. Snell's law at the first face, $\sin\theta = n\sin r$, gives $n = \sin\tfrac12(A + D)/\sin\tfrac12A$.
+Q: [8] A fibre of length $3.0\ \text{km}$ has a core of refractive index $1.50$ in a cladding of index $1.47$. Take $c = 3.00\times10^8\ \text{m s}^{-1}$. (a) Show that a ray in the core stays in only if its angle $\varphi$ to the axis has $\cos\varphi\ge1.47/1.50$. (b) Find the difference in travel time between the ray along the axis and the steepest ray that stays in. (c) Estimate how many separate flashes a second can be sent. (d) The makers use a cladding of index $1.49$ instead. Give one advantage and one disadvantage.
++ (a) the ray meets the wall at 90° − φ from the normal :: 90° - φ|90° − φ|90 - |90 −|from the normal
++ total reflection needs sin(90° − φ) ≥ n2/n1, and sin(90° − φ) = cos φ :: n2/n1|critical|total internal|cos φ =|= cos
++ (b) the axial ray takes n1 L/c = 15 μs :: 15 μs|1.5 × 10|1.5×10|n1 L/c|15 microseconds|n1L
++ the steepest ray travels L/cos φ, so its time is n1/n2 times as long :: L/cos|n1/n2|1.50/1.47|longer path
++ Δt = 0.31 μs :: 0.31|306|3.06|3.1
++ (c) flashes must be further apart than the spread, about 3 × 10⁶ per second :: 3.3|3 × 10|3×10|1/Δt|million
++ (d) advantage: less spread, so more flashes each second :: less spread|smaller spread|faster|more flashes|higher rate
++ disadvantage: a narrower cone of light is accepted, so less light gets in (or light is lost more easily at bends) :: narrower|less light|smaller cone|smaller angle|acceptance|bend
+A: (a) A ray at $\varphi$ to the axis meets the side wall at $90^\circ - \varphi$ to the normal. It is totally reflected if $\sin(90^\circ - \varphi)\ge n_2/n_1$, and $\sin(90^\circ - \varphi) = \cos\varphi$, so $\cos\varphi\ge1.47/1.50$. (b) Light in the core travels at $c/n_1$. Along the axis the time is $n_1L/c = 1.50\times3000/(3.00\times10^8) = 15.0\ \mu\text{s}$. A ray at $\varphi$ covers $L/\cos\varphi$, so the steepest one takes $15.0\times1.50/1.47 = 15.3\ \mu\text{s}$. The difference is $0.31\ \mu\text{s}$. (c) Each flash is spread over about $0.31\ \mu\text{s}$, so flashes must be at least that far apart: about $3\times10^6$ a second. (d) With $1.49$ the steepest ray that stays in is closer to the axis, so the spread is smaller and more flashes can be sent each second. But the cone of light that the end accepts is narrower, so less light gets in, and bends in the fibre lose light more easily.

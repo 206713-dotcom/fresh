@@ -1,0 +1,189 @@
+== b1-7-2
+S: In 1896 an astronomer found a star whose light carried hydrogen's famous lines and, half way between them, a second set that hydrogen on Earth had never shown. The gas was helium with one electron missing, and one number, $4.0016$, settled the case. This lesson works with small numbers that tell big stories: a tiny shift in a line weighs a nucleus, a missing $0.003\%$ of uranium gives away a natural reactor two billion years old, and a grain of salt tells you how far apart its ions sit.
+<<<
+## The star with too many lines
+Hydrogen's visible lines all end on level $2$: red at $656\ \text{nm}$, blue-green at $486\ \text{nm}$, then $434$ and $410$. In 1896 Edward Pickering photographed the light of a hot star, $\zeta$ Puppis, and found those lines with extra ones between them.
+!fig {"t":"draw","h":236,"e":["text 240 16 dim |hydrogen in a lab","box 55 32 370 50 dim","line 401.5 32 401.5 82 red","line 171.7 32 171.7 82 blue","line 101.3 32 101.3 82 blue","line 69.1 32 69.1 82 blue","text 401 97 dim |656","text 172 97 dim |486","text 104 97 dim |434","text 66 97 dim |410","text 240 124 dim |the star's extra set","box 55 140 370 50 dim","line 401.1 140 401.1 190 red","line 245.8 140 245.8 190 gold","line 171.5 140 171.5 190 blue","line 128.5 140 128.5 190 gold","line 101.1 140 101.1 190 blue","line 82.3 140 82.3 190 gold","line 68.9 140 68.9 190 blue","text 246 205 gold |541","text 128 205 gold |454","text 82 205 gold |420","text 240 226 dim |wavelength / nm"]} | Every second line of the star's set sits almost exactly on a line of hydrogen. The gold ones have no partner.
+The extra lines fit hydrogen's own formula if you allow level numbers such as $2\tfrac12$ and $3\tfrac12$. So people called it a strange kind of hydrogen. In 1913 Niels Bohr said no. It was helium.
+## Bohr's atom, with any nucleus
+Keep the nuclear charge as $Ze$ from the start and one derivation covers hydrogen, $\text{He}^+$, $\text{Li}^{2+}$ and every other ion with a single electron. Write $k = \dfrac{1}{4\pi\varepsilon_0}$ and $\hbar = \dfrac{h}{2\pi}$.
+### Derivation: radius and energy
+The electric force bends the electron into a circle: $\dfrac{kZe^2}{r^2} = \dfrac{mv^2}{r}$, so $mv^2r = kZe^2$.
+Bohr's rule: angular momentum comes in lumps, $mvr = n\hbar$.
+Divide the first by the second: $v = \dfrac{kZe^2}{n\hbar}$.
+Put that back into the rule: $r = \dfrac{n\hbar}{mv} = \dfrac{n^2\hbar^2}{mkZe^2} = \dfrac{n^2}{Z}\,(0.0529\ \text{nm})$.
+The potential energy is $-\dfrac{kZe^2}{r} = -mv^2$, exactly twice the kinetic energy with a minus sign. So the total is
+$$E_n = -\tfrac12mv^2 = -\frac{m(kZe^2)^2}{2n^2\hbar^2} = -13.6\ \text{eV}\,\frac{Z^2}{n^2}.$$
+The $Z^2$ has two causes. A bigger charge pulls harder, and it also pulls the electron closer.
+!key For one electron round a charge $Ze$: speed $\propto Z/n$, radius $\propto n^2/Z$, energy $\propto Z^2/n^2$. It works only for one electron. A second electron spoils it.
+For $\text{He}^+$, $Z^2 = 4$, and
+$$\frac1\lambda = 4R\left(\frac{1}{4^2}-\frac{1}{n^2}\right) = R\left(\frac{1}{2^2}-\frac{1}{(n/2)^2}\right).$$
+There are the half numbers. Even $n$ lands on a hydrogen line, odd $n$ falls in between.
+### Worked example 1: two electrons off one atom
+It takes $24.6\ \text{eV}$ to remove the first electron from a helium atom. How much does it take to remove both, and how far apart do the two electrons seem to be?
+The second electron leaves from $\text{He}^+$, which has one electron, so Bohr's formula holds: $13.6\times2^2 = 54.4\ \text{eV}$.
+Both together: $24.6+54.4 = 79.0\ \text{eV}$.
+If the electrons ignored each other, each would need $54.4\ \text{eV}$, a total of $108.8\ \text{eV}$.
+The $29.8\ \text{eV}$ that is missing is roughly the energy of their repulsion, which is there to help the first one out.
+With $ke^2 = 1.44\ \text{eV nm}$, $\dfrac{1.44}{d} = 29.8$ gives $d\approx0.048\ \text{nm}$.
+That is a little less than one hydrogen radius: two electrons in an orbit of radius about $0.026\ \text{nm}$, on opposite sides most of the time. A rough model, and a sensible picture.
+## The nucleus moves too
+Critics had an objection. The measured ratio between the two sets was $4.0016$, and Bohr had predicted $4$. His answer is the best part of the story: the nucleus is not nailed down. Electron and nucleus both go round their common centre of mass.
+!fig {"t":"draw","h":216,"e":["ring 220 108 92 dim","ring 220 108 20 dim","disc 220 108 3 ink","disc 312 108 8 blue","disc 200 108 13 red","text 338 90 blue |m","text 176 92 red |M","text 220 70 dim |centre of mass","dash 220 80 220 102 dim","both 200 190 312 190 gold","text 256 206 gold |r"]} | The electron's circle and the (much exaggerated) circle of the nucleus. Both take the same time to go round.
+### Derivation: the reduced mass
+Let the separation be $r$. The electron is $\dfrac{M}{M+m}\,r$ from the centre of mass.
+Its equation of motion: $\dfrac{kZe^2}{r^2} = m\omega^2\cdot\dfrac{M}{M+m}\,r = \mu\omega^2r$, where $\mu = \dfrac{mM}{m+M}$.
+The angular momentum of both bodies together comes to $\mu\omega r^2$ as well, and it is the total that is $n\hbar$.
+So every formula above survives with $m$ replaced by $\mu$. Energies and $1/\lambda$ are multiplied by $\dfrac{1}{1+m/M}$.
+!def Reduced mass | $\mu = \dfrac{mM}{m+M}$: the single mass that lets you treat two bodies as one body moving round a fixed centre. It is a little smaller than the smaller mass.
+A hydrogen nucleus has $1836$ electron masses, a helium nucleus $7294$. The ratio becomes
+$$4\times\frac{1+1/1836}{1+1/7294} = 4.0016.$$
+The critics' own measurement had weighed two nuclei.
+### Worked example 2: telling the twins apart
+A line of $\text{He}^+$ ($6\to4$) falls almost on hydrogen's red line ($3\to2$, $656.47\ \text{nm}$ in a vacuum). How far apart are they?
+Without moving nuclei they would coincide, as $4\left(\tfrac1{16}-\tfrac1{36}\right) = \tfrac14-\tfrac19$.
+So the ratio of the wavelengths is the ratio of the two corrections: $\dfrac{\lambda_{\text{He}}}{\lambda_{\text{H}}} = \dfrac{1+1/7294}{1+1/1836}\approx1-\left(\dfrac1{1836}-\dfrac1{7294}\right) = 1-4.08\times10^{-4}$.
+Difference: $656.47\times4.08\times10^{-4} = 0.27\ \text{nm}$, with helium on the blue side.
+Work with the small difference from the start. Subtracting two long wavelengths would need six figures in each.
+## Decay with two clocks
+Every nucleus of a kind has the same chance $\lambda$ of decaying in the next second, whatever its age. So $\dfrac{dN}{dt} = -\lambda N$, which gives $N = N_0e^{-\lambda t}$, activity $A = \lambda N$ and half-life $\dfrac{\ln2}{\lambda}$. You know that already. Round 1 tends to put two of these in one problem.
+If two kinds sit together, their ratio is an exponential as well:
+$$\frac{N_1}{N_2} = \left(\frac{N_1}{N_2}\right)_0e^{-(\lambda_1-\lambda_2)t}.$$
+Only the difference of the decay constants matters.
+### Worked example 3: the uranium that was already used
+Natural uranium is $0.720\%$ uranium-235 in every mine on Earth. In 1972 a French laboratory measured ore from Oklo, in Gabon, and found $0.717\%$. Somebody, or something, had used some of it. A modern reactor cooled with ordinary water needs about $3\%$. When was all natural uranium that rich? (Half-lives: $0.704$ and $4.47$ billion years.)
+Decay constants: $\lambda_5 = \dfrac{\ln2}{0.704} = 0.985$ and $\lambda_8 = \dfrac{\ln2}{4.47} = 0.155$, per billion years. The difference is $0.830$.
+Ratios of atoms: now $\dfrac{0.720}{99.28} = 0.00725$, and then $\dfrac{3.0}{97.0} = 0.0309$.
+Going back in time the ratio grows: $0.0309 = 0.00725\,e^{0.830t}$.
+$t = \dfrac{\ln4.26}{0.830} = 1.75$ billion years.
+So two billion years ago a rich seam with water in it could run as a reactor by itself, and at Oklo it did. The waste is still there.
+!warn A percentage is not a ratio. $0.72\%$ means $0.72$ to $99.28$. Here the slip costs little, but with $23\%$ uranium-235, when the Earth was young, it is the difference between $0.23$ and $0.30$.
+### Worked example 4: one sample, two silvers
+Silver left near a neutron source for a few minutes holds two active isotopes. With the background taken off, the counts per minute are: $1000$ at the start, $297$ after $1$ minute, $35.4$ after $6$ and $11.1$ after $10$. Find both half-lives.
+!fig {"t":"chart","h":300,"x":[0,11],"y":[0.6,3.2],"xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"],[10,"10"]],"yt":[[1,"10"],[2,"100"],[3,"1000"]],"lx":"time / min","ly":"counts per minute","c":[{"f":"ln(798*exp(-1.6906*x)+201.6*exp(-0.28994*x))/2.302585","col":"t","lab":"total","at":1.4,"dx":38,"dy":-6},{"f":"ln(201.6*exp(-0.28994*x))/2.302585","col":"gold","dash":1,"lab":"slow one alone","at":7,"dx":46,"dy":-12},{"f":"ln(798*exp(-1.6906*x))/2.302585","col":"blue","dash":1,"lab":"fast one alone","at":2.3,"dx":62,"dy":6}]} | On a log scale one decay is a straight line. Two together make a bend: steep at first, then the slope of the survivor.
+Late on, the fast one has gone. From $6$ to $10$ minutes: $\dfrac{35.4}{11.1} = 3.19 = 2^{4/T}$, so $T = \dfrac{4\ln2}{\ln3.19} = 2.4$ minutes.
+Follow that line back: $35.4\times2^{6/2.39} = 202$ at the start and $151$ at $1$ minute.
+What is left is the fast one: $1000-202 = 798$ at the start and $297-151 = 146$ at $1$ minute.
+Its half-life: $60\times\dfrac{\ln2}{\ln(798/146)} = 24$ seconds.
+Always peel from the far end, where only one is left.
+## Two ways to go
+Some nuclei can decay in two ways. Each way has its own chance per second, $\lambda_1$ and $\lambda_2$, and the chances add: $\lambda = \lambda_1+\lambda_2$. There is still one half-life, since there is one pot of nuclei being emptied through two holes. The share that goes the first way is $\dfrac{\lambda_1}{\lambda}$, at every moment.
+Potassium-40 is the famous case. About $89\%$ of it turns into calcium-40, which is useless for dating because rock is full of calcium anyway. The other $11\%$ turns into argon-40, a gas. Molten rock lets its argon bubble away, and solid rock keeps it. So the clock starts at zero on the day the lava sets.
+Say there are $a$ atoms of argon for each atom of potassium-40 today. The number that decayed is $\dfrac{a}{0.107}$ for each one left, so there were $1+\dfrac{a}{0.107}$ to begin with, and
+$$t = \frac{t_{1/2}}{\ln2}\,\ln\left(1+\frac{a}{0.107}\right).$$
+!warn Use the total half-life in this formula. The argon branch on its own would seem to have a half-life nine times longer, but no pot of potassium ever empties through one hole alone.
+## A chain of leaking buckets
+Uranium-238 decays in fourteen steps to lead. Radium is one of them, with a half-life of $1600$ years, yet radium is still found in rock billions of years old. Each bucket leaks into the next, and it leaks faster the fuller it is. So each bucket fills until as much runs out as runs in.
+!fig {"t":"draw","h":250,"e":["box 40 40 120 84 dim","box 40 52 120 72 blue","text 100 88 ink |uranium","curl 160 118 190 122 196 148 blue","box 176 152 90 52 dim","box 176 190 90 14 blue","text 221 172 ink |radium","curl 266 198 296 202 302 222 blue","text 330 232 dim |and on to lead","text 322 62 ink |fast leak: low level","text 322 84 ink |slow leak: high level","text 322 112 gold |flow in = flow out"]} | The buckets in an old ore. The flow is the same everywhere. The levels are very different.
+!def Secular equilibrium | In a chain whose first member lives far longer than the rest, after enough time every member has the same activity: $\lambda_1N_1 = \lambda_2N_2 = \dots$ So $N\propto$ half-life.
+!warn Equal activity does not mean equal numbers, and it does not mean equal masses. Write $\lambda N$ and then decide what is asked.
+### Worked example 5: what the Curies were up against
+How much radium-226 (half-life $1600$ years) is there in old ore for each tonne of uranium-238 (half-life $4.47\times10^9$ years)?
+Same activity, so the numbers of nuclei are in the ratio of the half-lives: $\dfrac{N_{\text{Ra}}}{N_{\text{U}}} = \dfrac{1600}{4.47\times10^9} = 3.58\times10^{-7}$.
+Masses: multiply by $\dfrac{226}{238}$, which gives $3.40\times10^{-7}$.
+For $10^6\ \text{g}$ of uranium that is $0.34\ \text{g}$ of radium.
+Marie Curie boiled and stirred tonnes of ore to get a tenth of a gram. Now you know why it could not have been less work.
+## Where the energy goes
+!def Binding energy | The energy needed to take a nucleus apart into separate protons and neutrons. It is $c^2$ times the missing mass, and $1\ \text{u}$ is worth $931.5\ \text{MeV}$.
+Energy is released when the total binding energy goes up. For two pieces from rest, momentum decides who gets it: the momenta are equal and $E = \dfrac{p^2}{2m}$, so the energies are in the inverse ratio of the masses.
+!fig {"t":"chart","h":290,"x":[0,250],"y":[0,10],"xt":[[50,"50"],[100,"100"],[150,"150"],[200,"200"],[250,"250"]],"yt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"lx":"nucleons A","ly":"binding energy per nucleon / MeV","c":[{"p":[[2,1.11],[3,2.7],[4,7.07],[6,5.33],[9,6.46],[12,7.68],[16,7.98],[27,8.33],[40,8.55],[56,8.79],[84,8.72],[118,8.5],[140,8.38],[180,8.02],[208,7.87],[238,7.57]],"col":"t"}],"pts":[{"x":4,"y":7.07,"lab":"helium-4","dx":46,"dy":14,"col":"red"},{"x":56,"y":8.79,"lab":"iron-56","dx":0,"dy":22,"col":"gold"},{"x":118,"y":8.5,"lab":"fragments","dx":4,"dy":22,"col":"blue"},{"x":238,"y":7.57,"lab":"uranium","dx":-28,"dy":22,"col":"red"}]} | The curve behind every energy sum here. Splitting uranium moves each nucleon up by about 0.9 MeV. Joining light nuclei climbs the steep side.
+Read the graph as a height in a valley turned upside down: nuclei near iron are bound most tightly, and anything that moves nucleons towards iron gives energy out. To use it, multiply by the number of nucleons, before and after, and subtract. A gain of $0.9\ \text{MeV}$ sounds small until you have $236$ of them.
+### Worked example 6: a warm lump for a space probe
+Plutonium-238 (half-life $87.7$ years) gives out an alpha particle, and each decay releases $5.59\ \text{MeV}$. Find the heat from each gram, and the energy of the nucleus that recoils.
+Decay constant: $\lambda = \dfrac{0.693}{87.7\times3.156\times10^7} = 2.50\times10^{-10}\ \text{s}^{-1}$.
+Nuclei in a gram: $\dfrac{6.02\times10^{23}}{238} = 2.53\times10^{21}$.
+Activity: $\lambda N = 6.33\times10^{11}\ \text{Bq}$.
+Power: $6.33\times10^{11}\times5.59\times1.60\times10^{-13} = 0.57\ \text{W}$. All of it stays in the lump, since alpha particles stop in a fraction of a millimetre.
+Recoil: the uranium-234 left behind gets $\dfrac{4}{238}$ of the energy, $0.094\ \text{MeV}$.
+That is only $1.7\%$. But a chemical bond is worth a few electronvolts, so each recoil can knock thousands of atoms out of place. The lump slowly wrecks its own crystal.
+### Worked example 7: what really drives fission
+Uranium-236 splits into two equal pieces, each with $46$ protons and $118$ nucleons. Estimate the energy released in two ways: from binding energies ($7.6\ \text{MeV}$ per nucleon before, $8.5$ after), and from the electric repulsion of two touching spheres with $R = 1.2A^{1/3}\ \text{fm}$.
+Binding: $236\times(8.5-7.6)\approx210\ \text{MeV}$.
+Radius of a piece: $1.2\times118^{1/3} = 5.9\ \text{fm}$, so the centres are $11.8\ \text{fm}$ apart.
+Repulsion, with $ke^2 = 1.44\ \text{MeV fm}$: $\dfrac{1.44\times46^2}{11.8} = 260\ \text{MeV}$.
+The two agree to a quarter. Once the pieces part, the strong force no longer reaches across, and two lots of $46$ protons push each other away. What we call nuclear energy is, in fission, mostly electrical.
+Real pieces are stretched when they part, so their centres are further apart than $11.8\ \text{fm}$ and the true figure is lower, near $170\ \text{MeV}$ for the motion of the pieces. The rest of the $200$ comes out with neutrons, gamma rays and later decays.
+## How far apart are the ions in salt?
+!fig {"t":"draw","h":220,"e":["line 90 50 290 50 dim","line 90 110 290 110 dim","line 90 170 290 170 dim","line 110 30 110 190 dim","line 170 30 170 190 dim","line 230 30 230 190 dim","line 290 30 290 190 dim","disc 110 50 10 red","disc 170 50 17 blue","disc 230 50 10 red","disc 290 50 17 blue","disc 110 110 17 blue","disc 170 110 10 red","disc 230 110 17 blue","disc 290 110 10 red","disc 110 170 10 red","disc 170 170 17 blue","disc 230 170 10 red","disc 290 170 17 blue","both 110 204 170 204 gold","text 140 214 gold |d","disc 346 76 10 red","text 388 76 ink |sodium","disc 346 118 17 blue","text 398 118 ink |chlorine"]} | One layer of a salt crystal. Every corner of the grid holds one ion, so each ion has a cube of side d to itself.
+### Worked example 8: weigh it, measure it, count it
+Salt has density $2160\ \text{kg m}^{-3}$ and molar mass $0.0584\ \text{kg}$. Find the distance between neighbouring ions.
+One mole has volume $\dfrac{M}{\rho}$ and holds $2N_A$ ions, one sodium and one chlorine for each unit.
+Each ion has a cube of volume $d^3$: $2N_Ad^3 = \dfrac{M}{\rho}$.
+$d = \left(\dfrac{0.0584}{2\times6.02\times10^{23}\times2160}\right)^{1/3} = 2.82\times10^{-10}\ \text{m}$.
+This is the number that made X-ray measurements possible: with $d$ known, a crystal becomes a ruler for wavelengths. Forget the $2$ and you get $0.355\ \text{nm}$, a cube root of two too much.
+Now compare a nucleus. Its volume is proportional to its number of nucleons, so its density is the same for all: $\dfrac{1.66\times10^{-27}}{\tfrac43\pi(1.2\times10^{-15})^3} = 2.3\times10^{17}\ \text{kg m}^{-3}$, a hundred million million times the density of salt.
+!exam Round 1 likes this topic in Section 1, for 3 to 5 marks: a ratio, a decay constant turned into something you can hold, one short energy sum. Write the symbols first. "Equal activities, so $\lambda_1N_1 = \lambda_2N_2$" is a line that earns a mark before any number appears.
+!exam Keep units in step. $\lambda$ and $t$ may both be in billions of years, but an activity in becquerels needs seconds, and a molar mass in grams needs a mass in grams.
+### Olympiad corner
+#### Dating a rock that had some already
+Rubidium-87 decays to strontium-87 with a half-life of about $49$ billion years. A rock has strontium-87 from the day it set, so you cannot tell how much is new. The way out: a rock holds several minerals. When it set, they all had the same ratio of strontium-87 to strontium-86, because chemistry cannot tell isotopes apart. But they took in different amounts of rubidium.
+For each mineral, with $y = \dfrac{^{87}\text{Sr}}{^{86}\text{Sr}}$ and $x = \dfrac{^{87}\text{Rb}}{^{86}\text{Sr}}$ measured today,
+$$y = y_0+x\,(e^{\lambda t}-1).$$
+Plot $y$ against $x$ and the minerals lie on a straight line. Its gradient gives the age, and its intercept gives the unknown starting ratio as a present. Meteorites give a gradient close to $0.066$: $e^{\lambda t} = 1.066$, $t = \dfrac{49\ln1.066}{\ln2} = 4.5$ billion years, the age of the solar system.
+#### A nucleus the size of a city
+If nuclear matter always has density $2.3\times10^{17}\ \text{kg m}^{-3}$, pack $1.4$ Suns ($2.8\times10^{30}\ \text{kg}$) into it. The radius is $\left(\dfrac{3M}{4\pi\rho}\right)^{1/3}\approx14\ \text{km}$. Neutron stars are observed at $10$ to $14\ \text{km}$. The rule $R = 1.2A^{1/3}\ \text{fm}$, found with nuclei of up to $240$ nucleons, still gives the right size with $10^{57}$ of them, though there it is gravity that holds them together.
+!key When two things are nearly the same, work out the ratio and its small difference from a simple number. $4.0016$ instead of $4$, $0.717$ instead of $0.720$: that is where the physics was hiding.
+>>>
+F: $E_n = -13.6\ \text{eV}\,\dfrac{Z^2}{n^2},\quad r_n = \dfrac{n^2}{Z}\,(0.0529\ \text{nm})$ :: one electron round a charge $Ze$
+F: $\mu = \dfrac{mM}{m+M}$ :: reduced mass; energies and $1/\lambda$ scale with it
+F: $N = N_0e^{-\lambda t},\quad A = \lambda N,\quad t_{1/2} = \dfrac{\ln2}{\lambda}$ :: decay
+F: $\dfrac{N_1}{N_2} = \left(\dfrac{N_1}{N_2}\right)_0e^{-(\lambda_1-\lambda_2)t}$ :: two nuclides side by side
+F: $\lambda_1N_1 = \lambda_2N_2$ :: secular equilibrium in an old, sealed sample
+F: $\dfrac{E_1}{E_2} = \dfrac{m_2}{m_1}$ :: two pieces flying apart from rest
+F: $d = \left(\dfrac{M}{2N_A\rho}\right)^{1/3}$ :: ion spacing in a crystal like salt
+F: $R = (1.2\ \text{fm})\,A^{1/3}$ :: nuclear radius, so all nuclei have the same density
+W: Using $13.6Z^2/n^2$ for an atom that still has two or more electrons. It holds for $\text{H}$, $\text{He}^+$, $\text{Li}^{2+}$, and no further without corrections.
+W: Scaling the ionisation energy with $Z$ in place of $Z^2$. The bigger charge also pulls the electron closer.
+W: Using percentages as if they were ratios of two isotopes. Turn $3.0\%$ into $3.0/97.0$ first.
+W: Saying that members of an old decay chain are present in equal numbers. They have equal activities; the numbers go as the half-lives.
+W: Peeling a two-isotope decay from the start. Begin with the late points, where the short-lived one has died out.
+W: Forgetting that a mole of salt has two moles of ions.
+C: [1] How much energy removes the last electron from $\text{Li}^{2+}$ ($Z = 3$) in its ground state? | $40.8\ \text{eV}$ | $54.4\ \text{eV}$ | *$122\ \text{eV}$ | $367\ \text{eV}$ | One electron, so $13.6\times3^2 = 122\ \text{eV}$. The first option uses $Z$, the last uses $Z^3$, and $54.4\ \text{eV}$ belongs to $\text{He}^+$.
+C: [2] Hydrogen's blue-green line comes from $4\to2$. Which jump in $\text{He}^+$ gives almost the same wavelength? | $4\to2$ | $5\to4$ | $6\to4$ | *$8\to4$ | The factor $Z^2 = 4$ is undone by doubling both level numbers: $4\left(\tfrac1{16}-\tfrac1{64}\right) = \tfrac14-\tfrac1{16}$. The jump $6\to4$ matches hydrogen's red line.
+N: [1] A smoke alarm holds $37\ \text{kBq}$ of americium-241, and each decay releases $5.64\ \text{MeV}$. What power does it give out? Give your answer in nW to 3 s.f. = 33.4 ~ 0.3
+C: [1] An ore of uranium has lain sealed for two billion years. All the nuclides in the decay chain of uranium-238, before the lead at the end, now have about the same | *activity | number of nuclei | mass | half-life | As much flows into each member as flows out, so $\lambda N$ is the same for all. The numbers are in the ratio of the half-lives.
+N: [2] Find the wavelength of the line from $7\to4$ in $\text{He}^+$. Use $R = 1.097\times10^7\ \text{m}^{-1}$. Give your answer in nm to 3 s.f. = 541 ~ 1
+C: [2] A nucleus with $212$ nucleons, at rest, gives out an alpha particle. What share of the energy does the recoiling nucleus take? | $0.04\%$ | *$1.9\%$ | $50\%$ | $98\%$ | Equal momenta mean energies in the inverse ratio of the masses, $4:208$, so the nucleus gets $4/212$. The value $98\%$ is the share of the alpha particle.
+X: [2] A crystal like salt has density $D$ and molar mass $M$, and each mole of it holds $2N$ ions, where $N$ is the Avogadro constant. Find the distance between neighbouring ions. (in M,N,D) = (M/(2*N*D))^(1/3)
+N: [2] Potassium chloride has the same structure as salt, density $1980\ \text{kg m}^{-3}$ and molar mass $0.0746\ \text{kg}$. Use $N_A = 6.02\times10^{23}\ \text{mol}^{-1}$ to find the distance between neighbouring ions. Give your answer in units of $10^{-10}\ \text{m}$ to 3 s.f. = 3.15 ~ 0.02
+C: [2] The nucleus of hydrogen is not infinitely heavy. Because of this, the energy levels of real hydrogen are | exactly those of the simple model | slightly further below zero | *slightly closer to zero | shifted only for $n = 1$ | Every energy is proportional to the reduced mass, which is a little less than the electron's mass. So all the levels are closer to zero, each by the same fraction.
+C: [2] A sample starts with equal numbers of nuclei of P (half-life $1$ hour) and Q (half-life $2$ hours). After $4$ hours the activity of Q divided by the activity of P is | $\tfrac12$ | *$2$ | $4$ | $8$ | Of P, $\tfrac1{16}$ is left and of Q, $\tfrac14$, so there are $4$ times as many Q. But each Q is half as likely to decay. So the ratio of activities is $4\times\tfrac12 = 2$.
+N: [2] How much polonium-210 (half-life $138$ days) is there in old ore for each tonne of uranium-238 (half-life $4.47\times10^9$ years)? Give your answer in micrograms to 3 s.f. = 74.6 ~ 0.6
+X: [2] With an infinitely heavy nucleus, hydrogen's ground state would have energy $-E$. Find the energy of level $n$ of an ion with one electron of mass $m$ and a nucleus of charge number $Z$ and mass $M$. (in E,Z,n,m,M) = -E*Z^2/(n^2*(1+m/M))
+C: [3] Crystals A and B have the same structure as salt. B has $4$ times the molar mass of A and half the density. The ion spacing in B is that in A multiplied by | $1.26$ | $1.59$ | $8$ | *$2$ | $d\propto(M/\rho)^{1/3}$, and $4/0.5 = 8$, whose cube root is $2$. The value $1.26$ is the cube root of $2$, from dividing by two in place of multiplying.
+C: [3] A mineral took in a radioactive nuclide P when it formed, and none of the stable nuclide D that P decays into. Today there are $7$ atoms of D for every atom of P. How many half-lives old is it? | *$3$ | $2.8$ | $7$ | $8$ | One atom in eight of the original P is left, and $\tfrac18 = 2^{-3}$. The value $2.8$ is $\log_27$, which forgets that the atoms still there count too.
+N: [3] A muon has the charge of an electron and $207$ times its mass. One muon goes round a helium nucleus, which has $7294$ electron masses. Find the energy needed to remove it from the ground state. Give your answer in keV to 3 s.f. = 10.95 ~ 0.06
+N: [2] The Sun has mass $1.99\times10^{30}\ \text{kg}$. What would its radius be if it were packed as densely as a nucleus, $2.3\times10^{17}\ \text{kg m}^{-3}$? Give your answer in km to 3 s.f. = 12.7 ~ 0.1
+C: [3] A source holds a little of a nuclide with a half-life of $2$ hours and another with a half-life of $30$ hours. On a graph of the logarithm of the activity against time, a student draws a tangent at the very start. The half-life found from it is | less than $2$ hours | *between $2$ and $30$ hours | exactly $16$ hours | more than $30$ hours | The starting slope is an average of the two decay constants, weighted by the two activities, so it lies between them. Only the late part of the graph has the slope of one nuclide.
+X: [3] Two nuclides have decay constants $a$ and $b$. Today there are $r$ atoms of the first for each atom of the second. Find this ratio at a time $t$ ago. (in r,a,b,t) = r*exp((a-b)*t)
+N: [3] Potassium-40 has a half-life of $1.25$ billion years, and $10.7\%$ of its decays make argon-40. A volcanic rock that had no argon when it set now has $0.030$ atoms of argon-40 for each atom of potassium-40. How old is it? Give your answer in millions of years to 3 s.f. = 446 ~ 3
+C: [3] Two fragments of a uranium nucleus have just separated. Why do they fly apart at such speed? | The strong force pushes at short range | The neutrons given out push them back | Each fragment gains mass | *Their protons repel one another | The strong force attracts, but only over about a nucleon's width. Once there is a gap, nothing holds back the repulsion of two charges of about $46e$ each.
+N: [4] Radium-226 gives out alpha particles of two energies, $4.784\ \text{MeV}$ and $4.601\ \text{MeV}$. After one of the slower ones a gamma ray follows. Allow for the recoil of the radon nucleus and find the energy of the gamma ray. Give your answer in keV to 3 s.f. = 186 ~ 1
+Q: [4] An electron of mass $m$ and charge $-e$ moves in a circle round a fixed nucleus of charge $Ze$. Its angular momentum is $n\hbar$. Show that its total energy is proportional to $Z^2/n^2$.
++ electric force provides the centripetal force, kZe²/r² = mv²/r :: centripetal|mv²/r|mv^2/r|circular
++ uses mvr = nħ to get v proportional to Z/n :: mvr|angular momentum|Z/n|nħ
++ potential energy is minus twice the kinetic energy, or -kZe²/r found :: -kZe|twice|potential|−kZe
++ total energy is −½mv², so proportional to Z²/n² :: -½mv|−½mv|1/2 mv|½mv|minus the kinetic
+A: The electric force bends the electron's path into a circle: $\dfrac{kZe^2}{r^2} = \dfrac{mv^2}{r}$, so $mv^2r = kZe^2$. Dividing by $mvr = n\hbar$ gives $v = \dfrac{kZe^2}{n\hbar}$, which is proportional to $Z/n$. The potential energy is $-\dfrac{kZe^2}{r} = -mv^2$, and the kinetic energy is $\tfrac12mv^2$. The total is $-\tfrac12mv^2 = -\dfrac{m(kZe^2)^2}{2n^2\hbar^2}$. Everything except $Z$ and $n$ is constant, so the energy is proportional to $Z^2/n^2$.
+Q: [3] Radon-222 has a half-life of only $3.8$ days, but there is still radon in rocks that are billions of years old. Explain why, and why the amount of radon in a sealed piece of the rock hardly changes from year to year.
++ radon is made all the time by the decay of radium, in the chain that starts with uranium :: radium|uranium|parent|produced|made
++ its amount grows until it decays as fast as it is made :: as fast|same rate|equilibrium|balance|equal
++ the uranium at the head of the chain lives for billions of years, so the supply hardly changes :: long half-life|billions|long-lived|supply|constant
+A: The rock contains uranium-238, which decays through a chain that includes radium-226, and each decay of radium makes a new radon nucleus. The more radon there is, the faster it decays, so its amount settles at the value where it decays exactly as fast as it is made: $\lambda_{\text{Rn}}N_{\text{Rn}} = \lambda_{\text{Ra}}N_{\text{Ra}}$. The uranium that feeds the chain has a half-life of $4.47$ billion years, so the supply is nearly constant from year to year, and so is the amount of radon.
+Q: [5] A nucleus of charge $2Ze$ and $2A$ nucleons splits into two equal spheres that just touch, each of radius $R_0A^{1/3}$. Find an expression for their electric potential energy, work it out for $Z = 46$, $A = 118$, $R_0 = 1.2\ \text{fm}$ and $ke^2 = 1.44\ \text{MeV fm}$, and explain what it says about the energy from fission.
++ each sphere acts as a point charge Ze at its centre :: point charge|centre
++ the centres are 2R₀A^(1/3) apart :: 2R|two radii|2 R|11.8
++ energy kZ²e²/(2R₀A^(1/3)) :: kZ²e²|Z²|Z^2|k(Ze)
++ about 260 MeV :: 260|259|258
++ this is about the energy released in fission (about 200 MeV), so most of it comes from electric repulsion :: repulsion|200|electric|same size
+A: Outside itself, a uniformly charged sphere acts like a point charge at its centre, so the two charges $Ze$ are effectively $2R_0A^{1/3}$ apart. Their energy is $U = \dfrac{kZ^2e^2}{2R_0A^{1/3}}$. With the numbers, $2\times1.2\times118^{1/3} = 11.8\ \text{fm}$ and $U = \dfrac{1.44\times46^2}{11.8} = 260\ \text{MeV}$. This is about the size of the $200\ \text{MeV}$ that fission releases. So most of that energy is the repulsion of the two groups of protons, set free when the short-range strong force can no longer hold them together. The estimate is a little high because real fragments are stretched, with their centres further apart.
+Q: [8] Today $0.720\%$ of the atoms in natural uranium are uranium-235 (half-life $0.704$ billion years), and almost all the rest are uranium-238 (half-life $4.47$ billion years). (a) Show that the ratio of the two grows by a factor $e^{0.83t}$ when you go back $t$ billion years. (b) Find the percentage of uranium-235 two billion years ago. (c) A natural reactor ran at Oklo at about that time. Explain why no such reactor could start in a rich ore today, and why its ore now has slightly too little uranium-235.
++ N = N₀e^(−λt) for each isotope, so ratio then = ratio now × e^((λ₅−λ₈)t) :: e^|exp|divide|ratio
++ λ₅ = ln2/0.704 = 0.985 and λ₈ = ln2/4.47 = 0.155 per billion years :: 0.985|0.98|0.155|ln 2|ln2
++ difference 0.83 per billion years :: 0.83
++ ratio now is 0.720/99.28 = 0.00725 :: 0.00725|99.28|7.25
++ factor e^1.66 = 5.25 gives ratio 0.038 :: 5.2|5.3|0.038
++ 3.7% of the atoms :: 3.7|3.67
++ today 0.72% is too little for a chain reaction with ordinary water :: too little|too low|not enough|chain reaction|0.72
++ the reactor used up uranium-235 by fission :: used|fission|consumed|burned
+A: (a) For each isotope the number a time $t$ ago was the number now times $e^{\lambda t}$. Dividing, the ratio of uranium-235 to uranium-238 was the ratio now times $e^{(\lambda_5-\lambda_8)t}$. Per billion years, $\lambda_5 = \ln2/0.704 = 0.985$ and $\lambda_8 = \ln2/4.47 = 0.155$, so the exponent is $0.83t$. (b) The ratio now is $0.720/99.28 = 0.00725$. Two billion years ago it was $0.00725\times e^{1.66} = 0.00725\times5.25 = 0.038$. As a share of all atoms that is $0.038/1.038 = 3.7\%$. (c) A chain reaction in ore soaked in ordinary water needs about $3\%$ of uranium-235. Two billion years ago natural uranium had that much; today it has $0.72\%$, because uranium-235 decays faster, and too few neutrons would find a uranium-235 nucleus. While the Oklo reactor ran, its chain reaction split uranium-235, so that ore now has less of it than all other ore.
