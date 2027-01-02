@@ -1,0 +1,192 @@
+== b0-4-2
+S: Momentum is the one thing a collision cannot destroy. Whatever breaks, sticks or bounces, mass times velocity adds up to the same total before and after, as long as nothing outside gives a push. This lesson covers impulse and force–time graphs, sticking and bouncing, explosions, bullets in blocks and water jets, with the shortcuts that turn a collision into one line. We use $g = 10\ \text{m s}^{-2}$ all the way through, as you may in Round 0.
+<<<
+## A small ball that beats the drop
+Hold a basketball at waist height with a tennis ball resting on top of it, and let go of both together. The basketball gives a dull bounce. The tennis ball goes over your head, and if you are indoors it finds the light fitting. In the perfect version it rises to **nine times** the height you dropped it from.
+Nothing has been plugged in, so where does the energy come from? You could write down two conservation laws and solve a quadratic. There is a rule that does it in your head, and this lesson builds up to it.
+## Momentum and what changes it
+!def Momentum | $p = mv$. It is a vector: choose a positive direction first and give velocities the other way a minus sign. Unit: $\text{kg m s}^{-1}$, which is the same as $\text{N s}$.
+Newton's second law was first written with momentum: the resultant force is the rate of change of momentum, $F = \dfrac{\Delta p}{\Delta t}$. Turn it round and you have the tool for every hit, kick and catch:
+$$F\,\Delta t = \Delta p.$$
+!def Impulse | Force multiplied by the time it acts for, $F\,\Delta t$. It equals the change of momentum. When the force varies, it is the **area under the force–time graph**.
+A goalkeeper who pulls her hands back, a car that crumples and a climber's stretchy rope all do the same job. The change of momentum is fixed by the speed. Making $\Delta t$ longer makes $F$ smaller.
+!fig {"t":"chart","h":260,"x":[0,11],"y":[0,11],"lx":"time","ly":"force","c":[{"p":[[1,0],[2,10],[3,0]],"col":"red","lab":"hard hands","at":2,"dx":56,"dy":-4},{"p":[[1,0],[5.5,2.222],[10,0]],"col":"blue","lab":"soft hands","at":6.5,"dx":20,"dy":-16}],"fill":[{"f":"10*(x-1)","from":1,"to":2,"col":"red"},{"f":"10*(3-x)","from":2,"to":3,"col":"red"},{"f":"0.4938*(x-1)","from":1,"to":5.5,"col":"blue"},{"f":"0.4938*(10-x)","from":5.5,"to":10,"col":"blue"}]} | The same ball is caught twice. The areas are equal, because the change of momentum is the same. The peaks are very different.
+!warn Look at the axis. Area under force against **time** is change of momentum. Area under force against **distance** is work. Exam setters enjoy drawing one when you expect the other.
+### Worked example 1
+A $0.16\ \text{kg}$ ball hits a bat at $15\ \text{m s}^{-1}$ and leaves it at $10\ \text{m s}^{-1}$ in the opposite direction. They touch for $0.010\ \text{s}$, and the force rises steadily to a peak and falls steadily to zero. Find the peak force.
+Take the outgoing direction as positive. Then $u = -15$ and $v = +10$.
+Change of velocity: $10 - (-15) = 25\ \text{m s}^{-1}$. A reversal **adds** the two speeds.
+Change of momentum: $0.16\times25 = 4.0\ \text{N s}$.
+The graph is a triangle: $\tfrac12\times0.010\times F_{\max} = 4.0$.
+So $F_{\max} = 800\ \text{N}$, which is twice the average force of $400\ \text{N}$.
+## A bounce at an angle
+If a ball hits a smooth wall at an angle, the wall can only push straight out from its surface. The part of the velocity along the wall does not change. The part towards the wall is reversed.
+With speed $v$ before and after, and angle $\theta$ measured from the **normal**, the change of momentum is $2mv\cos\theta$, pointing straight out from the wall.
+!fig {"t":"draw","h":210,"e":["line 40 170 380 170","dash 210 170 210 34 dim","arrow 96 62 200 158 t |","arrow 220 158 324 62 t |v","text 84 50 t |v","arc 210 170 56 90 133 dim |θ","arc 210 170 56 47 90 dim |θ","arrow 430 160 430 62 red |Δp","text 300 190 dim |smooth wall"]} | The wall pushes straight out, so the change of momentum points straight out as well.
+Check the ends of the range. At $\theta = 0$ it is $2mv$, the full reversal. At $\theta = 90^\circ$ the ball skims along the wall and the change is zero. An option that fails either test is dead.
+## Momentum is conserved
+When two bodies collide, each pushes the other with an equal and opposite force (Newton's third law) for exactly the same time. The impulses are equal and opposite. Whatever momentum one gains, the other loses.
+!key If no resultant external force acts on a system, its total momentum stays the same: $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$.
+This is true whether the bodies bounce, stick, crumple or explode. In a real crash friction and gravity do act from outside, but the crash is so short that their impulse is tiny. So use momentum from **just before** to **just after**.
+### Worked example 2
+A $2.0\ \text{kg}$ trolley at $6.0\ \text{m s}^{-1}$ meets a $1.0\ \text{kg}$ trolley coming the other way at $3.0\ \text{m s}^{-1}$. They stick. Find their speed afterwards and the kinetic energy lost.
+Positive is the way the heavy one moves: total momentum $= 2.0\times6.0 - 1.0\times3.0 = 9.0\ \text{kg m s}^{-1}$.
+Together they have mass $3.0\ \text{kg}$, so $V = 9.0/3.0 = 3.0\ \text{m s}^{-1}$.
+Kinetic energy before: $\tfrac12\times2\times36 + \tfrac12\times1\times9 = 36 + 4.5 = 40.5\ \text{J}$.
+After: $\tfrac12\times3\times9 = 13.5\ \text{J}$.
+Lost: $27\ \text{J}$, two thirds of it, as heat, sound and bent metal. The momentum is all still there.
+## What happens to the energy
+| Kind of collision | Momentum | Kinetic energy |
+| Elastic | conserved | conserved |
+| Inelastic | conserved | some lost |
+| Perfectly inelastic (they stick) | conserved | as much lost as momentum allows |
+| Explosion | conserved | gained from a store |
+One formula joins the two ideas and saves a lot of writing. Since $p = mv$,
+$$E_k = \tfrac12mv^2 = \frac{p^2}{2m}.$$
+For the **same momentum**, kinetic energy is inversely proportional to mass: the light body has more.
+### Derivation: how much survives when they stick
+A mass $m$ moving at $u$ hits a mass $M$ at rest and sticks to it.
+Momentum before and after is the same number, $p = mu$.
+Kinetic energy before is $\dfrac{p^2}{2m}$. Afterwards it is $\dfrac{p^2}{2(m + M)}$.
+Divide: the fraction that survives is $\dfrac{m}{m + M}$.
+Test it. If $M$ is tiny, nearly all survives. If $M$ is a cliff, nothing does. A hammer should be heavy when it drives a nail (energy goes into moving the nail), and the anvil should be heavy when you want to flatten metal (energy goes into the squashing).
+## Elastic collisions: the relative speed rule
+### Derivation: approach speed equals separation speed
+Put the terms for each body together. Momentum: $m_1(u_1 - v_1) = m_2(v_2 - u_2)$.
+Energy, with the halves cancelled: $m_1(u_1^2 - v_1^2) = m_2(v_2^2 - u_2^2)$.
+Both sides of the second are differences of squares: $m_1(u_1 - v_1)(u_1 + v_1) = m_2(v_2 - u_2)(v_2 + u_2)$.
+Divide by the first line: $u_1 + v_1 = u_2 + v_2$.
+Rearrange: $u_1 - u_2 = v_2 - v_1$.
+!key In an elastic head-on collision the bodies separate at the same speed as they approached. Together with momentum, this replaces the energy equation, and there are no squares left.
+Two results to know by heart when a mass $m$ at speed $u$ hits a mass $M$ **at rest**:
+$$v_m = \frac{m - M}{m + M}\,u,\qquad v_M = \frac{2m}{m + M}\,u.$$
+- **Equal masses swap velocities.** The mover stops dead and the other leaves with its speed. If both were moving, they still swap.
+- **Light hits very heavy:** it bounces back at the same speed.
+- **Very heavy hits light:** the heavy one hardly notices, and the light one leaves at $2u$.
+### Worked example 3
+A $3.0\ \text{kg}$ ball at $4.0\ \text{m s}^{-1}$ hits a $1.0\ \text{kg}$ ball at rest, elastically and head-on. Find both velocities.
+!fig {"t":"draw","h":200,"e":["text 46 54 dim |before","ring 140 54 28 t |3 kg","arrow 174 54 254 54 t |4","ring 340 54 21 red |1 kg","text 400 54 dim |at rest","text 46 150 dim |after","ring 170 150 28 t |3 kg","arrow 204 150 244 150 t |2","ring 320 150 21 red |1 kg","arrow 347 150 437 150 red |6"]} | Approach at 4, separate at $6 - 2 = 4$ (speeds in $\text{m s}^{-1}$).
+They approach at $4.0$, so they separate at $4.0$: $v_2 = v_1 + 4$.
+Momentum: $3\times4 = 3v_1 + 1\times(v_1 + 4)$, so $12 = 4v_1 + 4$ and $v_1 = 2.0\ \text{m s}^{-1}$.
+Then $v_2 = 6.0\ \text{m s}^{-1}$.
+Check the energy: $24\ \text{J}$ before, and $6 + 18 = 24\ \text{J}$ after.
+### Worked example 4
+A basketball with a tennis ball on top of it is dropped from $1.0\ \text{m}$. Treat every bounce as elastic and the basketball as much heavier than the tennis ball. How high does the tennis ball go?
+!fig {"t":"draw","h":200,"e":["line 20 176 460 176","ring 80 134 32 t","ring 80 88 11 red","arrow 128 100 128 142 t |v","text 80 24 dim |falling","ring 230 142 32 t","ring 230 84 11 red","arrow 278 158 278 116 t |v","arrow 258 54 258 92 red |v","text 226 24 dim |floor bounce done","ring 390 134 32 t","ring 390 86 11 red","arrow 430 104 430 62 red |3v","text 372 24 dim |afterwards"]} | The heavy ball has already turned round when it meets the light one.
+Both reach the floor at speed $v$. The basketball hits the floor first and turns round, still at $v$.
+For a moment the basketball goes up at $v$ while the tennis ball still comes down at $v$. They approach at $2v$.
+So they separate at $2v$. The basketball is so heavy that it still moves up at about $v$.
+The tennis ball therefore moves up at $v + 2v = 3v$.
+Height goes as speed squared: $3^2 = 9$ times the drop, $9.0\ \text{m}$.
+Real balls lose energy and the basketball is not infinitely heavy, so a real tennis ball falls short of nine times the height. It still beats the drop easily. The extra energy comes from the basketball, which bounces less than it would alone.
+## Explosions and recoil
+If the total momentum is zero to start with, it is zero afterwards. The two pieces carry equal and opposite momenta, so
+$$\frac{v_1}{v_2} = \frac{m_2}{m_1}\qquad\text{and}\qquad\frac{E_1}{E_2} = \frac{m_2}{m_1}.$$
+The light piece gets the higher speed **and** the larger share of the energy. This is why a bullet is dangerous and the gun's kick is not, and why an alpha particle takes almost all the energy of a decay.
+### Worked example 5
+A spring is squeezed between a $1.0\ \text{kg}$ and a $3.0\ \text{kg}$ trolley at rest and stores $24\ \text{J}$. It is released and falls away. Find the kinetic energy and the speed of each trolley.
+Energy is shared inversely as the masses: $3$ parts to the light one and $1$ part to the heavy one.
+Light: $\tfrac34\times24 = 18\ \text{J}$. Heavy: $6\ \text{J}$.
+Light: $\tfrac12\times1\times v^2 = 18$ gives $6.0\ \text{m s}^{-1}$. Heavy: $\tfrac12\times3\times v^2 = 6$ gives $2.0\ \text{m s}^{-1}$.
+Check momentum: $1\times6 = 3\times2$.
+## Two stages: the bullet in the block
+Some questions have a collision **and** a swing or a slide. Cut them into stages, because a different law holds in each.
+!fig {"t":"draw","h":210,"e":["line 170 20 310 20","line 220 20 220 140 dim","line 260 20 260 140 dim","box 200 140 80 46 t |M","arrow 104 163 190 163 red |","text 76 163 red |m, v","dash 220 20 304 106 dim","dash 260 20 344 106 dim","box 284 106 80 46 dim","dash 282 186 420 186 dim","dash 366 152 420 152 dim","both 410 186 410 152 dim |h"]} | Stage 1: the bullet stops inside the block. Stage 2: the block and bullet swing up through $h$.
+- **Impact:** very short, and the bullet stops inside the block. Momentum is conserved. Kinetic energy is not.
+- **Swing:** the strings do no work. Energy is conserved. Momentum is not, since gravity and the strings act for a long time.
+### Worked example 6
+A $10\ \text{g}$ bullet is fired into a $0.99\ \text{kg}$ block hanging on strings. The block rises $0.20\ \text{m}$. Find the speed of the bullet.
+Work backwards from what you know. Swing: $V = \sqrt{2gh} = \sqrt{2\times10\times0.20} = 2.0\ \text{m s}^{-1}$.
+Impact: $0.010\,v = (0.010 + 0.99)\times2.0 = 2.0$.
+So $v = 200\ \text{m s}^{-1}$.
+Energy check: the bullet had $\tfrac12\times0.010\times40\,000 = 200\ \text{J}$, and the block swings off with $2\ \text{J}$. That is $1\%$, just as $\dfrac{m}{m + M}$ says. Using energy for the whole thing would give a bullet speed of $20\ \text{m s}^{-1}$: ten times too small, and it will be one of the options.
+### Worked example 7
+Three equal railway trucks stand in a line on a level track, not touching. The first is set moving at $6.0\ \text{m s}^{-1}$ and runs into the second, and then whatever is moving runs into the third. Find the final speeds if the trucks couple together, and if they have perfectly elastic buffers.
+Coupling, first hit: the same momentum is shared by twice the mass, so the speed halves to $3.0\ \text{m s}^{-1}$.
+Second hit: the momentum is still $m\times6.0$, now shared by three trucks, so the speed is $2.0\ \text{m s}^{-1}$. You can jump straight to this line, since momentum does not care how many hits there were.
+The energy left is $\dfrac{m}{3m} = \tfrac13$ of the original.
+Elastic buffers: equal masses swap. The first truck stops and the second leaves at $6.0$. Then the second stops and the third leaves at $6.0\ \text{m s}^{-1}$.
+The last truck carries everything away and the other two are left standing. No energy is lost, and no algebra was needed.
+## Jets, hoses and rain
+When something keeps flowing, use the mass arriving **each second**. If water of density $\rho$ comes out of an area $A$ at speed $v$, then $\rho Av$ kilograms arrive each second. If the water stops at the wall, each kilogram loses momentum $v$, so
+$$F = \rho Av\times v = \rho Av^2.$$
+!fig {"t":"draw","h":200,"e":["box 24 76 76 44 ink |hose","line 100 88 318 88 blue","line 100 108 318 108 blue","curl 318 88 328 84 326 34 blue","curl 318 108 328 112 326 162 blue","box 334 18 16 160 ink","arrow 352 98 426 98 red |F","arrow 160 62 240 62 t |v","both 102 136 316 136 dim |length v each second"]} | In each second a length $v$ of the jet reaches the wall and loses its forward momentum.
+If the water bounces straight back at the same speed the change is twice as big, and so is the force. Spreading sideways along the wall counts as stopping, since nothing is left in the forward direction.
+### Worked example 8
+A hose sends out a jet of area $5.0\ \text{cm}^2$ at $20\ \text{m s}^{-1}$. It hits a wall and runs down it. Find the force on the wall.
+Area: $5.0\ \text{cm}^2 = 5.0\times10^{-4}\ \text{m}^2$.
+Mass each second: $1000\times5.0\times10^{-4}\times20 = 10\ \text{kg s}^{-1}$.
+Force: $10\times20 = 200\ \text{N}$.
+The firefighter holding the hose feels a push of the same size backwards, if the water was moving slowly inside the wide pipe.
+## Under a minute: what to look for
+- **Draw an arrow for positive** before writing any number. Most wrong options here are sign slips.
+- **They stick?** One line of momentum. Kinetic energy lost at once from $\dfrac{M}{m + M}$ if the target was at rest.
+- **Elastic?** Momentum plus "approach speed = separation speed". Never write the squares.
+- **Equal masses and elastic?** Swap the velocities and move on.
+- **Same momentum?** Use $p^2/2m$: the lighter one has more energy.
+- **Starts at rest?** Speeds and energies both go inversely as the masses.
+- **Limits.** Put $M = m$, then $M$ huge, then $M$ zero into each option. Three seconds each, and usually only one formula survives.
+!exam In Round 0 a collision question often hides its type in a single word. "Stick", "couple" and "embedded" mean momentum only. "Elastic" means the relative speed rule as well. "Smooth wall" means that only the part of the velocity at right angles to the wall changes. Underline that word first.
+!exam When a question has two stages, one option will come from using energy straight through the impact and another from using momentum through the whole swing. Say to yourself "crash: momentum; swing: energy" and neither will catch you.
+### Olympiad corner
+#### The ball in the middle
+A heavy ball $M$ at speed $u$ hits a light ball $m$ at rest, elastically. The light one leaves at $\dfrac{2M}{M + m}u$. Now put a third ball, of mass $x$, between them so that $M$ hits $x$ and then $x$ hits $m$. Does the last ball leave faster or slower?
+Use the rule twice:
+$$v = \frac{2M}{M + x}\cdot\frac{2x}{x + m}\,u.$$
+Try $M = 4$ and $m = 1$. With no middle ball, $v = \tfrac85u = 1.6u$. With $x = 2$, $v = \tfrac86\times\tfrac43\,u = \tfrac{16}{9}u \approx 1.78u$. It is faster, though you have added a passenger.
+Which middle mass is best? Divide the top and bottom of $\dfrac{x}{(M + x)(x + m)}$ by $x$. The bottom becomes $x + \dfrac{Mm}{x} + M + m$. The product of $x$ and $\dfrac{Mm}{x}$ is fixed, and two positive numbers with a fixed product have the smallest sum when they are equal. So $x = \sqrt{Mm}$, the geometric mean, which is $2$ here.
+A middle step between two very different things helps the energy across. The same mathematics explains the coating on a camera lens and the matching layer on the front of an ultrasound probe, where a step in the middle lets more of a wave through.
+>>>
+F: $p = mv,\quad F\,\Delta t = \Delta p$ :: momentum and impulse; impulse is the area under a force–time graph
+F: $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$ :: conservation of momentum, with no resultant external force
+F: $E_k = \dfrac{p^2}{2m}$ :: kinetic energy from momentum
+F: $u_1 - u_2 = v_2 - v_1$ :: elastic head-on collision: separation speed equals approach speed
+F: $v_m = \dfrac{m - M}{m + M}u,\quad v_M = \dfrac{2m}{m + M}u$ :: elastic head-on, $M$ at rest first
+F: $\dfrac{E_{\text{after}}}{E_{\text{before}}} = \dfrac{m}{m + M}$ :: fraction of kinetic energy left when $m$ hits $M$ at rest and sticks
+F: $\dfrac{E_1}{E_2} = \dfrac{v_1}{v_2} = \dfrac{m_2}{m_1}$ :: two pieces flying apart from rest
+F: $F = \rho Av^2$ :: force of a jet that stops at a wall (twice this if it bounces straight back)
+W: Subtracting the speeds when a ball reverses. In at $15$ and out at $10$ the other way is a change of $25$.
+W: Using conservation of kinetic energy when bodies stick together. Momentum is conserved, and kinetic energy is not.
+W: Using energy from the moving bullet all the way to the top of the swing. Nearly all of its energy is lost in the impact.
+W: Giving the heavier fragment the larger share of the energy. The momenta are equal, so the lighter one has more, by $p^2/2m$.
+W: Measuring the angle of a bounce from the wall and then using $2mv\cos\theta$, which needs the angle from the normal.
+C: [1] A ball of mass $0.050\ \text{kg}$ hits a wall at $20\ \text{m s}^{-1}$ and comes straight back at $20\ \text{m s}^{-1}$. What is the size of its change of momentum? | $0$ | $1.0\ \text{N s}$ | *$2.0\ \text{N s}$ | $20\ \text{N s}$ | The velocity changes by $40\ \text{m s}^{-1}$, so $\Delta p = 0.050\times40 = 2.0$ N s; $0$ compares speeds and forgets that direction matters.
+C: [1] The newton second, $\text{N s}$, is the same as | *$\text{kg m s}^{-1}$ | $\text{kg m s}^{-2}$ | $\text{kg m}^2\,\text{s}^{-2}$ | $\text{kg m}^2\,\text{s}^{-1}$ | A newton is $\text{kg m s}^{-2}$, and multiplying by a second gives $\text{kg m s}^{-1}$, the unit of momentum; the third option is a joule.
+C: [1] A $3.0\ \text{kg}$ trolley moving at $4.0\ \text{m s}^{-1}$ hits a $1.0\ \text{kg}$ trolley at rest and sticks to it. What is their speed afterwards? | $1.0\ \text{m s}^{-1}$ | *$3.0\ \text{m s}^{-1}$ | $3.5\ \text{m s}^{-1}$ | $4.0\ \text{m s}^{-1}$ | $3.0\times4.0 = 4.0V$ gives $V = 3.0$ m s⁻¹; $3.5$ m s⁻¹ comes from keeping the kinetic energy, which is lost when they stick.
+C: [1] An egg dropped on a pillow survives, while the same egg dropped from the same height on a stone floor breaks. What is the main reason? | its change of momentum is smaller on the pillow | the impulse on it is smaller on the pillow | it reaches the pillow with less kinetic energy | *it takes longer to stop on the pillow | The egg arrives with the same momentum and loses all of it both times, so the impulse is the same; a longer time makes the force smaller.
+C: [2] Two skaters, of mass $40\ \text{kg}$ and $60\ \text{kg}$, stand still and push each other apart. The heavier one moves off at $2.0\ \text{m s}^{-1}$. How fast does the lighter one move? | $1.3\ \text{m s}^{-1}$ | $2.0\ \text{m s}^{-1}$ | *$3.0\ \text{m s}^{-1}$ | $4.5\ \text{m s}^{-1}$ | The momenta are equal and opposite: $40v = 60\times2.0$, so $v = 3.0$ m s⁻¹; $1.3$ m s⁻¹ turns the mass ratio upside down.
+C: [2] Two skaters, of mass $40\ \text{kg}$ and $60\ \text{kg}$, stand still and push each other apart. What is the kinetic energy of the lighter one divided by that of the heavier one? | *$\tfrac32$ | $\tfrac23$ | $1$ | $\tfrac94$ | The momenta are equal in size and $E_k = p^2/2m$, so the energies go inversely as the masses: $60/40 = \tfrac32$; $1$ assumes the energy is shared equally.
+C: [2] The force on a $0.50\ \text{kg}$ ball at rest rises steadily from zero to $600\ \text{N}$ and then falls steadily back to zero. The whole kick lasts $0.020\ \text{s}$. How fast does the ball leave? | $6.0\ \text{m s}^{-1}$ | *$12\ \text{m s}^{-1}$ | $24\ \text{m s}^{-1}$ | $48\ \text{m s}^{-1}$ | The impulse is the triangle $\tfrac12\times0.020\times600 = 6.0$ N s, and $v = 6.0/0.50 = 12$ m s⁻¹; $24$ m s⁻¹ forgets the half, and $6.0$ is the impulse itself.
+C: [2] Two identical balls meet head-on and elastically. P moves right at $5\ \text{m s}^{-1}$ and Q moves left at $3\ \text{m s}^{-1}$. What happens afterwards? | both move right at $1\ \text{m s}^{-1}$ | P moves left at $5$ and Q moves right at $3\ \text{m s}^{-1}$ | P stops and Q moves right at $2\ \text{m s}^{-1}$ | *P moves left at $3$ and Q moves right at $5\ \text{m s}^{-1}$ | Equal masses in an elastic head-on collision swap velocities; the first option is what happens if they stick, and the second gives the wrong total momentum.
+C: [2] Two trolleys, of mass $m$ and $4m$, have the same momentum. What is the kinetic energy of the light one divided by that of the heavy one? | $1$ | $2$ | *$4$ | $16$ | $E_k = p^2/2m$ with equal $p$ makes the kinetic energy inversely proportional to mass, so the light one has four times as much.
+C: [2] A table tennis ball moving at $5\ \text{m s}^{-1}$ meets a lorry coming towards it at $10\ \text{m s}^{-1}$ and bounces off elastically, head-on. At what speed does the ball leave, measured from the road? | *$25\ \text{m s}^{-1}$ | $15\ \text{m s}^{-1}$ | $20\ \text{m s}^{-1}$ | $5\ \text{m s}^{-1}$ | They approach at $15$, so they separate at $15$, and the lorry still moves at $10$: the ball leaves at $10 + 15 = 25$ m s⁻¹; $15$ is only its speed relative to the lorry.
+C: [2] A $1.0\ \text{kg}$ lump of clay at $6.0\ \text{m s}^{-1}$ hits a $2.0\ \text{kg}$ block at rest on a smooth table and sticks. What fraction of the kinetic energy is lost? | $\tfrac13$ | *$\tfrac23$ | $\tfrac12$ | $\tfrac89$ | The fraction left is $m/(m + M) = \tfrac13$, so $\tfrac23$ is lost; $\tfrac89$ squares the speed ratio but forgets that the moving mass is now three times as big.
+C: [3] A hose delivers the same mass of water each second, but its nozzle is squeezed to half the area. The jet hits a wall and runs down it. What happens to the force on the wall? | it halves | it stays the same | it is four times as big | *it doubles | The same mass each second through half the area means twice the speed, and the force is mass per second times speed; four times would need twice the speed through the same area.
+C: [3] A ball of mass $m$ hits a smooth wall at speed $v$, moving at $60^\circ$ to the normal of the wall, and bounces off with the same speed. What is the size of its change of momentum? | $0$ | $\sqrt3\,mv$ | *$mv$ | $2mv$ | Only the part along the normal is reversed: $2mv\cos60^\circ = mv$; $\sqrt3\,mv$ uses $\sin60^\circ$ and $2mv$ is for a head-on hit.
+C: [3] A $50\ \text{kg}$ student stands at one end of a $100\ \text{kg}$ raft at rest on still water. She walks $3.0\ \text{m}$ along the raft. Ignoring the drag of the water, how far does the raft move over the water? | *$1.0\ \text{m}$ | $1.5\ \text{m}$ | $2.0\ \text{m}$ | $3.0\ \text{m}$ | Momentum stays zero, so the distances go inversely as the masses: the raft moves one part and the student two, and together these make $3.0$ m. $1.5$ m treats the $3.0$ m as her distance over the water.
+C: [3] A bullet lodges in a heavy hanging block, which swings up to a height $h$. An identical bullet with twice the speed is fired into the same block, hanging at rest without the first bullet. To what height does it swing? | $2h$ | *$4h$ | $8h$ | $\sqrt2\,h$ | By momentum the block starts off twice as fast, and by energy the height goes as the square of that speed, so the height is $4h$.
+C: [3] A firework moving horizontally bursts into two equal pieces. One piece stops dead and drops. How does the kinetic energy released by the burst compare with the kinetic energy the firework had just before? | it is zero | it is half as big | it is three times as big | *it is the same size | The other piece must carry all the momentum with half the mass, so it moves at $2v$. Its energy $p^2/(2\cdot\tfrac12m)$ is twice the original, so an amount equal to the original was added.
+C: [3] A tennis ball rests on top of a much heavier basketball and both are dropped from $0.50\ \text{m}$. All bounces are elastic. How high does the tennis ball rise? | $0.50\ \text{m}$ | $1.5\ \text{m}$ | *$4.5\ \text{m}$ | $2.0\ \text{m}$ | It leaves at three times the landing speed, and height goes as the square of speed, so the rise is $9\times0.50 = 4.5$ m; $1.5$ m forgets to square the $3$.
+C: [3] An open truck rolls freely along a smooth level track while rain falls straight down into it and stays there. What happens to the truck? | *its speed falls and its momentum stays the same | its speed falls and its momentum falls | its speed stays the same and its momentum grows | its speed and its momentum both stay the same | The rain brings no horizontal momentum and no horizontal force acts from outside, so $mv$ is fixed; as $m$ grows, $v$ must fall.
+C: [3] Water at $12\ \text{m s}^{-1}$ hits a plate at a rate of $0.50\ \text{kg s}^{-1}$ and bounces straight back at $8.0\ \text{m s}^{-1}$. What force does it put on the plate? | $6.0\ \text{N}$ | *$10\ \text{N}$ | $2.0\ \text{N}$ | $40\ \text{N}$ | Each kilogram changes its velocity by $12 + 8 = 20$, so $F = 0.50\times20 = 10$ N; $2.0$ N subtracts the speeds and $6.0$ N ignores the bounce.
+C: [4] A neutron of mass $1$ unit hits a carbon nucleus of mass $12$ units at rest, elastically and head-on. About what fraction of its kinetic energy does the neutron lose? | $0.15$ | $0.72$ | $0.92$ | *$0.28$ | The neutron keeps a speed of $\tfrac{11}{13}u$, so it keeps $\tfrac{121}{169}$ of its energy and loses $\tfrac{48}{169}$, a little over a quarter; $0.72$ is the fraction kept and $0.92$ is the loss if it sticks.
+C: [4] A ball of mass $m$ hits a ball at rest, elastically and head-on, and bounces back at half its original speed. What is the mass of the second ball? | $2m$ | $4m$ | *$3m$ | $\tfrac13m$ | $\dfrac{M - m}{M + m} = \tfrac12$ gives $2M - 2m = M + m$, so $M = 3m$; $\tfrac13m$ would make the first ball carry on forwards at half speed.
+N: [1] A $0.15\ \text{kg}$ ball meets a bat at $30\ \text{m s}^{-1}$ and leaves it at $10\ \text{m s}^{-1}$ in the opposite direction. They touch for $0.020\ \text{s}$. Find the average force on the ball. Give your answer in N. = 300 ~ 1
+N: [2] A toy of mass $5.0\ \text{kg}$ at rest is blown apart into pieces of $1.0\ \text{kg}$ and $4.0\ \text{kg}$, which gain $100\ \text{J}$ of kinetic energy between them. Find the kinetic energy of the lighter piece. Give your answer in J. = 80 ~ 0.5
+N: [3] A $20\ \text{g}$ bullet lodges in a $1.98\ \text{kg}$ block hanging at rest, and together they swing up through $0.45\ \text{m}$. Find the speed of the bullet, with $g = 10\ \text{m s}^{-2}$. Give your answer in m s⁻¹. = 300 ~ 2
+N: [3] A $2.0\ \text{kg}$ trolley at $5.0\ \text{m s}^{-1}$ hits a $3.0\ \text{kg}$ trolley at rest, elastically and head-on. Find the speed of the $3.0\ \text{kg}$ trolley afterwards. Give your answer in m s⁻¹. = 4.0 ~ 0.02
+X: [2] A mass $m$ moving at speed $u$ hits a mass $M$ at rest and sticks to it. Find the kinetic energy they have together afterwards. (in m,M,u) = m^2*u^2/(2*(m+M))
+X: [3] A bullet of mass $m$ lodges in a block of mass $M$ hanging at rest on long strings, and together they swing up through a height $h$. Find the speed of the bullet before the impact. (in m,M,g,h) = (m+M)*sqrt(2)*sqrt(g)*sqrt(h)/m
+Q: [4] Explain why the total momentum of two colliding bodies is the same before and after the collision, and state the condition needed. Explain why their total kinetic energy need not be the same.
++ the forces on the two bodies are equal and opposite (Newton's third law) :: third law|equal and opposite|opposite force|equal force
++ they act for the same time, so the impulses, and the changes of momentum, are equal and opposite :: same time|impulse|change of momentum|changes of momentum|cancel
++ condition: no resultant external force (or its impulse is negligible in the short time) :: external|outside|isolated|closed system
++ kinetic energy can be turned into other forms, such as heat, sound or bending the bodies :: heat|sound|deform|internal|thermal|bend|other forms|damage
+A: During the collision each body pushes the other. By Newton's third law the two forces are equal in size and opposite in direction, and they act for exactly the same time. The impulses are therefore equal and opposite, so the momentum gained by one body equals the momentum lost by the other, and the total does not change. This needs no resultant external force on the pair, or a collision so short that the external impulse is negligible. Nothing similar protects kinetic energy: the bodies may be bent or warmed and may make a sound, and the energy for that comes from their kinetic energy.
+Q: [5] A light ball rests on top of a much heavier ball and both are dropped from a height $h$. All collisions are elastic. Show that the light ball rises to a height of about $9h$. Then explain why this does not break the law of conservation of energy.
++ both reach the floor at the same speed v, and the heavy ball rebounds upwards at v :: same speed|rebounds|bounces|turns round|upwards at v
++ the heavy ball going up meets the light ball coming down, so the speed of approach is 2v :: 2v|twice|approach
++ elastic: they separate at 2v, and the heavy ball keeps about v, so the light ball leaves at 3v :: 3v|three times|separate|separation
++ height is proportional to speed squared, so 9h :: v²|v^2|squared|nine|9
++ the extra energy comes from the heavy ball, which is slowed slightly and rises less :: heavy ball|heavier|loses|slowed|rises less|basketball
+A: Both balls fall through $h$ and reach the floor at $v = \sqrt{2gh}$. The heavy ball hits the floor first and rebounds upwards at $v$, while the light ball is still moving down at $v$, so they approach each other at $2v$. The collision is elastic, so they separate at $2v$. The heavy ball is hardly affected and still moves up at about $v$, so the light ball moves up at $v + 2v = 3v$. The height reached is $\dfrac{(3v)^2}{2g} = 9\times\dfrac{v^2}{2g} = 9h$. The light ball has gained energy, and the heavy ball has lost the same amount. Since the heavy ball has so much more energy to begin with, it loses only a small fraction of it and rises a little less high than $h$.

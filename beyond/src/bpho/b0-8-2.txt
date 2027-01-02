@@ -1,0 +1,179 @@
+== b0-8-2
+S: A nucleus has two numbers, and nearly every Round 0 question about decay is book-keeping with those two, or halving with a pencil. This lesson does both without a calculator: decay equations and long chains, charge per mass, half-life, the background that has to come off first, two isotopes in one pot, gamma rays spreading out, and the mass that turns into energy. On the way you will find out where the gas in a party balloon comes from.
+<<<
+## Old radiation in a balloon
+The helium in a party balloon came out of the ground. Nearly every atom of it was once an α-particle, thrown out of a uranium or thorium nucleus in some rock, which slowed down, picked up two electrons and got trapped under the rock with the natural gas. Helium is so light that what gets into the air leaks away into space, so the balloon really is filled with old radiation.
+How many helium atoms does one uranium atom make before it is finished? You can answer that in half a minute with two subtractions, and we will.
+## One nucleus, two numbers
+We write a nucleus as ${}^{A}_{Z}\text{X}$. The lower number $Z$ counts the protons. It fixes the charge, $+Ze$, and it fixes the element. The upper number $A$ counts all the nucleons, protons and neutrons together, so it fixes the mass: about $A\times u$, with $u = 1.7\times10^{-27}\ \text{kg}$. The neutrons are what is left over, $A - Z$.
+!fig {"t":"draw","h":210,"e":["text 150 105 ink 92 |U","text 78 62 t 34 |238","text 86 150 red 34 |92","arrow 235 62 125 62 t |","text 340 52 t |nucleons: sets the mass","text 340 74 dim |protons + neutrons","arrow 235 150 120 150 red |","text 340 140 red |protons: sets the charge","text 340 162 dim |and names the element","text 340 107 ink |neutrons: 238 − 92 = 146"]} | Uranium-238. Everything else in this lesson is done with the two small numbers.
+!def Isotopes | Atoms of one element with different numbers of neutrons: the same $Z$, a different $A$. They have the same chemistry and different masses, and often very different stability.
+## Charge per mass
+!def Specific charge | The charge of a particle divided by its mass, in $\text{C kg}^{-1}$.
+For a bare nucleus it is $\dfrac{Ze}{Au}$. In a ratio, $e$ and $u$ cancel, so all you compare is $Z/A$.
+| Particle | $Z/A$ or charge over nucleons | Compared with a proton |
+| proton, ${}^{1}_{1}\text{H}$ | $1/1$ | 1 |
+| α-particle, ${}^{4}_{2}\text{He}$ | $2/4$ | $1/2$ |
+| carbon-12 nucleus | $6/12$ | $1/2$ |
+| uranium-238 nucleus | $92/238$ | about $0.39$ |
+| electron | charge 1, mass about $1/1840$ of a proton | about 1840 |
+Three things to take away. The proton beats every other nucleus, because it is the only one with no neutrons. Light nuclei sit at one half. Heavy ones drop below a half, since they carry extra neutrons. And an electron beats them all by a factor of more than a thousand, so if an option puts a nucleus above an electron, it dies.
+!warn An ion is not a bare nucleus. ${}^{4}\text{He}^{+}$ has lost one electron, so its charge is $+e$, though its $Z$ is 2. Use the charge the question gives you, and $A$ for the mass.
+### Worked example 1: an aluminium ion
+How many times larger is the specific charge of an α-particle than that of the ion ${}^{27}_{13}\text{Al}^{3+}$? (A) $0.96$ (B) $1.0$ (C) $4.5$ (D) $13.5$
+α-particle: 2 units of charge on 4 nucleons, so $2/4 = 1/2$.
+Aluminium ion: it has lost 3 electrons, so the charge is 3, not 13: $3/27 = 1/9$.
+Ratio: $\dfrac{1/2}{1/9} = \dfrac92 = 4.5$.
+The answer is (C). (A) is what you get from $13/27$, the bare nucleus.
+## Three ways out
+An unstable nucleus can change in three common ways. Learn what each does to the two numbers and you can write any decay equation.
+| Decay | What leaves | $A$ | $Z$ | Stopped by |
+| α | ${}^{4}_{2}\text{He}$ | falls by 4 | falls by 2 | paper, or a few cm of air |
+| β$^-$ | ${}^{\ \,0}_{-1}\text{e}$, a fast electron | stays | rises by 1 | a few mm of aluminium |
+| γ | a photon | stays | stays | never quite; cm of lead weaken it |
+In β$^-$ decay a neutron turns into a proton. The nucleon count cannot change, and the charge goes up by one to pay for the electron that leaves. A very light neutral particle, an antineutrino, leaves as well. It carries no charge and no nucleons, so it never touches the book-keeping.
+!key Top numbers add up to the same on both sides, and so do bottom numbers. Write the $-1$ under the electron and the sums do themselves.
+For example, ${}^{14}_{\ 6}\text{C}\to{}^{14}_{\ 7}\text{N} + {}^{\ \,0}_{-1}\text{e}$. Bottom line: $6 = 7 - 1$.
+### Worked example 2: uranium to lead
+Uranium-238 ($Z = 92$) decays again and again until it is lead-206 ($Z = 82$). How many α and how many β$^-$ decays is that?
+Start with the top number, since only α touches it: $238 - 206 = 32$, and $32/4 = 8$ α-particles.
+Those eight take the bottom number down by $16$: $92 - 16 = 76$.
+Lead is at 82, so the β$^-$ decays must lift it by $82 - 76 = 6$. That is 6 of them.
+So the answer is 8 α and 6 β$^-$, and every uranium-238 atom ends up making eight atoms of helium.
+!fig {"t":"chart","x":[80.5,93.2],"y":[202,242],"h":330,"lx":"proton number Z","ly":"nucleon number A","xt":[[82,"82"],[84,"84"],[86,"86"],[88,"88"],[90,"90"],[92,"92"]],"yt":[[206,"206"],[214,"214"],[222,"222"],[230,"230"],[238,"238"]],"c":[{"p":[[90,234],[92,238]],"col":"red"},{"p":[[90,234],[92,234]],"col":"blue"},{"p":[[82,214],[92,234]],"col":"red"},{"p":[[82,214],[84,214]],"col":"blue"},{"p":[[82,210],[84,214]],"col":"red"},{"p":[[82,210],[84,210]],"col":"blue"},{"p":[[82,206],[84,210]],"col":"red"}],"pts":[{"x":92,"y":238,"lab":"U-238","dx":-60,"dy":-4},{"x":82,"y":206,"lab":"Pb-206","dx":12,"dy":4},{"x":86,"y":222,"lab":"radon","dx":12,"dy":8}]} | The road from uranium to lead. Every red step is an α (down 4, left 2), every blue step a β (right 1). The long red stretch is five α decays in a row.
+!exam Round 0: always count α first, from the top line. The bottom line on its own can never tell you, because α and β pull it in opposite directions. Here two of the usual wrong options are "8 and 10", from $92 - 82$, and "8 and 16".
+## Half-life: one coin per nucleus
+Nothing you do to a nucleus changes its chance of decaying, and it does not get tired with age. Each one has a fixed chance of going in the next second. You cannot say which goes next. With billions of them, though, you can say very well how many go.
+!def Half-life $T$ | The time in which half of the undecayed nuclei decay, on average. It is the same whatever number you start from.
+!def Activity | The number of decays per second, in becquerels (Bq). It is proportional to the number of undecayed nuclei, so it halves in the same time.
+After $n$ half-lives the fraction left is $\left(\tfrac12\right)^n$, with $n = t/T$. Know the first ten: $2, 4, 8, 16, 32, 64, 128, 256, 512, 1024$. So ten half-lives leave about one part in a thousand.
+!fig {"t":"chart","x":[0,4.5],"y":[0,1.12],"h":290,"lx":"time in half-lives","ly":"fraction left","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[0.125,"1/8"],[0.25,"1/4"],[0.5,"1/2"],[1,"1"]],"c":[{"f":"2^(-x)","col":"t"}],"pts":[{"x":0.5,"y":0.7071,"lab":"0.71, not 0.75","dx":12,"dy":-8,"col":"red"},{"x":1,"y":0.5,"drop":1},{"x":2,"y":0.25,"drop":1},{"x":3,"y":0.125,"drop":1}]} | The curve sags below straight lines between the points, so halfway through a half-life there is less than three quarters left.
+What about half of a half-life? Two equal steps must multiply to one half, so each is $\dfrac{1}{\sqrt2}\approx0.71$. A straight line would have said $0.75$. This kills options: between two half-lives the true fraction is always a little below the average.
+One more useful fact. In a short time $t$ the fraction that decays is about $0.7\,t/T$, where $0.7$ is $\ln2$. So for the same number of nuclei a short half-life means a high activity:
+$$\text{activity} = \frac{0.69\,N}{T}.$$
+Equal numbers of atoms with half-lives of 2 hours and 6 hours have activities in the ratio $3:1$.
+### Worked example 3: when is it safe?
+A medical tracer has a half-life of 6 hours and an activity of $5.6\ \text{kBq}$. When does it fall to $100\ \text{Bq}$? (A) $18\ \text{h}$ (B) $35\ \text{h}$ (C) $56\ \text{h}$ (D) $336\ \text{h}$
+It has to fall by a factor $5600/100 = 56$.
+$2^5 = 32$ and $2^6 = 64$, so the number of half-lives is between 5 and 6, close to 6.
+That is between $30\ \text{h}$ and $36\ \text{h}$. Only (B) is in there.
+No logarithm was needed. (D) is $56\times6$, which treats decay as if it took one half-life for each unit of the factor.
+### Dating with daughters
+If the daughter is stable and nothing escapes, each vanished parent is now a daughter. After three half-lives $\tfrac18$ are parents and $\tfrac78$ are daughters, a ratio of daughters to parents of $7:1$. The ratios run $1, 3, 7, 15, 31$: always one less than a power of two.
+!warn The ratio $7:1$ means 8 parts in all. Read it as "one eighth is left". Reading it as "one seventh is left" spoils everything after it.
+## The background comes off first
+A counter clicks with no source near it at all, from rocks, from the air, from space. That is the background, and it does not decay with your sample.
+!key Subtract the background from every reading before you halve anything. If the question asks what the counter will show, add it back at the end.
+!fig {"t":"chart","x":[0,25],"y":[0,460],"h":300,"lx":"time in hours","ly":"counts per minute","xt":[[6,"6"],[12,"12"],[18,"18"],[24,"24"]],"yt":[[75,"75"],[225,"225"],[425,"425"]],"c":[{"f":"25+400*2^(-x/6)","col":"t","lab":"what the counter shows","at":11,"dx":84,"dy":-20},{"f":"25+0*x","col":"blue","dash":1,"lab":"background","at":3.3,"dy":-12}],"pts":[{"x":0,"y":425},{"x":6,"y":225,"drop":1},{"x":18,"y":75,"drop":1,"col":"red"}]} | The curve settles on the background and not on zero. Only the height above the blue line halves.
+### Worked example 4: three readings
+A counter beside a sample shows 425 counts per minute. Eighteen hours later it shows 75. With the sample taken away it shows 25. What is the half-life? (A) $3.2\ \text{h}$ (B) $6\ \text{h}$ (C) $7.2\ \text{h}$ (D) $9\ \text{h}$
+Subtract first: $425 - 25 = 400$ and $75 - 25 = 50$.
+$400\to200\to100\to50$ is three halvings. Count the arrows, not the numbers.
+Three half-lives take 18 hours, so one is $6\ \text{h}$. The answer is (B).
+If you forget to subtract, $425/75$ is $5.7$, two and a half halvings, and you land on (C), a half-life that is too long. Forgetting the background always makes the half-life look too long, since part of the count never falls.
+## Two isotopes in one pot
+Mix two isotopes and each decays as if the other were not there. Their activities add. The total does not have one half-life: it falls fast while the short-lived one dominates, then slowly.
+!warn Never average half-lives. Halve each isotope by its own clock and add at the end.
+### Worked example 5: unmixing
+A sample holds isotope P (half-life 2 h) and isotope Q (half-life 6 h). With the background removed, the count rate is 1300 per minute at the start and 350 per minute after 6 hours. What was each at the start?
+Call them $p$ and $q$: $p + q = 1300$.
+Six hours is three half-lives of P and one of Q: $\dfrac p8 + \dfrac q2 = 350$.
+Multiply by 8 to clear the fractions: $p + 4q = 2800$.
+Subtract the first equation: $3q = 1500$, so $q = 500$ and $p = 800$.
+Check: $800/8 + 500/2 = 100 + 250 = 350$.
+!fig {"t":"chart","x":[0,12.5],"y":[0,1400],"h":310,"lx":"time in hours","ly":"counts per minute","xt":[[2,"2"],[6,"6"],[12,"12"]],"yt":[[350,"350"],[500,"500"],[800,"800"],[1300,"1300"]],"c":[{"f":"800*2^(-x/2)+500*2^(-x/6)","col":"t","lab":"total","at":2.2,"dx":26,"dy":-12},{"f":"800*2^(-x/2)","col":"red","dash":1,"lab":"P","at":4.3,"dx":-12,"dy":13},{"f":"500*2^(-x/6)","col":"blue","dash":1,"lab":"Q","at":0.9,"dy":38}],"pts":[{"x":6,"y":350,"drop":1}]} | By six hours most of the count comes from Q, and by twelve hours nearly all of it.
+With four options, do not even solve. Run one backwards: try $p = 800$, $q = 500$ in both lines and see whether 350 comes out.
+## Gamma rays thin out with distance
+A small source sends γ-rays out in all directions. Air hardly absorbs them, so at distance $d$ the same number each second crosses a sphere of area $4\pi d^2$. Twice as far, four times the area, a quarter of the count in your detector.
+$$\text{count rate}\propto\frac{1}{d^2}$$
+!fig {"t":"draw","h":240,"e":["disc 50 120 7 red","line 50 120 430.5 44.3 dim","line 50 120 329.5 195.7 dim","line 50 120 329.5 83.5 dim","line 50 120 430.5 156.5 dim","poly 143.2 107.8 176.8 94.8 176.8 132.2 143.2 145.2 t","poly 236.3 95.7 303.7 69.5 303.7 144.3 236.3 170.5 t","line 270.0 82.6 270.0 157.4 t","line 236.3 133.1 303.7 106.9 t","poly 329.5 83.5 430.5 44.3 430.5 156.5 329.5 195.7 t","line 363.2 70.4 363.2 182.6 t","line 329.5 158.3 430.5 119.1 t","line 396.8 57.4 396.8 169.6 t","line 329.5 120.9 430.5 81.7 t","text 160 222 ink |d","text 270 222 ink |2d","text 380 222 ink |3d","text 50 150 red |source"]} | The same rays cross 1, 4 and 9 equal tiles, so each tile gets 1, a quarter and a ninth.
+This works for γ from a source that is small compared with $d$. It fails for α, which stops in a few centimetres of air, and it fails if there is lead or a wall in the way.
+### Worked example 6: how far back?
+A counter $20\ \text{cm}$ from a small γ source shows 1230 counts per minute. The background is 30. How far from the source will it show 105?
+Subtract: $1230 - 30 = 1200$ and $105 - 30 = 75$.
+The real count must fall by $1200/75 = 16$.
+Count goes as $1/d^2$, so the distance grows by $\sqrt{16} = 4$.
+The counter must be at $4\times20 = 80\ \text{cm}$.
+## Mass that goes missing
+Weigh a nucleus, let it decay, and weigh everything that comes out at rest. The pieces weigh slightly less. The missing mass has become kinetic energy and photons:
+$$E = \Delta m\,c^2,\qquad c^2 = 9\times10^{16}\ \text{m}^2\,\text{s}^{-2}.$$
+$c^2$ is enormous, so a speck of mass is a great deal of energy: one gram is $9\times10^{13}\ \text{J}$. In options a factor of $3\times10^8$ apart, someone has forgotten the square.
+### Worked example 7: the mass behind one decay
+One decay releases $9.0\times10^{-13}\ \text{J}$. How much mass disappears, and how does it compare with an electron, $9.0\times10^{-31}\ \text{kg}$?
+$\Delta m = \dfrac{E}{c^2} = \dfrac{9.0\times10^{-13}}{9.0\times10^{16}} = 1.0\times10^{-29}\ \text{kg}$.
+Divide by the electron: $\dfrac{1.0\times10^{-29}}{9.0\times10^{-31}}\approx11$.
+So about eleven electrons' worth. Yet no nucleon has gone missing: $A$ still balances. The same nucleons are bound more tightly afterwards, and that weighs less.
+### Worked example 8: everything at once
+A γ source gives a corrected count of 960 per minute at $30\ \text{cm}$. Its half-life is 5 days. What is the corrected count ten days later at $60\ \text{cm}$? (A) $30$ (B) $60$ (C) $120$ (D) $240$
+Time first: ten days is two half-lives, a factor of $\tfrac14$.
+Distance: twice as far, a factor of $\tfrac14$ again.
+Together $\tfrac1{16}$: $960/16 = 60$. The answer is (B).
+The two effects multiply, and the order does not matter. (D) has only one of them, and (C) treats the distance as $1/d$.
+!exam Round 0: in a decay question, write the two or three factors side by side before you multiply anything. Most of the wrong options are the same sum with one factor left out.
+### Olympiad corner
+#### Who gets the energy?
+A nucleus at rest splits into an α-particle and a daughter. The total momentum was zero, so the two leave with equal and opposite momenta $p$. Kinetic energy is $\dfrac{p^2}{2m}$, so with equal $p$ the energy goes as $1/m$. For a parent with $A = 212$ the daughter has $208$ nucleons and the α has 4, so the α gets $208/4 = 52$ times as much. The light piece gets nearly everything. This is why you can give the energy of a decay to the α with hardly any error.
+#### A source you cannot reach
+The source is often a tiny grain sealed somewhere inside a metal case. You measure $d$ from the front of the case, but the true distance is $d + x$. The count is $C = \dfrac{k}{(d + x)^2}$, and a plot of $C$ against $1/d^2$ is not straight. Turn the formula over and take the root:
+$$\frac{1}{\sqrt C} = \frac{d + x}{\sqrt k}.$$
+Plot $1/\sqrt C$ against $d$ and you get a straight line. It cuts the distance axis at $d = -x$, which tells you how deep the grain sits, without opening anything.
+#### Filling the balloon
+Take one mole of uranium-238, $238\ \text{g}$. It is a lump smaller than a golf ball. Its half-life is about $4.5$ billion years, close to the age of the Earth. In that time half a mole decays. The later steps of the chain are all far quicker, so each atom gets through nearly all of its eight α decays: about $0.5\times8 = 4$ moles of helium. At room temperature a mole of gas takes up about 24 litres, so that is close to 100 litres, or some seven party balloons. You only have to be patient.
+>>>
+F: ${}^{A}_{Z}\text{X}\to{}^{A-4}_{Z-2}\text{Y} + {}^{4}_{2}\text{He}$ :: α decay: top down 4, bottom down 2
+F: ${}^{A}_{Z}\text{X}\to{}^{\ \ \ A}_{Z+1}\text{Y} + {}^{\ \,0}_{-1}\text{e}$ :: β⁻ decay: top stays, bottom up 1
+F: $\text{fraction left} = \left(\tfrac12\right)^{t/T}$ :: half-life T, after the background is subtracted
+F: $\dfrac{\text{daughters}}{\text{parents}} = 2^{t/T} - 1$ :: 1, 3, 7, 15 after 1, 2, 3, 4 half-lives, if the daughter is stable
+F: $\text{activity} = \dfrac{0.69\,N}{T}$ :: same number of nuclei, shorter half-life, more decays per second
+F: $\text{count rate}\propto\dfrac{1}{d^2}$ :: γ-rays from a small source, background removed
+F: $E = \Delta m\,c^2$ :: energy from the mass that disappears; $c^2 = 9\times10^{16}\ \text{m}^2\,\text{s}^{-2}$
+W: Halving the reading with the background still in it. Subtract first, halve, then add the background back if the question asks for the reading.
+W: Counting the numbers in $400, 200, 100, 50$ and calling it four half-lives. Count the arrows: three.
+W: Finding the β decays from the change in $Z$ alone. The α decays have already pulled $Z$ down, so count them first.
+W: Reading daughters to parents of $7:1$ as one seventh left. One eighth is left.
+W: Using $Z$ for the charge of an ion. ${}^{4}\text{He}^{+}$ carries one unit of charge, not two.
+C: [1] How many neutrons are there in a nucleus of ${}^{232}_{\ 90}\text{Th}$? | $90$ | *$142$ | $232$ | $322$ | $A - Z = 232 - 90 = 142$. $90$ is the protons and $232$ the nucleons. $322$ adds the two numbers and counts the protons twice.
+C: [1] Two nuclei are isotopes of one element. What must they have in common? | the number of nucleons | the number of neutrons | *the number of protons | the half-life | The proton number names the element. Isotopes differ in neutrons, so they differ in nucleons too, and their half-lives can be anything.
+C: [1] Radiation from a source passes through a sheet of paper almost unchanged, but $5\ \text{mm}$ of aluminium stops nearly all of it. It is mostly | *β-particles | α-particles | γ-rays | visible light | Paper stops α and visible light. γ-rays would hardly notice $5\ \text{mm}$ of aluminium. That leaves β.
+C: [1] A nucleus with nucleon number $A$ and proton number $Z$ emits an α-particle and then a β$^-$ particle. Its new numbers are | $A - 4$ and $Z - 2$ | $A - 4$ and $Z - 3$ | $A - 5$ and $Z - 1$ | *$A - 4$ and $Z - 1$ | α takes 4 from the top and 2 from the bottom. β$^-$ leaves the top alone and adds 1 to the bottom: $Z - 2 + 1$. $Z - 3$ has the β going the wrong way.
+C: [2] In some order, a nucleus emits one α-particle and two β$^-$ particles. What is left is | the same nuclide as at the start | *an isotope of the starting element | the element two places further on | a nucleus with the same number of nucleons | $Z$ goes down 2 and up 2, so the element is the same. $A$ has fallen by 4, so it is a lighter isotope of it.
+C: [2] Which of these has the largest specific charge? | *a proton | an α-particle | a ${}^{12}_{\ 6}\text{C}$ nucleus | a ${}^{235}_{\ 92}\text{U}$ nucleus | Compare $Z/A$: $1$, $\tfrac12$, $\tfrac12$ and $\tfrac{92}{235}$, which is under a half. Only the proton has no neutrons to carry. A large charge alone is not enough.
+C: [2] The ion ${}^{4}\text{He}^{+}$ has specific charge $s$. What is the specific charge of an α-particle? | $s/2$ | $s$ | *$2s$ | $4s$ | Both have 4 nucleons. The ion carries $+e$ and the α-particle $+2e$, so the α has twice as much charge on the same mass. Choosing $s$ treats the ion as a bare nucleus.
+C: [2] The activity of a sample falls from $960\ \text{Bq}$ to $60\ \text{Bq}$ in 12 hours. What is its half-life? | $0.75\ \text{h}$ | $2.4\ \text{h}$ | $4\ \text{h}$ | *$3\ \text{h}$ | $960\to480\to240\to120\to60$ is four halvings, and $12/4 = 3\ \text{h}$. $2.4\ \text{h}$ comes from counting the five numbers and $0.75\ \text{h}$ from dividing 12 by 16.
+C: [2] What fraction of a radioactive sample has decayed after three half-lives? | $\tfrac18$ | $\tfrac23$ | $\tfrac56$ | *$\tfrac78$ | One eighth is left, so seven eighths have gone. $\tfrac18$ answers a different question, and $\tfrac56$ comes from thinking that $\tfrac16$ is left.
+C: [2] A counter near a sample shows 340 counts per minute, and 20 with the sample taken away. What will it show beside the sample after two half-lives? | $80$ | $85$ | *$100$ | $105$ | The sample gives $340 - 20 = 320$. Two halvings leave 80, and the background is still there: $100$. $85$ is $340/4$ and $80$ forgets to add the 20 back.
+C: [2] A counter $10\ \text{cm}$ from a small γ source shows 850 counts per minute. The background is 50. What will it show at $20\ \text{cm}$? | $200$ | *$250$ | $263$ | $450$ | The source gives 800, which falls to a quarter, 200, and then the 50 goes back on. $450$ halves the count, as if it went as $1/d$. $263$ quarters the background too, then adds it again.
+C: [2] In a rock there are 15 atoms of a stable daughter for each atom of its parent. The half-life is 700 million years and there were no daughters at the start. How old is the rock, in billions of years? | *$2.8$ | $2.1$ | $3.5$ | $10.5$ | Fifteen daughters and one parent make 16 parts, so $\tfrac1{16}$ is left: four half-lives, $4\times0.7 = 2.8$. $10.5$ multiplies $0.7$ by 15.
+C: [2] Samples X and Y contain the same number of undecayed nuclei. Their half-lives are 2 hours and 6 hours. What is the ratio of their activities, X to Y? | *$3:1$ | $1:3$ | $1:1$ | $9:1$ | Activity is $0.69N/T$. With the same $N$, the half-life three times shorter gives three times the activity. $1:3$ has it upside down.
+C: [3] At the start, isotopes P and Q in a mixture each have an activity of $800\ \text{Bq}$. The half-life of P is 1 hour and that of Q is 3 hours. What is the total activity after 3 hours? | $200\ \text{Bq}$ | *$500\ \text{Bq}$ | $566\ \text{Bq}$ | $800\ \text{Bq}$ | P halves three times to 100 and Q once to 400, total $500\ \text{Bq}$. $566$ uses an average half-life of 2 hours, which is never allowed, and $200$ treats all of it as P.
+C: [3] A sample contains an isotope of half-life 1 day and another whose half-life is many years. With the background removed, it gives 900 counts per minute now and 500 after one day. What will it give after three days? | $113$ | $154$ | *$200$ | $250$ | Let the short-lived part be $s$ and the steady part $q$. The drop in the first day is $s/2 = 400$, so $s = 800$ and $q = 100$. After three days: $100 + 100 = 200$. $113$ is $900/8$, and $154$ keeps multiplying by $\tfrac59$.
+C: [3] A reactor produces $3.0\ \text{GW}$ of heat. About how much mass disappears in a day, which is about $10^5\ \text{s}$? ($c = 3.0\times10^8\ \text{m s}^{-1}$) | $3\ \text{mg}$ | *$3\ \text{g}$ | $3\ \text{kg}$ | $1000$ tonnes | The heat is $3\times10^9\times10^5 = 3\times10^{14}\ \text{J}$. Divide by $9\times10^{16}$: $3.3\times10^{-3}\ \text{kg}$, about 3 g. Dividing by $c$ and not $c^2$ gives $10^6\ \text{kg}$, which is 1000 tonnes.
+C: [3] A nucleus with 212 nucleons, at rest, emits an α-particle. The kinetic energy of the α-particle divided by that of the daughter is about | $\tfrac1{52}$ | $1$ | $53$ | *$52$ | The momenta are equal and opposite, and the energy is $p^2/2m$, so the ratio is the masses upside down: $208/4 = 52$. $53$ uses the parent, 212. The heavier piece never gets more, so $\tfrac1{52}$ dies at once.
+C: [3] A small γ source is sealed at an unknown depth inside a case, and $d$ is measured from the front of the case. $C$ is the count rate with the background removed. Which graph is a straight line? | $C$ against $1/d$ | $C$ against $1/d^2$ | $1/C$ against $d^2$ | *$1/\sqrt C$ against $d$ | $C = k/(d + x)^2$, so $1/\sqrt C = (d + x)/\sqrt k$, which is straight in $d$. The two graphs with $d^2$ are straight only when $x = 0$.
+C: [4] Two sources: P has a half-life of 2 hours and Q a half-life of 4 hours. At the start P is 16 times as active as Q. After how long are they equally active? | $4\ \text{h}$ | $8\ \text{h}$ | *$16\ \text{h}$ | $32\ \text{h}$ | Every 4 hours P falls to a quarter and Q to a half, so P loses a factor of 2 on Q. A factor of 16 is four of those: $16\ \text{h}$. After 8 hours P is at its own $\tfrac1{16}$, but Q has fallen as well.
+C: [4] Uranium-235, $Z = 92$, decays in many steps to lead-207, $Z = 82$. How many α and how many β$^-$ decays is that? | *7 α and 4 β$^-$ | 7 α and 10 β$^-$ | 7 α and 14 β$^-$ | 14 α and 4 β$^-$ | $A$ falls by 28, which is 7 α. They take $Z$ down by 14, to 78, and 4 β$^-$ bring it up to 82. "7 and 10" takes $92 - 82$ and forgets that the α decays change $Z$ as well.
+N: [2] Uranium-238, $Z = 92$, turns into radium-226, $Z = 88$, by a chain of α and β$^-$ decays. How many β$^-$ decays are in the chain? = 2 ~ 0.01
+A: $A$ falls by 12, so there are 3 α decays. They take $Z$ from 92 to 86. Two β$^-$ decays bring it back to 88.
+N: [2] A counter shows 420 counts per minute beside a sample, and 70 fifteen minutes later. The background is 20 counts per minute. Find the half-life, in minutes. = 5 ~ 0.01
+A: $420 - 20 = 400$ and $70 - 20 = 50$. Three halvings in 15 minutes, so 5 minutes each.
+N: [3] A small γ source gives 6400 counts per minute at $10\ \text{cm}$, with the background removed. What does it give at $40\ \text{cm}$ after two half-lives, in counts per minute, background removed? = 100 ~ 0.5
+A: Four times as far: divide by 16. Two half-lives: divide by 4. $6400/64 = 100$.
+N: [3] A star radiates $3.6\times10^{26}\ \text{W}$. How much mass does it lose each second, in units of $10^9\ \text{kg}$? Use $c = 3.0\times10^8\ \text{m s}^{-1}$. = 4.0 ~ 0.05
+A: $\Delta m = E/c^2 = 3.6\times10^{26}/(9.0\times10^{16}) = 4.0\times10^9\ \text{kg}$ each second. Four million tonnes, and a star like the Sun hardly notices.
+X: [2] A nuclide has half-life $T$. What fraction of a sample has decayed after a time $t$? (in t,T) = 1 - 2^(-t/T)
+A: $\left(\tfrac12\right)^{t/T}$ is left, so $1 - 2^{-t/T}$ has gone. Check: at $t = T$ it is a half.
+X: [3] In a rock there are $r$ atoms of a stable daughter for each atom of its parent, and there were no daughters at the start. The parent's half-life is $T$. Find the age of the rock. (in r,T) = T*ln(1 + r)/ln(2)
+A: The fraction of parents left is $\dfrac{1}{1 + r} = 2^{-t/T}$, so $2^{t/T} = 1 + r$ and $t = T\,\dfrac{\ln(1 + r)}{\ln2}$. With $r = 7$ this gives $3T$.
+Q: [4] A student measures the count rate beside a sample for an hour and finds its half-life from the readings, but forgets the background. Explain whether the half-life found is too long or too short, and say what to do about it.
++ the reading is the count from the sample plus a background :: plus the background|sample and background|sample plus|includes the background|adds to|extra counts
++ the background stays the same and does not decay :: constant|does not decay|doesn't decay|does not fall|doesn't fall|stays the same|never falls|steady
++ so the reading takes longer to halve than the sample does, and the half-life found is too long :: too long|longer|overestimate|too large|too big
++ measure the count with no sample and subtract it from every reading :: subtract|take away|taken away|without the sample|remove the background
+A: Each reading is the count from the sample plus the background. The background is constant and does not decay. So when the sample has halved, the reading has fallen by less than half, and it takes longer for the reading to halve. The half-life found is too long. The student should measure the count with the sample taken away and subtract it from every reading before halving.
+Q: [5] A sample contains isotope A, of half-life 2 hours, and isotope B, of half-life 4 hours. Their total activity is $1200\ \text{Bq}$ at the start and $400\ \text{Bq}$ after 4 hours. Find the activity of each at the start, and the time at which the two are equally active. No calculator.
++ activities add at the start: a + b = 1200 :: a + b|a+b|1200|add
++ four hours is two half-lives of A and one of B: a/4 + b/2 = 400 :: a/4|quarter|two half-lives|b/2
++ solving gives a = 800 and b = 400 :: 800
++ equal when A has lost a factor of 2 on B :: factor of 2|ratio|twice|equal when|200
++ which takes 4 hours :: 4 hours|4 h|four hours
+A: Call the starting activities $a$ and $b$, so $a + b = 1200$. In 4 hours A goes through two half-lives and B through one: $\dfrac a4 + \dfrac b2 = 400$, so $a + 2b = 1600$. Subtract: $b = 400\ \text{Bq}$ and $a = 800\ \text{Bq}$. A starts twice as active as B. In 4 hours A falls to a quarter and B to a half, so A loses exactly a factor of 2 on B. They are equal after 4 hours, at $200\ \text{Bq}$ each.

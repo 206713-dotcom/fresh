@@ -1,0 +1,167 @@
+== b0-1-1
+S: Round 0 of the British Physics Olympiad is one hour, 25 multiple-choice questions and no calculator. Nobody asks for your working, and a wrong answer costs nothing, so the paper rewards a skill that schools rarely teach: throwing out wrong answers fast. This lesson gives you a plan for the hour, works out what a guess is really worth, and then shows five tests (units, extremes, size, sign, and running an option backwards) on seven whole questions from seven different topics.
+<<<
+## The paper in front of you
+| What | Round 0 |
+| Length | 1 hour |
+| Questions | 25, all multiple choice |
+| Marks | 1 each, nothing taken off for a wrong answer |
+| Calculator | not allowed |
+| Topics | Year 12 physics, with the photoelectric effect, circular motion and capacitors |
+| Left out | electric, magnetic and gravitational fields, and particle physics |
+| Where it goes | Round 1 is by invitation from it |
+The paper was first sat in autumn 2025, so it is young. The questions are a mix: some ask what you know, some want a short calculation, some are easiest by elimination, and some are small puzzles. Rules can change from one year to the next, so check bpho.org.uk for this year's rules before the day.
+Two lines of that table shape everything else here. There is no calculator, so the numbers have been chosen to come out by hand. If your working asks you for $\sqrt{37.4}$, you have probably missed a shortcut. And nothing is taken off for a wrong answer, so a blank is the only answer that is certain to score zero.
+We use $g = 10\ \text{m s}^{-2}$ all through the Round 0 course.
+## What an hour is made of
+Sixty minutes shared by 25 questions is $60/25 = 2.4$ minutes each.
+!warn $2.4$ minutes is 2 minutes 24 seconds. It is not 2 minutes 40. The $0.4$ is four tenths of a minute, and a tenth of a minute is 6 seconds.
+Nobody should spend 2 minutes 24 on every question. A question you recognise takes 40 seconds. A question that hides its idea takes five minutes. Both are worth one mark. So the order in which you do them matters more than how fast you write.
+Suppose question 6 eats eight minutes. Eight minutes is $8/2.4 = 3.3$ average questions. You have swapped three marks for one, and you might not even get the one.
+### The three passes
+Go through the paper three times, with a different job each time.
+!fig {"t":"draw","h":190,"e":["box 20 60 215 56 t |Pass 1/the ones you can see","box 235 60 158 56 blue |Pass 2/the ones you half see","box 393 60 57 56 gold |Pass 3","text 20 134 dim |0","text 235 134 dim |30 min","text 393 134 dim |52","text 450 134 dim |60","text 127 36 ink |about 16 answers","text 314 36 ink |about 6 answers","text 421 36 ink |the rest","text 240 168 dim |no question is left blank"]} | One way to spend the hour. The times are a plan to practise with, so move them until they fit you.
+- Pass 1, to minute 30. Read every question. If you can see the road to the answer, take it. If you have been staring for 30 seconds and see no road, put a mark beside it and move on.
+- Pass 2, to minute 52. Go back to the marked ones, the most hopeful first. Your head has been working on them in the background, and a later question has often reminded you of the idea. Give each about three and a half minutes.
+- Pass 3, the last 8 minutes. Every question still open gets an answer. Kill what you can, choose from what is left. Then check that each answer sits beside the right question number, because one slip there can shift a whole column.
+Does it add up? In pass 1, 16 answers at a minute and a half are 24 minutes, and nine quick looks at half a minute are $4.5$ more. That is 28.5 minutes, so there is a little air. In pass 2, six questions at three and a half minutes are 21 minutes out of 22.
+!exam Round 0: practise the passes before you need them. Take any 25 multiple-choice questions, set a clock for an hour, and write down the minute at which each pass ended. The first time, almost everyone finds that pass 1 took 45 minutes.
+## What a guess is worth
+!def Expected value | The average result if you could repeat the same choice very many times: each result multiplied by its chance, all added up.
+Each question has four options here. With no idea at all you choose one of four, so the chance of a mark is $\tfrac14$ and the chance of nothing is $\tfrac34$. The expected value is
+$$\tfrac14\times1 + \tfrac34\times0 = \tfrac14\ \text{mark}.$$
+Nothing is subtracted, because nothing is taken off. Kill one option and the value rises to $\tfrac13$. Kill two and it is $\tfrac12$, twice what you started with. Kill three and you have answered the question without solving it.
+!fig {"t":"draw","h":238,"e":["text 78 20 ink |kill none","text 184 20 ink |kill one","text 290 20 ink |kill two","text 396 20 ink |kill three","box 54 168 48 38 t","box 160 155 48 51 t","box 266 130 48 76 t","box 372 54 48 152 gold","text 78 154 t |1/4","text 184 141 t |1/3","text 290 116 t |1/2","text 396 42 gold |1","line 30 206 450 206 ink","text 240 226 dim |expected marks from one question"]} | The jump from two options to one is the biggest. The jump you can nearly always make is from four to two, and it doubles your chance.
+What does that do to a whole paper? A student who chooses at random all through expects $25\times\tfrac14 = 6.25$ marks. A student who can kill two options every time, and then tosses a coin, expects $12.5$. The second student has not solved one single question.
+!key Before you ask "what is the answer?", ask "which two cannot be the answer?" That second question is often quicker.
+Expected does not mean certain. With five blind guesses you expect $1.25$ marks, yet the chance of getting none of them is $\left(\tfrac34\right)^5 = \tfrac{243}{1024}$, about 24%. That is fine. You lose nothing by trying.
+## Five tests that kill options
+### Test 1: units
+Every option must have the units of the thing asked for. Work in kilograms, metres and seconds: a newton is $\text{kg m s}^{-2}$, a joule is $\text{kg m}^2\,\text{s}^{-2}$, a watt is $\text{kg m}^2\,\text{s}^{-3}$. Numbers such as $2\pi$ or $\tfrac12$ have no units, so this test cannot see them.
+Use it when the options are letters. It needs no physics at all, which is why it comes first.
+### Test 2: extremes
+Push something in the question to zero, or make it enormous, or make two things equal, until you know what must happen without any sums. Then put the same extreme into the options. Any that disagree are dead.
+### Test 3: size
+When the options are numbers a factor of 10 or 1000 apart, one figure is enough. Round everything, count the powers of ten, and stop.
+### Test 4: sign and bounds
+Ask what the answer must be bigger than, or smaller than, or which way it must point. Resistors in parallel always come to less than the smallest one. An average always lies between the lowest and the highest. The voltage across a battery that is giving current is always below its EMF.
+### Test 5: run it backwards
+When the options are simple numbers and the question leads to an awkward equation, do not solve the equation. Put an option into the story and see whether the story comes true. Begin with a middle option, since being too big or too small then tells you which way to go.
+!warn A test can only kill. An option that passes one test is still just a suspect. Stop when one is left, or when you have a proper reason to choose it.
+| The options look like | Try first | Time |
+| four formulas | units, then an extreme | 20 to 40 s |
+| numbers far apart | size | 20 s |
+| numbers close together | bounds, then the real sum | 1 to 2 min |
+| small whole numbers | run one backwards | 40 s |
+| "increases / stays the same" in pairs | one fact, which halves the list | 15 s |
+## Seven whole questions
+Cover the working each time. Give yourself one minute, and try to kill two before you choose.
+### Worked example 1: a disc in the wind
+A flat disc of area $A$ is pushed face first through air of density $\rho$ at a steady speed $v$. Apart from a number, what power is needed? (A) $\rho A v$ (B) $\rho A v^2$ (C) $\rho A v^3$ (D) $\rho A^2v^3$
+The options are formulas, so start with units. Power is in watts, $\text{kg m}^2\,\text{s}^{-3}$.
+Look only at the seconds: watts have $\text{s}^{-3}$, and $v$ is the only thing with seconds in it. So the answer contains $v^3$, and (A) and (B) die at once.
+Now the metres. (C): $\text{kg m}^{-3}\times\text{m}^2\times\text{m}^3\,\text{s}^{-3} = \text{kg m}^2\,\text{s}^{-3}$. Right.
+(D) has another $\text{m}^2$, so it dies.
+The answer is (C). It also says something worth knowing: to go twice as fast through air takes eight times the power.
+### Worked example 2: a collision with an unknown partner
+A trolley of mass $m$ runs into a trolley of mass $M$ at rest, and they stick together. What fraction of the kinetic energy is lost? (A) $\dfrac{m}{M+m}$ (B) $\dfrac{M}{M+m}$ (C) $\dfrac{M-m}{M+m}$ (D) $\dfrac{Mm}{(M+m)^2}$
+Fractions have no units, so all four pass test 1. Go to extremes.
+Make $M$ enormous, a wall. The moving trolley stops dead and all the energy is lost: the fraction must be 1. (A) gives 0 and (D) gives 0, so both die.
+Make $M$ tiny, a fly. The trolley hardly notices and nothing is lost: the fraction must be 0. (B) gives 0. (C) gives $-1$, which would mean energy was made.
+The answer is (B).
+Check by the long road: momentum gives a final speed $\dfrac{mu}{M+m}$, so the fraction of energy kept is $\dfrac{m}{M+m}$ and the fraction lost is $\dfrac{M}{M+m}$.
+!fig {"t":"draw","h":230,"e":["text 120 22 t |M enormous","box 40 80 50 40 t |m","arrow 95 100 135 100 red |","box 150 40 60 120 ink |M","line 30 160 225 160 dim","text 125 190 ink |it all stops: lost = 1","text 360 22 t |M tiny","box 280 80 60 80 t |m","arrow 345 120 385 120 red |","box 400 146 14 14 ink","text 425 138 ink |M","line 265 160 455 160 dim","text 360 190 ink |it sails on: lost = 0","line 240 15 240 205 dim"]} | Two extremes you can picture, and three options are gone.
+### Worked example 3: counting photons
+A green laser pointer gives out $1.0\ \text{mW}$ of light of wavelength $500\ \text{nm}$. Roughly how many photons leave it each second? ($h = 6.6\times10^{-34}\ \text{J s}$, $c = 3.0\times10^8\ \text{m s}^{-1}$) (A) $2.5\times10^{9}$ (B) $2.5\times10^{12}$ (C) $2.5\times10^{15}$ (D) $2.5\times10^{18}$
+The options start with the same figures. Only the power of ten matters, so do only that.
+One photon has energy $hc/\lambda$. Tens: $-34 + 8 - (-7) = -19$, since $500\ \text{nm} = 5\times10^{-7}\ \text{m}$. Figures: $6.6\times3/5\approx4$. So about $4\times10^{-19}\ \text{J}$.
+The laser gives $10^{-3}\ \text{J}$ each second: $\dfrac{10^{-3}}{4\times10^{-19}} = \tfrac14\times10^{16} = 2.5\times10^{15}$.
+The answer is (C).
+### Worked example 4: a battery with something inside it
+A battery of EMF $12\ \text{V}$ and internal resistance $1\ \Omega$ is joined to a $4\ \Omega$ and a $12\ \Omega$ resistor in parallel. What is the voltage across the battery's terminals? (A) $3\ \text{V}$ (B) $9\ \text{V}$ (C) $12\ \text{V}$ (D) $15\ \text{V}$
+Bounds first. The battery is giving current, so the terminal voltage is less than 12 V. (C) and (D) die before any sum.
+Now share the 12 V between inside and outside. The outside is $4\ \Omega$ beside $12\ \Omega$, somewhere below $4$ but far above $1$.
+So the outside has more than half of the 12 V, which leaves only (B).
+The answer is (B). The full sum agrees: $\dfrac{4\times12}{4+12} = 3\ \Omega$ outside, so the outside gets three quarters of $12\ \text{V}$.
+### Worked example 5: a stone off a cliff
+A stone is thrown straight up at $25\ \text{m s}^{-1}$ from the edge of a cliff $30\ \text{m}$ above the sea. After how long does it hit the sea? ($g = 10\ \text{m s}^{-2}$) (A) $4\ \text{s}$ (B) $5\ \text{s}$ (C) $6\ \text{s}$ (D) $7\ \text{s}$
+The straight road is a quadratic. Run the options backwards through the story instead.
+Up at $25$, losing $10$ each second: the stone is at the top after $2.5\ \text{s}$ and back at the cliff edge after $5\ \text{s}$.
+It still has to fall to the sea, so the time is more than $5\ \text{s}$. (A) and (B) die.
+Try (C). Height above the edge at $6\ \text{s}$: $25\times6 - 5\times36 = 150 - 180 = -30\ \text{m}$. That is the sea.
+The answer is (C).
+!fig {"t":"chart","x":[0,7.6],"y":[-75,42],"h":320,"lx":"time in s","ly":"height above the edge in m","xt":[[2,"2"],[3,"3"],[4,"4"]],"yt":[[-60,"−60"],[-30,"−30"],[30,"30"]],"c":[{"f":"25*x-5*x^2","from":0,"to":7.15,"col":"t"},{"f":"-30+0*x","from":0,"to":7.5,"col":"blue","dash":1,"lab":"sea","at":1,"dy":14}],"pts":[{"x":4,"y":20,"lab":"A","dx":9,"dy":-8},{"x":5,"y":0,"lab":"B","dx":10,"dy":-12},{"x":6,"y":-30,"lab":"C","col":"red","dx":11,"dy":-10},{"x":7,"y":-70,"lab":"D","dx":10,"dy":2}]} | All four options on the stone's own graph. Only C lies on the line of the sea.
+### Worked example 6: brighter light
+Light falls on a metal and frees electrons. The light is made twice as bright without changing its colour. What happens to the number of electrons freed per second, and to their greatest kinetic energy? (A) doubles, doubles (B) doubles, stays the same (C) stays the same, doubles (D) both stay the same
+Options in pairs are a gift, since one fact kills half the list.
+Same colour means the same energy per photon, and each electron takes one photon. So the greatest energy stays the same. (A) and (C) die.
+Twice as bright means twice as many photons each second, so twice as many electrons. (D) dies.
+The answer is (B).
+### Worked example 7: a fading capacitor
+A capacitor $C$ discharges through a resistor $R$. How long does it take for the stored energy to fall to a quarter? (A) $RC\ln2$ (B) $2RC\ln2$ (C) $\dfrac{C}{R}\ln2$ (D) $\dfrac{RC}{4}$
+Units: $RC$ is a time. (An ohm is a volt per ampere, a farad is a coulomb per volt, and a coulomb per ampere is a second.) So $C/R$ is not a time, and (C) dies.
+Now read slowly: it is the energy that falls to a quarter. Energy is $\tfrac12CV^2$, so the voltage falls only to a half.
+Halving takes one half-life, $RC\ln2\approx0.7RC$. (D) gives $0.25RC$, too short. (B) is two half-lives, which is the time for the voltage to fall to a quarter: the trap for a fast reader.
+The answer is (A).
+!fig {"t":"chart","x":[0,3.4],"y":[0,1.12],"h":290,"lx":"time in half-lives of the voltage","xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[0.25,"1/4"],[0.5,"1/2"],[1,"1"]],"c":[{"f":"exp(-0.69315*x)","col":"blue","lab":"voltage","at":2.3,"dy":-16,"dx":14},{"f":"exp(-1.3863*x)","col":"red","lab":"energy","at":1.75,"dy":-15}],"pts":[{"x":1,"y":0.5,"col":"blue","drop":1},{"x":1,"y":0.25,"col":"red","drop":1}]} | After one half-life the voltage is at a half and the energy, which goes as the square, is already at a quarter.
+### What the seven have in common
+Not one of them needed a long calculation. In six of the seven, two options were dead within about 15 seconds. And in each, the option meant to catch you came from a real slip: the wrong mass on top, the EMF read as the terminal voltage, the time to come back to the hand, the energy confused with the voltage.
+!exam Round 0: if your answer is among the options, that proves little. The wrong options are where common slips end up. Spend five seconds asking which slip would have given each of the others.
+### Olympiad corner
+#### Choose the test that splits the list
+Four options and a test that answers yes or no: how many tests do you need? If each test kills half of what is left, two are enough, since $4\to2\to1$. A test that all four options pass has cost you time and told you nothing. So before you start, glance down the list and ask where the options disagree. If two have $v^2$ and two have $v^3$, count seconds. If two grow with the mass and two shrink, push the mass.
+#### The swap test
+Here is a test for formulas with two things of the same kind in them. A ball of mass $m$ hits a ball of mass $M$ at rest, head on and with no energy lost. What fraction of its energy does it hand over?
+(A) $\dfrac{2mM}{(m+M)^2}$ (B) $\dfrac{4m^2}{(m+M)^2}$ (C) $\dfrac{4mM}{(m+M)^2}$ (D) $\dfrac{(m-M)^2}{(m+M)^2}$
+Equal masses first. You have seen this on a snooker table: the moving ball stops and the other goes off with everything, so the fraction is 1. (A) gives $\tfrac12$ and (D) gives 0. Two gone.
+Now make $M$ tiny. A bowling ball hits a pea and hands over almost nothing. (B) tends to 4, which is absurd. The answer is (C).
+Look at the winner: it does not change when $m$ and $M$ are swapped. A light ball hands on the same fraction to a heavy one as the heavy one would to the light. That is true for every head-on elastic collision, and you would never have guessed it. Elimination can teach you physics on the way.
+#### When every option survives
+Sometimes a wrong option is built to pass. Suppose the swap-proof candidates were $\dfrac{4mM}{(m+M)^2}$ and $\dfrac{2\sqrt{mM}}{m+M}$. Both are 1 for equal masses, and both vanish when one mass is tiny. Both are unchanged by the swap. Here the tests have run out and you have to do the physics, with momentum and energy. Knowing when to stop testing is part of the skill.
+>>>
+F: $\dfrac{60\ \text{min}}{25} = 2.4\ \text{min} = 2\ \text{min}\ 24\ \text{s}$ :: average time for one Round 0 question
+F: $\text{expected marks} = \dfrac{1}{\text{options left}}$ :: what one guess is worth when nothing is taken off
+F: $4\to2\to1$ :: two tests that each kill half are enough for four options
+F: $1\ \text{W} = 1\ \text{kg m}^2\,\text{s}^{-3}$ :: the unit to compare with when a power is asked for
+F: $\text{fraction lost} = \dfrac{M}{M+m}$ :: kinetic energy lost when $m$ hits $M$ at rest and they stick
+W: Leaving a blank "to be safe". Nothing is taken off for a wrong answer, so a blank is the one choice that can never score.
+W: Reading $2.4$ minutes as 2 minutes 40 seconds. It is 2 minutes 24.
+W: Choosing an option because your working produced it. The wrong options were built from common slips.
+W: Treating a passed test as a proof. Units and extremes can kill an option; they cannot crown one while others are still alive.
+W: Answering a question nobody asked: the time back to the hand, the diameter, the voltage in place of the energy. Read the last line twice.
+C: [1] Round 0 gives you one hour for 25 questions. How long is that for each question, on average? | 2 min 4 s | *2 min 24 s | 2 min 40 s | 2 min 50 s | $60/25 = 2.4$ minutes, and $0.4$ of a minute is $0.4\times60 = 24$ seconds.
+C: [1] Three minutes are left in Round 0 and five questions are still blank. You have no idea about any of them. What should you do? | leave them blank, since a wrong answer may cost marks | spend all three minutes on the first of them | check the questions you have already answered | *choose an answer for all five, then use what time remains | Nothing is taken off for a wrong answer, so five guesses are worth about $1.25$ marks for a few seconds of work.
+C: [1] In six questions you have ruled out two of the four options, and you choose at random between the other two. How many marks do you expect from the six? | 1.5 | 2 | *3 | 4.5 | Each is now worth $\tfrac12$ mark, and $6\times\tfrac12 = 3$. The value $1.5$ is what six blind guesses give.
+C: [1] $\rho$ is a density and $v$ a speed. Which of these could be a pressure? | $\rho v$ | *$\rho v^2$ | $\rho^2v$ | $\rho v^3$ | A pascal is $\text{kg m}^{-1}\,\text{s}^{-2}$. Seconds squared need $v^2$, and $\text{kg m}^{-3}\times\text{m}^2\,\text{s}^{-2} = \text{kg m}^{-1}\,\text{s}^{-2}$.
+C: [1] A classroom is $10\ \text{m}$ by $7\ \text{m}$ by $3\ \text{m}$. What is the mass of the air in it, roughly? | $0.25\ \text{kg}$ | $2.5\ \text{kg}$ | *$250\ \text{kg}$ | $25\,000\ \text{kg}$ | The volume is $210\ \text{m}^3$ and a cubic metre of air has a mass of about $1.2\ \text{kg}$. The last option would be right for something about a tenth as dense as water.
+C: [2] Resistors of $2\ \Omega$, $3\ \Omega$ and $6\ \Omega$ are joined in parallel. What is their total resistance? | *$1\ \Omega$ | $2.5\ \Omega$ | $3.7\ \Omega$ | $11\ \Omega$ | A parallel group always has less resistance than its smallest member, here $2\ \Omega$, and only one option is that small. Check: $\tfrac12 + \tfrac13 + \tfrac16 = 1$.
+C: [2] Light inside a block of refractive index $n$ meets the surface with air. Which formula gives the critical angle $c$? | *$\sin c = \dfrac1n$ | $\cos c = \dfrac1n$ | $\sin c = n - 1$ | $\tan c = n$ | If $n$ fell to 1 there would be no surface to speak of and no trapping, so $c$ must go to $90^\circ$. The others give $0$, $0$ and $45^\circ$.
+C: [2] A battery of EMF $12\ \text{V}$ and internal resistance $2\ \Omega$ delivers $16\ \text{W}$ to a resistor $R$. Which of these could $R$ be? | $3\ \Omega$ | *$4\ \Omega$ | $6\ \Omega$ | $8\ \Omega$ | Run it backwards: with $4\ \Omega$ the current is $12/6 = 2\ \text{A}$ and $I^2R = 4\times4 = 16\ \text{W}$. With $3\ \Omega$ it is $17.3\ \text{W}$, with $6\ \Omega$ it is $13.5\ \text{W}$, with $8\ \Omega$ it is $11.5\ \text{W}$.
+C: [2] You cycle to a friend at $10\ \text{m s}^{-1}$ and come back along the same road at $15\ \text{m s}^{-1}$. What is your average speed for the whole trip? | $10\ \text{m s}^{-1}$ | $12.5\ \text{m s}^{-1}$ | $13.5\ \text{m s}^{-1}$ | *$12\ \text{m s}^{-1}$ | You spend more time at the slower speed, so the average is above 10 but below the midpoint $12.5$. Only 12 fits. Check with $30\ \text{m}$ each way: $60\ \text{m}$ in $3 + 2 = 5\ \text{s}$.
+C: [2] Light frees electrons from a metal. The light is changed to a higher frequency but keeps the same total power, and the same fraction of photons frees an electron. What happens to the number of electrons per second and to their greatest kinetic energy? | *falls, rises | falls, stays the same | rises, rises | stays the same, rises | Each photon now carries more energy, so the greatest kinetic energy rises and the second option dies. The same power shared among bigger photons means fewer of them, so fewer electrons.
+C: [2] A ball of mass $0.50\ \text{kg}$ hits a wall at $8\ \text{m s}^{-1}$ and comes straight back at $6\ \text{m s}^{-1}$. How large is its change of momentum? | $1.0\ \text{kg m s}^{-1}$ | $3.0\ \text{kg m s}^{-1}$ | *$7.0\ \text{kg m s}^{-1}$ | $14\ \text{kg m s}^{-1}$ | Just stopping it would take $0.50\times8 = 4.0$, and the wall also threw it back, so the answer is above 4. It is $0.50\times(8 + 6) = 7.0$; the last option forgets the mass.
+C: [2] A phone battery is marked $3.8\ \text{V}$, $4000\ \text{mA h}$. About how much energy does it store? | $15\ \text{J}$ | $9\times10^2\ \text{J}$ | *$5.5\times10^4\ \text{J}$ | $5.5\times10^7\ \text{J}$ | $4\ \text{A h}$ is $4\times3600\approx1.4\times10^4\ \text{C}$, times $3.8\ \text{V}$ gives about $5.5\times10^4\ \text{J}$. The first option is the energy in watt-hours, the last forgets the milli.
+C: [2] A car of mass $m$ goes at speed $v$ over the top of a hump of radius $r$. What is the force from the road on the car? | $\dfrac{mv^2}{r}$ | $\dfrac{mv^2}{r} - mg$ | $mg + \dfrac{mv^2}{r}$ | *$mg - \dfrac{mv^2}{r}$ | Park it: with $v = 0$ the road pushes with $mg$, which kills the first two. Going fast over a hump you feel lighter, so the force must be below $mg$.
+C: [3] The Young modulus $E$ of a metal is measured in pascals, and its density is $\rho$. Which could be the speed of sound along a rod of it? | *$\sqrt{\dfrac{E}{\rho}}$ | $\sqrt{\dfrac{\rho}{E}}$ | $\dfrac{E}{\rho}$ | $\sqrt{E\rho}$ | $\dfrac{\text{kg m}^{-1}\,\text{s}^{-2}}{\text{kg m}^{-3}} = \text{m}^2\,\text{s}^{-2}$, and its square root is a speed. The third is a speed squared, the second is one over a speed.
+C: [3] A spring of stiffness $k_1$ is hung from a spring of stiffness $k_2$. What is the stiffness of the pair? | $k_1 + k_2$ | $\dfrac{k_1 + k_2}{2}$ | $\sqrt{k_1k_2}$ | *$\dfrac{k_1k_2}{k_1 + k_2}$ | Let $k_2$ be enormous, like a steel bar. The pair must then behave like $k_1$ alone. The first three all become enormous; only the last tends to $k_1$.
+C: [3] A stone is dropped from a tower and falls $25\ \text{m}$ in its last second. With $g = 10\ \text{m s}^{-2}$ and no air resistance, how high is the tower? | $20\ \text{m}$ | *$45\ \text{m}$ | $80\ \text{m}$ | $125\ \text{m}$ | The options are $5t^2$ for $2, 3, 4, 5$ seconds. From $45\ \text{m}$ the fall takes $3\ \text{s}$; after $2\ \text{s}$ it has fallen $20\ \text{m}$, which leaves $25\ \text{m}$ for the last second.
+C: [3] A capacitor $C$ holding energy $E$ is joined across an uncharged capacitor $nC$. How much energy is stored once the charge has settled? | $\dfrac{nE}{1 + n}$ | *$\dfrac{E}{1 + n}$ | $\dfrac{E}{n}$ | $\dfrac{E}{(1 + n)^2}$ | With $n = 0$ nothing was joined, so the answer is $E$: the first and third die. With $n = 1$ the charge is shared and $Q^2/(2\times2C)$ is half of $E$; the last option gives a quarter.
+C: [4] A ball is thrown at angle $\theta$ above level ground. It rises to a height $H$ and lands a distance $R$ away. Air resistance can be ignored. Which is true? | $\tan\theta = \dfrac{H}{R}$ | $\tan\theta = \dfrac{2H}{R}$ | $\tan\theta = \dfrac{R}{4H}$ | *$\tan\theta = \dfrac{4H}{R}$ | Straight up gives $R = 0$ and $\tan\theta$ infinite, which kills the third. At $45^\circ$, $R = u^2/g$ and $H = u^2/(4g)$, so $H/R = \tfrac14$ while $\tan\theta = 1$: the factor is 4.
+C: [4] Unpolarised light of intensity $I_0$ meets three polarisers. The first and the last are crossed, and the middle one is turned by $\theta$ from the first. What intensity comes out? | $\dfrac{I_0}{2}\sin^2\theta$ | $\dfrac{I_0}{2}\cos^4\theta$ | *$\dfrac{I_0}{8}\sin^2 2\theta$ | $\dfrac{I_0}{8}\cos^2 2\theta$ | At $\theta = 0$ and at $\theta = 90^\circ$ the middle one agrees with a neighbour, so the crossed pair lets nothing through. Only the third option is zero at both ends.
+C: [4] A raindrop of radius $r$ and density $\rho_w$ falls at its steady speed through air of density $\rho_a$. The drag grows with the square of the speed. Apart from a number, what is that speed? | $\dfrac{\rho_w}{\rho_a}gr$ | $\sqrt{\dfrac{\rho_ag r}{\rho_w}}$ | $\sqrt{\dfrac{\rho_wg}{\rho_ar}}$ | *$\sqrt{\dfrac{\rho_wg r}{\rho_a}}$ | Units kill the first ($\text{m}^2\,\text{s}^{-2}$) and the third ($\text{s}^{-1}$). Thicker air must slow the drop, and the second says the opposite.
+N: [1] In pass 1 you answer 14 questions in 25 minutes. How many minutes does that leave, on average, for each of the other questions? Give your answer in min to 2 s.f. = 3.2 ~ 0.05
+N: [2] You are certain of 15 answers and they are right. In 6 more you have killed two of the four options and guess. In the last 4 you guess blind. What score do you expect? = 19 ~ 0.01
+N: [2] A stone is thrown straight up at $15\ \text{m s}^{-1}$ from the top of a tower $50\ \text{m}$ high. With $g = 10\ \text{m s}^{-2}$ and no air resistance, after how many seconds does it reach the ground? (Try whole numbers.) = 5 ~ 0.01
+X: [2] In $n$ questions, each with four options, you can rule out $k$ options ($k$ less than 4) and you guess among the rest. Nothing is taken off. Write the number of marks you expect. (in n,k) = n/(4 - k)
+Q: [3] A friend says: "If I do not know the answer in Round 0, I leave it blank. That is safer." Use expected value to answer your friend, for a blind guess and for a guess after two of the four options are ruled out.
++ nothing is taken off for a wrong answer, so a guess cannot lower the score :: nothing is taken off|no penalty|not lose|cannot lower|no negative|nothing taken off|costs nothing
++ a blind guess is worth 1/4 of a mark on average :: 1/4|quarter|0.25|one in four
++ with two options ruled out a guess is worth 1/2 a mark, while a blank is always worth 0 :: 1/2|half|0.5
+A: Nothing is taken off for a wrong answer, so a guess can never lower the score. A blind guess has a chance of $\tfrac14$ of one mark and $\tfrac34$ of nothing, so it is worth $\tfrac14$ mark on average. With two options ruled out the chance is $\tfrac12$, so it is worth $\tfrac12$ mark. A blank is always worth 0. Leaving it blank is the only choice that cannot win.
+Q: [5] A ball of mass $m$ moving at speed $u$ hits a ball of mass $M$ at rest, head on, and no kinetic energy is lost. Three formulas are offered for the velocity of the first ball afterwards: (1) $\dfrac{m-M}{m+M}u$, (2) $\dfrac{m+M}{m-M}u$, (3) $\dfrac{m}{m+M}u$. Use the cases $m = M$, $M$ enormous and $M$ tiny to decide which two are wrong. Say what should happen in each case.
++ equal masses: the first ball should stop, velocity 0 :: stops|stop|velocity 0|zero|at rest|= 0
++ M enormous: the ball should bounce straight back at speed u, velocity −u :: bounce|back|−u|-u|reverses|rebounds
++ M tiny: the ball should carry on at u :: carries on|carry on|unchanged|keeps|continues|same speed|= u
++ formula 2 fails, because for m = M it is infinite :: infinite|divides by zero|undefined|infinity|divide by zero
++ formula 3 fails, because for m = M it gives u/2 (or 0 for a huge M): formula 1 is left :: u/2|half|stick|formula 1|formula (1)|(1)
+A: With equal masses the first ball should stop and pass everything on, so its velocity is 0. With $M$ enormous it meets a wall and bounces straight back, so its velocity is $-u$. With $M$ tiny it carries on at $u$. Formula (1) gives $0$, $-u$ and $u$: it passes all three. Formula (2) is infinite for $m = M$, so it is wrong. Formula (3) gives $\tfrac12u$ for $m = M$ and $0$ for a huge $M$, so it is wrong too (it is the answer if the balls stick together). Formula (1) is the only one left, and momentum and energy together do give it.

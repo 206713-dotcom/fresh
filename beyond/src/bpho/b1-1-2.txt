@@ -1,0 +1,206 @@
+== b1-1-2
+S: Round 1 hands you messy things, such as a tyre, a mountain or a rope, and expects you to turn them into something you can calculate. This lesson is the kit for doing that: choose a model, estimate in layers, replace awkward functions by short ones when something is small, turn powers into percentages, and find a formula you were never taught from units or from a straight line. The small-quantity tools alone save pages of algebra.
+<<<
+## Choosing a model
+A model is a decision about what to leave out. A planet becomes a point, a cable becomes two straight lines, a helicopter becomes a disc pushing air downwards. The skill is saying what you dropped and why it does not matter here.
+Three questions are enough:
+- What is the question really about? For the time a stone takes to fall, its shape hardly matters. For how it tumbles, shape is everything.
+- Which effects are there, and how big is each? Put a rough number on every effect before you throw it away.
+- What would make the model fail? Say it in one line. In Round 1 that line can be worth a mark.
+Take a shower of rain on an umbrella. Should you worry about the force of the drops? Guessing is no good, so put numbers on it.
+### Worked example 1: does rain push an umbrella down?
+Heavy rain falls at $20\ \text{mm}$ per hour in drops of radius $1.0\ \text{mm}$ that land at about $8\ \text{m s}^{-1}$. Estimate the force on an umbrella of area $1.0\ \text{m}^2$, and the number of drops that hit it each second.
+Model: the drops fall straight down and stop dead on the cloth, so all their momentum is given to it.
+Volume in one hour: $1.0\times0.020 = 0.020\ \text{m}^3$, which is $20\ \text{kg}$ of water.
+Mass per second: $20/3600 = 5.6\times10^{-3}\ \text{kg s}^{-1}$.
+Force is momentum per second: $5.6\times10^{-3}\times8 = 0.044\ \text{N}$.
+Compare: an umbrella weighs about $4\ \text{N}$, so the rain adds about one per cent. You may ignore it, and now you know why.
+One drop: $m = 1000\times\tfrac43\pi(1.0\times10^{-3})^3 = 4.2\times10^{-6}\ \text{kg}$.
+Drops per second: $5.6\times10^{-3}/4.2\times10^{-6} \approx 1300$.
+## Estimates in layers
+Nobody can guess the number of drops. Anyone can guess the depth of a puddle. So split the thing you want into factors you can guess, and multiply. Two habits keep the answer honest.
+First, keep one significant figure. An estimate written as $4.137\times10^{-10}$ claims a precision it does not have.
+Second, when you only have a lower and an upper limit, take the geometric mean. If a mass is surely more than $10\ \text{g}$ and surely less than $1\ \text{kg}$, say $\sqrt{10\times1000} = 100\ \text{g}$. You are then wrong by a factor of ten at worst, on either side. The ordinary average, $505\ \text{g}$, could be fifty times too big.
+Worth carrying in your head:
+| quantity | rough size |
+| a year | $3\times10^{7}\ \text{s}$ |
+| an atom across | $2\times10^{-10}$ to $3\times10^{-10}\ \text{m}$ |
+| density of water, of air | $10^3$ and $1.2\ \text{kg m}^{-3}$ |
+| air pressure | $10^5\ \text{Pa}$ |
+| power of a resting person | $100\ \text{W}$ |
+| radius of the Earth | $6.4\times10^6\ \text{m}$ |
+!exam Round 1 pays for working, and that holds for estimates too. Write each guess as a line ("tread worn away: 8 mm"), then the sum. An examiner can give marks for a sensible chain with an odd guess in it. A bare final number earns nothing.
+## When something is small
+!key For $\lvert x\rvert\ll1$, $(1+x)^n \approx 1+nx$. The first thing left out is $\tfrac12n(n-1)x^2$, so you can always check what the shortcut costs.
+It works for every power: $\sqrt{1+x}\approx1+\tfrac12x$, $\dfrac1{1+x}\approx1-x$, $\dfrac1{(1+x)^2}\approx1-2x$. Seen on a graph, you are replacing a curve by its tangent at one point.
+!fig {"t":"chart","x":[0,1.6],"y":[0.9,1.9],"lx":"x","ly":"value","h":290,"xt":[[0.5,"0.5"],[1,"1.0"],[1.5,"1.5"]],"yt":[[1,"1.0"],[1.5,"1.5"]],"c":[{"f":"1+x/2","to":1.5,"col":"gold","lab":"1 + x/2","at":1.02,"dx":-34,"dy":-18},{"f":"sqrt(1+x)","to":1.5,"col":"t","lab":"√(1 + x)","at":1.3,"dx":-4,"dy":26}]} | The tangent and the curve. At x = 0.1 they differ by 0.0012, which is about a tenth of one per cent. At x = 1.5 the shortcut is useless.
+The bracket must start with a 1. If it does not, take the large part out first: $\sqrt{a^2+h^2} = a\sqrt{1+h^2/a^2} \approx a+\dfrac{h^2}{2a}$ when $h\ll a$.
+For small angles **in radians**:
+$$\sin\theta\approx\theta-\tfrac16\theta^3,\qquad \tan\theta\approx\theta+\tfrac13\theta^3,\qquad \cos\theta\approx1-\tfrac12\theta^2$$
+Usually the first term is enough. At $5^\circ$, which is $0.087\ \text{rad}$, using $\theta$ for $\sin\theta$ is wrong by about one part in $800$.
+### Worked example 2: the bridge with no gaps
+A $200\ \text{m}$ bridge deck is fixed at both ends on a cool day. It warms by $30\ \text{K}$, and its material expands by $1.2\times10^{-5}$ of its length for each kelvin. If it can only buckle upwards, how high does the middle rise?
+Extra length: $200\times1.2\times10^{-5}\times30 = 0.072\ \text{m}$. Seven centimetres sounds harmless.
+Model: two straight halves. Each half was $a = 100\ \text{m}$ and is now $a+e$ with $e = 0.036\ \text{m}$.
+!fig {"t":"draw","h":200,"e":["line 50 150 430 150 dim","line 50 150 240 62 t","line 240 62 430 150 t","dash 240 150 240 62 red","text 256 112 red |h","text 130 86 t |a + e","text 145 168 dim |a","text 335 168 dim |a","disc 50 150 5 ink","disc 430 150 5 ink"]} | The buckled deck, drawn far too steep. Each half is the longest side of a thin right-angled triangle.
+Pythagoras: $a+e = \sqrt{a^2+h^2}\approx a+\dfrac{h^2}{2a}$.
+So $e = \dfrac{h^2}{2a}$, which gives $h = \sqrt{2ae} = \sqrt{2\times100\times0.036} = 2.7\ \text{m}$.
+Seven centimetres of extra length lifts the road by the height of a door and more. That is why bridges have gaps in them.
+The reason is in $e = h^2/2a$. The extra length depends on the **square** of the height, so a small length gives a surprisingly large height. Look for this pattern: a thing stretched sideways gets longer only at second order.
+## Small changes as fractions
+If $y = kx^n$ and $x$ changes a little, from $x$ to $x+\delta x$, then
+$$\frac{y+\delta y}{y} = \left(1+\frac{\delta x}{x}\right)^{n}\approx1+n\frac{\delta x}{x}\qquad\Rightarrow\qquad \frac{\delta y}{y} = n\,\frac{\delta x}{x}.$$
+!key A power in the formula multiplies the percentage. Up 1% in radius is up 2% in area and up 3% in volume. The constant $k$ never appears.
+A square shows where the 2 comes from. Let its side grow by a sliver $\delta x$. The new area is two strips, each $x\,\delta x$, and one tiny corner $(\delta x)^2$ that you throw away.
+!fig {"t":"draw","h":240,"e":["box 140 50 150 150 t |x²","box 290 50 22 150 gold","box 140 28 150 22 gold","box 290 28 22 22 red","text 344 124 gold |x δx","text 215 14 gold |x δx","text 346 38 red |(δx)²","both 140 214 290 214 dim","text 215 230 dim |x"]} | Two strips and a corner. If the strips are 1% of the square each, the corner is 0.01%.
+When several quantities change, add their contributions: if $y = k\,x^a z^b$ then $\dfrac{\delta y}{y} = a\dfrac{\delta x}{x}+b\dfrac{\delta z}{z}$, with signs.
+### Worked example 3: nudging a satellite
+A satellite goes round in a circle of radius $6780\ \text{km}$ every $5556\ \text{s}$. It is raised by $10\ \text{km}$. For circular orbits $T\propto r^{3/2}$. How much longer is the new period?
+Fraction in $r$: $10/6780 = 1.475\times10^{-3}$.
+Times the power: $\dfrac{\delta T}{T} = \tfrac32\times1.475\times10^{-3} = 2.21\times10^{-3}$.
+So $\delta T = 5556\times2.21\times10^{-3} = 12.3\ \text{s}$.
+No $G$, no mass of the Earth, and no subtraction of two nearly equal periods. Subtracting $5555.9$ from $5568.2$ on a calculator gives the same $12.3$, but only if you kept five figures all the way.
+## Percentage uncertainty is the same idea
+An uncertainty is a small change whose sign you do not know. So use the same powers, and **add the sizes**, because in the worst case they all push the same way.
+$$y = k\,\frac{x^a}{z^b}\qquad\Rightarrow\qquad \%y = a\,(\%x)+b\,(\%z)$$
+!warn A quantity you divide by still adds its uncertainty. A minus sign belongs to a known change. Writing $\%x-\%z$ for an uncertainty would mean that a worse ruler gives a better answer.
+### Worked example 4: which measurement should you improve?
+The stiffness of steel is found by hanging a load on a wire: $E = \dfrac{4FL}{\pi d^2e}$. Readings: $F = 20.0\ \text{N}\pm0.5\%$, $L = 2.000\pm0.002\ \text{m}$, diameter $d = 0.38\pm0.01\ \text{mm}$, extension $e = 1.8\pm0.1\ \text{mm}$.
+Value: $E = \dfrac{4(20.0)(2.000)}{\pi(0.38\times10^{-3})^2(1.8\times10^{-3})} = 1.96\times10^{11}\ \text{Pa}$.
+Percentages: $F$ gives $0.5$. $L$ gives $0.1$. The diameter gives $2\times2.63 = 5.3$. The extension gives $5.6$.
+Sum: $11.5\%$, so $E = (2.0\pm0.2)\times10^{11}\ \text{Pa}$.
+What to improve: the diameter and the extension. Use a longer wire or a bigger load (below the limit where it stays stretched) for a bigger $e$, and measure $d$ at several places. A better ruler for $L$ would change nothing.
+## Dimensions: a formula from units
+Both sides of any true equation have the same units. If you can list what a quantity depends on, that alone can fix the formula, apart from a pure number in front. With three unknown powers you need three equations, and kilograms, metres and seconds supply exactly three.
+### Worked example 5: how much power does it take to hover?
+A helicopter of weight $W$ hovers by pushing air of density $\rho$ downwards with blades of length $L$. Find how the least power $P$ depends on these.
+Assume $P = k\,W^a\rho^bL^c$ with $k$ a pure number.
+Units of power: $\text{kg m}^2\,\text{s}^{-3}$. Of weight: $\text{kg m s}^{-2}$. Of density: $\text{kg m}^{-3}$.
+Seconds: $-3 = -2a$, so $a = \tfrac32$.
+Kilograms: $1 = a+b$, so $b = -\tfrac12$.
+Metres: $2 = a-3b+c = \tfrac32+\tfrac32+c$, so $c = -1$.
+$$P = k\,\frac{1}{L}\sqrt{\frac{W^3}{\rho}}$$
+Now use it. Make a machine of the same shape twice as big in every direction. Its weight goes up $8$ times, so $P$ goes up by $8^{3/2}/2 = 11.3$ times. Power for each newton of weight is up by $11.3/8 = \sqrt2$. Small things hover cheaply. That is why there are hummingbirds and no hovering swans.
+!warn Units cannot tell you the number in front, and they cannot tell you that you forgot something on your list. They also cannot choose between $\sin\theta$ and $\tan\theta$, because angles have no units.
+## A straight line from any power law
+If $y = kx^n$, take logs: $\lg y = n\lg x+\lg k$. Plot $\lg y$ against $\lg x$ and the gradient is the power. You do not have to guess $n$ first.
+### Worked example 6: a ruler that twangs
+A steel ruler is clamped so that a length $\ell$ sticks out, and its period $T$ is measured.
+| $\ell$ / m | $T$ / s | $\lg(\ell/\text{m})$ | $\lg(T/\text{s})$ |
+| 0.20 | 0.052 | −0.699 | −1.284 |
+| 0.30 | 0.117 | −0.523 | −0.932 |
+| 0.40 | 0.208 | −0.398 | −0.682 |
+| 0.50 | 0.325 | −0.301 | −0.488 |
+!fig {"t":"chart","x":[-0.8,-0.2],"y":[-1.5,-0.3],"lx":"lg(ℓ / m)","ly":"lg(T / s)","h":290,"xt":[[-0.7,"−0.7"],[-0.5,"−0.5"],[-0.3,"−0.3"]],"yt":[[-1.3,"−1.3"],[-0.9,"−0.9"],[-0.5,"−0.5"]],"c":[{"f":"2*x+0.114","from":-0.75,"to":-0.24,"col":"t","lab":"gradient 2","at":-0.47,"dx":-62,"dy":-6}],"pts":[{"x":-0.699,"y":-1.284},{"x":-0.523,"y":-0.932},{"x":-0.398,"y":-0.682},{"x":-0.301,"y":-0.488}]} | Four points on a line of gradient 2, so the period goes as the square of the length.
+Gradient from the two ends: $\dfrac{-0.488-(-1.284)}{-0.301-(-0.699)} = \dfrac{0.796}{0.398} = 2.0$, so $T\propto\ell^2$.
+The constant: $\lg k = -0.488-2(-0.301) = 0.114$, so $k = 1.3\ \text{s m}^{-2}$.
+Check with a point you did not use: $1.3\times0.30^2 = 0.117\ \text{s}$. It fits.
+If instead $y = Ae^{-bx}$, plot $\ln y$ against $x$ itself. Choosing between the two plots is often the whole question: try both, and see which is straight.
+## Testing a formula at its limits
+A formula must agree with what you already know when something becomes zero, huge or equal. It takes seconds and it catches most algebra slips.
+### Worked example 7: four answers, one survivor
+A sledge of mass $m$ is pulled by a force $F$ at an angle $\theta$ above level ground with friction coefficient $\mu$. Somebody offers these for its acceleration:
+- (i) $\dfrac Fm(\cos\theta+\mu\sin\theta)-\mu g$
+- (ii) $\dfrac Fm(\cos\theta-\mu\sin\theta)-\mu g$
+- (iii) $\dfrac Fm(\sin\theta+\mu\cos\theta)-\mu g$
+- (iv) $\dfrac Fm\cos\theta-\mu g$
+Set $\mu = 0$: only the forward part $F\cos\theta$ is left, so $a = (F/m)\cos\theta$. That kills (iii).
+Now think about pulling upwards with friction on. Lifting takes weight off the ground, so it must **reduce** friction. The $\mu\sin\theta$ term must help, with a plus sign. That kills (ii), and (iv), which ignores the lifting altogether.
+So (i). You could have found it from a force diagram, and you should in the exam, but now a sign slip cannot get past you.
+!note Another quick test is symmetry. If turning the wind round cannot change the answer, the wind speed may only appear in even powers.
+!exam In a long Round 1 question, one line such as "as $u\to0$ this becomes $2d/v$, as expected" shows the examiner you are in control, and it tells you whether it is safe to build the next part on this one.
+## How many terms do you need?
+Ask what size of answer you are after. To find a height of a few metres, first order is plenty. To find a **difference** between two nearly equal things, first order is where the story starts, and sometimes it vanishes.
+### Worked example 8: why does wind never help a round trip?
+A plane with airspeed $v = 240\ \text{m s}^{-1}$ flies $d = 1200\ \text{km}$ east and back again. A wind of $u = 24\ \text{m s}^{-1}$ blows from the west all day. How much does it cost?
+In still air: $2d/v = 2.4\times10^6/240 = 10\,000\ \text{s}$.
+Let $x = u/v = 0.10$. Going out the ground speed is $v(1+x)$, coming back it is $v(1-x)$.
+First order: the times are $\dfrac dv(1-x)$ and $\dfrac dv(1+x)$. Add them and the wind disappears. It looks as if it makes no difference.
+That is a warning to go one step further. Since $\dfrac1{1+x}\approx1-x+x^2$ and $\dfrac1{1-x}\approx1+x+x^2$, the total is $\dfrac{2d}{v}(1+x^2)$.
+The cost is $x^2 = 0.010$ of the time: $100\ \text{s}$. The exact sum, $\dfrac{2d}{v}\,\dfrac1{1-x^2}$, gives $101\ \text{s}$.
+In words: the plane spends longer in the headwind than in the tailwind, so the slowing has more time to act. And because only $u^2$ appears, a wind from the east costs exactly the same.
+!key Before you start, name your small quantity as a pure number: $h/R$, $u/v$, $\alpha\,\Delta T$. A length is never small. A length divided by another length can be.
+## Which tool, when?
+| what the question gives you | what to reach for |
+| no formula, and a list of what matters | units, with three unknown powers |
+| a table of readings and "find the relationship" | a graph of logs |
+| "a small increase", "slightly", "1%" | $\delta y/y = n\,\delta x/x$ |
+| a thin triangle, a sag, a tiny angle | $\sqrt{1+x}$, or $\theta$ in radians |
+| "estimate" | layers, one significant figure, every guess written down |
+| your own long answer | limits, symmetry and units, before you move on |
+Most long questions need two or three of these in a row. A typical chain is to build a formula, test it at a limit, then use fractions to say how a small change spreads through it.
+### Olympiad corner
+#### When the first term cancels: a rope round the Earth
+Lay a rope round the equator. Add $1\ \text{m}$ to it, and then pull it tight at one single point until no slack is left. How high is that point?
+!fig {"t":"draw","h":280,"e":["ring 240 180 82 t","line 240 30 171 136 gold","line 240 30 309 136 gold","dash 240 180 240 98 dim","dash 240 98 240 30 red","dash 240 180 309 136 dim","disc 240 180 3 ink","arc 240 180 30 33 90 red","text 264 142 red |θ","text 288 172 ink |R","text 254 72 red |h","text 332 92 gold |R tan θ","text 140 92 gold |R tan θ"]} | The taut rope touches the Earth at two points and is straight between them. The angle is drawn enormous.
+From the top, each straight part has length $R\tan\theta$. Before, that part of the rope lay along an arc $R\theta$.
+The spare length is used on two sides: $\ell = 2R(\tan\theta-\theta)$.
+First order gives $\ell = 2R(\theta-\theta) = 0$. The first terms have cancelled, so you must keep the next one: $\tan\theta-\theta\approx\tfrac13\theta^3$.
+So $\ell = \tfrac23R\theta^3$, and $\theta = \left(\dfrac{3\ell}{2R}\right)^{1/3} = \left(\dfrac{3}{2\times6.37\times10^6}\right)^{1/3} = 6.18\times10^{-3}\ \text{rad}$.
+The height is $h = \dfrac{R}{\cos\theta}-R\approx\tfrac12R\theta^2 = 121\ \text{m}$.
+One metre of slack, and you could stand a forty-storey tower under it. Put the two results together: $h = \tfrac12R^{1/3}\left(\tfrac32\ell\right)^{2/3}$. The height goes as the two-thirds power of the slack, so even $1\ \text{mm}$ of spare rope gives $1.2\ \text{m}$.
+!key Keep terms up to the first one that does not cancel. If your approximation gives exactly zero, it has told you nothing yet.
+>>>
+F: $(1+x)^n\approx1+nx$ :: small $x$, any power $n$
+F: $\sin\theta\approx\theta-\tfrac16\theta^3,\ \tan\theta\approx\theta+\tfrac13\theta^3,\ \cos\theta\approx1-\tfrac12\theta^2$ :: small angles in radians
+F: $\dfrac{\delta y}{y} = n\dfrac{\delta x}{x}$ for $y = kx^n$ :: fractional changes
+F: $\%y = a(\%x)+b(\%z)$ for $y = kx^a/z^b$ :: percentage uncertainties always add
+F: $\sqrt{a^2+h^2}\approx a+\dfrac{h^2}{2a}$ :: a nearly straight line, $h\ll a$
+F: $\lg y = n\lg x+\lg k$ :: a power law becomes a straight line
+W: Using small-angle formulas with degrees. They hold only in radians.
+W: Subtracting percentage uncertainties because one quantity is divided by another. Sizes always add.
+W: Expanding $\sqrt{a^2+h^2}$ without first taking out $a$, which gives $a+\tfrac12h^2$: wrong in units as well as in size.
+W: Stopping at first order when the first-order terms cancel, and concluding that nothing happens.
+W: Plotting $y$ against $x$, seeing a curve and naming its power by eye. Plot the logs and measure the gradient.
+C: [1] Roughly how many seconds are there in a long human life? | $10^{7}$ | *$10^{9}$ | $10^{11}$ | $10^{13}$ | A year is about $3\times10^7$ s, and eighty of them make about $2.5\times10^9$ s. The first option is a few months.
+C: [1] A balloon shrinks a little, so that its radius falls by 2%. Its volume falls by about | 2% | 4% | 8% | *6% | Volume goes as $r^3$, so the percentage is tripled. 4% would be its surface area, and 8% cubes the 2.
+C: [1] A quantity is made by multiplying a density by the square of a speed. It has the same units as | *a pressure | a force | an energy | a power | $\text{kg m}^{-3}\times\text{m}^2\text{ s}^{-2} = \text{kg m}^{-1}\text{ s}^{-2}$, which is a pascal. An energy would need three more powers of a metre.
+N: [2] A rope is stretched between two hooks $50.0$ m apart on the same level. You want to replace it with one just long enough for its middle to be lifted $1.00$ m. How much longer must the new rope be? Give your answer in mm to 2 s.f. = 40 ~ 0.5
+C: [2] A pendulum clock that keeps perfect time is moved to a place where $g$ is smaller by 0.30%. In one day it | gains 130 s | gains 260 s | *loses 130 s | loses 260 s | $T\propto g^{-1/2}$, so the period grows by 0.15% and the clock runs slow: $0.0015\times86400 = 130$ s. The 260 s answers forget the half.
+N: [2] A satellite in a circular orbit has a period of $92.0$ minutes. For such orbits $T\propto r^{3/2}$. The radius of the orbit is increased by 1.0%. By how many minutes does the period grow? Give your answer to 2 s.f. = 1.4 ~ 0.03
+C: [2] The density of a metal ball is found from its mass, known to 1%, and its diameter, known to 2%. The uncertainty in the density is about | 3% | 5% | 6% | *7% | $\rho\propto m/d^3$, so $1+3\times2 = 7$. 3% forgets the cube, 5% uses a square, and 6% leaves out the mass.
+N: [2] The Moon has a diameter of $3.48\times10^6$ m and is $3.84\times10^8$ m away. At what distance from your eye does a coin $24.0$ mm across just cover it? Give your answer in m to 3 s.f. = 2.65 ~ 0.01
+X: [2] The gravitational field strength at the surface of a planet of radius $R$ is $g$. By how much is it smaller at a height $h$ that is much less than $R$? Give the first-order result. (in g,h,R) = 2*g*h/R
+C: [2] The speed of waves on deep water depends at most on the wavelength, on $g$ and on the density of the water. If the wavelength becomes four times as large, the speed | stays the same | *doubles | becomes 4 times as large | becomes 16 times as large | Only the density contains kilograms, so it cannot appear. What is left is $v\propto\sqrt{g\lambda}$, and $\sqrt4 = 2$.
+C: [2] A graph of $\lg I$ against $\lg r$ is a straight line through $(0.30,\ 1.20)$ and $(0.80,\ 0.20)$. This shows that | *$I\propto r^{-2}$ | $I\propto r^{-1/2}$ | $I\propto r^{2}$ | $I\propto e^{-2r}$ | The gradient is $-1.00/0.50 = -2$, and that is the power. An exponential would be straight on a graph of $\ln I$ against $r$ itself.
+N: [3] The power $P$ in watts needed to push a boat at speed $v$ in m s⁻¹ follows $P = kv^n$. A graph of $\lg P$ against $\lg v$ is straight and passes through $(0.60,\ 1.30)$ and $(1.10,\ 2.80)$. Find the power needed at $10.0$ m s⁻¹. Give your answer in W to 3 s.f. = 316 ~ 3
+C: [3] A boat of speed $v$ in still water goes a distance $d$ up a river that flows at speed $u$, and straight back again. Which could be the total time? | $\dfrac{2d}{v}$ | $\dfrac{2dv}{v^2+u^2}$ | *$\dfrac{2dv}{v^2-u^2}$ | $\dfrac{2dv}{(v-u)^2}$ | It must become infinite when $u = v$, which leaves the last two. Turning the river round cannot change a there-and-back time, so $u$ may only appear as $u^2$.
+N: [3] The time of one wobble of a liquid drop depends only on its density $\rho$, its radius $r$ and its surface tension $\gamma$ (in N m⁻¹). A drop of radius $1.0$ mm takes $8.3$ ms. How long does a drop of the same liquid of radius $4.0$ mm take? Give your answer in ms to 2 s.f. = 66 ~ 1
+X: [3] Very short ripples on a liquid are driven by surface tension alone. Their speed depends only on the surface tension $s$ (in N m⁻¹), the density $D$ of the liquid and the wavelength $L$. Take the pure number in front as 1 and write down the speed. (in s,D,L) = sqrt(s/(D*L))
+C: [3] The least power needed to hover is $P = \dfrac kL\sqrt{\dfrac{W^3}{\rho}}$ for blades of length $L$ and weight $W$. A model is made from the same materials with every length halved. The power it needs for each newton of its weight is multiplied by | 1.4 | 1.0 | 0.50 | *0.71 | $W\propto L^3$, so $P/W\propto\sqrt W/L\propto L^{1/2}$, and $\sqrt{0.5} = 0.71$. The option 1.4 is the change for a machine twice as big.
+N: [3] Air pressure at sea level is $1.01\times10^5$ Pa. Take the Earth as a sphere of radius $6.37\times10^6$ m and $g$ as $9.81$ m s⁻² all through the thin layer of air. Estimate the mass of the whole atmosphere in units of $10^{18}$ kg, to 3 s.f. = 5.25 ~ 0.04
+C: [4] A plane flies to a city and straight back. A steady wind of 4% of its airspeed blows along the route all day. Compared with still air, the whole trip takes | the same time | *0.16% longer | 4% longer | 8% longer | $\dfrac{2dv}{v^2-u^2} = \dfrac{2d}{v}\,\dfrac{1}{1-u^2/v^2}$, so the extra is $(0.04)^2$. The first-order parts of the two legs cancel, but the second-order parts do not.
+N: [4] A pendulum $0.800\pm0.002$ m long makes 20 swings in $35.9\pm0.2$ s, and $g$ is found from $g = 4\pi^2L/T^2$. Find the absolute uncertainty in $g$. Give your answer in m s⁻² to 2 s.f. = 0.13 ~ 0.006
+X: [3] A pendulum clock keeps perfect time at sea level. It is carried to a height $h$ above it, where $h$ is much less than the radius $R$ of the Earth, and left there for a time $t$. How much time does it lose, to first order? Ignore any change in its length. (in t,h,R) = t*h/R
+N: [4] A rope lies round the equator of the Moon, a smooth ball of radius $1.74\times10^6$ m. It is made $1.00$ m longer and then pulled tight upwards at one point. How high is that point above the ground? Give your answer in m to 3 s.f. = 78.8 ~ 0.5
+Q: [4] Estimate how many layers of atoms your fingernail adds each second. Show each assumption.
++ a growth rate, such as 3 mm in a month :: 3 mm|mm a month|per month|a month|week|growth
++ changes the time into seconds, about 2.6 × 10^6 s in a month :: 10^6|10⁶|seconds in|86400|86 400
++ an atom is about 2 to 3 × 10^-10 m across :: 10^-10|10⁻¹⁰|10^{-10}|atom is|atomic diameter
++ divides the two and gets a few atoms each second :: atoms per second|atoms a second|atoms each second|layers per second|layers a second|layers each second|about 4|about 5
+A: A nail grows about 3 mm in a month. A month is about $30\times86400 = 2.6\times10^6$ s. So it grows $3\times10^{-3}/2.6\times10^6\approx1\times10^{-9}$ m each second. An atom is about $2.5\times10^{-10}$ m across. Dividing, that is about 4 or 5 layers of atoms each second. The guess for the growth rate could be wrong by a factor of two, so "a few" is the honest answer.
+Q: [5] A washing line $10.0$ m long is stretched between two posts with a tension of $200$ N. A wet shirt of mass $0.50$ kg is hung from its middle. Find how far the middle sags, taking the tension as unchanged, and then check whether that was reasonable, given that the tension rises by $30$ N for each millimetre the line is stretched.
++ vertical balance at the middle: 2T sin θ = mg :: 2T sin|2T sinθ|2Tsin|vertical|balance|components
++ small angle: sin θ is about y divided by half the length :: small angle|y/5|half the length|sin θ ≈|tan
++ y = mgL/(4T) = 0.061 m :: 0.061|0.0613|6.1 cm|61 mm|6.13
++ extra length is 2y²/L = 0.75 mm :: 0.75 mm|0.75|7.5 × 10^-4|7.5×10|2y²/L|2y^2/L
++ extra tension about 23 N, about a tenth of 200 N, so the sag changes by only about 10% :: 23 N|22.5|10%|11%|a tenth|small compared
+A: Let the middle sag by $y$. The two halves each pull with $T$, and vertically $2T\sin\theta = mg$. The angle is small, so $\sin\theta\approx\dfrac{y}{5.0}$. Then $y = \dfrac{5.0\times0.50\times9.81}{2\times200} = 0.061$ m. Each half becomes longer by $\dfrac{y^2}{2\times5.0}$, so the line becomes longer by $\dfrac{0.0613^2}{5.0} = 7.5\times10^{-4}$ m $= 0.75$ mm. At $30$ N for each millimetre this adds about $23$ N, about a tenth of the tension. The sag would be about a tenth smaller, so $6$ cm is right to one significant figure. The stretch is second order in the sag, which is why it is so small.
+Q: [5] A small steel ball sinks slowly and steadily through thick oil. Its speed $v$ depends only on its weight in the oil $w$, on its radius $r$ and on the viscosity of the oil $\eta$, whose unit is Pa s. Use units to find how $v$ depends on these. Then find what happens to $v$ if the ball is replaced by one of the same steel with twice the radius.
++ writes v = k w^a η^b r^c with the units of each :: w^a|powers|k w|kw^a|indices
++ units of viscosity are kg m^-1 s^-1 :: kg m^-1 s^-1|kg m⁻¹ s⁻¹|kg/(m s)|kg m^{-1}
++ solves to a = 1, b = -1, c = -1 :: a = 1|a=1|b = -1|b=-1|b = −1|c = -1
++ v is proportional to w/(ηr) :: w/(ηr)|w/(η r)|w/ηr|w / (η r)|\frac{w}
++ weight goes up 8 times, so v goes up 4 times :: 4 times|four times|factor of 4|factor of four|8/2|quadruple
+A: Let $v = k\,w^a\eta^br^c$. The units are: $v$, $\text{m s}^{-1}$; $w$, $\text{kg m s}^{-2}$; $\eta$, $\text{Pa s} = \text{kg m}^{-1}\text{ s}^{-1}$; $r$, m. Kilograms: $0 = a+b$. Seconds: $-1 = -2a-b$. Adding them in pairs, $b = -a$ gives $-1 = -a$, so $a = 1$ and $b = -1$. Metres: $1 = a-b+c = 2+c$, so $c = -1$. Hence $v = k\,\dfrac{w}{\eta r}$. For the same steel in the same oil, $w$ goes as $r^3$. Doubling $r$ makes $w$ eight times as large, so $v$ becomes $8/2 = 4$ times as large.
+Q: [9] A pendulum clock has a steel rod and keeps perfect time at sea level. It is taken to a hut $2.0$ km higher, where it is $13$ K colder. Steel expands by $1.2\times10^{-5}$ of its length per kelvin, and the Earth's radius is $6.37\times10^6$ m. (a) Show that, if the rod kept its length, the fractional change in the period would be $h/R$. (b) Find the fractional change caused by the cold alone. (c) Find how many seconds the clock gains or loses in a day. (d) The air cools steadily by $6.5$ K for each kilometre of height. Explain whether there is any height at which a steel clock would again be right, and find how strongly the rod would have to expand for the two effects to cancel at every height.
++ g is proportional to 1/r², and T to g^(-1/2), so T is proportional to r :: 1/r²|1/r^2|r^-2|inverse square|proportional to r|∝ r
++ so the fractional change in T is h/R = 3.1 × 10^-4 :: 3.1|3.14|h/R
++ the rod gets shorter and T goes as the square root of the length :: shorter|contracts|shrinks|square root|half|√
++ fraction from cold = ½ × 1.2e-5 × 13 = 7.8 × 10^-5, a shorter period :: 7.8
++ net fraction 2.4 × 10^-4 longer :: 2.36|2.4 × 10|2.4×10|difference|net
++ loses about 20 s in a day :: 20 s|20.4|loses 20|loses about 20
++ both effects are proportional to height, and the first is about four times larger, so they never cancel :: never|no height|both proportional|both are proportional|four times|4 times
++ needs ½ α × 6.5 per km = 1/6370 per km :: 1.57|6370|1000/|½α|α/2|equal
++ α = 4.8 × 10^-5 per kelvin :: 4.8
+A: (a) At distance $r$ from the centre $g\propto r^{-2}$, and $T\propto g^{-1/2}$, so $T\propto r$. Going up by $h$ changes $T$ by the fraction $h/R = 2000/6.37\times10^6 = 3.14\times10^{-4}$, an increase. This takes the mountain itself as having no pull worth counting. (b) The rod shrinks by the fraction $1.2\times10^{-5}\times13 = 1.56\times10^{-4}$. Since $T\propto\sqrt L$, the period falls by half of that, $7.8\times10^{-5}$. (c) The net change is $3.14\times10^{-4}-0.78\times10^{-4} = 2.36\times10^{-4}$, a longer period. The clock loses $2.36\times10^{-4}\times86400 = 20$ s a day. (d) Both effects are proportional to the height. For each kilometre the first is $1000/6.37\times10^6 = 1.57\times10^{-4}$ and the second is $\tfrac12\times1.2\times10^{-5}\times6.5 = 3.9\times10^{-5}$, four times smaller, so they never cancel except at sea level. To cancel everywhere the rod would need $\tfrac12\alpha\times6.5 = 1.57\times10^{-4}$, so $\alpha = 4.8\times10^{-5}\ \text{K}^{-1}$, about four times that of steel.

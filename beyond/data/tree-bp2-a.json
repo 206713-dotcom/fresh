@@ -1,0 +1,136 @@
+{
+ "course": "bp2",
+ "part": "bp2-a",
+ "files": [
+  "src/bpho/b2-1-1.txt",
+  "src/bpho/b2-1-2.txt",
+  "src/bpho/b2-2-1.txt",
+  "src/bpho/b2-2-2.txt",
+  "src/bpho/b2-2-3.txt",
+  "src/bpho/b2-2-4.txt",
+  "src/bpho/b2-2-5.txt",
+  "src/bpho/b2-3-1.txt",
+  "src/bpho/b2-3-2.txt",
+  "src/bpho/b2-4-1.txt",
+  "src/bpho/b2-4-2.txt",
+  "src/bpho/b2-4-3.txt",
+  "src/bpho/b2-4-4.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The Round 2 paper",
+   "lectures": [
+    {
+     "id": "b2-1-1",
+     "code": "1.1",
+     "title": "How Round 2 works, and how to write a long solution",
+     "blurb": "Three hours, a few long questions: planning, setting out and rescuing a solution.",
+     "mins": 60
+    },
+    {
+     "id": "b2-1-2",
+     "code": "1.2",
+     "title": "The toolkit: small changes, symmetry and simple differential equations",
+     "blurb": "The handful of methods that open almost every Round 2 problem.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Mechanics",
+   "lectures": [
+    {
+     "id": "b2-2-1",
+     "code": "2.1",
+     "title": "Spinning things: torque and moment of inertia",
+     "blurb": "Newton's second law for things that turn.",
+     "mins": 60
+    },
+    {
+     "id": "b2-2-2",
+     "code": "2.2",
+     "title": "Rolling and angular momentum",
+     "blurb": "Rolling races, sudden hits and the spinning stool. Fixed axes only.",
+     "mins": 60
+    },
+    {
+     "id": "b2-2-3",
+     "code": "2.3",
+     "title": "Ropes, arches and virtual work",
+     "blurb": "Statics when ordinary moments run out.",
+     "mins": 60
+    },
+    {
+     "id": "b2-2-4",
+     "code": "2.4",
+     "title": "Oscillations from energy",
+     "blurb": "Any potential well, the two-mass spring, damping and driving.",
+     "mins": 60
+    },
+    {
+     "id": "b2-2-5",
+     "code": "2.5",
+     "title": "Drag, chains and changing mass",
+     "blurb": "Motion when the force or the mass will not stay still.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Gravity",
+   "lectures": [
+    {
+     "id": "b2-3-1",
+     "code": "3.1",
+     "title": "Gravity inside and outside planets",
+     "blurb": "Shells, tunnels, tides and pressure at the centre.",
+     "mins": 60
+    },
+    {
+     "id": "b2-3-2",
+     "code": "3.2",
+     "title": "Ellipses, transfers and flybys",
+     "blurb": "Energy and angular momentum: the whole of orbital motion in two lines.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Heat",
+   "lectures": [
+    {
+     "id": "b2-4-1",
+     "code": "4.1",
+     "title": "The first law and gas processes",
+     "blurb": "Work, heat and the molar heat capacities.",
+     "mins": 60
+    },
+    {
+     "id": "b2-4-2",
+     "code": "4.2",
+     "title": "Engines, fridges and cycles",
+     "blurb": "Loops on a pV map, and the limit nobody beats.",
+     "mins": 60
+    },
+    {
+     "id": "b2-4-3",
+     "code": "4.3",
+     "title": "The Boltzmann factor",
+     "blurb": "Why the air thins, water evaporates and chemistry speeds up with heat.",
+     "mins": 60
+    },
+    {
+     "id": "b2-4-4",
+     "code": "4.4",
+     "title": "Heat flow and radiation",
+     "blurb": "Steady leaks, growing ice and the temperature of a planet.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

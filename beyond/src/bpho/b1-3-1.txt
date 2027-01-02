@@ -1,0 +1,183 @@
+== b1-3-1
+S: One force law, $F=GMm/r^2$, and one idea, that an orbit is a fall that keeps missing, give you the mass of a planet from a stopwatch, the speed needed to leave it for good, and the strange news that air resistance makes a satellite go faster. Round 1 rarely asks you to quote these results. It asks you to build them in three or four lines and then compare two cases, so this lesson works with ratios, energies and periods from the start.
+<<<
+## A clock that only knows density
+Put a marble in orbit just above the surface of a boulder ten metres across, somewhere far from any star. How long does one trip take? The boulder's gravity is pitiful, so the marble crawls, at about $4\ \text{mm s}^{-1}$. But it has only thirty metres to go. For ordinary rock the answer is about two hours. The Space Station, going round the whole Earth, takes about an hour and a half.
+That is no accident, and it takes three lines to prove. Let a ball have radius $R$ and uniform mean density $\rho$, and let something skim its surface. Gravity supplies the centripetal force:
+$$\frac{GMm}{R^2}=mR\left(\frac{2\pi}{T}\right)^2,\qquad M=\tfrac43\pi R^3\rho.$$
+Put the second into the first. Every $R$ cancels:
+$$T=\sqrt{\frac{3\pi}{G\rho}}.$$
+!key The period of an orbit just above the surface depends on the mean density and on nothing else. Time one low orbit and you know how dense the planet is, without knowing its size.
+For the Earth, $\rho=5510\ \text{kg m}^{-3}$ gives $T=5060\ \text{s}$, which is $84$ minutes. Real satellites take longer because they fly higher, clear of the air.
+!fig {"t":"draw","h":250,"e":["ring 110 130 18 dim","disc 110 130 12 blue","disc 128 130 4 red","arrow 128 122 128 102 red","text 142 104 red |v","text 110 172 ink |small ball","ring 330 130 90 dim","disc 330 130 80 blue","disc 420 130 5 red","arrow 420 120 420 42 red","text 436 46 red |5v","text 200 22 ink |5 times the size, 5 times the speed, same time"]} | Two balls of the same rock. The low orbit takes the same time round both. (Not to scale.)
+## The field, done by ratios
+!def Gravitational field strength | The force per unit mass on a small mass placed at the point, $g=F/m$. Outside any ball whose density depends only on distance from its centre, $g=\dfrac{GM}{r^2}$, towards the centre, with $r$ measured from the centre.
+Two facts about spherical shells make planets easy. Outside a uniform shell, the shell pulls as if all its mass sat at its centre. Inside, it does not pull at all. So at a depth inside a planet only the mass deeper than you counts.
+For a uniform planet the mass within $r$ is $M(r/R)^3$, so inside $g\propto r^3/r^2=r$: a straight line from zero at the centre. Outside it falls as $1/r^2$.
+!fig {"t":"chart","x":[0,4],"y":[0,1.2],"h":270,"lx":"r","ly":"g","xt":[[1,"R"],[2,"2R"],[3,"3R"]],"yt":[[1,"g_0"],[0.25,"g_0/4"]],"c":[{"f":"x","to":1,"col":"blue","lab":"g ∝ r","at":0.5,"dx":-26,"dy":-8},{"f":"1/x^2","from":1,"col":"red","lab":"g ∝ 1/r^2","at":1.6,"dx":56,"dy":-16}],"pts":[{"x":2,"y":0.25,"col":"red","drop":1}]} | Field strength against distance from the centre of a uniform planet.
+The Earth is not uniform: its core is much denser than its rock. As you go down you get closer to that core, and $g$ stays near $10\ \text{N kg}^{-1}$ for almost half the way to the centre before it drops.
+Most marks here come from ratios, and from one substitution. At the surface $g=GM/R^2$, so
+$$GM=gR^2.$$
+!key If a question gives you $g$ and $R$ but not $G$ or $M$, replace $GM$ by $gR^2$ at once. Nearly every orbit formula then works with what you have.
+For a planet of density $\rho$, $g=\tfrac43\pi G\rho R$. Same rock, twice the radius: twice the field. Students who think of $1/R^2$ first say "a quarter" and forget that the bigger planet has eight times the mass.
+### Worked example 1
+An exoplanet has $5.0$ times the Earth's mass and $1.7$ times its radius. Find the field at its surface and compare its density with the Earth's.
+Use a ratio, so that $G$ never appears: $\dfrac{g}{g_E}=\dfrac{M/M_E}{(R/R_E)^2}=\dfrac{5.0}{1.7^2}=1.73$.
+So $g=1.73\times9.81=17.0\ \text{N kg}^{-1}$.
+Density goes as mass over radius cubed: $\dfrac{\rho}{\rho_E}=\dfrac{5.0}{1.7^3}=1.02$.
+It is made of much the same stuff as the Earth, yet you would weigh 73% more.
+## Circular orbits: weighing by stopwatch
+A satellite in a circular orbit of radius $r$ has one force on it. Write Newton's second law once, in the form that suits the question:
+$$\frac{GM}{r^2}=\frac{v^2}{r}=r\omega^2.$$
+From $v$: $v=\sqrt{GM/r}$, so higher means slower. From $\omega=2\pi/T$:
+$$T^2=\frac{4\pi^2}{GM}\,r^3\qquad\text{(Kepler's third law)}.$$
+The mass of the satellite has gone. The mass of the planet has not, and that is the point: watch a moon, and you can weigh its planet.
+$$M=\frac{4\pi^2r^3}{GT^2}.$$
+!warn This gives the mass of the body at the centre, never the mass of the thing in orbit. To weigh the moon itself you need something going round the moon.
+### Worked example 2
+Io goes round Jupiter in $1.77$ days at $4.22\times10^8\ \text{m}$ from its centre. Find Jupiter's mass, and its mean density if its radius is $6.99\times10^7\ \text{m}$. ($G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$.)
+Period in seconds: $1.77\times86400=1.529\times10^5\ \text{s}$.
+Mass from Kepler's third law: $M=\dfrac{4\pi^2(4.22\times10^8)^3}{6.67\times10^{-11}\times(1.529\times10^5)^2}=1.90\times10^{27}\ \text{kg}$.
+Volume: $\tfrac43\pi R^3=1.43\times10^{24}\ \text{m}^3$.
+Density: $\rho=1.33\times10^3\ \text{kg m}^{-3}$, a little more than water. Jupiter cannot be a ball of rock.
+### Four moons, one number
+Kepler's law says more than a single sum can: $r^3/T^2$ must come out the same for everything that circles the same body. Here are Jupiter's four big moons, with $r$ in units of $10^8\ \text{m}$ and $T$ in days.
+| Moon | $T$ | $r$ | $r^3/T^2$ |
+| Io | 1.77 | 4.22 | 24.0 |
+| Europa | 3.55 | 6.71 | 24.0 |
+| Ganymede | 7.15 | 10.70 | 24.0 |
+| Callisto | 16.69 | 18.83 | 24.0 |
+Given such a table in an exam, plot $r^3$ against $T^2$. The points lie on a straight line through the origin with gradient $GM/4\pi^2$, and the gradient uses all the data where one moon uses a quarter of it. If you do not trust the power $3$, plot $\log r$ against $\log T$ instead: the gradient comes out as $\tfrac23$ and tells you the law.
+The constant belongs to Jupiter. Work it out for our own Moon and you get a different number, smaller by the ratio of the masses, about $318$. That is how planets are compared without anyone knowing $G$.
+### Worked example 3
+A satellite goes round above the equator, in the direction the Earth turns, every $3.00$ hours. How long passes between its appearances directly overhead for someone on the equator? Take the Earth's turn as $24.0$ hours.
+Count laps. The satellite does $\tfrac13$ of a turn an hour and the ground does $\tfrac1{24}$.
+It gains on the ground by $\tfrac13-\tfrac1{24}=\tfrac7{24}$ of a turn each hour.
+One whole turn gained takes $\tfrac{24}{7}=3.43$ hours.
+If it flew the other way the rates would add: $\tfrac{24}{9}=2.67$ hours.
+## The satellite that hangs still
+Make the two rates equal and the satellite never moves in the sky. For that the orbit has to be circular, above the equator, going the same way as the Earth, with the Earth's period of rotation.
+$$r=\left(\frac{GMT^2}{4\pi^2}\right)^{1/3}=4.22\times10^7\ \text{m}$$
+for $T=24.0$ hours: $36\,000\ \text{km}$ above the ground. (The Earth really turns once in $23$ h $56$ min, because it also goes round the Sun. To three figures the radius is $4.21\times10^7\ \text{m}$ then, and a question will tell you if it wants that.)
+Why must it be above the equator? The Earth pulls towards its centre, so the centre of any orbit is the centre of the Earth. A satellite hanging over London would need to circle a point high up on the axis, and nothing pulls it there.
+### Worked example 4
+How much of the Earth can a geostationary satellite see? Take $R=6.37\times10^6\ \text{m}$ and $r=4.22\times10^7\ \text{m}$.
+The edge of its view is where its line of sight just touches the ground. Radius and tangent meet at a right angle there.
+So the angle at the Earth's centre, from the satellite's direction to that edge, obeys $\cos\theta=\dfrac Rr=0.151$, giving $\theta=81.3^\circ$.
+Places further than $81^\circ$ from the equator never see it: no television dish at the poles.
+The cap it sees has area $2\pi R^2(1-\cos\theta)$ out of $4\pi R^2$, so the fraction is $\tfrac12(1-0.151)=0.42$. Three such satellites cover everything but the far north and south.
+!fig {"t":"draw","h":230,"e":["ring 110 115 52 blue","disc 410 115 5 red","text 410 92 red |satellite","line 119 64 410 115 red","line 119 166 410 115 red","dash 110 115 410 115 dim","line 110 115 119 64 ink","text 98 88 ink |R","text 260 130 dim |r","arc 110 115 26 0 80 ink","text 146 96 ink |θ","text 190 54 red |line of sight"]} | Where the line of sight just grazes the ground, the radius meets it at a right angle. (Not to scale.)
+## Potential and escape
+Lifting something a short way costs $mgh$. Over planetary distances $g$ changes, so add up $F\,dr$ instead. Taking the zero of energy at infinity,
+$$U=-\frac{GMm}{r},\qquad V=\frac Um=-\frac{GM}{r}.$$
+The sign says that you are in a hole: you would have to be given energy to reach zero.
+!fig {"t":"chart","x":[0,5],"y":[-1.1,0.7],"h":290,"lx":"r","ly":"energy","xt":[[1,"R"]],"c":[{"f":"-1/x","from":1,"to":4.6,"col":"blue","lab":"U","at":1.4,"dx":18,"dy":14},{"f":"0.5/x","from":1,"to":4.6,"col":"red","lab":"K","at":1.6,"dx":8,"dy":-14},{"f":"-0.5/x","from":1,"to":4.6,"col":"green","lab":"E = K + U","at":2.1,"dx":0,"dy":-15}]} | Energies of a satellite in a circular orbit of radius $r$. The total is always negative, and equal to minus the kinetic energy.
+### Derivation: escape speed
+Throw a body from the surface at $v$ and let it coast. Energy is conserved, and just escaping means arriving at infinity with nothing left: $\tfrac12mv^2-\dfrac{GMm}{R}=0$.
+So $v_{esc}=\sqrt{\dfrac{2GM}{R}}=\sqrt{2gR}$, which is $11.2\ \text{km s}^{-1}$ for the Earth.
+The mass of the body cancels. So does the direction: energy has no direction, so any way that misses the ground will do. All this is without air, and for something thrown, not for a rocket that keeps pushing.
+Notice that escape speed is $\sqrt2$ times the speed of a circular orbit at the same place. Anything in a circular orbit is already 71% of the way, in speed, to leaving.
+### Worked example 5
+You can jump $0.45\ \text{m}$ high on Earth. What is the largest asteroid, of density $2500\ \text{kg m}^{-3}$, that you could jump off for ever?
+Your legs give you the same launch speed anywhere (a fair model): $v=\sqrt{2gh}=\sqrt{2\times9.81\times0.45}=2.97\ \text{m s}^{-1}$.
+Escape speed for a ball of radius $R$: $v_{esc}=\sqrt{\dfrac{2G}{R}\cdot\tfrac43\pi R^3\rho}=R\sqrt{\tfrac83\pi G\rho}$.
+The root is $\sqrt{\tfrac83\pi\times6.67\times10^{-11}\times2500}=1.18\times10^{-3}\ \text{s}^{-1}$.
+Set them equal: $R=\dfrac{2.97}{1.18\times10^{-3}}=2.5\times10^3\ \text{m}$. An asteroid five kilometres across.
+### Worked example 6
+A stone is thrown straight up at half the escape speed. How high does it go?
+Its energy is $\tfrac12m\left(\tfrac14v_{esc}^2\right)-\dfrac{GMm}{R}$, and $\tfrac12v_{esc}^2=\dfrac{GM}{R}$, so this is $-\dfrac{3GMm}{4R}$.
+At the top it is at rest, at distance $r$: $-\dfrac{GMm}{r}=-\dfrac{3GMm}{4R}$.
+So $r=\tfrac43R$: it rises $R/3$, about $2100\ \text{km}$ for the Earth. Using $v^2=2gh$ would say $R/4$, because it takes no account of gravity getting weaker on the way.
+## The energy of an orbit
+In a circular orbit $mv^2/r=GMm/r^2$. Multiply by $r/2$ and the kinetic energy drops out: $K=\dfrac{GMm}{2r}$. Then
+$$E=K+U=\frac{GMm}{2r}-\frac{GMm}{r}=-\frac{GMm}{2r}.$$
+So $K=-E$ and $U=2E$, for any circular orbit round anything.
+Space is not hard to reach because it is high. Lifting a kilogram $400\ \text{km}$ costs $3.7\ \text{MJ}$. Giving it the speed to stay there costs $29\ \text{MJ}$. Space is hard because it is fast.
+Now the strange part. Thin air at $400\ \text{km}$ drags on a satellite and takes energy away, so $E$ becomes more negative. Then $r$ must shrink, and $K=-E$ must grow. The drag force points backwards and the satellite speeds up.
+How? The path is no longer a circle but a very shallow spiral. It tilts slightly downhill, so a small part of gravity points along the motion, and that part is twice the drag.
+!key Lose $1\ \text{J}$ to drag and the potential energy falls by $2\ \text{J}$, while the kinetic energy rises by $1\ \text{J}$. The same bookkeeping makes a cloud of gas heat up as it shrinks into a star.
+### Worked example 7
+A $500\ \text{kg}$ satellite at $r=6.77\times10^6\ \text{m}$ drops $100\ \text{m}$ in each orbit. Find the drag force and the change in speed per orbit. ($GM=3.98\times10^{14}\ \text{m}^3\,\text{s}^{-2}$.)
+Differentiate $E=-GMm/2r$: $\delta E=\dfrac{GMm}{2r^2}\,\delta r$, which is negative here because $\delta r=-100\ \text{m}$.
+Size: $\dfrac{3.98\times10^{14}\times500\times100}{2\times(6.77\times10^6)^2}=2.17\times10^5\ \text{J}$ lost per orbit.
+That is the work done against drag over one circumference: $F=\dfrac{2.17\times10^5}{2\pi\times6.77\times10^6}=5.1\times10^{-3}\ \text{N}$.
+Since $v\propto r^{-1/2}$, $\dfrac{\delta v}v=-\dfrac12\dfrac{\delta r}r$. With $v=7.67\times10^3\ \text{m s}^{-1}$, $\delta v=+0.057\ \text{m s}^{-1}$.
+The weight of a small coin laid on your hand is ten times that drag, and it brings the satellite down all the same.
+## A hole through the Earth
+Drop a stone down a smooth, airless tunnel through a uniform Earth. Inside, $g\propto r$, a pull towards the centre proportional to distance: that is simple harmonic motion, with $\omega^2=g/R$. But a satellite skimming the surface also has $\omega^2=g/R$. So stone and satellite, started together, arrive at the far side together, after $42$ minutes. Seen edge-on, the satellite's circle is the stone's oscillation.
+### Olympiad corner
+#### Stop the Moon
+Suppose something stopped the Moon dead. How long before it hit us? The force changes all the way down, so $s=\tfrac12at^2$ is useless and the integral is unpleasant. Kepler does it for nothing.
+Kepler's third law holds for ellipses too, with the semi-major axis $a$ (half the longest width) in place of $r$. Give the Moon a tiny sideways nudge and its path is an ellipse so thin that it is almost a straight line, from the Moon's distance $r$ down to the Earth and back. Its long width is $r$, so $a=r/2$.
+The period of that thin ellipse is $T'=T\left(\tfrac12\right)^{3/2}=\dfrac{T}{2\sqrt2}$, and the fall is half of it:
+$$t=\frac{T}{4\sqrt2}=0.177\,T.$$
+!fig {"t":"draw","h":240,"e":["ring 240 120 105 dim","disc 240 120 9 blue","disc 345 120 6 red","text 372 120 red |Moon","path 345 120 335 113 310 109 290 108 265 111 246 117 240 120 red","path 345 120 335 127 310 131 290 132 265 129 246 123 240 120 red","text 216 142 blue |Earth","both 241 160 344 160 ink","text 292 176 ink |2a = r","text 90 40 dim |old orbit"]} | A dead fall is half a trip round an ellipse with no width. (Drawn fatter than it is; sizes not to scale.)
+### Worked example 8
+The Moon's period is $27.3$ days. How long would it take to fall, treating the Earth as a point?
+From above, $t=\dfrac{27.3}{4\sqrt2}=4.83$ days.
+Check the sense of it: a quarter of an orbit takes $6.8$ days, and falling straight in should be quicker than that, but not hugely.
+The same $0.177$ works for the Earth and the Sun: $65$ days.
+!exam Round 1 pays for working, so a bare answer earns nothing. Start every orbit question with the line "gravitational force provides the centripetal force" and the equation, in symbols. Substitute numbers only at the end, and keep $G$ out of it altogether when a ratio will do. Check bpho.org.uk for this year's rules.
+!exam Section 1 questions on this topic are short and often have a picture hidden in them: a right angle at the edge of a view, a thin ellipse, laps gained. Draw it before you calculate.
+>>>
+F: $g=\dfrac{GM}{r^2},\quad GM=g_0R^2$ :: field outside a planet, and the swap that removes $G$ and $M$
+F: $T=\sqrt{\dfrac{3\pi}{G\rho}}$ :: period just above the surface: density only
+F: $T^2=\dfrac{4\pi^2}{GM}r^3$ :: Kepler's third law (for an ellipse, $a$ in place of $r$)
+F: $U=-\dfrac{GMm}{r},\quad v_{esc}=\sqrt{\dfrac{2GM}{R}}=\sqrt{2gR}$ :: potential energy and escape speed
+F: $E=-\dfrac{GMm}{2r}=-K=\tfrac12U$ :: energies of a circular orbit
+F: $t=\dfrac{T}{4\sqrt2}$ :: time to fall from a stopped circular orbit to the centre
+W: Saying that a planet with twice the radius has a quarter of the field. That is true for the same mass; for the same density it has twice the field.
+W: Saying that drag slows a satellite down. It lowers the orbit, and in the lower orbit the satellite moves faster.
+W: Using the height above the ground for $r$. Every $r$ in this topic starts at the centre of the planet.
+W: Getting the mass of the satellite from its own orbit. It cancels; only the mass in the middle can be found.
+W: Using $v^2=2gh$ for a climb of hundreds of kilometres or more. Use $-GMm/r$ when $g$ changes on the way.
+C: [1] A planet is made of the same material as the Earth but has twice the radius. Compared with the Earth, the field strength at its surface is | half as large | the same | *twice as large | four times as large | $g=GM/R^2=\tfrac43\pi G\rho R$, so at equal density $g\propto R$; "four times" counts the area but not the volume.
+N: [1] A planet has radius $3.39\times10^6\ \text{m}$ and surface field $3.72\ \text{N kg}^{-1}$. Find the speed of a satellite in orbit just above its surface. Give your answer in km s⁻¹ to 3 s.f. = 3.55 ~ 0.02
+C: [1] A probe skims the surface of an asteroid that has the same mean density as the Earth and one thousandth of its radius. Its period, compared with that of a low orbit round an airless Earth, is | *the same | $1000$ times shorter | about $32$ times shorter | about $32\,000$ times shorter | $T=\sqrt{3\pi/(G\rho)}$ has no radius in it: a smaller circle, but in the same proportion a slower speed.
+C: [2] Two moons go round the same planet. Moon A takes $8$ times as long as moon B. The radius of A's orbit, divided by that of B's, is | $2$ | *$4$ | $8$ | $23$ | $r\propto T^{2/3}$ and $8^{2/3}=4$; $2$ takes only a cube root, and $23$ is $8^{3/2}$, the power the wrong way up.
+C: [2] Which pair of measurements is enough, with $G$, to find the mass of a planet? | the mass and the period of one of its moons | the mass of a moon and the radius of its orbit | the radius of the planet and the period of a moon | *the period of a moon and the radius of its orbit | $M=4\pi^2r^3/(GT^2)$ needs $r$ and $T$ of the same orbit; the moon's own mass cancels, so it never helps.
+N: [2] A planet goes round a star every $4.23$ days in a circle of radius $7.80\times10^9\ \text{m}$. Using $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$, find the mass of the star. Give your answer in units of 10³⁰ kg to 3 s.f. = 2.10 ~ 0.02
+X: [2] Find the shortest possible period of a satellite round a ball of mean density $d$. (in G,d) = sqrt(3*pi/(G*d))
+C: [2] Two planets have the same mean density, and one has twice the radius of the other. The ratio of their escape speeds (large to small) is | $\sqrt2$ | *$2$ | $2\sqrt2$ | $4$ | $v_{esc}=R\sqrt{\tfrac83\pi G\rho}$, so it grows in proportion to $R$; $\sqrt2$ comes from $\sqrt{2gR}$ with $g$ wrongly kept fixed.
+N: [2] A ball of loose rubble spins once every $3.00$ hours. Find the least mean density for which gravity alone can hold a pebble on its equator. Use $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$. Give your answer in kg m⁻³ to 3 s.f. = 1210 ~ 8
+C: [2] A stone is thrown straight up from an airless planet of radius $R$ at half the escape speed. The greatest height it reaches above the surface is | *$\tfrac13R$ | $\tfrac14R$ | $\tfrac12R$ | $R$ | It has $\tfrac14$ of the energy needed to escape, so at the top $GM/r=\tfrac34GM/R$ and $r=\tfrac43R$; $\tfrac14R$ treats $g$ as constant.
+N: [2] A shell is fired straight up from the Moon (mass $7.35\times10^{22}\ \text{kg}$, radius $1.74\times10^6\ \text{m}$) at $1.50\ \text{km s}^{-1}$. Using $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$, find the height it reaches above the surface. Give your answer in km to 3 s.f. = 1160 ~ 8
+C: [3] Air resistance takes $1.0\ \text{GJ}$ of energy from a satellite whose orbit stays very nearly circular. In that time its kinetic energy | falls by $1.0\ \text{GJ}$ | falls by $0.5\ \text{GJ}$ | *rises by $1.0\ \text{GJ}$ | rises by $2.0\ \text{GJ}$ | $K=-E$, so when $E$ falls by $1.0\ \text{GJ}$ the kinetic energy rises by the same amount; the potential energy pays for both with a fall of $2.0\ \text{GJ}$.
+X: [3] A stone is thrown straight up at speed $v$ from the surface of an airless planet of radius $R$ and surface field $g$, slower than the escape speed. Find the greatest height it reaches above the surface. (in v,g,R) = v^2*R/(2*g*R - v^2)
+N: [3] A satellite above the equator goes round in the direction of the Earth's rotation every $2.00$ hours. Taking the Earth's period of rotation as $24.0$ hours, find the time between its passes directly over one point on the equator. Give your answer in hours to 3 s.f. = 2.18 ~ 0.01
+C: [3] A supply craft is $10\ \text{km}$ behind a space station in the same circular orbit. What should its first short burn do? | push it forwards, straight at the station | push it forwards, which makes it slower at once | push it outwards, away from the Earth | *slow it, so that it drops to a shorter orbit | A lower orbit has a shorter period, so the craft gains on the station; a push forwards lifts it to a longer orbit and it falls further behind.
+N: [3] Find the energy needed to move a $1000\ \text{kg}$ satellite from a circular orbit of radius $6.77\times10^6\ \text{m}$ to one of radius $7.17\times10^6\ \text{m}$. Take $GM=3.98\times10^{14}\ \text{m}^3\,\text{s}^{-2}$. Give your answer in GJ to 3 s.f. = 1.64 ~ 0.01
+Q: [4] A student says: "Air resistance acts backwards on a satellite, so the satellite must slow down." Explain what really happens to its orbit, its speed and its energies.
++ drag does negative work, so the total energy falls (becomes more negative) :: total energy|loses energy|more negative|negative work
++ since E = −GMm/2r the radius of the orbit gets smaller :: radius|smaller|lower|shrinks|closer
++ v = √(GM/r), so in the smaller orbit the speed and the kinetic energy are greater :: faster|speed increases|speeds up|kinetic energy increases|kinetic energy rises
++ the potential energy falls by twice the loss, which pays for the drag and for the extra kinetic energy :: potential energy|twice|falls
+A: Drag acts against the motion, so it does negative work and the total energy falls. For a nearly circular orbit $E=-GMm/2r$, so a more negative $E$ means a smaller $r$: the satellite sinks. At the smaller radius $v=\sqrt{GM/r}$ is larger, so it moves faster. Its potential energy $-GMm/r$ falls by twice the energy lost to drag; half of that fall goes to the drag and the other half becomes extra kinetic energy. The satellite is going slightly downhill all the time, and the part of its weight along the path is larger than the drag.
+C: [3] The Earth goes round the Sun in a circle. Suppose the Sun suddenly lost half its mass, in no time at all. The Earth would | *just escape, slowing towards zero speed far away | stay in the same orbit at the same speed | move to a circular orbit of twice the radius | fall into the Sun | Its kinetic energy is $GMm/2r$ and its new potential energy is $-G(M/2)m/r$: the total is exactly zero, which is the condition for just escaping.
+N: [3] A $900\ \text{kg}$ satellite in a nearly circular orbit of radius $6.70\times10^6\ \text{m}$ sinks by $250\ \text{m}$ in each orbit. Take $GM=3.98\times10^{14}\ \text{m}^3\,\text{s}^{-2}$. Find the average drag force on it. Give your answer in N to 3 s.f. = 0.0237 ~ 0.0002
+Q: [4] Show that the period of a satellite just above the surface of a spherical planet of mean density $\rho$ is $T=\sqrt{3\pi/(G\rho)}$, and explain why a planet spinning faster than this would lose loose rocks from its equator.
++ gravitational force provides the centripetal force: GMm/R² = mR(2π/T)² :: centripetal|GMm/R|GM/R|4π²|(2π/T)
++ M = (4/3)πR³ρ :: 4/3|volume|density
++ R cancels, giving T² = 3π/(Gρ) :: cancels|3π|T² =|T^2 =
++ a faster spin needs more centripetal force than gravity can supply, so the rocks lift off :: more than gravity|greater than gravity|not enough|cannot provide|cannot supply|lift off|insufficient
+A: For a satellite at the surface, gravity provides the centripetal force: $GMm/R^2=mR(2\pi/T)^2$. With $M=\tfrac43\pi R^3\rho$ this is $\tfrac43\pi G\rho R=4\pi^2R/T^2$. $R$ cancels and $T^2=3\pi/(G\rho)$. A rock on the equator goes round once in each rotation. If the planet turns faster than this, the rock needs a centripetal force greater than its whole gravitational pull. Gravity cannot supply it, no normal force can pull downwards, and the rock lifts off.
+C: [3] Measurements suggest that $g$ is nearly the same at every depth down to about half way to the Earth's centre. What does this tell you? | the rock above you is pulling you downwards | the Earth has the same density all the way down | *the material is denser towards the centre | the mass below you is the same at every depth | With uniform density $g$ would fall in proportion to $r$; for it to hold steady, the mass within $r$ must fall only as $r^2$, so more than the uniform share lies deep down.
+X: [3] A satellite of mass $m$ rests on the surface of an airless planet that does not rotate, with radius $R$ and surface field $g$. Find the least energy needed to put it into a circular orbit of radius $r$. (in m,g,R,r) = m*g*R^2*(1/R - 1/(2*r))
+N: [3] Suppose the Earth were stopped in its orbit. Treating the Sun as a point and a year as $365$ days, find how long it would take to fall in. Give your answer in days to 3 s.f. = 64.5 ~ 0.3
+Q: [5] Two small balls, each of mass $1.0\ \text{kg}$, are released from rest $1.0\ \text{m}$ apart in empty space, far from everything else. Treat them as points and find how long they take to meet. ($G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$.)
++ each feels Gm²/d², so their relative acceleration is 2Gm/d²: like a fall towards a fixed mass 2m :: 2Gm|2 G m|relative|fixed mass|total mass
++ a straight fall is half of a very thin ellipse with semi-major axis d/2 :: ellipse|semi-major|d/2|half
++ use Kepler: T² = 4π²a³/(G·2m) :: Kepler|4π²|T² =|T^2 =
++ the time is half the period, t = π√(d³/(16Gm)) :: half the period|half of the period|half the time|16
++ t = 9.6 × 10⁴ s, about 27 hours :: 9.6|27 h|27 hours|26.7
+A: Each ball pulls the other with $Gm^2/x^2$, so each accelerates at $Gm/x^2$ and the gap closes with acceleration $2Gm/x^2$. That is the motion of something falling towards a fixed mass $2m$. A straight fall from $d$ is half a trip round an extremely thin ellipse with $a=d/2$. Kepler's third law gives $T^2=\dfrac{4\pi^2(d/2)^3}{2Gm}$, and the fall takes $t=\tfrac12T=\pi\sqrt{\dfrac{d^3}{16Gm}}$. With numbers, $t=\pi\sqrt{\dfrac{1}{16\times6.67\times10^{-11}}}=9.6\times10^4\ \text{s}$, about $27$ hours. In the style of a Round 1 short question, the marks are for the idea, so say the ellipse in words.
+Q: [8] A probe goes round a small, roughly round asteroid of radius $1.10\ \text{km}$ in a circle of radius $3.00\ \text{km}$, once every $12.0$ hours. ($G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$, $g=9.81\ \text{m s}^{-2}$ on Earth.) (a) Find the mass of the asteroid and its mean density. (b) Comment on the density, given that solid rock is about $2700\ \text{kg m}^{-3}$. (c) Find the escape speed from its surface. (d) An astronaut can jump $0.40\ \text{m}$ high on Earth, without a suit. Say whether she could leave the asteroid by jumping.
++ (a) gravitational force provides the centripetal force, M = 4π²r³/(GT²) :: centripetal|4π²|GMm/r|GT
++ (a) M = 8.6 × 10¹² kg :: 8.6|8.56
++ (a) divides by (4/3)πR³ with R = 1.10 km (not 3.00 km) :: 4/3|volume|5.58
++ (a) density about 1500 kg m⁻³ :: 1500|1540|1.5
++ (b) less than solid rock, so it is a pile of rubble with gaps :: rubble|gaps|hollow|porous|empty space|loose|holes
++ (c) v = √(2GM/R) :: 2GM|√(2gR)|escape
++ (c) about 1.0 m s⁻¹ :: 1.0|1.02
++ (d) her take-off speed is √(2gh) = 2.8 m s⁻¹, more than the escape speed, so yes :: 2.8|yes|faster|greater|more than
+A: (a) $GMm/r^2=mr(2\pi/T)^2$, so $M=\dfrac{4\pi^2r^3}{GT^2}=\dfrac{4\pi^2(3000)^3}{6.67\times10^{-11}\times(43200)^2}=8.6\times10^{12}\ \text{kg}$. The volume is $\tfrac43\pi(1100)^3=5.58\times10^9\ \text{m}^3$, so $\rho=1.5\times10^3\ \text{kg m}^{-3}$. (b) That is little more than half the density of solid rock, so the asteroid must be full of gaps: a heap of rubble. (c) $v_{esc}=\sqrt{2GM/R}=1.0\ \text{m s}^{-1}$. (d) On Earth she takes off at $\sqrt{2gh}=\sqrt{2\times9.81\times0.40}=2.8\ \text{m s}^{-1}$. If her legs give the same speed there, that is well over the escape speed, so one good jump and she never comes back.

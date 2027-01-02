@@ -1,0 +1,184 @@
+== b0-5-2
+S: A spring and a steel wire are the same object to a physicist: pull, and the extension grows in step with the force. In Round 0 almost every question on this is a ratio in disguise: a spring cut in half, a wire of twice the diameter, two springs end to end, a load let go instead of lowered. This lesson teaches the few facts behind them, and how to see each answer in well under a minute. Take $g = 10\ \text{m s}^{-2}$ throughout.
+<<<
+## Hooke's law, and the word that catches people
+Hang a weight on a spring. Double the weight and the spring stretches twice as far. That is Hooke's law:
+$$F = kx.$$
+Here $F$ is the force pulling on **each** end, $x$ is the extension and $k$ is the spring constant in $\text{N m}^{-1}$. A stiff spring has a large $k$. The law holds up to the limit of proportionality; past that the graph bends.
+!def Extension | The length now minus the natural length. It is the stretch, never the length itself.
+!warn $F = kx$ is about extension. A spring that is $20\ \text{cm}$ long with $4\ \text{N}$ on it is not $40\ \text{cm}$ long with $8\ \text{N}$.
+When a question gives two lengths and no natural length, use the **change**. The extra force and the extra length still obey $\Delta F = k\,\Delta x$, and the natural length never comes into it.
+A spring pulled by a hand and fixed to a wall feels the same $F$ at both ends. The wall pulls too. If two people each pull one end with $50\ \text{N}$, the tension in the spring is $50\ \text{N}$, not $100\ \text{N}$.
+### Worked example 1
+A spring is $24\ \text{cm}$ long when it holds $6.0\ \text{N}$ and $30\ \text{cm}$ long when it holds $9.0\ \text{N}$. How long is it with nothing on it?
+Use the change: $3.0\ \text{N}$ more gives $6\ \text{cm}$ more, so each newton is worth $2\ \text{cm}$.
+Take off $6.0\ \text{N}$: the spring shortens by $6\times2 = 12\ \text{cm}$.
+Natural length: $24 - 12 = 12\ \text{cm}$.
+The spring constant was not needed. If you want it, $k = 3.0/0.06 = 50\ \text{N m}^{-1}$.
+## Two springs: who shares what?
+Every combination question comes down to one sentence. **In series the springs share the same force; in parallel they share the same extension.**
+!fig {"t":"draw","h":270,"e":["line 50 24 150 24 ink","coil 100 24 100 104 t","coil 100 104 100 184 t","box 76 184 48 36 ink |W","text 150 64 dim |k_1","text 150 144 dim |k_2","text 100 248 ink |series: same force","line 290 24 430 24 ink","coil 320 24 320 124 t","coil 400 24 400 124 t","line 306 124 414 124 ink","line 360 124 360 160 ink","box 336 160 48 36 ink |W","text 292 74 dim |k_1","text 428 74 dim |k_2","text 360 248 ink |parallel: same extension"]} | In series each spring carries the whole load. In parallel (bar kept level) they stretch equally and the load is shared.
+### Derivation: springs in parallel
+Both springs stretch by the same $x$, so they pull with $k_1x$ and $k_2x$.
+The load is the sum: $F = (k_1 + k_2)x$.
+$$k_{\text{parallel}} = k_1 + k_2$$
+### Derivation: springs in series
+Cut the chain in your mind anywhere: the part below still has to be held up by the full load $F$ (the springs are light). So each spring has tension $F$.
+The extensions add: $x = \dfrac{F}{k_1} + \dfrac{F}{k_2}$.
+Divide by $F$:
+$$\frac{1}{k_{\text{series}}} = \frac{1}{k_1} + \frac{1}{k_2}$$
+!warn This is the opposite way round from resistors. Springs in series get softer, resistors in series get bigger. If you learn only one of them, learn the sentence about force and extension and work out the rest.
+Two quick checks kill bad options. A series answer must be **smaller** than the smallest $k$. A parallel answer must be **larger** than the largest $k$. For $n$ equal springs the results are $k/n$ and $nk$.
+### Worked example 2
+Two identical springs, each $200\ \text{N m}^{-1}$, hang side by side. A third identical spring hangs from the bar that joins them, and carries $40\ \text{N}$. How far does the load go down?
+Do not find a combined $k$. Follow the force.
+The third spring carries all $40\ \text{N}$: it stretches $40/200 = 0.20\ \text{m}$.
+Each of the top pair carries $20\ \text{N}$: they stretch $20/200 = 0.10\ \text{m}$.
+The load goes down $0.30\ \text{m}$.
+Check with the formula: $2k$ and $k$ in series give $\tfrac23k = 133\ \text{N m}^{-1}$, and $40/133 = 0.30\ \text{m}$.
+## Cut a spring and it gets stiffer
+Mark a spring into three equal parts. Under a load $F$ every part carries $F$, and every part does a third of the stretching. Now cut one part off. With the same force on it, it still stretches only a third as much. So its spring constant is $3k$.
+!key For pieces of one spring, $k \times \text{length}$ is constant. Half the spring has $2k$, a quarter has $4k$, two thirds has $\tfrac32k$.
+The tempting wrong answer is $k/3$: "a third of the spring, so a third of the stiffness". The picture of three parts in a chain kills it at once, because putting them back together must give $k$: $\dfrac1{3k} + \dfrac1{3k} + \dfrac1{3k} = \dfrac1k$.
+### Worked example 3
+A spring of constant $60\ \text{N m}^{-1}$ is cut into two pieces, one twice as long as the other. The pieces are then hung side by side and share a load of $5.4\ \text{N}$, kept level. Find the extension, and compare it with the uncut spring.
+Short piece: one third of the length, so $3\times60 = 180\ \text{N m}^{-1}$.
+Long piece: two thirds of the length, so $\tfrac32\times60 = 90\ \text{N m}^{-1}$.
+Parallel: $180 + 90 = 270\ \text{N m}^{-1}$.
+Extension: $5.4/270 = 0.020\ \text{m} = 2.0\ \text{cm}$. The uncut spring would stretch $5.4/60 = 9.0\ \text{cm}$.
+## The energy in a spring
+The pull starts at zero and grows steadily to $F$, so the average force is $\tfrac12F$. Work done is average force times distance:
+$$E = \tfrac12Fx = \tfrac12kx^2 = \frac{F^2}{2k}.$$
+It is the area under the force-extension graph. All three forms say the same thing, and choosing the right one saves the minute.
+- Same extension (parallel): use $\tfrac12kx^2$. The **stiffer** spring holds more.
+- Same force (series): use $F^2/2k$. The **softer** spring holds more.
+!fig {"t":"chart","x":[0,3.4],"y":[0,3.5],"h":290,"lx":"extension","ly":"force","xt":[[1,"x"],[2,"2x"],[3,"3x"]],"yt":[[1,"F"],[2,"2F"],[3,"3F"]],"c":[{"f":"x","from":0,"to":3.2,"col":"t"},{"p":[[0.68,0],[0.681,0]],"lab":"1","at":0.68,"dx":0,"dy":-14},{"p":[[1.55,0],[1.551,0]],"lab":"3","at":1.55,"dx":0,"dy":-30},{"p":[[2.55,0],[2.551,0]],"lab":"5","at":2.55,"dx":0,"dy":-50}],"fill":[{"f":"x","from":0,"to":1,"col":"blue"},{"f":"x","from":1,"to":2,"col":"gold"},{"f":"x","from":2,"to":3,"col":"red"}],"v":[{"x":1,"y0":0,"y1":1},{"x":2,"y0":0,"y1":2},{"x":3,"y0":0,"y1":3}]} | Equal steps of extension cost 1, 3 and 5 units of energy: 1 in the first step, 4 in all after two, 9 after three.
+Because $E \propto x^2$, each extra centimetre costs more than the one before. Going from $0$ to $x$ costs one unit. Going from $x$ to $2x$ costs $4 - 1 = 3$. Going from $2x$ to $3x$ costs $9 - 4 = 5$.
+### Worked example 4
+It takes $2.0\ \text{J}$ to stretch a spring by $5\ \text{cm}$ from its natural length. How much more work takes it to $15\ \text{cm}$?
+Three times the extension stores nine times the energy: $18\ \text{J}$.
+$2.0\ \text{J}$ is already there, so the extra work is $16\ \text{J}$.
+The slip is to stop at $18\ \text{J}$. The word "more" is where the mark is.
+## Let go, or lower gently?
+Hang a mass on a spring and lower it gently in your hand. It comes to rest at $x_0 = mg/k$. Now do it again, but hold the mass with the spring unstretched and simply **let go**. How far does it drop?
+At the lowest point the mass is at rest for an instant, so all the gravitational energy lost is in the spring:
+$$mgx_{\max} = \tfrac12kx_{\max}^2 \quad\Rightarrow\quad x_{\max} = \frac{2mg}{k} = 2x_0.$$
+!key A load released suddenly stretches the spring twice as far as the same load lowered gently, and the greatest tension is $2mg$. The load then bounces about $x_0$.
+!fig {"t":"draw","h":300,"e":["line 30 24 450 24 ink","coil 90 24 90 84 t","box 72 84 36 30 ink |m","coil 240 24 240 149 t","box 222 149 36 30 ink |m","coil 390 24 390 214 t","box 372 214 36 30 ink |m","dash 112 84 440 84 dim","both 290 86 290 147 gold","text 318 118 gold |x_0","both 438 86 438 212 red","text 460 150 red |2x_0","text 90 268 ink |let go here","text 240 268 ink |fastest","text 390 268 ink |lowest point","text 90 288 dim |tension 0","text 240 288 dim |tension mg","text 390 288 dim |tension 2mg"]} | Released from the natural length: fastest as it passes the resting position, stopped for an instant at twice that extension.
+So where does the other half of the energy go when you lower the mass gently? The mass loses $mgx_0$ and the spring gains only $\tfrac12mgx_0$. Your hand took the rest: it held the mass back all the way down.
+At the lowest point the forces do **not** balance. The tension is $2mg$ up, the weight is $mg$ down, so the acceleration is $g$ upwards. "At rest" and "in equilibrium" are different things.
+### Worked example 5
+A $0.50\ \text{kg}$ mass is attached to a light unstretched spring with $k = 50\ \text{N m}^{-1}$ and released. Find the greatest extension, the greatest force in the spring and the greatest speed.
+Resting extension: $x_0 = mg/k = 5.0/50 = 0.10\ \text{m}$.
+Greatest extension: $2x_0 = 0.20\ \text{m}$. Greatest force: $50\times0.20 = 10\ \text{N}$, which is $2mg$.
+It is fastest where the net force is zero, at $x_0$. Energy there: $mgx_0 - \tfrac12kx_0^2 = 0.50 - 0.25 = 0.25\ \text{J}$.
+$\tfrac12\times0.50\times v^2 = 0.25$, so $v = 1.0\ \text{m s}^{-1}$.
+## A wire is a stiff spring
+For a wire we separate what the **material** does from what the **shape** does.
+!def Stress | $\sigma = F/A$, force per unit cross-sectional area, in pascals.
+!def Strain | $\varepsilon = x/L$, extension per unit length. It has no unit.
+!def Young modulus | $E = \dfrac{\text{stress}}{\text{strain}} = \dfrac{FL}{Ax}$ on the straight part of the graph, in pascals. It belongs to the material, whatever the size of the wire.
+Rearrange for the extension, and compare with $x = F/k$:
+$$x = \frac{FL}{EA}, \qquad k_{\text{wire}} = \frac{EA}{L}.$$
+Longer means softer (more spring in series). Thicker means stiffer (more springs in parallel). That is the whole formula, seen as springs.
+| change to the wire, same load | stress | strain | extension |
+| twice as long | same | same | $\times2$ |
+| twice the area | $\div2$ | $\div2$ | $\div2$ |
+| twice the diameter | $\div4$ | $\div4$ | $\div4$ |
+| twice as long and twice the diameter | $\div4$ | $\div4$ | $\div2$ |
+| melted and drawn to twice the length | $\times2$ | $\times2$ | $\times4$ |
+!warn Diameter is not area. Twice the diameter is four times the area. In multiple choice, the option you get by forgetting the square is nearly always there.
+The last row is worth a second look. The metal is the same, so its volume $AL$ is fixed: twice the length means half the area. Both changes make it stretch more, so the extension is $2\times2 = 4$ times.
+### Worked example 6
+A steel wire $2.0\ \text{m}$ long with cross-section $1.0\ \text{mm}^2$ carries $100\ \text{N}$. Take $E = 2.0\times10^{11}\ \text{Pa}$. Find the extension and the energy stored.
+Area first: $1\ \text{mm}^2 = (10^{-3}\ \text{m})^2 = 10^{-6}\ \text{m}^2$.
+Stress: $100/10^{-6} = 1.0\times10^{8}\ \text{Pa}$.
+Strain: $10^{8}/(2\times10^{11}) = 5\times10^{-4}$.
+Extension: $5\times10^{-4}\times2.0 = 1.0\times10^{-3}\ \text{m} = 1.0\ \text{mm}$.
+Energy: $\tfrac12Fx = \tfrac12\times100\times10^{-3} = 0.050\ \text{J}$.
+Sense check: metal wires a metre or two long stretch by millimetres. An option in centimetres is almost certainly wrong.
+## Wires joined together
+The two sentences about springs still work. End to end: same **force** (not the same stress, unless the areas match). Side by side on a level bar: same **extension**.
+### Worked example 7
+Wire P has length $L$ and diameter $d$. Wire Q, of the same metal, has length $2L$ and diameter $2d$. They are joined end to end and loaded until the total extension is $3.0\ \text{mm}$. How much of that is P, and which wire is nearer to breaking?
+Same force, same $E$, so $x \propto L/A$.
+For P: $1/1 = 1$. For Q: $2/4 = \tfrac12$.
+The ratio is $2:1$, so P stretches $2.0\ \text{mm}$ and Q $1.0\ \text{mm}$.
+Breaking depends on stress, $F/A$. P has a quarter of the area, so four times the stress. P breaks first.
+## Reading a stress-strain graph
+Four words get mixed up, and the graph tells them apart.
+- **Stiff**: a steep straight part (large $E$).
+- **Strong**: a high greatest stress before it breaks.
+- **Tough**: a large area under the curve, so much energy is taken in before it breaks.
+- **Brittle**: breaks with hardly any plastic stretching, like glass. The opposite is **ductile**, like copper.
+!fig {"t":"chart","x":[0,10.5],"y":[0,10.5],"h":300,"lx":"strain","ly":"stress","c":[{"p":[[0,0],[1.1,9]],"col":"red","lab":"glass-like: brittle","at":1.1,"dx":76,"dy":-6},{"p":[[0,0],[0.9,4.5],[1.1,5],[1.5,5.3],[2.5,5.9],[4,6.5],[5.5,6.8],[7,6.7],[8,6.2]],"col":"gold","lab":"copper-like: ductile","at":6.2,"dx":0,"dy":-18},{"p":[[0,0],[1,0.5],[2,0.8],[4,1.2],[6,1.7],[8,2.7],[9,3.6],[9.8,4.8]],"col":"blue","lab":"rubber-like","at":6,"dx":0,"dy":18}],"pts":[{"x":1.1,"y":9,"lab":"","col":"red"},{"x":8,"y":6.2,"lab":"","col":"gold"}]} | Stress against strain, not to scale. The steepest line is the stiffest material, the highest is the strongest, and the largest area belongs to the toughest.
+Area under a force-extension graph is energy in joules. Area under a **stress-strain** graph is energy per cubic metre, because $\dfrac FA\times\dfrac xL = \dfrac{Fx}{V}$.
+If a ductile wire is pulled past its elastic limit and then unloaded, the line comes down parallel to the first straight part and meets the strain axis to the right of zero. That leftover is the permanent strain.
+Rubber unloads along a lower curve than it loaded. The area between the two curves is energy turned into internal energy: stretch a rubber band many times quickly and it warms up.
+## Breaking, and why size matters
+A wire breaks when its **stress** reaches the breaking stress. So the breaking force is $\sigma_bA$. It depends on the area and not on the length. A long rope is no weaker than a short one, apart from its own weight.
+Now scale something up. Make every length ten times bigger with the same materials. Weights go up by $10^3$, areas by $10^2$, so stresses go up by $10$. A model bridge that holds easily may not survive at full size. It is the reason an elephant has thick legs and an ant does not.
+!exam Round 0 is an hour for 25 questions without a calculator, about two minutes and twenty seconds each. Spring and wire questions should take you less. Write the one proportion that matters ($x \propto FL/d^2$, or $E \propto x^2$), put in the ratios, and only then look at the options.
+!exam When you are stuck, kill options first. Series must be softer than the softest spring. A cut piece must be stiffer than the whole. A released load cannot stretch the spring less than a lowered one. A wrong answer loses nothing, so never leave a blank.
+### Olympiad corner
+#### Cut the string, and the load goes up
+Here is a puzzle that fools almost everybody. A load hangs from two identical springs joined by a short string, all in one line. Two longer strings hang slack at the sides: one from the ceiling to the top of the lower spring, one from the bottom of the upper spring to the load. Now cut the short string in the middle. Does the load drop?
+!fig {"t":"draw","h":330,"e":["line 60 22 190 22 ink","coil 110 22 110 112 t","line 110 112 110 138 red","coil 110 138 110 228 t","box 88 228 44 34 ink |W","curve 160 22 265 100 110 138 blue","curve 110 112 24 170 92 228 blue","text 139 112 red |cut","line 300 22 440 22 ink","coil 330 22 330 82 t","line 330 82 348 206 blue","line 410 22 410 136 blue","coil 410 136 392 206 t","box 342 206 56 34 ink |W","dash 200 228 300 228 dim","arrow 250 228 250 208 gold","text 110 300 ink |before: series","text 370 300 ink |after: parallel"]} | Before the cut each spring carries the whole load. Afterwards each side carries half, and the springs pull the load up.
+Before the cut each spring carries $W$ and stretches $W/k$. Afterwards the slack strings go tight and the two spring-and-string chains stand side by side, each carrying $W/2$. Each spring stretches only $W/2k$.
+Take a load of $20\ \text{N}$, $k = 100\ \text{N m}^{-1}$, natural length $0.10\ \text{m}$, a middle string of $0.05\ \text{m}$ and side strings of $0.37\ \text{m}$.
+Before: $(0.10 + 0.20) + 0.05 + (0.10 + 0.20) = 0.65\ \text{m}$ below the ceiling. (The side strings span $0.35\ \text{m}$, so they are slack.)
+After: $0.37 + 0.10 + 0.10 = 0.57\ \text{m}$.
+The load ends $8\ \text{cm}$ **higher**. The springs had energy to spare, and they used some of it to lift the load.
+The short string was making the springs work in series. Take a link away and the system gets stiffer. The same idea explains how closing a road can sometimes speed up a city's traffic.
+>>>
+F: $F = kx,\quad E = \tfrac12Fx = \tfrac12kx^2 = \dfrac{F^2}{2k}$ :: Hooke's law and the energy stored ($x$ is the extension)
+F: $k_{\text{par}} = k_1 + k_2,\quad \dfrac{1}{k_{\text{ser}}} = \dfrac1{k_1} + \dfrac1{k_2}$ :: springs side by side, and end to end
+F: $k\times\text{length} = \text{constant}$ :: pieces cut from one spring
+F: $x_{\max} = \dfrac{2mg}{k}$ :: load released from the natural length: twice the resting extension
+F: $\sigma = \dfrac FA,\quad \varepsilon = \dfrac xL,\quad E = \dfrac{FL}{Ax}$ :: stress, strain and the Young modulus
+F: $k_{\text{wire}} = \dfrac{EA}{L}$ :: a wire as a spring
+W: Putting the length of the spring into $F = kx$ instead of its extension.
+W: Using the resistor rules for springs; springs in series are softer than either one.
+W: Saying that half a spring has half the stiffness; it has twice the stiffness.
+W: Doubling the diameter and only doubling the area; the area goes up four times.
+W: Setting $kx = mg$ at the lowest point of a released load; it is at rest there but not in equilibrium, so use energy.
+W: Saying wires joined end to end have the same stress; they have the same force, and the thinner one has the larger stress.
+C: [1] A spring has natural length $10\ \text{cm}$. It is $18\ \text{cm}$ long when a load of $4.0\ \text{N}$ hangs from it. What is its spring constant? | $22\ \text{N m}^{-1}$ | *$50\ \text{N m}^{-1}$ | $40\ \text{N m}^{-1}$ | $0.50\ \text{N m}^{-1}$ | The extension is $8\ \text{cm} = 0.08\ \text{m}$, so $k = 4.0/0.08 = 50\ \text{N m}^{-1}$. $22$ uses the length $18\ \text{cm}$, $40$ uses the natural length, and $0.50$ is in newtons per centimetre.
+C: [1] A spring of constant $k$ is cut into four equal pieces. What is the spring constant of one piece? | $k/4$ | $k$ | *$4k$ | $16k$ | Under the same force one piece stretches a quarter as far, so it is four times as stiff. Four pieces of $4k$ in series give back $k$.
+C: [1] Which is the unit of the Young modulus in base units? | *$\text{kg m}^{-1}\,\text{s}^{-2}$ | $\text{kg m s}^{-2}$ | $\text{kg s}^{-2}$ | $\text{kg m}^{-2}\,\text{s}^{-2}$ | Strain has no unit, so $E$ has the unit of stress: $\text{N m}^{-2} = \text{kg m s}^{-2}\,\text{m}^{-2} = \text{kg m}^{-1}\,\text{s}^{-2}$. The second is the newton and the third is the unit of a spring constant.
+C: [1] Springs of $100\ \text{N m}^{-1}$ and $300\ \text{N m}^{-1}$ are joined end to end and pulled. What is the ratio of the extension of the first to the extension of the second? | $1:3$ | $1:1$ | $9:1$ | *$3:1$ | In series the force is the same, so $x = F/k$ is inversely proportional to $k$. The softer spring stretches three times as much.
+N: [1] A spring is $30\ \text{cm}$ long under a load of $5.0\ \text{N}$ and $36\ \text{cm}$ long under $8.0\ \text{N}$. What is its natural length? Give your answer in cm. = 20 ~ 0.1
+C: [2] Six identical springs, each of constant $k$, are arranged as two chains side by side, with three springs end to end in each chain. What is the constant of the whole arrangement? | *$\tfrac23k$ | $\tfrac32k$ | $6k$ | $\tfrac16k$ | Each chain of three is $k/3$ and two chains side by side add: $2k/3$. $\tfrac32k$ has series and parallel the wrong way round.
+C: [2] Springs of constant $k$ and $2k$ are joined end to end and stretched. How many times as much energy is stored in the spring of constant $k$ as in the other? | $\tfrac14$ | $\tfrac12$ | *$2$ | $4$ | The force is the same in both, so use $E = F^2/2k$: half the stiffness holds twice the energy. $\tfrac12$ would be right for springs side by side with the same extension.
+C: [2] Stretching a spring by $x$ from its natural length takes $1.0\ \text{J}$. How much more work stretches it from $x$ to $3x$? | $3.0\ \text{J}$ | *$8.0\ \text{J}$ | $9.0\ \text{J}$ | $2.0\ \text{J}$ | The energy at $3x$ is $3^2 = 9$ times as large, $9.0\ \text{J}$, and $1.0\ \text{J}$ was there already. $9.0$ forgets the word "more"; $2.0$ treats the force as constant.
+C: [2] A mass lowered gently onto a light spring stretches it by $4.0\ \text{cm}$. The same mass is now held with the spring unstretched and released. What is the greatest extension? | $4.0\ \text{cm}$ | $5.7\ \text{cm}$ | *$8.0\ \text{cm}$ | $16\ \text{cm}$ | Energy gives $mgx = \tfrac12kx^2$, so $x = 2mg/k$, twice the resting extension. $4.0\ \text{cm}$ is where it is moving fastest.
+C: [2] Wire 2 is made of the same metal as wire 1. It is twice as long and has half the diameter. Under the same load, how many times the extension of wire 1 does it have? | $1$ | $2$ | $4$ | *$8$ | $x \propto L/d^2 = 2/(\tfrac12)^2 = 8$. $2$ counts only the length and $4$ counts only the diameter, or forgets the square.
+N: [2] A wire $3.0\ \text{m}$ long with cross-section $2.0\ \text{mm}^2$ carries a load of $200\ \text{N}$. Its Young modulus is $1.5\times10^{11}\ \text{Pa}$. What is its extension? Give your answer in mm. = 2.0 ~ 0.01
+C: [2] A metal wire acts as a spring of constant $k$. The metal is melted and drawn into a uniform wire of twice the length. What is the spring constant of the new wire? | *$k/4$ | $k/2$ | $k/8$ | $k$ | The volume is fixed, so the area halves while the length doubles. $k = EA/L$ is divided by $2\times2 = 4$. $k/2$ forgets that the wire gets thinner.
+C: [2] A rope breaks under a steady load of $6\ \text{kN}$. A second rope of the same material is twice as long and has twice the diameter. Ignoring their weights, under what load does the second rope break? | $12\ \text{kN}$ | *$24\ \text{kN}$ | $6\ \text{kN}$ | $48\ \text{kN}$ | Breaking depends on stress, so the load goes as the area: four times. Length does not matter. $12\ \text{kN}$ forgets to square the diameter.
+C: [2] Material X gives a straight stress-strain graph up to $400\ \text{MPa}$ at a strain of $0.002$, where it breaks. Material Y has a Young modulus of $100\ \text{GPa}$, never carries more than $300\ \text{MPa}$ and breaks at a strain of $0.2$. Compared with Y, material X is | stiffer and tougher | less stiff and tougher | stiffer and weaker | *stronger and less tough | X has the higher stress, so it is stronger. Its $E$ is $400\ \text{MPa}/0.002 = 200\ \text{GPa}$, so it is stiffer too. But the area under its graph is tiny beside that of Y, which stretches a hundred times further, so it is less tough.
+C: [3] A spring of constant $12\ \text{N m}^{-1}$ is cut into two pieces with lengths in the ratio $1:3$. The pieces are used side by side. What is the combined spring constant? | *$64\ \text{N m}^{-1}$ | $12\ \text{N m}^{-1}$ | $48\ \text{N m}^{-1}$ | $16\ \text{N m}^{-1}$ | The pieces are $\tfrac14$ and $\tfrac34$ of the spring, so $4\times12 = 48$ and $\tfrac43\times12 = 16$. Side by side they add to $64$. End to end they would give $12$ back.
+C: [3] A light spring, compressed by $x$, fires a ball straight up to a height $h$ above its release point. The same spring is compressed by $2x$. How high above its new release point does the ball go? | $2h$ | *$4h$ | $8h$ | $\sqrt2\,h$ | All the spring's energy $\tfrac12kx^2$ becomes $mgh$, so $h \propto x^2$. Twice the compression gives four times the height.
+X: [3] A spring of constant $k$ is cut into $n$ equal pieces, and all $n$ pieces are used side by side. Find the combined spring constant. (in k,n) = n^2*k
+C: [3] A light rigid bar hangs level from two vertical wires of the same metal and the same natural length. One has diameter $d$, the other $2d$. A load on the bar leaves it level. How far is the load from the thicker wire, as a fraction of the distance between the wires? | $\tfrac13$ | $\tfrac14$ | *$\tfrac15$ | $\tfrac12$ | Level means equal extensions, so the tensions go as the areas, $1:4$. Moments about the load: $4T\times a = T\times b$, so $a:b = 1:4$ and $a$ is one fifth of the total. $\tfrac13$ uses diameters, and $\tfrac14$ is the ratio $a:b$, not the fraction.
+C: [3] A steel wire and a brass wire have the same length and diameter. They are joined end to end and loaded. Steel has twice the Young modulus of brass. What is the ratio of the energy stored in the steel to that in the brass? | $2:1$ | $1:4$ | $1:1$ | *$1:2$ | The force is the same, so $E = \tfrac12Fx$ goes as the extension. The steel stretches half as much, so it stores half as much.
+N: [3] A $2.0\ \text{kg}$ block falls from rest. After $0.30\ \text{m}$ it meets the top of a light vertical spring, which it compresses by $0.20\ \text{m}$ at most. Take $g = 10\ \text{m s}^{-2}$. What is the spring constant? Give your answer in N m⁻¹. = 500 ~ 1
+C: [3] A mass on a light spring is released from the position where the spring is unstretched. What is its acceleration at the lowest point? | *$g$ upwards | zero | $2g$ upwards | $g$ downwards | The extension is $2mg/k$, so the tension is $2mg$ and the net force is $2mg - mg = mg$ upwards. Zero confuses being at rest with being in equilibrium, and $2g$ forgets the weight.
+X: [3] A mass $m$ is attached to a light unstretched vertical spring of constant $k$ and released. Find its greatest speed. (in m,g,k) = g*sqrt(m/k)
+N: [3] A trolley on a smooth level track is held between two walls by two stretched springs, one on each side, of constants $40\ \text{N m}^{-1}$ and $60\ \text{N m}^{-1}$. What force holds the trolley $5.0\ \text{cm}$ to one side of its resting position? Both springs stay stretched. Give your answer in N. = 5.0 ~ 0.01
+C: [4] A $12\ \text{N}$ load hangs from two light springs in line, joined by a string $4\ \text{cm}$ long. Each spring has natural length $10\ \text{cm}$ and $k = 200\ \text{N m}^{-1}$. A slack $21\ \text{cm}$ string joins the ceiling to the top of the lower spring, and another joins the bottom of the upper spring to the load. The short string is cut. When all is still again, the load has | fallen by $2\ \text{cm}$ | *risen by $2\ \text{cm}$ | risen by $6\ \text{cm}$ | not moved | Before: each spring carries $12\ \text{N}$ and is $16\ \text{cm}$ long, so the load is $16 + 4 + 16 = 36\ \text{cm}$ down. After: each carries $6\ \text{N}$ and is $13\ \text{cm}$ long, in line with a $21\ \text{cm}$ string, so the load is $34\ \text{cm}$ down. $6\ \text{cm}$ counts the shortening of both springs and forgets the strings.
+C: [4] A model crane is scaled up so that every length is $10$ times as large. The materials are the same and the load is scaled up too, so that its weight goes as its volume. By what factor does the extension of the crane's cable grow? | $10$ | $1$ | *$100$ | $1000$ | Force goes up by $10^3$, area by $10^2$, length by $10$. Then $x = FL/EA$ goes up by $10^3\times10/10^2 = 100$. The stress goes up by only $10$.
+C: [4] Steel of density $8000\ \text{kg m}^{-3}$ breaks at a stress of $4.0\times10^{8}\ \text{Pa}$. About how long can a uniform steel wire hang vertically from one end before it breaks under its own weight? ($g = 10\ \text{m s}^{-2}$) | $50\ \text{m}$ | $500\ \text{m}$ | it depends on its thickness | *$5.0\ \text{km}$ | At the top the stress is $\rho ALg/A = \rho gL$. The area cancels, so thickness does not matter: $L = 4\times10^8/(8\times10^4) = 5\times10^3\ \text{m}$.
+Q: [4] A mass $m$ hangs from a light spring of constant $k$. Show that if it is released from rest with the spring unstretched, the greatest extension is twice the extension when it hangs at rest. Explain why lowering it slowly by hand gives a different result.
++ at rest: kx_0 = mg, so x_0 = mg/k :: mg/k|kx = mg|kx0|weight
++ lowest point: speed is zero, so energy lost by the mass equals energy in the spring, mgx = ½kx² :: ½kx|1/2kx|1/2 k|energy|0.5k
++ so x = 2mg/k = 2x_0 :: 2mg/k|2x0|2x_0|twice|double
++ when lowered slowly the hand does negative work, taking away half of the energy :: hand|negative work|removes|takes|holds back
+A: Hanging at rest the forces balance: $kx_0 = mg$, so $x_0 = mg/k$. When it is released, the mass is at rest at the start and again for an instant at the lowest point, so the gravitational energy it loses is all stored in the spring: $mgx = \tfrac12kx^2$. Apart from $x = 0$ this gives $x = 2mg/k = 2x_0$. When it is lowered slowly the hand pushes up on the mass while it moves down, so the hand does negative work and takes energy away: of the $mgx_0$ lost by the mass only $\tfrac12kx_0^2 = \tfrac12mgx_0$ reaches the spring, and the mass stops at $x_0$.
+Q: [5] A climber of mass $m$ is tied to an elastic rope of length $L$, cross-section $A$ and Young modulus $E$. The climber falls freely a distance $h$ before the rope goes tight, and the rope then stretches by an amount small beside $h$. Show that the greatest force in the rope depends on $h/L$ and not on $h$ alone, and say what this means for a long fall on a long rope.
++ the rope acts as a spring with k = EA/L :: EA/L|spring constant|k =
++ energy stored at the lowest point is F²/2k (or ½kx²) :: F^2/2k|F²/2k|F^2/(2k)|F²/(2k)|½kx|1/2kx|energy stored
++ it equals the energy lost, about mgh, as the stretch is small beside h :: mgh|small|gravitational
++ F = √(2mgh·EA/L), which contains only the ratio h/L :: h/L|ratio|sqrt|√
++ a long fall on a long rope gives the same greatest force as a short fall on a short rope :: same force|longer rope|long rope|as a short
+A: The rope is a spring of constant $k = EA/L$. At the lowest point the climber is at rest for an instant, so the energy lost is stored in the rope. The stretch is small beside $h$, so the energy lost is about $mgh$, and $\dfrac{F^2}{2k} = mgh$. Hence $F = \sqrt{2mghk} = \sqrt{2mgEA\,\dfrac hL}$. Only the ratio $h/L$ appears. Doubling the fall on a rope twice as long gives the same greatest force: the long rope has more energy to take in but it is softer, so it stretches further while stopping the climber. A short rope and a fall of the same height is the dangerous case.

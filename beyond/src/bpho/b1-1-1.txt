@@ -1,0 +1,204 @@
+== b1-1-1
+S: In Round 1 a bare right answer earns nothing, and a wrong answer with clear working can earn nearly everything. So this lesson is about what goes on the paper between the question and the answer. You will see how the two hours divide up, how to choose what to do, and how to set out a solution so that each line can be paid for. Then we do six short questions in the style of Section 1 and one long one in the style of Section 2, slowly, with the reason for every line.
+<<<
+## Same answer, no marks
+Ask two students how fast a child leaves the bottom of a smooth slide that is $3.0\ \text{m}$ high. The first writes "$7.67\ \text{m s}^{-1}$". The second writes $mgh = \tfrac12mv^2$, so $v = \sqrt{2gh} = \sqrt{2\times9.81\times3.0}$, then slips on the calculator and writes $7.76\ \text{m s}^{-1}$.
+The first answer is right. In Round 1 it earns nothing, because the working must be shown and a bare final answer earns no credit. The second answer is wrong, and it earns most of the marks. The examiner can see the law, the algebra and the numbers, and one slip at the very end.
+Think of the paper as a letter to a stranger who wants to give you marks and is only allowed to pay for what is written down.
+## The two hours
+| What | Round 1 |
+| Length | 2 hours, calculator allowed |
+| Section 1 | short questions; you choose what to do, and at most 50 marks count |
+| Section 2 | four long themed questions, 25 marks each; you answer two |
+| Working | must be shown |
+| Who | schools in the UK and outside it |
+Rules can change, so check bpho.org.uk for this year's rules before the day.
+Two long questions at about 30 minutes each use up one hour. That leaves the other hour for the 50 marks of Section 1. Now divide: 60 minutes for 50 marks is $1.2$ minutes a mark, and 30 minutes for 25 marks is $1.2$ minutes a mark too.
+!key One mark is worth about 72 seconds, in both sections. A 5-mark part is a 6-minute job. At 10 minutes you are paying double.
+!fig {"t":"draw","h":170,"e":["box 20 60 220 54 t |Section 1/up to 50 marks","box 240 60 110 54 blue |long question/25 marks","box 350 60 110 54 blue |long question/25 marks","text 20 136 dim |0","text 240 136 dim |60","text 350 136 dim |90","text 448 136 dim |120 min","text 130 36 ink |1.2 min a mark","text 350 36 ink |1.2 min a mark"]} | The price of a mark is the same everywhere. Do the sections in whichever order suits you, but keep the walls between them.
+### Choosing in Section 1
+You are not meant to do everything in Section 1. More than 50 marks do not count, so the skill is to choose the parts that pay you best. Read all of it first. Beside each part write how many minutes you think it will take, and look at marks per minute.
+Suppose 12 minutes are left, and these parts are open:
+| Part | Marks | Your guess of the time |
+| P | 6 | 9 min |
+| Q | 4 | 5 min |
+| R | 4 | 6 min |
+| S | 2 | 4 min |
+P looks tempting, with the most marks. But it leaves 3 minutes in which nothing else fits, so it is worth 6. Q and R together take 11 minutes and pay 8. Two small jobs you know beat one big job you hope for.
+In Section 2, spend the first three minutes reading all four questions to the end. Choose by the middle of the question, and not by the title. A theme you love can hide a graph you cannot draw.
+## A solution somebody can follow
+Here is a shape that works for almost every part.
+- A sketch with the letters on it, if anything has a position or a direction. Ten seconds are enough.
+- The law, in words or symbols, with the reason it applies: "no friction, so energy is conserved".
+- The algebra, in symbols, down to the thing you want.
+- The numbers put in, with units, on one line.
+- The answer, with a unit and a sensible number of figures.
+!fig {"t":"draw","h":250,"e":["box 20 20 290 210 dim","text 165 50 ink |no friction: energy conserved","text 165 90 ink |m g h = ½ m v^2","text 165 128 ink |v = √(2 g h)","text 165 166 ink |= √(2 × 9.81 × 3.0)","text 165 204 green |= 7.7 m s^{−1}","line 318 50 345 50 t","text 410 50 t |why it applies","line 318 90 345 90 t","text 410 90 t |the law","line 318 128 345 128 t","text 410 128 t |the algebra","line 318 166 345 166 t","text 410 166 t |the numbers","line 318 204 345 204 t","text 410 204 t |answer + unit"]} | Five lines, each doing one job. If the last is wrong, the four above it can still be paid.
+!warn The equals sign means equals. Do not write $2\times9.81\times3.0 = 58.9 = 7.67$. Nobody can follow it, and you cannot check it either.
+## Symbols first, numbers last
+Put numbers in on the last line. There are three good reasons. Things cancel, so you find out what does not matter. A formula can be checked, by its units and its extremes, and a number cannot. And one slip on the calculator then spoils one line, and not five.
+### Worked example 1: the dripping tap (3 marks)
+Drops leave a tap at equal intervals and fall $0.80\ \text{m}$ to the sink. As one drop lands, the third drop after it is just leaving. How far apart are the two drops in the air, and how many drops leave each second?
+Draw it: one drop at the sink, one at the tap, two between. Call the interval $\tau$ and the height $h$.
+The landing drop has fallen for $3\tau$: $h = \tfrac12g(3\tau)^2$.
+The other two have fallen for $2\tau$ and $\tau$. Distance goes as time squared, so they have fallen $\tfrac49h$ and $\tfrac19h$.
+Gap: $\tfrac49h - \tfrac19h = \tfrac13h = 0.27\ \text{m}$. Notice that $g$ was never needed.
+Now the rate: $\tau = \dfrac13\sqrt{\dfrac{2h}{g}} = \dfrac13\sqrt{\dfrac{1.60}{9.81}} = 0.135\ \text{s}$, so $1/\tau = 7.4$ drops per second.
+Somebody who put numbers in at once would work out $0.1346$, square it twice and subtract, and get the same $0.27$ with four chances to slip.
+!fig {"t":"draw","h":280,"e":["box 110 12 60 18 dim","line 60 262 220 262 ink","disc 140 38 6 t","disc 140 62.9 6 t","disc 140 137.6 6 t","disc 140 256 6 red","dash 150 38 300 38 dim","dash 150 62.9 245 62.9 dim","dash 150 137.6 245 137.6 dim","dash 150 256 300 256 dim","both 285 38 285 256 ink |h","both 232 62.9 232 137.6 t |h/3","text 104 36 dim |0","text 104 64 dim |τ","text 104 138 dim |2τ","text 104 246 red |3τ","text 390 100 ink |fallen: 0, 1, 4, 9","text 390 124 dim |(ninths of h)","text 390 170 t |gaps: 1, 3, 5"]} | Equal times, unequal gaps: 1, 3, 5. The sketch is half the solution.
+### Worked example 2: a lift from a power bank (3 marks)
+A power bank is labelled $10\,000\ \text{mA h}$ at $3.7\ \text{V}$. If 80% of its energy could be used to lift a $70\ \text{kg}$ person, how high would they go?
+Units first, on their own line: $10\,000\ \text{mA h} = 10\ \text{A}\times3600\ \text{s} = 3.6\times10^4\ \text{C}$.
+Energy $= QV = 3.6\times10^4\times3.7 = 1.33\times10^5\ \text{J}$.
+Useful energy equals the gain in height energy: $0.80\,QV = mgh$.
+$h = \dfrac{0.80\,QV}{mg} = \dfrac{0.80\times1.332\times10^5}{70\times9.81} = 155\ \text{m}$.
+Is that sensible? It is a 50-storey building, out of something in your pocket. It is surprising, and it is right. Batteries hold a lot more energy than people think, and lifting takes less.
+## "Show that" means the answer is free
+When a question gives you the answer, all the marks are for the road. So show every step, including those you would normally do in your head. And finish with one more figure than you were given: it proves that you really did the sum.
+!warn Never start from the answer you were given. If you use $7.9$ to prove $7.9$, you have proved nothing.
+### Worked example 3: the growing bubble (4 marks)
+A bubble leaves a diver $25\ \text{m}$ below the surface of a lake. Show that just under the surface its volume is about $3.4$ times larger. (Atmospheric pressure $1.01\times10^5\ \text{Pa}$, water $1000\ \text{kg m}^{-3}$, the same temperature all the way.)
+Pressure at the depth $d$: $p = p_0 + \rho gd = 1.01\times10^5 + 1000\times9.81\times25 = 3.46\times10^5\ \text{Pa}$.
+The gas is trapped and the temperature is constant, so $pV$ is constant: $pV_1 = p_0V_2$.
+$\dfrac{V_2}{V_1} = \dfrac{p}{p_0} = \dfrac{3.4625\times10^5}{1.01\times10^5} = 3.43$.
+This is $3.4$ to 2 significant figures, as required.
+Two words earned something there. "Trapped" says why the amount of gas is fixed, and "constant" says why $pV$ is.
+!exam Round 1: in a "show that" part, write the unrounded answer and then a last line saying that it agrees. If yours does not agree, leave the working, write "I expected 3.4", and go on with the value in the question. Never bend a line to make it fit.
+## A sketch has marks in it
+"Sketch a graph" does not mean "plot". It means: the right shape, in the right place, with the points that matter marked. Before you draw, ask five things. What are the axes, with units? Where does it start? Is each piece straight or curved, and with what gradient? Where does it cross zero? What happens in the end?
+### Worked example 4: a bouncing ball (4 marks)
+A ball is dropped from $1.5\ \text{m}$. At each bounce it keeps 80% of its speed. Sketch its velocity against time until it lands for the third time. Take up as positive and ignore the air.
+It starts at zero. In the air the only force is the weight, so every piece is a straight line, and all of them have the same gradient, $-9.81\ \text{m s}^{-2}$.
+It lands at $\sqrt{2gh} = \sqrt{2\times9.81\times1.5} = 5.42\ \text{m s}^{-1}$, downwards, after $5.42/9.81 = 0.55\ \text{s}$.
+The bounce is very short, so the graph jumps up, nearly vertically, from $-5.42$ to $+0.80\times5.42 = +4.34$.
+The ball returns at the speed it left with, so the next piece runs from $+4.34$ to $-4.34$, and takes $2\times4.34/9.81 = 0.88\ \text{s}$. It crosses zero in the middle, at the top of the bounce.
+Then a jump to $+3.47$, and a last piece down to $-3.47$, taking $0.71\ \text{s}$.
+!fig {"t":"chart","x":[0,2.75],"y":[-6.5,6],"h":320,"lx":"t in s","ly":"v in m/s (up is +)","yt":[[-5.42,"−5.4"],[4.34,"+4.3"],[3.47,"+3.5"]],"c":[{"p":[[0,0],[0.553,-5.42]],"col":"t"},{"p":[[0.553,-5.42],[0.5531,4.34]],"col":"t","dash":1},{"p":[[0.5531,4.34],[1.438,-4.34]],"col":"t"},{"p":[[1.438,-4.34],[1.4381,3.47]],"col":"t","dash":1},{"p":[[1.4381,3.47],[2.146,-3.47]],"col":"t"}],"pts":[{"x":0.995,"y":0,"col":"red","lab":"top","dx":5,"dy":-15},{"x":0.553,"y":-5.42,"lab":"0.55 s","dx":10,"dy":4},{"x":1.438,"y":-4.34,"lab":"1.44 s","dx":10,"dy":4},{"x":2.146,"y":-3.47,"lab":"2.15 s","dx":10,"dy":4}]} | Parallel lines, because the weight does not change. The commonest mistake is to draw them with different slopes.
+## Check for fifteen seconds
+Four quick checks catch most slips.
+- Units. Does the formula have the units of the thing asked for?
+- Extremes. Make something zero, or huge. Does the formula say what must happen?
+- Size. Would you believe it? A person climbing stairs at $440\ \text{kW}$ means that the mass went in as grams.
+- Figures. The data had two or three, so the answer has two or three.
+### Worked example 5: slowed by a window (4 marks)
+Light of wavelength $600\ \text{nm}$ goes straight through a pane of glass $3.0\ \text{mm}$ thick, of refractive index $1.50$. How much later does it arrive than light that did not meet the glass, and how many wavelengths behind is it?
+In the glass light travels at $c/n$. Time through the glass: $\dfrac{nt}{c}$. Time through the same thickness of air: $\dfrac tc$.
+Delay: $\Delta t = \dfrac{(n - 1)t}{c} = \dfrac{0.50\times3.0\times10^{-3}}{3.00\times10^8} = 5.0\times10^{-12}\ \text{s}$.
+In that time the other light moves on by $c\,\Delta t = (n - 1)t$, which is $\dfrac{(n - 1)t}{\lambda} = \dfrac{1.5\times10^{-3}}{6.0\times10^{-7}} = 2500$ wavelengths.
+Check an extreme: with $n = 1$ there is no glass, and the formula gives no delay. Good. A student who wrote $nt/c$ for the delay would have caught the slip right there.
+## When a part goes wrong
+Parts of a question are linked, but the marks are not chained. If (b) needs the answer to (a) and you could not do (a), you can still do (b).
+- If (a) was a "show that", use the value printed in the question.
+- If not, write "let the speed be $u$" and do (b) in terms of $u$. Or make a sensible value up, and say that you did.
+### Worked example 6: the slide and the rough floor (3 + 3 marks)
+A child slides from rest down a smooth slide $3.2\ \text{m}$ high. (a) Show that the speed at the bottom is about $7.9\ \text{m s}^{-1}$. (b) The slide ends smoothly on a flat rough floor, where the friction is $0.40$ of the child's weight. How far does the child go along the floor?
+(a) No friction, so height energy becomes kinetic energy: $v = \sqrt{2gh} = \sqrt{2\times9.81\times3.2} = 7.92\ \text{m s}^{-1}$, which is $7.9$ to 2 significant figures.
+(b) Suppose you could not do (a). You still have $7.9$. Friction does all the stopping: $0.40\,mg\,d = \tfrac12mv^2$.
+$d = \dfrac{v^2}{2\times0.40\,g} = \dfrac{7.9^2}{7.848} = 7.95\ \text{m}$, so $8.0\ \text{m}$. Full marks for (b), with (a) blank.
+In symbols it is prettier still: put $v^2 = 2gh$ in, and $d = \dfrac{h}{0.40} = 8.0\ \text{m}$ exactly. No $g$, no mass, no speed. The answer is the same on the Moon.
+## A long question, taken apart
+Section 2 questions have a theme. You are told about some machine or some piece of nature, and then led through it in parts that climb. Here is one of ours with 25 marks. Budget: 30 minutes.
+### Worked example 7: a lake for a battery (25 marks)
+A power station pumps water to a lake in the hills at night and lets it run down through turbines when people need electricity. The upper lake has an area of $4.0\times10^5\ \text{m}^2$, and its level falls by $10\ \text{m}$ when it is used. On average the water drops $H = 300\ \text{m}$. The station delivers $1.2\ \text{GW}$ of electrical power, with 90% of the water's energy turned into electricity. Water has a density of $1000\ \text{kg m}^{-3}$.
+!fig {"t":"draw","h":250,"e":["poly 20 60 150 60 138 98 32 98 blue","text 86 78 ink |upper lake","path 138 92 300 200 blue","box 300 184 70 36 t |turbines","path 370 208 400 208 blue","poly 392 205 468 205 460 232 400 232 blue","dash 150 60 398 60 dim","both 385 62 385 200 ink |H = 300 m","text 78 40 dim |10 m is used","arrow 335 182 335 130 gold |1.2 GW"]} | The whole question hangs on one picture.
+(a) How much energy does the water give up each time the lake is used? [5]
+Mass: $m = \rho Ad = 1000\times4.0\times10^5\times10 = 4.0\times10^9\ \text{kg}$.
+Energy: $E = mgH = 4.0\times10^9\times9.81\times300 = 1.18\times10^{13}\ \text{J}$.
+(b) What mass of water passes each second at full power, and for how long can the station run? [5]
+Each second the electricity is 90% of the height energy: $P = 0.90\,\dot m gH$, where $\dot m$ is the mass per second.
+$\dot m = \dfrac{1.2\times10^9}{0.90\times9.81\times300} = 4.53\times10^5\ \text{kg s}^{-1}$.
+Time: $\dfrac{4.0\times10^9}{4.53\times10^5} = 8.8\times10^3\ \text{s}$, about $2.5$ hours. That covers an evening peak, and no more.
+(c) The water comes down six round pipes, each $3.5\ \text{m}$ across. How fast does it flow, and is it fair to ignore its kinetic energy? [6]
+Volume each second is $453\ \text{m}^3$. One pipe has an area $\pi\times3.5^2/4 = 9.62\ \text{m}^2$.
+$v = \dfrac{453}{6\times9.62} = 7.8\ \text{m s}^{-1}$.
+For each kilogram, $\tfrac12v^2 = 31\ \text{J}$, and $gH = 2943\ \text{J}$. That is 1%, so it is fair.
+(d) Half of the lost energy warms the water. By how much? (Specific heat capacity $4180\ \text{J kg}^{-1}\,\text{K}^{-1}$) [4]
+10% is lost, so 5% of $gH$ warms each kilogram: $c\,\Delta\theta = 0.050\,gH$.
+$\Delta\theta = \dfrac{0.050\times2943}{4180} = 0.035\ \text{K}$. No fish will notice.
+(e) The power leaves at $400\ \text{kV}$ along cables of total resistance $0.80\ \Omega$. What fraction is lost in them? Show that $11\ \text{kV}$ would be impossible. [5]
+$I = P/V = 1.2\times10^9/4.0\times10^5 = 3000\ \text{A}$, and $I^2R = 9.0\times10^6\times0.80 = 7.2\ \text{MW}$, which is $0.6\%$.
+At $11\ \text{kV}$ the current is $1.09\times10^5\ \text{A}$, and $I^2R = 9.5\ \text{GW}$. That is about eight times what the station makes. So it cannot be done.
+Look at the joints. Only (b) needs earlier work, and (d) and (e) can be done by someone who got stuck on (a). Three topics turned up in one story: mechanics, heat and circuits. That is what "themed" means.
+!exam Round 1: in a long question, read to the last part before you start the first. Later parts tell you what the earlier ones are for, and sometimes print a value you can check against. If one part will not move after its share of the time, leave half a page and go to the next.
+### Olympiad corner
+#### Is the average drop allowed?
+In part (a) the top of the lake falls $305\ \text{m}$ and the last of it $295\ \text{m}$, and we used $300$ for all of it. Is that an estimate? No, it is exact. Cut the lake into thin layers. A layer 1 m above the middle gives a little more than the average, and a layer 1 m below it gives the same amount less. They pair off, because the energy goes as the first power of the height and the lake has straight sides. In general the energy is $mg$ times the drop of the centre of mass. One sentence like that, in the margin, shows an examiner that you know what you are doing.
+It would not work for the time. At constant power the station needs more water each second when the drop is smaller: by the end the flow must be $305/295 = 1.034$ times what it was at the start. The average of $1/H$ is not one over the average of $H$. Here the difference is tiny, but you should know that it is there.
+#### Two roads to one answer
+If you have two minutes left and nothing new to do, do an old part by a different road. In example 6, energy gave $d = 8.0\ \text{m}$. Now use forces: on the floor $a = 0.40\times9.81 = 3.92\ \text{m s}^{-2}$, and $v^2 = 2ad$ gives $d = 62.8/7.85 = 8.0\ \text{m}$. Doing the same sum again only repeats the same slip. A second road does not.
+#### What the later parts give away
+A later part that says "the water, moving at about $8\ \text{m s}^{-1}$, enters the turbine" has just told you the answer to (c). A part that gives you a mass tells you that it will not cancel. Read a long question like a detective story, back to front.
+>>>
+F: $\dfrac{60\ \text{min}}{50} = \dfrac{30\ \text{min}}{25} = 1.2\ \text{min}$ :: about 72 seconds for each mark, in both sections
+F: $\dfrac{h_k}{h} = \left(\dfrac{k}{N}\right)^2$ :: distance fallen from rest goes as time squared: 1, 4, 9 and gaps 1, 3, 5
+F: $d = \dfrac{v^2}{2\mu g} = \dfrac{h}{\mu}$ :: sliding distance on a rough floor after a smooth slide of height h
+F: $\dfrac{V_2}{V_1} = 1 + \dfrac{\rho gd}{p_0}$ :: growth of a bubble that rises from depth d at constant temperature
+F: $\Delta t = \dfrac{(n-1)t}{c}$ :: extra time for light through a thickness t of glass
+F: $P = \eta\,\dot m gH$ :: electrical power from falling water, with efficiency η
+W: Writing only the final answer. In Round 1 a bare answer earns no credit, even when it is right.
+W: Starting a "show that" from the value you are meant to show.
+W: Putting numbers in on the first line. You lose the cancelling, the checks, and sometimes the marks.
+W: Giving up on (b) because (a) failed. Use the printed value, or call the missing quantity $u$ and go on.
+W: Chaining equals signs between things that are not equal, as in $2gh = 58.9 = 7.67$.
+C: [1] A student writes only "$9.7\ \text{m}$" for a 4-mark part in Round 1, and $9.7\ \text{m}$ is correct. How many marks is it worth? | $4$ | $2$ | $1$ | *$0$ | Working must be shown, and a bare final answer earns no credit. Two lines of working would have changed everything.
+C: [1] You are sure of the 50 marks you have done in Section 1, and an hour is left. What is best now? | do more of Section 1, in case it counts | *start the two long questions | answer a long question twice | start all four long questions | At most 50 marks of Section 1 count, so more of it is worth nothing if those 50 are safe. Two long questions are wanted, about 30 minutes each.
+C: [2] You have 12 minutes left in Section 1. Part P: 6 marks, 9 min. Part Q: 4 marks, 5 min. Part R: 4 marks, 6 min. Part S: 2 marks, 4 min. Which choice should earn most? | P alone | Q and S | *Q and R | P and S | Q and R take 11 minutes and pay 8. P alone pays 6, and so do Q and S. P and S would take 13 minutes.
+C: [2] A question says "show that the volume is about $3.4$ times larger". Which last line is best? | *$3.43$, which is $3.4$ to 2 s.f. | $3.4$ | $3.428217822$ | about $3$, so it is true | One more figure than was given proves that you did the sum. Writing $3.4$ alone could have been copied, and ten figures claim a precision the data do not have.
+C: [2] Part (b) needs the speed from part (a). You could not do (a), and no value is printed. What should you do? | leave (b) out | write (b) in words only | use $10\ \text{m s}^{-1}$ and say nothing | *call the speed $u$ and do (b) with $u$ | With $u$ every step of (b) is still there to be paid. A made-up number is all right too, but only if you say that you made it up.
+C: [2] Drops leave a tap at equal intervals. At one moment the gaps between neighbouring drops, starting at the tap, are in the ratio | $1:2:3$ | $1:4:9$ | *$1:3:5$ | $1:1:1$ | Distances fallen are $1$, $4$, $9$ (time squared), so the gaps are $1$, $4 - 1 = 3$ and $9 - 4 = 5$. The ratio $1:4:9$ gives the distances from the tap, not the gaps.
+C: [2] Water under an extra pressure $P$ squirts out of a small hole. Its density is $\rho$. Which expression for its speed can be right? | $\dfrac{2P}{\rho}$ | *$\sqrt{\dfrac{2P}{\rho}}$ | $\sqrt{\dfrac{2\rho}{P}}$ | $\sqrt{2P\rho}$ | $P/\rho$ has units $\dfrac{\text{kg m}^{-1}\,\text{s}^{-2}}{\text{kg m}^{-3}} = \text{m}^2\,\text{s}^{-2}$, so its square root is a speed. None of the others comes out in $\text{m s}^{-1}$.
+C: [2] A $60\ \text{kg}$ student climbs $3.0\ \text{m}$ of stairs in $4.0\ \text{s}$ and works out a power of $4.4\times10^5\ \text{W}$. What went wrong? | $g$ was left out | the work was multiplied by the time | the distance was left in centimetres | *the mass was put in as grams | The right value is $60\times9.81\times3.0/4.0 = 441\ \text{W}$. The answer is 1000 times too big, and only grams for kilograms does that. Centimetres would give 100 times.
+C: [3] A ball bounces several times. Its velocity is drawn against time, ignoring the air. Between the bounces the graph is made of | *straight lines, all with the same gradient | straight lines that get less steep | curves that get flatter | straight lines that slope down first and then up | The only force is the weight, so the acceleration is $-9.81\ \text{m s}^{-2}$ in every flight, going up and coming down. What changes from one flight to the next is where the line starts.
+C: [3] A child slides down a smooth slide and then a distance $d$ along a rough floor before stopping. On a planet where $g$ is half as big, with the same slide and the same floor, the distance would be | $d/2$ | *$d$ | $\sqrt2\,d$ | $2d$ | $mgh = \mu mgd$, so $d = h/\mu$ with no $g$ in it. The child arrives more slowly, and friction is weaker in just the same proportion. Choosing $2d$ remembers only the friction.
+N: [1] At the average rate for the whole of Round 1, how long should a 6-mark part take? Give your answer in minutes. = 7.2 ~ 0.05
+A: $120\ \text{min}$ for $50 + 25 + 25 = 100$ marks is $1.2$ minutes a mark, and $6\times1.2 = 7.2$ minutes.
+N: [2] A power bank is labelled $5000\ \text{mA h}$ at $3.8\ \text{V}$. How much energy does it store, in kJ to 3 s.f.? = 68.4 ~ 0.3
+A: $Q = 5.0\times3600 = 1.8\times10^4\ \text{C}$, and $E = QV = 1.8\times10^4\times3.8 = 6.84\times10^4\ \text{J}$.
+N: [2] Drops leave a tap at equal intervals and fall $1.20\ \text{m}$ to a sink. As one drop lands, the fourth drop after it is just leaving. How far above the sink is the lowest drop still in the air, in m to 3 s.f.? = 0.525 ~ 0.002
+A: The landing drop has fallen for $4\tau$ and the next for $3\tau$, so that one has fallen $\tfrac{9}{16}$ of the height. It is $\tfrac{7}{16}\times1.20 = 0.525\ \text{m}$ above the sink.
+N: [2] From what depth in a lake must a bubble rise for its volume to double by the time it reaches the surface? Take $p_0 = 1.01\times10^5\ \text{Pa}$, $\rho = 1000\ \text{kg m}^{-3}$, $g = 9.81\ \text{m s}^{-2}$ and a constant temperature. Give your answer in m to 3 s.f. = 10.3 ~ 0.05
+A: $pV$ is constant, so the pressure at that depth is $2p_0$, which means $\rho gd = p_0$ and $d = 1.01\times10^5/9810 = 10.3\ \text{m}$.
+N: [3] A child starts from rest at the top of a smooth slide $2.5\ \text{m}$ high. It ends smoothly on a flat floor where the friction is $0.35$ of the child's weight. How far along the floor does the child go, in m to 3 s.f.? = 7.14 ~ 0.03
+A: Height energy is all used against friction: $mgh = 0.35\,mgd$, so $d = 2.5/0.35 = 7.14\ \text{m}$.
+N: [3] Light of wavelength $589\ \text{nm}$ goes straight through a sheet of glass $2.00\ \text{mm}$ thick, of refractive index $1.52$. By how many wavelengths does it fall behind light that missed the glass? Give your answer to 3 s.f. = 1770 ~ 8
+A: $\dfrac{(n-1)t}{\lambda} = \dfrac{0.52\times2.00\times10^{-3}}{5.89\times10^{-7}} = 1766$, which is $1770$ to 3 s.f.
+N: [3] A station delivers $300\ \text{MW}$ of electrical power from water that drops $250\ \text{m}$, with 88% of the water's energy turned into electricity. What mass of water passes each second? Use $g = 9.81\ \text{m s}^{-2}$ and give your answer in units of $10^5\ \text{kg}$ to 3 s.f. = 1.39 ~ 0.01
+A: $\dot m = \dfrac{P}{0.88\,gH} = \dfrac{3.00\times10^8}{0.88\times9.81\times250} = 1.39\times10^5\ \text{kg s}^{-1}$.
+N: [4] $300\ \text{MW}$ leaves a station at $275\ \text{kV}$ through cables with a total resistance of $2.5\ \Omega$. How much power is lost in the cables, in MW to 3 s.f.? = 2.98 ~ 0.02
+A: $I = P/V = 3.00\times10^8/2.75\times10^5 = 1091\ \text{A}$, and $I^2R = 1091^2\times2.5 = 2.98\times10^6\ \text{W}$. Using $V^2/R$ with $275\ \text{kV}$ is wrong: that is not the voltage across the cables.
+X: [2] A child slides from rest down a smooth slide of height $h$ onto a flat floor, where the friction is a fraction $k$ of the child's weight. Find the distance travelled along the floor. (in h,k) = h/k
+A: $mgh = k\,mg\,d$, so $d = h/k$. A more slippery floor (smaller $k$) gives a longer slide, as it should.
+X: [3] Drops leave a tap at equal intervals and fall a height $h$. As one drop lands, the $N$th drop after it is just leaving. Find the distance fallen so far by the drop that left $k$ intervals ago. (in h,k,N) = h*k^2/N^2
+A: $h = \tfrac12g(N\tau)^2$ and $x = \tfrac12g(k\tau)^2$. Divide: $x = h\,k^2/N^2$. Check: $k = N$ gives $h$, and $k = 0$ gives $0$.
+X: [3] A station turns a fraction $k$ of the energy of falling water into electrical power $P$. The water has density $r$, drops a height $H$, and comes down one round pipe of diameter $d$. Find the speed of the water in the pipe. (in P,k,r,g,H,d) = 4*P/(pi*d^2*k*r*g*H)
+A: $P = k\,\dot m gH$, so $\dot m = \dfrac{P}{kgH}$. Also $\dot m = r\,\dfrac{\pi d^2}{4}\,v$. So $v = \dfrac{4P}{\pi d^2kr gH}$.
+Q: [3] A question says: "A child slides from rest down a smooth slide $3.2\ \text{m}$ high. Show that the speed at the bottom is about $7.9\ \text{m s}^{-1}$." A student writes: "$h = v^2/2g = 7.9^2/19.62 = 3.18\approx3.2$, so it is true." Explain what is wrong, and write a solution that earns the marks.
++ the student started from the answer that had to be shown :: started from|starts from|begins with|used the answer|uses the answer|used 7.9|uses 7.9|circular|assumed
++ no friction, so energy is conserved: mgh = ½mv² :: energy|mgh
++ v = √(2gh) = 7.92, which is 7.9 to 2 significant figures :: 7.92|7.924
+A: The student used the $7.9$ that had to be shown, and only checked that it fits. The solution must go from the data to the answer. There is no friction, so the height energy all becomes kinetic energy: $mgh = \tfrac12mv^2$. Hence $v = \sqrt{2gh} = \sqrt{2\times9.81\times3.2} = 7.92\ \text{m s}^{-1}$, which is $7.9\ \text{m s}^{-1}$ to 2 significant figures.
+Q: [4] A ball is dropped from rest at a height of $2.0\ \text{m}$. At the bounce it keeps $0.75$ of its speed. Describe the graph of its velocity against time, from the moment it is dropped until it lands for the second time. Take up as positive and give the important values. ($g = 9.81\ \text{m s}^{-2}$)
++ starts at zero and is a straight line with gradient −9.81 :: straight
++ reaches −6.26 m/s at 0.64 s :: 6.26|6.3
++ jumps to +4.70 m/s at the bounce :: 4.7
++ second line parallel to the first, from +4.70 to −4.70, through zero at the top, taking 0.96 s :: parallel|same gradient|same slope
+A: It starts at zero and falls along a straight line of gradient $-9.81\ \text{m s}^{-2}$ to $-\sqrt{2\times9.81\times2.0} = -6.26\ \text{m s}^{-1}$ at $0.64\ \text{s}$. At the bounce it jumps almost vertically to $+0.75\times6.26 = +4.70\ \text{m s}^{-1}$. Then comes a second straight line, parallel to the first, that crosses zero at the top of the bounce and ends at $-4.70\ \text{m s}^{-1}$. That flight takes $2\times4.70/9.81 = 0.96\ \text{s}$, so it ends at $1.60\ \text{s}$.
+Q: [5] One beam of light of wavelength $\lambda$ passes straight through a glass plate of thickness $t$ and refractive index $n$. A second beam passes beside it, in air. Show that the first falls behind by $(n-1)t/\lambda$ wavelengths. Then find the thinnest plate with $n = 1.50$ that puts light of wavelength $600\ \text{nm}$ behind by exactly half a wavelength, and check your formula with one extreme case.
++ speed in the glass is c/n :: c/n|slower|speed in the glass
++ times nt/c and t/c, so the delay is (n − 1)t/c :: nt/c|n t/c|(n-1)t/c|(n − 1)t/c|(n - 1)t/c|delay
++ the second beam moves on by c times the delay, divide by λ :: divide by|divided by|/λ|c times|c Δt
++ t = λ/(2(n − 1)) = 600 nm :: 600 nm|600nm|6.0|6 ×|600
++ extreme: n = 1 gives no delay (or t = 0) :: n = 1|n=1|t = 0|t=0
+A: In the glass the speed is $c/n$, so the beam takes $nt/c$. The other beam takes $t/c$ for the same distance. The delay is $(n-1)t/c$. In this time the second beam moves on by $c$ times the delay, $(n-1)t$, and dividing by $\lambda$ gives the number of wavelengths, $(n-1)t/\lambda$. For half a wavelength, $(n-1)t = \lambda/2$, so $t = \dfrac{600\ \text{nm}}{2\times0.50} = 600\ \text{nm}$. Extreme: if $n = 1$ there is no glass at all, and the formula gives no delay.
+Q: [10] In the style of Section 2, part of a long question. An electric car of mass $1600\ \text{kg}$ goes down a long straight hill, at $5.0^\circ$ to the horizontal, at a steady $20\ \text{m s}^{-1}$. Air and tyres together resist with $450\ \text{N}$. The motor holds the car back, runs as a generator, and returns 80% of the energy it takes in to the battery. The hill drops $120\ \text{m}$. (a) Find the force with which the motor holds the car back. (b) Find the power going into the battery. (c) Find the energy stored on the whole hill. (d) At the bottom the road is flat, and the car goes on at $20\ \text{m s}^{-1}$. The motor turns 80% of the battery's energy into work. How far does the stored energy take the car? ($g = 9.81\ \text{m s}^{-2}$)
++ steady speed, so the forces along the slope balance :: balance|no resultant|resultant force is zero|steady|no acceleration|equilibrium
++ weight along the slope is mg sin 5.0° = 1368 N :: 1368|1370|sin 5|sin5|mg sin
++ motor force 1368 − 450 = 918 N :: 918|920
++ power taken in is Fv = 1.84 × 10⁴ W :: Fv|force × speed|force times speed|18 360|18360|1.84|18.4
++ 80% of it is 14.7 kW :: 14.7|14 700|14700|15 kW
++ length of the hill is 120/sin 5.0° = 1377 m :: 1377|1380|120/sin
++ energy is force × distance × 0.80 :: force × distance|work|power × time|0.80|0.8
++ stored energy is 1.01 × 10⁶ J :: 1.01|1.0 ×|1.0 MJ|1 MJ
++ on the flat the motor force is 450 N: 0.80E = 450d :: 450
++ d = 1.8 km :: 1.8|1800|1798
+A: (a) The speed is steady, so the forces along the slope balance. The weight along the slope is $mg\sin5.0^\circ = 1600\times9.81\times0.0872 = 1368\ \text{N}$, so the motor holds back with $1368 - 450 = 918\ \text{N}$. (b) It takes in $Fv = 918\times20 = 1.84\times10^4\ \text{W}$ and stores 80% of it, $14.7\ \text{kW}$. (c) The hill is $120/\sin5.0^\circ = 1377\ \text{m}$ long. The stored energy is $0.80\times918\times1377 = 1.01\times10^6\ \text{J}$. (d) On the flat the motor only has to match the $450\ \text{N}$: $0.80\times1.01\times10^6 = 450\,d$, so $d = 1.80\times10^3\ \text{m}$, about $1.8\ \text{km}$. If (a) had failed, you could call the force $F$ and still show every step of (b), (c) and (d).

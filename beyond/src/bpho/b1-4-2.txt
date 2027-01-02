@@ -1,0 +1,190 @@
+== b1-4-2
+S: You have a hot coffee, some cold milk and ten minutes before you can drink it. Do you add the milk now or later? To answer you need two things: an account of where the heat goes, and a rule for how fast it goes. With those two you can also size a heater, explain a thermostat, compare windows, and work out why thick ice is so slow to get thicker. Use $c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$ for water and $L = 3.34\times10^5\ \text{J kg}^{-1}$ for melting ice.
+<<<
+## Keep an account of the heat
+Mix hot and cold in an insulated box and no energy gets out. So what the hot things lose, the cold things gain:
+$$\text{heat to change temperature} = mc\,\Delta T,\qquad \text{heat to change state} = mL.$$
+!def Specific heat capacity | The energy needed to warm $1\ \text{kg}$ by $1\ \text{K}$ without a change of state, in $\text{J kg}^{-1}\,\text{K}^{-1}$.
+!def Specific latent heat | The energy needed to change the state of $1\ \text{kg}$ at a steady temperature, in $\text{J kg}^{-1}$.
+Ice is where people slip. If you write one equation with an unknown final temperature, you have already assumed that all the ice melts. Ask first: **is there enough heat?** Cool all the water to $0\ ^\circ\text{C}$ on paper and count the joules. Then spend them.
+### Worked example 1: does it all melt?
+$0.100\ \text{kg}$ of ice at $-10\ ^\circ\text{C}$ goes into $0.300\ \text{kg}$ of water at $20\ ^\circ\text{C}$. Describe what you have at the end. (For ice, $c = 2100\ \text{J kg}^{-1}\,\text{K}^{-1}$.)
+On offer, from cooling the water to $0\ ^\circ\text{C}$: $0.300\times4200\times20 = 25\,200\ \text{J}$.
+First bill, warming the ice to $0\ ^\circ\text{C}$: $0.100\times2100\times10 = 2100\ \text{J}$. That leaves $23\,100\ \text{J}$.
+Second bill, melting all the ice: $0.100\times3.34\times10^5 = 33\,400\ \text{J}$. There is not enough.
+So part of it melts: $23\,100/(3.34\times10^5) = 0.069\ \text{kg}$.
+At the end: $31\ \text{g}$ of ice in $369\ \text{g}$ of water, all at $0\ ^\circ\text{C}$.
+One equation for the final temperature would have given about $-6.1\ ^\circ\text{C}$, liquid water below freezing. That is the sign that the assumption was wrong.
+## Flow instead of a beaker
+In a **continuous-flow** experiment, water runs past a heater at a steady rate. After a while nothing changes with time. The apparatus is no longer warming up, so its own heat capacity does not matter. In every second
+$$P = \frac{\Delta m}{\Delta t}\,c\,\Delta T + P_{\text{loss}}.$$
+The unknown loss looks like trouble. Run it again with a different flow rate and change the power until the two temperatures are the **same as before**. Then the apparatus is as hot as before, in the same room, and the loss is the same. Subtract, and it is gone.
+### Worked example 2: two runs
+Water enters at $20.0\ ^\circ\text{C}$ and leaves at $30.0\ ^\circ\text{C}$ in both runs. At $1.20\ \text{g s}^{-1}$ the heater needs $54.0\ \text{W}$. At $0.80\ \text{g s}^{-1}$ it needs $37.2\ \text{W}$. Find $c$ and the heat lost each second.
+Run 1: $54.0 = 1.20\times10^{-3}\times c\times10.0 + P_{\text{loss}}$.
+Run 2: $37.2 = 0.80\times10^{-3}\times c\times10.0 + P_{\text{loss}}$.
+Subtract: $16.8 = 0.40\times10^{-3}\times10.0\times c$, so $c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$.
+Put it back: $P_{\text{loss}} = 54.0 - 50.4 = 3.6\ \text{W}$.
+Leaving out the loss in run 1 would have made $c$ about $7\%$ too big.
+## Expansion: everything grows, and holes grow too
+A solid warmed by $\Delta T$ grows by the same fraction in every direction:
+$$\Delta\ell = \alpha\,\ell\,\Delta T.$$
+It is a photograph being enlarged. Every distance in the picture grows: the edges, the diagonals, and the width of any hole.
+!fig {"t":"draw","h":240,"e":["box 34 60 120 120 |","ring 94 120 30 |","both 64 120 124 120 dim |","arrow 180 120 236 120 red |heat","box 292 42 156 156 red |","ring 370 120 39 red |","both 331 120 409 120 dim |","text 94 206 dim |cold","text 370 220 dim |hot"]} | The plate and its hole grow in the same proportion (drawn far too large). The metal that would fill the hole would have grown as well.
+!warn The hole does not close up when the plate is heated. Think of the ring of atoms round its edge: each pair moves a little further apart, so the ring gets longer, and a longer ring has a larger diameter.
+### Derivation: areas and volumes
+A square of side $\ell$ becomes $\ell(1 + \alpha\Delta T)$ on a side.
+Its area becomes $\ell^2(1 + \alpha\Delta T)^2 = \ell^2(1 + 2\alpha\Delta T + \alpha^2\Delta T^2)$.
+For real solids $\alpha\Delta T$ is about $10^{-3}$, so its square is a thousand times smaller again. Leave it out: area grows by the fraction $2\alpha\Delta T$.
+In the same way a volume grows by the fraction $3\alpha\Delta T$.
+A liquid has only a volume, with its own coefficient: $\Delta V = \beta V\Delta T$. For petrol $\beta$ is about $9.5\times10^{-4}\ \text{K}^{-1}$, some 26 times more than for a steel tank.
+### Worked example 3: the full tank
+A driver fills a $60.0\ \text{litre}$ steel tank to the brim with petrol at $10\ ^\circ\text{C}$ and parks in the sun. How much runs out by the time the tank and the petrol are at $30\ ^\circ\text{C}$? ($\alpha_{\text{steel}} = 1.2\times10^{-5}\ \text{K}^{-1}$, $\beta = 9.5\times10^{-4}\ \text{K}^{-1}$)
+The petrol grows by $\beta V\Delta T = 9.5\times10^{-4}\times60.0\times20 = 1.14\ \text{litres}$.
+The space inside the tank grows as if it were solid steel: $3\alpha V\Delta T = 3.6\times10^{-5}\times60.0\times20 = 0.043\ \text{litres}$.
+What runs out is the difference: $1.10\ \text{litres}$. Real tanks leave an air space for this reason.
+### When it is not allowed to grow
+Hold a rail of Young modulus $E$ at both ends and warm it. Let it grow by $\alpha\ell\Delta T$ in your mind, then squeeze it back to its old length. The strain is $\alpha\Delta T$ and the stress is
+$$\sigma = E\alpha\Delta T.$$
+The length has gone. For steel ($E = 2.0\times10^{11}\ \text{Pa}$) and $30\ \text{K}$ this is $72\ \text{MPa}$. On a rail with a cross-section of $77\ \text{cm}^2$ that is $5.5\times10^5\ \text{N}$, the weight of more than 50 tonnes.
+## Two metals back to back
+Fix a strip of brass to a strip of invar, an alloy that hardly expands. Warm them. The brass wants to be longer, and the only way both can have their way is to bend, with the brass on the outside of the curve. Put a contact at the end and you have a thermostat.
+!fig {"t":"draw","h":250,"e":["path 60 60 420 60 gold","path 60 72 420 72 ink","text 240 34 gold |brass","text 240 96 ink |invar, same length when cold","arc 240 510 340 62 118 gold","arc 240 510 328 62 118 ink","text 240 148 gold |hot: brass outside","both 240 186 240 244 dim |R (to the centre)"]} | The outer strip has the longer arc. The distance $d$ between the middles of the two strips sets how sharply it bends.
+### Derivation: how sharply does it bend?
+Let the middles of the two strips be a distance $d$ apart, and let the strip bend into an arc of radius $R$ and angle $\theta$.
+The inner strip has length $R\theta = \ell(1 + \alpha_2\Delta T)$. The outer one has length $(R + d)\theta = \ell(1 + \alpha_1\Delta T)$.
+Subtract: $d\,\theta = \ell(\alpha_1 - \alpha_2)\Delta T$. And $\theta\approx\ell/R$. So
+$$R = \frac{d}{(\alpha_1 - \alpha_2)\,\Delta T}.$$
+!note This simple model lets each strip take its natural length along its middle. Real strips also squeeze and stretch each other. For two equally stiff strips of equal thickness the full calculation gives a curve only three quarters as sharp. The way $R$ depends on $d$ and $\Delta T$ is the same.
+### Worked example 4: a thermostat
+Brass ($\alpha = 1.9\times10^{-5}\ \text{K}^{-1}$) and invar ($1.0\times10^{-6}\ \text{K}^{-1}$) strips, each $0.50\ \text{mm}$ thick, make a strip $10\ \text{cm}$ long, clamped at one end. How far does the free end move for a rise of $50\ \text{K}$? Use the simple model.
+The middles are $d = 0.50\ \text{mm}$ apart.
+$R = \dfrac{5.0\times10^{-4}}{1.8\times10^{-5}\times50} = 0.56\ \text{m}$.
+The end of a shallow arc is off the straight line by $\ell^2/2R$ (the same geometry as a projectile that has just set off): $0.10^2/(2\times0.556) = 9.0\times10^{-3}\ \text{m}$.
+Nine millimetres, though the brass grew by less than a tenth of a millimetre. That is why it is used.
+## Conduction is a circuit
+In a steady state the heat flow through a slab of area $A$, thickness $L$ and conductivity $k$ is
+$$P = \frac{kA\,\Delta T}{L} = \frac{\Delta T}{R},\qquad R = \frac{L}{kA}.$$
+This is Ohm's law with new names. Temperature difference plays the part of voltage and heat per second the part of current. Layers that the heat crosses one after the other are in series, and their resistances add. Paths side by side are in parallel. The largest temperature drop is across the largest resistance.
+For a window it is handy to leave the area out and use $L/k$, the resistance of one square metre.
+### Worked example 5: what does a window lose?
+A window of area $1.5\ \text{m}^2$ separates a room at $20\ ^\circ\text{C}$ from a street at $0\ ^\circ\text{C}$. Compare one pane of glass, $4.0\ \text{mm}$ thick, with two such panes $12\ \text{mm}$ apart. Take $k = 0.80$ for glass and $0.025$ for still air, in $\text{W m}^{-1}\,\text{K}^{-1}$. The thin layers of slow air on the outer faces add $0.17\ \text{m}^2\,\text{K W}^{-1}$ in all.
+One pane: $L/k = 0.0040/0.80 = 0.005$. With the air layers: $0.175\ \text{m}^2\,\text{K W}^{-1}$.
+$P = \dfrac{1.5\times20}{0.175} = 171\ \text{W}$.
+Two panes: $0.005 + \dfrac{0.012}{0.025} + 0.005 + 0.17 = 0.005 + 0.48 + 0.005 + 0.17 = 0.66\ \text{m}^2\,\text{K W}^{-1}$.
+$P = \dfrac{1.5\times20}{0.66} = 45\ \text{W}$.
+Nearly all of the resistance is air. The glass is there to keep the air still.
+If you leave out the outer layers, one pane seems to lose $6000\ \text{W}$. Touch a window in winter: the inside face is far below $20\ ^\circ\text{C}$.
+!fig {"t":"chart","h":270,"x":[0,36],"y":[0,24],"lx":"distance through the window","ly":"temperature / °C","yt":[[20,"20"],[0,"0"]],"c":[{"p":[[0,20],[5,20],[8,16.06],[11.5,15.91],[22,1.36],[25.5,1.21],[28,0],[36,0]],"col":"red"}],"v":[{"x":8,"y0":0,"y1":21},{"x":11.5,"y0":0,"y1":21},{"x":22,"y0":0,"y1":21},{"x":25.5,"y0":0,"y1":21}],"fill":[{"f":"21","from":8,"to":11.5,"col":"blue"},{"f":"21","from":22,"to":25.5,"col":"blue"}]} | Temperature through a double window. Shaded: glass, where the line is almost flat. The gap takes most of the drop, and so it slows the heat.
+## Radiation
+A surface of area $A$ at kelvin temperature $T$ gives out $P = e\sigma AT^4$, with $\sigma = 5.67\times10^{-8}\ \text{W m}^{-2}\,\text{K}^{-4}$ and $e$ between 0 and 1 (1 for a black surface). It also takes in $e\sigma AT_0^4$ from surroundings at $T_0$. So the net loss is $e\sigma A(T^4 - T_0^4)$.
+The fourth power works both ways. To double the power of a filament you raise its temperature by only $2^{1/4} = 1.19$ times. Always use kelvin.
+For a small excess $\Delta T = T - T_0$ you can write $T^4 - T_0^4\approx4T_0^3\,\Delta T$. So even radiation is proportional to the excess, when the excess is small.
+## Newton's law of cooling
+For a small excess temperature, everything that carries heat away is roughly proportional to the excess. So is the rate of cooling:
+$$mc\,\frac{\Delta T}{\Delta t} = -K\,(T - T_{\text{room}}),$$
+where $K$, in $\text{W K}^{-1}$, belongs to the cup and its surroundings. Something that falls at a rate proportional to itself is an exponential decay:
+$$T - T_{\text{room}} = (\text{excess at the start})\times e^{-t/\tau},\qquad \tau = \frac{mc}{K}.$$
+!key It is the **excess** that halves in equal times, not the temperature. Take away the temperature of the room before you do anything else.
+### Worked example 6: turn the heater off
+A $100\ \text{W}$ heater holds $0.500\ \text{kg}$ of water at a steady $60\ ^\circ\text{C}$ in a room at $20\ ^\circ\text{C}$. It is turned off. How fast does the temperature fall at first, and when does it reach $40\ ^\circ\text{C}$?
+While it is steady, loss = supply. So at $60\ ^\circ\text{C}$ the water loses $100\ \text{W}$. At the moment of turning off it is still at $60\ ^\circ\text{C}$ and still loses $100\ \text{W}$.
+Rate at first: $\dfrac{100}{0.500\times4200} = 0.048\ \text{K s}^{-1}$, or $2.9\ \text{K}$ a minute.
+$K = \dfrac{100}{40} = 2.5\ \text{W K}^{-1}$, so $\tau = \dfrac{2100}{2.5} = 840\ \text{s}$.
+The excess falls from $40\ \text{K}$ to $20\ \text{K}$, which is one halving: $t = \tau\ln2 = 582\ \text{s}$, just under ten minutes.
+Keeping the first rate all the way would give $7$ minutes. It is slower, because it slows down.
+### Worked example 7: milk now or later?
+$200\ \text{g}$ of coffee at $90\ ^\circ\text{C}$ stands in a room at $20\ ^\circ\text{C}$ in a cup with $K = 0.70\ \text{W K}^{-1}$. You have $50\ \text{g}$ of milk at $5\ ^\circ\text{C}$ and ten minutes to wait. Treat milk and coffee as water and keep $K$ the same.
+Milk later. $\tau = 840/0.70 = 1200\ \text{s}$, so after $600\ \text{s}$ the excess is $70e^{-0.5} = 42.5\ \text{K}$ and the coffee is at $62.5\ ^\circ\text{C}$.
+Then mix: $\dfrac{200\times62.5 + 50\times5}{250} = 51\ ^\circ\text{C}$.
+Milk now. Mix: $\dfrac{200\times90 + 50\times5}{250} = 73\ ^\circ\text{C}$.
+Now $\tau = 1050/0.70 = 1500\ \text{s}$, and after $600\ \text{s}$ the excess is $53e^{-0.4} = 35.5\ \text{K}$, which is $55.5\ ^\circ\text{C}$.
+Milk **now** wins by more than four degrees. A cooler cup loses heat more slowly, and a fuller cup has more heat to lose.
+!fig {"t":"chart","h":280,"x":[0,11.5],"y":[20,95],"lx":"time / min","ly":"temperature / °C","xt":[[5,"5"],[10,"10"]],"yt":[[20,"20"],[50,"50"],[90,"90"]],"c":[{"f":"20+70*exp(-x/20)","from":0,"to":10,"col":"red","lab":"black coffee","at":5,"dx":24,"dy":-20},{"p":[[10,62.46],[10,50.97]],"col":"red"},{"f":"20+53*exp(-x/25)","from":0,"to":10,"col":"blue","lab":"milk first","at":3,"dy":22}],"pts":[{"x":10,"y":50.97,"col":"red","lab":"51","dx":10,"dy":4},{"x":10,"y":55.53,"col":"blue","lab":"55.5","dx":10,"dy":-6}]} | The red curve is hotter all the way, until the cold milk goes in.
+## Ice that gets in its own way
+A pond is covered with ice of thickness $x$. The water under it is at $0\ ^\circ\text{C}$ and the air above is at $-\theta$. To freeze a little more water at the bottom, its latent heat has to get out, and the only way out is up through the ice.
+!fig {"t":"draw","h":220,"e":["text 200 24 dim |air at −θ","box 60 50 280 60 blue |ice","text 200 166 ink |water at 0 °C","line 60 110 60 205 dim","line 340 110 340 205 dim","arrow 110 128 110 36 red |","both 366 50 366 110 dim |x","arrow 290 128 290 36 red |"]} | Every joule of latent heat has to climb through all the ice that is there already.
+### Derivation: the square root law
+In a time $\Delta t$ the heat conducted through area $A$ is $\dfrac{kA\theta}{x}\Delta t$.
+It is the latent heat of a new layer $\Delta x$: $\rho A\,\Delta x\,L$.
+So $\Delta t = \dfrac{\rho L}{k\theta}\,x\,\Delta x$. The time for each new layer is proportional to the thickness already there.
+Plot time per millimetre against $x$: it is a straight line through the origin. The total time is the area under it, a triangle:
+$$t = \frac{\rho L}{2k\theta}\,x^2,\qquad x\propto\sqrt t.$$
+### Worked example 8: how long until you can skate?
+The air is at $-8.0\ ^\circ\text{C}$. How long does it take for $2.0\ \text{cm}$ of ice to form, and how long for $20\ \text{cm}$? ($k = 2.2\ \text{W m}^{-1}\,\text{K}^{-1}$, $\rho = 917\ \text{kg m}^{-3}$)
+$t = \dfrac{917\times3.34\times10^5}{2\times2.2\times8.0}\times(0.020)^2 = 3.5\times10^3\ \text{s}$, just under an hour.
+Ten times as thick takes a hundred times as long: $97$ hours, four days.
+Never trust your weight to ice because of a sum like this one: real ponds have currents, springs and snow.
+!exam Round 1 likes to give you a situation with no formula attached: a mug, a tent, a cable. Write the account in words first, "power in = power lost" or "heat conducted = latent heat", then the symbols. The words earn marks even if the numbers go wrong.
+!exam In a question with an ordinary thermometer, decide at once whether you need kelvin. Differences are the same in both. A $T^4$ needs kelvin. A ratio of excess temperatures needs neither, only the room taken away.
+### Olympiad corner
+#### Snow on the ice
+Let $5.0\ \text{cm}$ of snow, with $k_s = 0.20\ \text{W m}^{-1}\,\text{K}^{-1}$, lie on the pond from the start. In series, this snow resists as much as ice of thickness $s\,k/k_s = 5.0\times11 = 55\ \text{cm}$.
+So replace it by ice. The time to grow from nothing to $x$ is the time to go from $55\ \text{cm}$ to $55\ \text{cm} + x$ on the old law:
+$$t = \frac{\rho L}{2k\theta}\left[(x + 0.55)^2 - 0.55^2\right].$$
+For $x = 2.0\ \text{cm}$ at $-8.0\ ^\circ\text{C}$ this is $1.9\times10^5\ \text{s}$, or $54$ hours, in place of one. A blanket of snow keeps a pond open, and the fish alive.
+#### Cooking times
+How long must a larger loaf or joint stay in the oven? Scale every length by $n$. The heat needed grows as the volume, $n^3$. The area grows as $n^2$, and the distance the heat has to travel grows as $n$, so the heat flow $kA\Delta T/L$ grows as $n^2/n = n$. The time grows as $n^3/n = n^2$.
+Twice the **mass** means $n^3 = 2$, so the time is $2^{2/3} = 1.6$ times as long, and not twice. Cookery books that say "so many minutes a kilogram, and twenty minutes more" are fitting a straight line to this curve.
+>>>
+F: $Q = mc\,\Delta T,\quad Q = mL$ :: changing temperature; changing state
+F: $P = \dfrac{\Delta m}{\Delta t}c\,\Delta T + P_{\text{loss}}$ :: continuous flow, steady state
+F: $\Delta\ell = \alpha\ell\,\Delta T$; areas $2\alpha$, volumes $3\alpha$ :: expansion, holes included
+F: $\sigma = E\alpha\,\Delta T$ :: stress when expansion is prevented
+F: $P = \dfrac{\Delta T}{R},\quad R = \dfrac{L}{kA}$ :: conduction as a circuit, steady state
+F: $P = e\sigma A(T^4 - T_0^4)$ :: net radiation, in kelvin
+F: $T - T_{\text{room}} = \Delta T_0\,e^{-t/\tau},\quad \tau = \dfrac{mc}{K}$ :: Newton's law of cooling
+F: $x = \sqrt{\dfrac{2k\theta t}{\rho L}}$ :: ice of thickness $x$ on a pond, air at $-\theta$
+W: Writing one heat equation with ice in it before checking that all the ice melts.
+W: Saying that a hole in a heated plate gets smaller. It grows like the rest of the plate.
+W: Halving the temperature, where it is the excess over the room that halves. From $80\ ^\circ\text{C}$ in a room at $20\ ^\circ\text{C}$, one halving takes you to $50\ ^\circ\text{C}$.
+W: Using Celsius in $\sigma AT^4$.
+W: Treating a window as bare glass. The thin layers of still air resist far more than the glass.
+C: [1] A flat steel plate has a round hole in it. The plate is heated evenly. What happens to the hole? | It gets smaller, because the metal grows into it | It stays the same size | It gets wider but not taller | *It gets larger in the same proportion as the plate | Every distance in the plate grows by the fraction $\alpha\Delta T$, and the edge of the hole is a ring of metal that gets longer.
+C: [1] A sheet of aluminium, $\alpha = 2.4\times10^{-5}\ \text{K}^{-1}$, is warmed by $50\ \text{K}$. By what percentage does its area grow? | $0.12\%$ | *$0.24\%$ | $0.36\%$ | $0.0024\%$ | $2\alpha\Delta T = 2\times2.4\times10^{-5}\times50 = 2.4\times10^{-3}$; $0.12\%$ is the change in length and $0.36\%$ the change in volume.
+N: [1] A $0.200\ \text{kg}$ iron block ($c = 450\ \text{J kg}^{-1}\,\text{K}^{-1}$) at $300\ ^\circ\text{C}$ is dropped into $0.500\ \text{kg}$ of water ($c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$) at $20.0\ ^\circ\text{C}$. No steam is lost and no heat escapes. Find the final temperature. Give your answer in °C to 3 s.f. = 31.5 ~ 0.1
+C: [2] $100\ \text{g}$ of ice at $0\ ^\circ\text{C}$ is put into $100\ \text{g}$ of water at $60\ ^\circ\text{C}$ in an insulated cup. Use the values of $c$ and $L$ at the top of this lesson. What is the final temperature? | *$0\ ^\circ\text{C}$ | $30\ ^\circ\text{C}$ | $-10\ ^\circ\text{C}$ | $20\ ^\circ\text{C}$ | The water can give $25\,200\ \text{J}$ and the ice needs $33\,400\ \text{J}$, so some ice is left at $0\ ^\circ\text{C}$; $-10$ comes from pretending that it all melted.
+N: [2] An electric shower of $9.0\ \text{kW}$ warms water from $12\ ^\circ\text{C}$ to $40\ ^\circ\text{C}$, with $c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$ and no losses. What mass of water comes out each minute? Give your answer in kg to 3 s.f. = 4.59 ~ 0.03
+N: [2] In a flow experiment the water always warms by $7.20\ \text{K}$. At $90.0$ grams a minute the heater gives $50.0\ \text{W}$; at $50.0$ grams a minute it gives $30.0\ \text{W}$. Find the specific heat capacity of the water, allowing for the heat lost. Give your answer in J kg⁻¹ K⁻¹ to 3 s.f. = 4170 ~ 15
+N: [1] A steel bridge is $40.0\ \text{m}$ long, with $\alpha = 1.2\times10^{-5}\ \text{K}^{-1}$. By how much does its length change between a winter night at $-10\ ^\circ\text{C}$ and a summer day at $45\ ^\circ\text{C}$? Give your answer in mm to 3 s.f. = 26.4 ~ 0.2
+C: [2] Two slabs have the same area and thickness. The first has conductivity $k$ and its outer face is at $100\ ^\circ\text{C}$. The second has conductivity $3k$ and its outer face is at $0\ ^\circ\text{C}$. They touch. What is the temperature where they meet? | *$25\ ^\circ\text{C}$ | $33\ ^\circ\text{C}$ | $50\ ^\circ\text{C}$ | $75\ ^\circ\text{C}$ | The first slab has three times the resistance, so it takes three quarters of the drop; $75$ gives the larger drop to the better conductor.
+C: [2] A small black ball hangs in an evacuated box whose walls are extremely cold. The ball is heated from $27\ ^\circ\text{C}$ to $327\ ^\circ\text{C}$. By what factor does the power it radiates rise? | $2$ | $4$ | *$16$ | About $20\,000$ | In kelvin this is $300\ \text{K}$ to $600\ \text{K}$, and $2^4 = 16$; the huge number is $(327/27)^4$, which uses Celsius.
+C: [2] A cup cools from $80\ ^\circ\text{C}$ to $50\ ^\circ\text{C}$ in $6$ minutes, in a room at $20\ ^\circ\text{C}$. By Newton's law of cooling, how long does it take to go from $50\ ^\circ\text{C}$ to $35\ ^\circ\text{C}$? | $3$ minutes | *$6$ minutes | $9$ minutes | $12$ minutes | The excess goes from $60$ to $30$ and then from $30$ to $15$: two halvings, each of the same length; $3$ minutes assumes a steady rate.
+X: [2] Two slabs have the same area and thickness and touch each other. The outer face of the first, of conductivity $k$, is $T$ degrees above the outer face of the second, of conductivity $p$, which is at zero. Find the temperature where they meet. (in k,p,T) = k*T/(k+p)
+N: [2] Ice on a lake is $12.0\ \text{cm}$ thick and the air is at $-15.0\ ^\circ\text{C}$. For ice $k = 2.2\ \text{W m}^{-1}\,\text{K}^{-1}$, $\rho = 917\ \text{kg m}^{-3}$ and $L = 3.34\times10^5\ \text{J kg}^{-1}$. At what rate is it getting thicker? Give your answer in mm per hour to 3 s.f. = 3.23 ~ 0.03
+C: [2] In a continuous-flow experiment the run is repeated with another flow rate, and the power is changed to keep the two temperatures the same. What is this for? | It makes the heat lost to the room zero | It lets the apparatus warm up more quickly | It makes the rise in temperature easier to read | *It makes the heat loss the same in both runs, so it cancels | The loss depends only on how hot the apparatus is, so equal temperatures mean equal losses, and subtracting the two equations removes them.
+N: [3] A lead bullet at $30\ ^\circ\text{C}$ hits a steel wall and stops. Half of its kinetic energy stays in it as heat. For lead $c = 130\ \text{J kg}^{-1}\,\text{K}^{-1}$, the melting point is $327\ ^\circ\text{C}$ and $L = 2.3\times10^4\ \text{J kg}^{-1}$. At what speed would it just melt completely? Give your answer in m s⁻¹ to 3 s.f. = 496 ~ 3
+Q: [3] A student says that a hole in a metal plate must shrink when the plate is heated, because the metal around it expands into the hole. Explain why this is wrong.
++ every length in the plate grows by the same fraction, like an enlarged photograph :: same fraction|same proportion|same factor|enlarge|photograph|scales|every length|all lengths|all dimensions
++ the edge of the hole is a ring of metal atoms, which move further apart, so its circumference grows :: circumference|ring|edge|atoms|further apart|perimeter
++ so the diameter of the hole grows, by αΔT of its size, just as a disc of the same metal would :: diameter|larger|bigger|grows|disc|αΔT|disk
+A: Every distance between two points of the plate grows by the same fraction $\alpha\Delta T$, as in an enlarged photograph. The edge of the hole is a ring of metal. Its atoms move further apart, so its circumference gets longer, and a longer circumference has a larger diameter. The hole grows exactly as a disc of the same metal, cut to fill it, would grow.
+C: [3] On a pond it took $1$ hour for the first $2\ \text{cm}$ of ice to form. The air stays at the same temperature. How much longer does it take for the ice to become $6\ \text{cm}$ thick? | $2$ hours | $3$ hours | *$8$ hours | $9$ hours | $t\propto x^2$, so $6\ \text{cm}$ takes $9$ hours in all and $8$ more; $9$ forgets the hour that has passed, and $2$ treats the growth as steady.
+C: [3] A pendulum clock with a steel rod ($\alpha = 1.2\times10^{-5}\ \text{K}^{-1}$) keeps perfect time at $10\ ^\circ\text{C}$. The room is now at $30\ ^\circ\text{C}$. In one day the clock | gains about $10\ \text{s}$ | *loses about $10\ \text{s}$ | loses about $21\ \text{s}$ | gains about $21\ \text{s}$ | $T\propto\sqrt\ell$, so the period grows by $\tfrac12\alpha\Delta T = 1.2\times10^{-4}$, which is $10\ \text{s}$ in $86\,400\ \text{s}$, and a longer period means a slow clock; $21$ forgets the half.
+N: [3] The tungsten filament of a $60\ \text{W}$ lamp runs at $2700\ \text{K}$. Its emissivity is $0.35$ and $\sigma = 5.67\times10^{-8}\ \text{W m}^{-2}\,\text{K}^{-4}$. All the power is radiated, and what it takes in from the room is negligible. Find the surface area of the filament. Give your answer in mm² to 3 s.f. = 56.9 ~ 0.4
+N: [3] Two metal strips with their middles $0.80\ \text{mm}$ apart are joined face to face. Their expansion coefficients differ by $1.1\times10^{-5}\ \text{K}^{-1}$. They are straight at $20\ ^\circ\text{C}$. Use the simple model in which each strip has its natural length along its middle. Find the radius of curvature at $80\ ^\circ\text{C}$. Give your answer in m to 3 s.f. = 1.21 ~ 0.01
+X: [3] A lake at $0\ ^\circ\text{C}$ has no ice. The air drops to $T$ degrees below zero and stays there. Ice has conductivity $k$, density $d$ and specific latent heat $L$. Find the thickness of the ice after a time $t$. (in k,T,t,d,L) = sqrt(2*k*T*t/(d*L))
+Q: [4] You have a hot black coffee, some cold milk, and ten minutes to wait. You want the coffee as hot as possible when you drink it. Explain whether to add the milk at once or at the end.
++ the rate of heat loss is proportional to (or grows with) the excess temperature over the room :: excess|difference|above the room|Newton|temperature of the room|hotter than
++ adding the milk at once lowers the temperature straight away, so heat is lost more slowly during the wait :: lowers|cooler|more slowly|slower|less heat|lower rate
++ the larger mass has a larger heat capacity, so its temperature falls less for the same loss of heat :: heat capacity|larger mass|more mass|greater mass|more liquid|falls less|time constant
++ so add the milk at once :: at once|now|straight away|first|immediately
+A: Add the milk at once. The cup loses heat at a rate roughly proportional to the excess of its temperature over the room. With the milk in, the coffee is cooler straight away, so it loses heat more slowly all through the ten minutes. It also has a larger mass and so a larger heat capacity, and the same loss of heat lowers its temperature by less. Less energy leaves the liquid, the amounts of coffee and milk are the same in both cases, and so the coffee that had its milk at once is hotter at the end.
+C: [4] Two solid spheres of the same metal, with the same surface, have radii $r$ and $2r$. Both are at $600\ \text{K}$ in a cold evacuated box. At this moment the smaller one cools, in kelvin per second, | at the same rate | half as fast as the larger | four times as fast | *twice as fast | Power $\propto r^2$ and heat capacity $\propto r^3$, so the rate of cooling $\propto1/r$; four times compares the powers only, and the wrong way round.
+X: [4] A heater of power $P$ holds a body of mass $m$ and specific heat capacity $c$ at a steady temperature that is $T$ above the room. Newton's law of cooling holds. The heater is turned off. Find the time for the excess temperature to fall to half. (in m,c,T,P) = m*c*T*ln(2)/P
+Q: [4] In a continuous-flow experiment a liquid passes a heater at a steady rate. Derive an expression for its specific heat capacity $c$ that does not contain the heat lost to the room, using two runs with powers $P_1$, $P_2$, mass flow rates $r_1$, $r_2$, and the same rise in temperature $\theta$. State why the heat capacity of the apparatus does not appear.
++ run 1: P1 = r1 c θ + H, where H is the heat lost per second :: P1 =|P_1 =|r1cθ|r_1 c|+ H|+ loss|heat lost per second
++ run 2: P2 = r2 c θ + H with the same H, because all the temperatures are the same :: same temperature|temperatures are the same|same loss|same H|P2|P_2
++ subtract: c = (P1 − P2)/((r1 − r2)θ) :: P1 − P2|P1 - P2|P_1 - P_2|subtract|(r1|r_1 - r_2
++ in the steady state the temperature of the apparatus is not changing, so it takes in no heat :: steady state|steady|not changing|constant temperature|no longer warming
+A: In each second the heater supplies $P$; part of it warms the liquid that passes and the rest, $H$, is lost to the room. Run 1: $P_1 = r_1c\theta + H$. Run 2: $P_2 = r_2c\theta + H$. The loss $H$ is the same in the two runs because every part of the apparatus is at the same temperature as before. Subtracting, $P_1 - P_2 = (r_1 - r_2)c\theta$, so $c = \dfrac{P_1 - P_2}{(r_1 - r_2)\theta}$. The heat capacity of the apparatus does not appear because readings are taken in the steady state: its temperature is no longer changing, so it takes in no heat.
+Q: [8] A mountain hut has walls and a roof of total area $40\ \text{m}^2$, made of wood $5.0\ \text{cm}$ thick ($k = 0.15\ \text{W m}^{-1}\,\text{K}^{-1}$) lined with foam $4.0\ \text{cm}$ thick ($k = 0.035\ \text{W m}^{-1}\,\text{K}^{-1}$). It is $-5\ ^\circ\text{C}$ outside. Leave out the air layers and the floor. (a) Find the total thermal resistance. (b) Find the power needed to hold the inside at $20\ ^\circ\text{C}$. (c) The hut and its contents have a heat capacity of $8.0\times10^5\ \text{J K}^{-1}$. The stove goes out. How fast does the temperature fall at first, in kelvin per hour? (d) How long does it take to fall to $10\ ^\circ\text{C}$?
++ (a) R = L/(kA) for each layer: wood 8.3×10⁻³, foam 2.86×10⁻² K/W :: L/(kA)|L/kA|0.0083|8.3|0.0286|2.86|2.9
++ (a) in series they add: 0.037 K/W :: 0.037|0.0369|3.69|3.7|series|add
++ (b) P = ΔT/R with ΔT = 25 K :: ΔT/R|25/|25 K|temperature difference
++ (b) P = 680 W :: 677|678|680|0.68
++ (c) at first it still loses 680 W, so rate = P/C :: P/C|/8.0|8.5×10⁻⁴|still loses|677/
++ (c) 8.5×10⁻⁴ K/s = 3.0 K per hour :: 3.0|3.05|3.1|3 K
++ (d) excess over the outside falls from 25 to 15 exponentially, with τ = RC = 2.95×10⁴ s :: RC|exponential|25 to 15|2.95|ln|3.0×10⁴
++ (d) t = τ ln(25/15) = 1.5×10⁴ s, about 4.2 hours :: 4.2|1.5×10⁴|1.51|15000|15 000|15100
+A: (a) Wood: $0.050/(0.15\times40) = 8.33\times10^{-3}\ \text{K W}^{-1}$. Foam: $0.040/(0.035\times40) = 2.86\times10^{-2}\ \text{K W}^{-1}$. The heat crosses one after the other, so they add: $R = 3.69\times10^{-2}\ \text{K W}^{-1}$. (b) $P = \Delta T/R = 25/0.0369 = 680\ \text{W}$. (c) At the moment the stove goes out the hut still loses $680\ \text{W}$, so the temperature falls at $680/(8.0\times10^5) = 8.5\times10^{-4}\ \text{K s}^{-1}$, which is $3.0\ \text{K}$ per hour. (d) The excess over the outside decays exponentially with $\tau = RC = 0.0369\times8.0\times10^5 = 2.95\times10^4\ \text{s}$. It falls from $25\ \text{K}$ to $15\ \text{K}$, so $t = \tau\ln(25/15) = 1.5\times10^4\ \text{s}$, about $4.2$ hours.

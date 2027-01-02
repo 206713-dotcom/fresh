@@ -1,0 +1,165 @@
+== b0-7-2
+S: Light keeps its frequency and changes its speed when it goes from one material into another. That change bends it, makes pools look shallow, and above a certain angle traps it completely. With a handful of friendly numbers, such as the sides of a 3-4-5 triangle, every refraction question in Round 0 can be done in your head.
+<<<
+## The circle in the ceiling
+Lie on the bottom of a swimming pool and look straight up. The world outside does not fill the surface. It is all squeezed into one bright circle above you: the sky, the diving board, the people standing at the edge, right down to the horizon on every side. Outside that circle the surface is a mirror, and what you see in it is the tiles on the floor.
+Swim up and the circle shrinks. Swim down and it grows, always covering the same angle. Why a circle? Why does the whole world fit inside? And where has the rest of the surface gone?
+Everything in this lesson helps to answer that. There is no calculator in Round 0, so we use numbers made for the head: $n = \tfrac43$ for water, $\tfrac32$ for ordinary glass, $c = 3\times10^8\ \text{m s}^{-1}$, and angles whose sines you know.
+## One number for each material
+!def Refractive index | $n = \dfrac{c}{v}$, the speed of light in a vacuum divided by its speed in the material. It has no unit and it is never below $1$ for the materials you meet here. For air, take $n = 1$.
+Water has $n = \tfrac43$, so light goes at three quarters of $c$ in it. A bigger $n$ means slower light. People call such a material optically denser, and that has nothing to do with mass: some oils float on water and have a larger $n$.
+What happens to $f$ and $\lambda$ at the surface? The waves arrive at the surface so many times a second and must leave it at the same rate, or they would pile up there. So $f$ stays the same. Since $v = f\lambda$, the wavelength shrinks with the speed:
+$$\lambda_{\text{in material}} = \frac{\lambda_{\text{in air}}}{n}.$$
+!key $f$ never changes at a surface. $v$ and $\lambda$ are both divided by $n$. An option that changes the frequency can be crossed out unseen.
+### Worked example 1: inside a block of glass
+Orange light has wavelength $600\ \text{nm}$ in air. It enters glass with $n = 1.5$. Find its speed, wavelength and frequency there, and the time it takes to cross $30\ \text{cm}$ of the glass.
+Speed: $\dfrac{3\times10^8}{1.5} = 2\times10^8\ \text{m s}^{-1}$.
+Wavelength: $\dfrac{600}{1.5} = 400\ \text{nm}$.
+Frequency, from the air values: $\dfrac{3\times10^8}{600\times10^{-9}} = 5\times10^{14}\ \text{Hz}$, and it is the same in the glass.
+Time: $\dfrac{0.30}{2\times10^8} = 1.5\times10^{-9}\ \text{s} = 1.5\ \text{ns}$.
+Is the light now violet, since $400\ \text{nm}$ is violet in the tables? No. The tables list wavelengths in a vacuum. Colour goes with frequency, and that has not changed.
+## Why it bends
+Picture a line of people marching arm in arm off a hard road on to soft sand, at a slant. Those who reach the sand first slow down first. The line swings round, and the march changes direction. Wavefronts do the same.
+Along the surface itself, the two sides must match. Each crest in the air joins a crest in the glass at the surface, so the spacing of crests *measured along the surface* is shared. With $\theta$ measured from the normal that spacing is $\lambda/\sin\theta$. So
+$$\frac{\lambda_1}{\sin\theta_1} = \frac{\lambda_2}{\sin\theta_2},\qquad\text{and, with } \lambda\propto\frac1n,\qquad n_1\sin\theta_1 = n_2\sin\theta_2.$$
+This is Snell's law. Both angles are measured from the normal, the line at right angles to the surface.
+!fig {"t":"draw","h":262,"e":["box 20 130 440 125 blue","line 20 130 460 130 blue","dash 220 15 220 245 dim","arrow 112 68 220 130 gold","arrow 220 130 328 68 dim","arrow 220 130 282 238 gold","arc 220 130 40 90 150 ink","arc 220 130 48 270 300 ink","text 186 76 ink |60°","text 240 196 ink |30°","text 400 112 t |air","text 400 152 t |glass, n = √3","text 92 92 gold |in","text 370 62 dim |reflected","text 318 232 gold |refracted"]} | Angles are measured from the dashed normal. Here 60° in air becomes 30° in glass of index √3, and the reflected and refracted rays are at right angles.
+!warn Questions love to give the angle between the ray and the *surface*. Take it from $90^\circ$ before you do anything else.
+For a quick check, remember the direction of the bend. Into a larger $n$: towards the normal. Into a smaller $n$: away from it. Along the normal: no bend at all.
+### Worked example 2: friendly angles
+Light in air meets glass of index $\sqrt3$ at $60^\circ$. Find the angle of refraction, the angle it is turned through, and the angle between the reflected and the refracted rays.
+$\sin60^\circ = \sqrt3\,\sin r$, and $\sin60^\circ = \tfrac{\sqrt3}2$, so $\sin r = \tfrac12$ and $r = 30^\circ$.
+It was heading $60^\circ$ from the normal and now heads $30^\circ$ from it. It has turned through $30^\circ$.
+The reflected ray is $60^\circ$ from the normal above, the refracted one $30^\circ$ from it below. Between them: $180 - 60 - 30 = 90^\circ$.
+Sines to know cold: $\sin30^\circ = \tfrac12$, $\sin45^\circ = \tfrac{1}{\sqrt2}\approx0.71$, $\sin60^\circ = \tfrac{\sqrt3}{2}\approx0.87$. And from the 3-4-5 triangle, $\sin37^\circ\approx0.6$ and $\sin53^\circ\approx0.8$.
+## Skip the middle
+Snell's law says that $n\sin\theta$ comes out of a surface as it went in. So through any stack of flat parallel layers, $n\sin\theta$ is the same in every one.
+!key For flat parallel layers, $n\sin\theta$ has one value all the way through. Compare the first layer with the last and ignore everything between.
+### Worked example 3: a pond with a glass lid
+A glass sheet lies on water. Light comes from the air on to the glass with $\sin\theta = 0.80$, an angle of $53^\circ$. At what angle does it travel in the water?
+Air to water, as if the glass were not there: $1\times0.80 = \tfrac43\sin\theta$.
+$\sin\theta = 0.80\times\tfrac34 = 0.60$, so $\theta = 37^\circ$.
+The index of the glass was not given. That is a hint, not a misprint.
+The same rule shows why a window does not tilt the view. Air, glass, air: the last angle equals the first. The ray comes out parallel to the way it went in, only shifted sideways.
+## The graph that shows everything
+An experiment measures $i$ in air and $r$ in glass for several rays. Plot $\sin i$ upwards and $\sin r$ along. Snell's law says $\sin i = n\sin r$, a straight line through the origin with gradient $n$.
+!fig {"t":"draw","h":272,"e":["arrow 70 230 455 230 ink","arrow 70 230 70 20 ink","text 110 16 ink |sin i  (air)","text 405 255 ink |sin r  (glass)","line 70 230 310 45 t","dash 70 45 310 45 dim","dash 310 45 310 230 dim","disc 310 45 5 red","text 48 45 ink |1","text 310 250 ink |1/n","text 128 112 t |gradient n","text 385 70 red |the line stops here","line 430 225 430 235 ink","text 446 214 ink |1"]} | The sines are proportional and the gradient is the index. The line must stop at sin i = 1, where sin r = 1/n, the sine of the critical angle.
+The line cannot go on for ever. A sine is at most $1$. When $i$ reaches $90^\circ$ the light skims in along the surface, and $\sin r$ is then $\dfrac1n$. No light from the air can travel in the glass at a greater slant than that. All the light that enters the glass is packed into a cone. Turn the picture upside down and you have the circle in the ceiling.
+If a question plots $\sin r$ upwards instead, the gradient is $\dfrac1n$. Look at the axes. A gradient below $1$ is the giveaway.
+## Trapped light
+Now send light the other way, from water to air. It bends away from the normal. Slant it more and the ray outside leans over more, until it lies along the surface. The angle inside at which this happens is the critical angle $C$:
+$$n_1\sin C = n_2\sin90^\circ \quad\Rightarrow\quad \sin C = \frac{n_2}{n_1},\qquad\text{and into air}\quad \sin C = \frac1n.$$
+Beyond $C$ the law asks for a sine larger than $1$. There is no such angle, so no light gets out. All of it is reflected: total internal reflection.
+!def Total internal reflection | It happens only if two things are true: the light is going towards a material of *smaller* $n$, and its angle from the normal is greater than the critical angle.
+### Worked example 4: how big is the circle?
+A swimmer's eye is $2.65\ \text{m}$ below the surface of calm water, $n = \tfrac43$. Find the radius of the bright circle.
+Light that skims the water at $90^\circ$ comes in at the critical angle, so the edge of the circle is at $C$ from straight up.
+$\sin C = \tfrac34$. Draw a right-angled triangle with $3$ opposite and $4$ as the hypotenuse. The third side is $\sqrt{16-9} = \sqrt7\approx2.65$.
+$\tan C = \dfrac{3}{2.65}$, so the radius is $2.65\times\dfrac{3}{2.65} = 3.0\ \text{m}$.
+The radius is a bit more than the depth, $1.13$ times, whatever the depth.
+!fig {"t":"draw","h":268,"e":["line 20 100 460 100 blue","line 93 100 387 100 gold","path 240 230 145 100 86 53.7 gold","path 240 230 195 100 162.3 32.5 gold","path 240 230 240 100 240 25 gold","path 240 230 285 100 317.7 32.5 gold","path 240 230 335 100 394 53.7 gold","line 240 230 92.6 100 gold","line 92.6 100 22.6 97 gold","line 240 230 387.4 100 gold","line 387.4 100 457.4 97 gold","line 240 230 425 100 red","line 425 100 465 128 red","dash 240 228 240 102 dim","disc 240 231 6 ink","text 240 254 ink |the swimmer","text 304 200 ink |49°","arc 240 230 44 49 90 ink","text 60 122 blue |water","text 60 82 blue |air","text 428 164 red |trapped"]} | Looking up from under water. The whole sky, down to the horizon, comes in through a circle whose edge is 49° from straight up. Outside the circle the surface is a mirror.
+Now the opening puzzle is solved. Light arriving from the horizon, at $90^\circ$, comes down at $49^\circ$. Every other direction in the sky lands inside that. Look further out than $49^\circ$ and you are looking along a path that leads back from the floor by total reflection.
+### Worked example 5: a fibre, and why messages smear
+A glass fibre has a core of index $1.50$ and a coat, the cladding, of index $1.35$. It is $300\ \text{m}$ long. How much later does the slowest trapped ray arrive than one that goes straight down the middle?
+The straight ray: $t = \dfrac{300}{2\times10^8} = 1.5\ \mu\text{s}$.
+The slowest ray zigzags as steeply as it can without escaping: it meets the wall at the critical angle, with $\sin C = \dfrac{1.35}{1.50} = 0.90$.
+For every $0.90\ \text{m}$ along the fibre that ray travels $1\ \text{m}$. So its path, and its time, are longer by $\dfrac{1}{0.90} = \dfrac{10}{9}$.
+The extra is $\tfrac19$ of $1.5\ \mu\text{s}$, about $0.17\ \mu\text{s}$.
+Short pulses sent closer together than that run into one another. The cure is to choose a cladding whose index is only just below that of the core, so that the two times are nearly the same. The coat is there for this, and to keep dirt and touching fibres from letting light out.
+### Worked example 6: a prism as a mirror
+Light enters one short face of a $45^\circ$, $45^\circ$, $90^\circ$ glass prism at right angles and meets the long face. Is it totally reflected, if $n = 1.5$? What if the prism is under water?
+!fig {"t":"draw","h":262,"e":["poly 140 210 340 210 140 10 t","arrow 40 130 138 130 gold","line 138 130 260 130 gold","arrow 260 130 260 250 gold","dash 225 165 300 90 dim","text 174 196 t |glass","text 210 146 ink |45°","text 318 84 dim |normal","text 70 116 gold |in","text 285 246 gold |out"]} | A right-angled prism used as a mirror. The light meets the sloping face at 45°, which is more than the critical angle of ordinary glass.
+It goes straight in, so it meets the long face at $45^\circ$. Compare sines: $\sin45^\circ\approx0.71$.
+In air, $\sin C = \dfrac{1}{1.5} = 0.67$. The light is beyond the critical angle, so it is totally reflected and leaves at right angles to its first direction.
+Under water, $\sin C = \dfrac{4/3}{3/2} = \dfrac89 = 0.89$. Now $0.71$ is less, so most of the light goes out into the water.
+You never need $C$ itself. Comparing $\sin\theta$ with $n_2/n_1$ is enough, and that is the way without a calculator.
+The least index for this trick in air is $\sqrt2$.
+!exam Round 0 style: before you calculate, ask which way the light is going. Towards a larger $n$ there is no critical angle at all, and two options usually die on that.
+## Why a pool looks shallow
+A coin lies under water of depth $d$. Look from straight above. Two nearly upright rays leave the coin and bend away from the normal at the surface. Your brain does not know about bending. It traces them straight back, and they meet higher up.
+!fig {"t":"draw","h":268,"e":["line 30 90 450 90 blue","disc 200 230 7 gold","text 200 256 gold |coin","dash 200 60 200 222 dim","line 200 230 234 90 gold","line 234 90 259.9 12 gold","dash 234 90 199.2 195 red","line 200 230 258 90 gold","line 258 90 304.3 12 gold","dash 258 90 195.7 195 red","ring 200 195 6 red","text 143 195 red |it seems here","both 380 92 380 230 ink |d","both 420 92 420 195 red |d/n","text 62 108 blue |water","text 345 30 ink |to the eye"]} | Rays from the coin bend away from the normal as they leave. Traced straight back, they meet at a shallower place.
+### Derivation: real and apparent depth
+Let a ray meet the surface a small distance $x$ from the point above the coin.
+In the water, $\tan\theta_w = x/d$. Traced back from the air, $\tan\theta_a = x/d'$, where $d'$ is the apparent depth.
+For small angles the tangent and the sine are nearly the same, so $\dfrac{d}{d'} = \dfrac{\tan\theta_a}{\tan\theta_w}\approx\dfrac{\sin\theta_a}{\sin\theta_w} = n$.
+$$d' = \frac dn$$
+So water $2.0\ \text{m}$ deep looks $1.5\ \text{m}$ deep, from straight above. At a slant it looks shallower still. That is the reason to go in feet first.
+### Worked example 7: two liquids
+Oil of index $1.5$ and depth $6.0\ \text{cm}$ floats on water of depth $8.0\ \text{cm}$. How deep does the bottom seem, from straight above?
+Each layer looks as thick as its depth divided by its own $n$, and the layers add.
+Oil: $6.0/1.5 = 4.0\ \text{cm}$. Water: $8.0\times\tfrac34 = 6.0\ \text{cm}$.
+It seems $10\ \text{cm}$ deep in place of $14\ \text{cm}$.
+The same idea gives the lift of a picture under a glass block of thickness $t$: it seems to rise by $t - \dfrac tn$. For ordinary glass that is one third of the thickness. And a fish looking *up* at a bird sees it too high, by the factor $n$.
+## Mirrors
+A flat mirror needs one rule: the angle of reflection equals the angle of incidence, both from the normal. Three results follow, and they come up often.
+- The image is as far behind the mirror as the object is in front. Walk towards a mirror at $1\ \text{m s}^{-1}$ and your image comes to meet you at $2\ \text{m s}^{-1}$, seen by you.
+- Turn a mirror through an angle $\alpha$ and the reflected ray turns through $2\alpha$: the normal has turned by $\alpha$, so both angles change.
+- To see all of yourself you need a mirror half your height. Light from your toes reaches your eye from the point of the mirror half-way between their levels. Your distance from it does not matter.
+### Worked example 8: two mirrors in a corner
+Two mirrors meet at right angles. A ray hits one of them at $35^\circ$ to its normal, then the other. Which way does it leave?
+At the first mirror it turns through $180 - 2\times35 = 110^\circ$.
+The normals are at right angles, so the angle of incidence on the second is $90 - 35 = 55^\circ$. There it turns through $180 - 110 = 70^\circ$.
+In all, $110 + 70 = 180^\circ$. It goes straight back the way it came, a little to one side.
+Put $x$ in place of $35$ and the total is still $180^\circ$. Three mirrors at right angles do the same in space: a bicycle reflector is full of such corners, and it sends a car's light back to the car from almost any direction.
+!fig {"t":"draw","h":252,"e":["line 120 30 120 220 blue","line 120 220 430 220 blue","arrow 400 60 270 145 gold","line 270 145 155.3 220 gold","line 155.3 220 120 196.9 gold","arrow 120 196.9 290 85.8 gold","text 420 50 gold |in","text 305 76 gold |out","path 120 208 132 208 132 220 blue","text 88 120 blue |mirror","text 350 240 blue |mirror"]} | Two mirrors at right angles. Each bounce reverses one part of the direction, so the ray goes back parallel to itself, whatever angle it came in at.
+!exam When an answer does not depend on the number you were given, as here, a Round 0 question may ask it with no number at all. Try an easy one, such as $45^\circ$, and see what comes out.
+### Olympiad corner
+#### Light takes the quickest way
+A lifeguard stands on the sand and sees a swimmer in trouble, off to one side. Running is faster than swimming, so the straight line is not the quickest way. She should run a bit further along the sand and swim a bit less. The best path has a kink at the water's edge, and if you work it out, the kink obeys
+$$\frac{\sin\theta_1}{v_1} = \frac{\sin\theta_2}{v_2}.$$
+That is Snell's law, since $v = c/n$. Light, going from a point to a point, takes the path whose time does not change for a small change of the path, and that is usually the quickest one. Fermat said so in the seventeenth century. Reflection follows from the same idea.
+#### Roads that look wet
+On a hot day the air next to the road is hotter than the air above, and hot air has a slightly smaller $n$. Think of it as many thin flat layers. In each of them $n\sin\theta$ has the same value, so as $n$ falls towards the road, $\sin\theta$ must rise. Where $n$ has dropped to the value $n_0\sin\theta_0$, the sine has reached $1$ and the light is travelling level. It then curves up again. You see the sky in the road and your brain calls it water.
+Try it with larger numbers. In a stack of glass layers whose index falls slowly from $1.50$, a ray starts at $60^\circ$ to the normal. It turns back where $n = 1.50\times0.87\approx1.30$. No layer in particular reflects it. It is bent round.
+>>>
+F: $n = \dfrac cv$, $\quad\lambda_{\text{material}} = \dfrac{\lambda_{\text{air}}}{n}$, $f$ unchanged :: refractive index
+F: $n_1\sin\theta_1 = n_2\sin\theta_2$ :: Snell's law, angles from the normal; $n\sin\theta$ is shared by all flat parallel layers
+F: $\sin C = \dfrac{n_2}{n_1}$ :: critical angle, going towards the smaller index; into air $\dfrac1n$
+F: $d' = \dfrac dn$ :: apparent depth from straight above; layers add
+F: lift $= t\left(1 - \dfrac1n\right)$ :: how much a block of thickness $t$ seems to raise what is under it
+F: mirror turned by $\alpha$, ray turned by $2\alpha$ :: a turning mirror
+F: longest time in a fibre $= \dfrac{n_{\text{core}}}{n_{\text{clad}}}\times$ the straight time :: the slowest trapped ray
+W: Measuring angles from the surface. Every angle in these laws is from the normal.
+W: Letting the frequency change at a surface. Only the speed and the wavelength change.
+W: Looking for total reflection when light goes *into* the larger index. It can only happen on the way to the smaller one.
+W: Using $\sin C = 1/n$ for glass against water. That needs $n_2/n_1$.
+W: Multiplying the depth by $n$ when looking down. A pool looks shallower, so divide.
+C: [1] Light goes from air into glass at a slant. Which of these stays the same? | *its frequency | its wavelength | its speed | its direction | The source fixes the frequency. The speed and the wavelength are both divided by $n$, and the change of speed bends the ray.
+C: [1] A ray meets a flat mirror at $25^\circ$ to the surface of the mirror. The angle between the incoming and the reflected ray is | $50^\circ$ | *$130^\circ$ | $65^\circ$ | $25^\circ$ | From the normal the angle is $65^\circ$, and the rays are $2\times65^\circ$ apart. The option $50^\circ$ measures from the surface.
+C: [1] Light has wavelength $600\ \text{nm}$ in air. In glass of index $1.5$ its wavelength is | $900\ \text{nm}$ | $600\ \text{nm}$ | *$400\ \text{nm}$ | $267\ \text{nm}$ | The wavelength is divided by $n$: $600/1.5$. The option $900$ multiplies, and $267$ divides twice.
+C: [1] A ray in air meets a liquid at $45^\circ$ to the normal and is refracted to $30^\circ$. The index of the liquid is about | $0.71$ | $1.50$ | $2.00$ | *$1.41$ | $n = \dfrac{\sin45^\circ}{\sin30^\circ} = \dfrac{0.71}{0.5}$. The option $1.50$ divides the angles instead of the sines.
+N: [1] How long does light take to go through $60\ \text{cm}$ of glass of index $1.5$? Take $c = 3.0\times10^8\ \text{m s}^{-1}$. Give your answer in ns. = 3.0 ~ 0.02
+C: [1] You walk straight towards a mirror on a wall at $1.5\ \text{m s}^{-1}$. How fast do you and your image approach each other? | *$3.0\ \text{m s}^{-1}$ | $1.5\ \text{m s}^{-1}$ | $0.75\ \text{m s}^{-1}$ | $0$ | The image walks towards the mirror from the other side at $1.5\ \text{m s}^{-1}$ too, so the gap between you shrinks at twice that.
+C: [2] A crystal has refractive index $2.0$. The critical angle for light leaving it into air is | $60^\circ$ | $45^\circ$ | *$30^\circ$ | $90^\circ$ | $\sin C = \tfrac12$. The option $60^\circ$ has $\cos C = \tfrac12$.
+C: [2] In which case can light be totally reflected? Water has $n = 1.33$ and glass $n = 1.5$. Angles are from the normal. | from air to glass at $80^\circ$ | from water to glass at $80^\circ$ | from air to water at $89^\circ$ | *from glass to water at $80^\circ$ | The light must head for the smaller index, and only one option does. There $\sin C = 0.89$, and $\sin80^\circ$ is larger.
+C: [2] A pool is $1.6\ \text{m}$ deep and its water has $n = \tfrac43$. From straight above it seems to have a depth of | $2.1\ \text{m}$ | *$1.2\ \text{m}$ | $0.9\ \text{m}$ | $1.6\ \text{m}$ | $1.6\div\tfrac43 = 1.2$. It must look shallower, which kills $2.1$ and $1.6$ at once. The option $0.9$ divides twice.
+C: [2] A bird hovers $3.0\ \text{m}$ above calm water, $n = \tfrac43$. A fish looks straight up. How far above the surface does the bird seem to be? | $2.3\ \text{m}$ | $3.0\ \text{m}$ | *$4.0\ \text{m}$ | $5.3\ \text{m}$ | The rays now bend *towards* the normal on the way to the fish, so the bird seems further away: $3.0\times\tfrac43$.
+N: [2] A ray in air with $\sin i = 0.80$ enters a liquid, where $\sin r = 0.60$. Take $c = 3.0\times10^8\ \text{m s}^{-1}$. Find the speed of light in the liquid. Give your answer in units of $10^8$ m s⁻¹. = 2.25 ~ 0.01
+C: [2] A student plots $\sin i$ in air (upwards) against $\sin r$ in a plastic (along). The line has gradient $1.6$. The largest value of $\sin r$ that is possible is about | *$0.63$ | $0.80$ | $1.0$ | $1.6$ | At most $\sin i = 1$, and then $\sin r = 1/1.6$. A sine above $1$ is impossible, so $1.6$ dies first.
+C: [2] A sheet of glass, $n = 1.5$, lies on water, $n = \tfrac43$. Light in the air meets the glass at an angle whose sine is $0.80$. The sine of its angle in the water is | $0.53$ | *$0.60$ | $0.80$ | $0.71$ | $n\sin\theta$ is shared by all the layers, so the glass can be ignored: $0.80\times\tfrac34$. The option $0.53$ is the sine in the glass.
+C: [2] A ray hits two mirrors that meet at $90^\circ$, one after the other, in a plane at right angles to both. Its first angle of incidence is $20^\circ$. Through what angle has it turned in all? | $40^\circ$ | $90^\circ$ | $140^\circ$ | *$180^\circ$ | It turns $180 - 40 = 140^\circ$ at the first and $180 - 140 = 40^\circ$ at the second. The total is $180^\circ$ for any first angle.
+C: [2] A person $1.60\ \text{m}$ tall stands $2\ \text{m}$ from a wall. The shortest upright mirror that can show the whole person has a height of | $0.40\ \text{m}$ | *$0.80\ \text{m}$ | $1.60\ \text{m}$ | it depends on the distance | Each point of the mirror used lies half-way between the level of the eye and that of the point seen, so half the height is enough at any distance.
+C: [2] Light enters a short face of a $45^\circ$, $45^\circ$, $90^\circ$ prism at right angles. What is the least index for total reflection at the long face, in air? | *$\sqrt2$ | $1.5$ | $\sqrt3$ | $2$ | The light meets the face at $45^\circ$, so $\dfrac1n$ must not be more than $\sin45^\circ = \dfrac{1}{\sqrt2}$.
+C: [2] A fibre has a core of index $1.50$ and a cladding of index $1.20$. The largest angle between a trapped ray and the *axis* of the fibre is about | $53^\circ$ | $30^\circ$ | *$37^\circ$ | $42^\circ$ | $\sin C = 0.80$, so $C\approx53^\circ$ from the normal of the wall. The axis is along the wall, so the angle to it is $90 - 53$.
+N: [3] A small lamp is $40\ \text{cm}$ below the surface of a liquid of index $\tfrac53$. Light leaves the surface only inside a circle. Find its radius. Give your answer in cm. = 30 ~ 0.3
+C: [3] A ray passes symmetrically through a prism with an apex angle of $60^\circ$ and index $\sqrt2$. Through what angle does the prism turn it? | $15^\circ$ | $45^\circ$ | $60^\circ$ | *$30^\circ$ | By symmetry each angle inside is $30^\circ$, so each one outside has sine $\sqrt2\times\tfrac12$ and is $45^\circ$. The ray turns $15^\circ$ at each face.
+C: [3] A ray of light falls on a mirror and makes a spot on a screen. The mirror is now turned through $10^\circ$. The reflected ray turns through | $5^\circ$ | $10^\circ$ | *$20^\circ$ | $40^\circ$ | The normal turns by $10^\circ$, so the angle of incidence and the angle of reflection each change by $10^\circ$.
+C: [3] A ray in air meets a block of glass $3.0\ \text{cm}$ thick at $60^\circ$ to the normal. The glass has $n = \sqrt3$ and parallel faces. How far to the side is the ray shifted? | *$1.7\ \text{cm}$ | $3.0\ \text{cm}$ | $3.5\ \text{cm}$ | $2.6\ \text{cm}$ | Inside, $r = 30^\circ$, so the path in the glass is $3.0/\cos30^\circ = 3.46\ \text{cm}$ at $30^\circ$ to the old line. The shift is $3.46\times\sin30^\circ$.
+C: [3] A glass block $6.0\ \text{cm}$ thick, with $n = 1.5$, is laid on a printed page. Seen from straight above, the print seems to rise by | $4.0\ \text{cm}$ | *$2.0\ \text{cm}$ | $3.0\ \text{cm}$ | $9.0\ \text{cm}$ | It seems to be $6.0/1.5 = 4.0\ \text{cm}$ below the top, which is $2.0\ \text{cm}$ higher than it is. The option $4.0$ answers another question.
+N: [3] A fibre $200\ \text{m}$ long has a core of index $1.50$ and a cladding of index $1.20$. Take $c = 3.0\times10^8\ \text{m s}^{-1}$. How much later than the straight ray does the slowest trapped ray arrive? Give your answer in ns. = 250 ~ 3
+X: [2] A tank holds a depth $a$ of oil of index $n$ on top of a depth $b$ of water of index $m$. How deep does the bottom seem from straight above? (in a,b,n,m) = a/n + b/m
+X: [3] Sound travels at speed $u$ in air and at a greater speed $w$ in water. Find the sine of the critical angle for sound that goes from the air to the water. (in u,w) = u/w
+Q: [4] A swimmer under calm water sees everything above the surface inside one bright circle, and sees the floor of the pool mirrored outside it. Explain why.
++ light entering the water bends towards the normal, as water has the larger index :: towards the normal|slower|larger index|larger n|denser|bends
++ light from the horizon, at 90 degrees, enters at the critical angle :: critical angle|horizon|90|49
++ so all the light from above arrives within the critical angle of the upright, which makes a circle or cone :: circle|cone|within|inside
++ beyond the critical angle light from the floor is totally internally reflected at the surface :: total internal reflection|totally reflected|totally internally|TIR|mirror
+A: Light that enters water bends towards the normal, as water has a larger refractive index than air. Even light that comes in from the horizon, at $90^\circ$ to the normal, enters at only the critical angle, where $\sin C = 1/n$, about $49^\circ$. So all light from above the surface reaches the eye from within $49^\circ$ of straight up, in every direction round the vertical: a cone, which cuts the surface in a circle. In directions further from the vertical, the light that reaches the eye has come from the floor and met the surface at more than the critical angle. It is totally internally reflected, so the surface looks like a mirror there.
+C: [4] A lamp is inside glass of index $2.0$. A layer of water, $n = \tfrac43$, covers the flat top of the glass, with air above. Light gets out into the air only if its angle to the normal in the glass is less than | $42^\circ$ | $49^\circ$ | $60^\circ$ | *$30^\circ$ | $n\sin\theta$ is shared by all three layers, and in air it can be at most $1$. So $2.0\sin\theta < 1$, with or without the water. The option $42^\circ$ only gets the light into the water.
+Q: [5] Light enters a short face of a $45^\circ$, $45^\circ$, $90^\circ$ glass prism of index $1.5$ at right angles. (a) Show that in air it is totally reflected at the long face. (b) The long face is now covered with water of index $\tfrac43$. Show that light gets out, and find the sine of its angle in the water.
++ (a) the light is not bent on entry and meets the long face at 45 degrees :: 45|not bent|straight
++ (a) sin C = 1/1.5 = 0.67 :: 0.67|2/3|1/1.5|0.667
++ (a) sin 45 = 0.71 is greater, so total reflection :: 0.71|0.707|greater|more than|beyond
++ (b) now sin C = (4/3)/1.5 = 0.89, greater than 0.71, so light gets out :: 0.89|8/9|0.889
++ (b) sin of the angle in water = 1.5 × 0.707 / 1.333 = 0.80 :: 0.80|0.795|0.8
+A: (a) The light enters along the normal, so it goes straight on and meets the long face at $45^\circ$. There $\sin C = 1/1.5 = 0.67$, while $\sin45^\circ = 0.71$. The angle is greater than the critical angle and the light is heading for a smaller index, so it is totally reflected. (b) Against water $\sin C = \dfrac{4/3}{3/2} = 0.89$, which is more than $0.71$, so $45^\circ$ is below the critical angle and light passes out. $1.5\sin45^\circ = \tfrac43\sin\theta$ gives $\sin\theta = \tfrac98\times0.707 = 0.80$.

@@ -1,0 +1,306 @@
+{
+ "id": "m2",
+ "title": "Round 0 mock 2",
+ "q": [
+  {
+   "l": "b0-1-2",
+   "q": "The flow of a thick liquid through a narrow tube is proportional to $r^4/L$, where $r$ is the radius of the tube and $L$ its length. A student measures $r$ as $1\\%$ too large and $L$ as $2\\%$ too small. By about how much is the calculated flow too large?",
+   "o": [
+    "$2\\%$",
+    "$3\\%$",
+    "$4\\%$",
+    "$6\\%$"
+   ],
+   "a": 3,
+   "y": "For small changes, multiply each percentage by its power and add with signs: $4\\times1\\%$ from $r^4$, and $-1\\times(-2\\%)=+2\\%$ from $1/L$. The total is $6\\%$. A length that is too small makes the answer too *large*, and taking it the other way gives $4-2=2\\%$. $3\\%$ forgets the power $4$, and $4\\%$ forgets the length."
+  },
+  {
+   "l": "b0-3-1",
+   "q": "A car passes a parked police car at a steady $30\\ \\text{m}\\,\\text{s}^{-1}$. At that moment the police car sets off from rest with an acceleration of $4.0\\ \\text{m}\\,\\text{s}^{-2}$, up to its top speed of $40\\ \\text{m}\\,\\text{s}^{-1}$, which it then keeps. How long after setting off does it catch the car?",
+   "o": [
+    "$7.5\\ \\text{s}$",
+    "$10\\ \\text{s}$",
+    "$15\\ \\text{s}$",
+    "$20\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "It reaches $40\\ \\text{m}\\,\\text{s}^{-1}$ after $10\\ \\text{s}$, having gone $\\tfrac12\\times40\\times10=200\\ \\text{m}$. The car is at $300\\ \\text{m}$, so $100\\ \\text{m}$ is still to be closed at $40-30=10\\ \\text{m}\\,\\text{s}^{-1}$: another $10\\ \\text{s}$, and $20\\ \\text{s}$ in all. $15\\ \\text{s}$ solves $2t^2=30t$, but by then the police car would be doing $60\\ \\text{m}\\,\\text{s}^{-1}$, past its top speed. At $7.5\\ \\text{s}$ the speeds are equal and the gap is at its *greatest*. $10\\ \\text{s}$ is only the end of the acceleration."
+  },
+  {
+   "l": "b0-3-2",
+   "q": "A ball is thrown from ground level towards a smooth vertical wall $20\\ \\text{m}$ away. It hits the wall at right angles, $5.0\\ \\text{m}$ above the ground. Air resistance is negligible. What is the tangent of the angle between its first direction and the ground?",
+   "o": [
+    "$0.25$",
+    "$0.50$",
+    "$1.0$",
+    "$2.0$"
+   ],
+   "a": 1,
+   "y": "Hitting at right angles means it is moving horizontally, so it is at the top of its path. The average vertical velocity on the way up is half the first one, so $\\dfrac{5}{20}=\\dfrac{\\tfrac12u_y}{u_x}$ and $\\tan\\theta=\\dfrac{u_y}{u_x}=0.50$. $0.25$ points straight at the place where it hits, as if nothing fell. $1.0$ doubles once too often, and $2.0$ is the fraction upside down. No value of $g$ is needed."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A $1.0\\ \\text{kg}$ book lies on a $3.0\\ \\text{kg}$ board, which lies on a smooth table. The coefficient of static friction between book and board is $0.40$. What is the largest horizontal force that can pull the *board* without the book slipping on it? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$4.0\\ \\text{N}$",
+    "$5.3\\ \\text{N}$",
+    "$12\\ \\text{N}$",
+    "$16\\ \\text{N}$"
+   ],
+   "a": 3,
+   "y": "Only friction moves the book, and it can give an acceleration of at most $\\mu g=4.0\\ \\text{m}\\,\\text{s}^{-2}$. Just before slipping both have this acceleration, so the force is $(3+1)\\times4=16\\ \\text{N}$. $4.0\\ \\text{N}$ is the friction on the book, not the pull. $12\\ \\text{N}$ moves the board alone and forgets that it drags the book. $5.3\\ \\text{N}$ is the answer when the *book* is pulled: then friction has to move the heavy board."
+  },
+  {
+   "l": "b0-3-4",
+   "q": "A uniform door of weight $200\\ \\text{N}$ is $0.80\\ \\text{m}$ wide. It hangs on two hinges at one edge, $1.6\\ \\text{m}$ apart, one above the other. What is the horizontal part of the force of the upper hinge on the door?",
+   "o": [
+    "$50\\ \\text{N}$, towards the door frame",
+    "$50\\ \\text{N}$, away from the door frame",
+    "$100\\ \\text{N}$, towards the door frame",
+    "$100\\ \\text{N}$, away from the door frame"
+   ],
+   "a": 0,
+   "y": "Take moments about the lower hinge, which removes its force. The weight acts at the middle of the door, $0.40\\ \\text{m}$ out: $200\\times0.40=F\\times1.6$, so $F=50\\ \\text{N}$. The weight tries to swing the top of the door away from the frame, so the upper hinge must pull it back *towards* the frame, and the lower one pushes outwards. $100\\ \\text{N}$ puts the weight at the far edge of the door instead of the middle."
+  },
+  {
+   "l": "b0-1-1",
+   "q": "A block of mass $m$ lies on a smooth slope at angle $\\theta$ to the horizontal. A light string runs from it up the slope, over a smooth light pulley at the top, to a mass $M$ that hangs freely and moves down. What is the acceleration of $M$? (You can find it by testing $\\theta=0$ and $\\theta=90^\\circ$.)",
+   "o": [
+    "$\\dfrac{(M-m\\sin\\theta)g}{M+m}$",
+    "$\\dfrac{(M-m\\cos\\theta)g}{M+m}$",
+    "$\\dfrac{(M-m)g\\sin\\theta}{M+m}$",
+    "$\\dfrac{(M-m\\sin\\theta)g}{M+m\\sin\\theta}$"
+   ],
+   "a": 0,
+   "y": "The pull along the string is $Mg-mg\\sin\\theta$ and it moves $M+m$. Or test the ends. At $\\theta=0$ the block is on a level table and only $Mg$ pulls: $Mg/(M+m)$. The cosine version gives $(M-m)g/(M+m)$ there, the one with $\\sin\\theta$ outside gives zero, and the last gives $g$, as if the block had no mass. Only one is left, and at $90^\\circ$ it becomes two masses over a pulley, $(M-m)g/(M+m)$, as it must."
+  },
+  {
+   "l": "b0-4-2",
+   "q": "On a smooth track a $1.0\\ \\text{kg}$ glider moving at $8.0\\ \\text{m}\\,\\text{s}^{-1}$ runs into a $3.0\\ \\text{kg}$ glider at rest. A light spring on the front of the first is squeezed between them and then pushes them apart again. What is the greatest energy stored in the spring?",
+   "o": [
+    "$8.0\\ \\text{J}$",
+    "$16\\ \\text{J}$",
+    "$24\\ \\text{J}$",
+    "$32\\ \\text{J}$"
+   ],
+   "a": 2,
+   "y": "The spring is shortest when the gliders are neither closing nor parting, so when they move at the same speed: $1\\times8=4v$ and $v=2.0\\ \\text{m}\\,\\text{s}^{-1}$. The kinetic energy is then $\\tfrac12\\times4\\times2^2=8.0\\ \\text{J}$ of the first $32\\ \\text{J}$, so the spring holds $24\\ \\text{J}$. $32\\ \\text{J}$ would need both to be at rest, which momentum forbids. $8.0\\ \\text{J}$ is what is still moving, not what is stored. $16\\ \\text{J}$ shares the energy equally for no reason."
+  },
+  {
+   "l": "b0-4-2",
+   "q": "A shell fired over level ground would land a distance $R$ away. At the highest point of its path it bursts into two equal pieces. Just after the burst one piece moves straight back along the path by which the shell came, and lands at the gun. Ignore air resistance. How far from the gun does the other piece land?",
+   "o": [
+    "$1.5R$",
+    "$2R$",
+    "$2.5R$",
+    "$3R$"
+   ],
+   "a": 1,
+   "y": "The quick way: the burst is an internal force, so the centre of mass goes on and lands at $R$. Both pieces leave the top horizontally and land together. One lands at $0$, and two equal pieces have their centre of mass half way, so the other lands at $2R$. By momentum: $2mv=-mv+mv_2$ gives $v_2=3v$, so it goes $3\\times\\tfrac12R$ beyond the top, again $2R$. $1.5R$ uses $2v$, which is right if the first piece just drops. $2.5R$ adds $1.5R$ to $R$ instead of $\\tfrac12R$, and $3R$ uses $3v$ for the whole flight."
+  },
+  {
+   "l": "b0-4-3",
+   "q": "A stone on a light string is whirled in a vertical circle. No energy is lost. At the top of the circle the tension in the string is equal to the weight of the stone. How many times the weight is the tension at the bottom?",
+   "o": [
+    "$3$",
+    "$5$",
+    "$6$",
+    "$7$"
+   ],
+   "a": 3,
+   "y": "At the top tension and weight both point to the centre: $\\dfrac{mv^2}{r}=2mg$, so $v^2=2gr$. Falling $2r$ adds $4gr$, so at the bottom $v^2=6gr$. There $T-mg=6mg$ and $T=7mg$. $6$ forgets to carry the weight as well. $3$ keeps the speed the same all the way round. $5$ adds the $4mg$ from the fall but forgets that the weight changes sides, which is worth another $2mg$. The difference between bottom and top is always $6mg$."
+  },
+  {
+   "l": "b0-5-1",
+   "q": "A U-tube has one narrow arm, of cross-section $1.0\\ \\text{cm}^{2}$, and one wide arm, of cross-section $3.0\\ \\text{cm}^{2}$. It holds some water. Oil of density $800\\ \\text{kg}\\,\\text{m}^{-3}$ is poured into the narrow arm until the oil column is $12\\ \\text{cm}$ tall. It does not reach the bend. By how much does the water in the wide arm rise?",
+   "o": [
+    "$2.4\\ \\text{cm}$",
+    "$3.2\\ \\text{cm}$",
+    "$4.8\\ \\text{cm}$",
+    "$9.6\\ \\text{cm}$"
+   ],
+   "a": 0,
+   "y": "$12\\ \\text{cm}$ of oil presses like $0.8\\times12=9.6\\ \\text{cm}$ of water, so the water levels must come to differ by $9.6\\ \\text{cm}$. Water is only moved across, so if it rises $x$ in the wide arm it falls $3x$ in the narrow one. Then $4x=9.6$ and $x=2.4\\ \\text{cm}$. $4.8\\ \\text{cm}$ is right for equal arms, $9.6\\ \\text{cm}$ is the difference in level, and $3.2\\ \\text{cm}$ divides by $3$ and forgets that the wide side moves too."
+  },
+  {
+   "l": "b0-5-2",
+   "q": "A mass hangs at rest from a light spring in a lift that is standing still. The lift then accelerates upwards at a steady $2.0\\ \\text{m}\\,\\text{s}^{-2}$, and the mass settles again relative to the lift. The spring obeys Hooke's law. By how much is the energy stored in the spring now greater? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$10\\%$",
+    "$20\\%$",
+    "$40\\%$",
+    "$44\\%$"
+   ],
+   "a": 3,
+   "y": "The spring must now give $m(g+a)=12m$ instead of $10m$, so force and extension are both $1.2$ times as large. Energy goes as the square of the extension: $1.2^2=1.44$, which is $44\\%$ more. $20\\%$ is the rise in the force. $40\\%$ doubles it, a rule that is good only for small percentages: here it loses the last $0.2^2$. $10\\%$ halves the $20\\%$ because there is a half in $\\tfrac12kx^2$."
+  },
+  {
+   "l": "b0-6-1",
+   "q": "A sealed box has three terminals, P, Q and S. Inside, three resistors are joined at one hidden point, and the other end of each goes to its own terminal. With the third terminal left free, an ohmmeter reads $3.0\\ \\Omega$ between P and Q, $4.0\\ \\Omega$ between Q and S, and $5.0\\ \\Omega$ between P and S. What is the resistor joined to P?",
+   "o": [
+    "$1.0\\ \\Omega$",
+    "$2.0\\ \\Omega$",
+    "$3.0\\ \\Omega$",
+    "$4.0\\ \\Omega$"
+   ],
+   "a": 1,
+   "y": "No current flows to the free terminal, so each reading is two resistors in series: $p+q=3$, $q+s=4$, $p+s=5$. Add the two readings that contain $p$ and take away the one that does not: $2p=3+5-4=4$, so $p=2.0\\ \\Omega$. Then $q=1.0\\ \\Omega$ and $s=3.0\\ \\Omega$, which are the tempting wrong choices, and they check with $q+s=4$. $4.0\\ \\Omega$ forgets to halve $2p$."
+  },
+  {
+   "l": "b0-6-2",
+   "q": "A battery of EMF $12\\ \\text{V}$ has internal resistance. With one resistor connected to it, its terminal p.d. is $9.0\\ \\text{V}$. A second resistor, identical to the first, is now connected in parallel with the first. What is the terminal p.d.?",
+   "o": [
+    "$4.5\\ \\text{V}$",
+    "$6.0\\ \\text{V}$",
+    "$7.2\\ \\text{V}$",
+    "$9.0\\ \\text{V}$"
+   ],
+   "a": 2,
+   "y": "At first $9.0\\ \\text{V}$ is across $R$ and $3.0\\ \\text{V}$ across $r$, so $R=3r$. Two in parallel make $1.5r$. The terminals get $\\dfrac{1.5}{1.5+1}=0.6$ of the EMF: $7.2\\ \\text{V}$. $6.0\\ \\text{V}$ doubles the lost volts from $3.0\\ \\text{V}$ to $6.0\\ \\text{V}$, as if the current doubled, but the falling p.d. keeps it from doing so. $4.5\\ \\text{V}$ halves the p.d. and $9.0\\ \\text{V}$ treats the battery as ideal."
+  },
+  {
+   "l": "b0-6-3",
+   "q": "An empty capacitor is charged through a $2.0\\ \\text{k}\\Omega$ resistor by an ideal $12\\ \\text{V}$ battery. At what rate is energy being stored in the capacitor at the moment when the p.d. across it is $8.0\\ \\text{V}$?",
+   "o": [
+    "$8.0\\ \\text{mW}$",
+    "$16\\ \\text{mW}$",
+    "$24\\ \\text{mW}$",
+    "$32\\ \\text{mW}$"
+   ],
+   "a": 1,
+   "y": "The resistor has the rest of the voltage, $12-8=4.0\\ \\text{V}$, so the current is $4.0/2000=2.0\\ \\text{mA}$. The same current flows into the capacitor, which takes in energy at $VI=8.0\\times2.0=16\\ \\text{mW}$. $24\\ \\text{mW}$ is what the battery gives and $8.0\\ \\text{mW}$ is the heat in the resistor: $16+8=24$ is the check. $32\\ \\text{mW}$ puts $8.0\\ \\text{V}$ across the resistor. The capacitance is not needed."
+  },
+  {
+   "l": "b0-7-1",
+   "q": "A tube $0.85\\ \\text{m}$ long is open at both ends. Then one end is covered. Sound travels at $340\\ \\text{m}\\,\\text{s}^{-1}$, and the small end corrections can be ignored. Which of these notes makes the tube resonate when one end is covered, but not when both are open?",
+   "o": [
+    "$150\\ \\text{Hz}$",
+    "$200\\ \\text{Hz}$",
+    "$500\\ \\text{Hz}$",
+    "$600\\ \\text{Hz}$"
+   ],
+   "a": 2,
+   "y": "Open at both ends, half a wavelength fits: $f=340/1.7=200\\ \\text{Hz}$, and every multiple, $200,400,600$ Hz. Covered at one end, a quarter fits: $340/3.4=100\\ \\text{Hz}$, and only the odd multiples, $100,300,500$ Hz. So $500\\ \\text{Hz}$ needs the cover. $200\\ \\text{Hz}$ and $600\\ \\text{Hz}$ are notes of the open tube. $150\\ \\text{Hz}$ is in neither list: it is half way between two notes, where nothing resonates."
+  },
+  {
+   "l": "b0-7-2",
+   "q": "A long rectangular block of clear material stands in air. Light enters through the small flat end face, at any angle at all, and then meets one of the long side faces, which are at right angles to the end face. What is the least refractive index for which none of this light can leave through a side face?",
+   "o": [
+    "$1.15$",
+    "$1.41$",
+    "$1.73$",
+    "$2.00$"
+   ],
+   "a": 1,
+   "y": "The worst ray enters almost along the end face. It is refracted to the critical angle $c$, and because the faces are at right angles it meets the side at $90^\\circ-c$. For total reflection $90^\\circ-c$ must be at least $c$, so $c$ is at most $45^\\circ$ and $n=1/\\sin45^\\circ=1.41$. $2.00$ and $1.15$ belong to critical angles of $30^\\circ$ and $60^\\circ$: the first is more than is needed, the second lets light out. $1.73$ would also work but is not the least."
+  },
+  {
+   "l": "b0-7-3",
+   "q": "Light of one wavelength falls at right angles on two gratings in turn. Grating P has $300$ lines per millimetre. The third-order beam of P comes out at the same angle as the second-order beam of grating Q. How many lines per millimetre does Q have?",
+   "o": [
+    "$150$",
+    "$200$",
+    "$300$",
+    "$450$"
+   ],
+   "a": 3,
+   "y": "With $N$ lines per metre, $d\\sin\\theta=n\\lambda$ becomes $\\sin\\theta=nN\\lambda$. The same angle and the same light mean the same $nN$: $3\\times300=2N$, so $N=450$. Sense check: Q gets there in a lower order, so it must spread the light more and have *more* lines. That kills $150$, $200$ and $300$ at once. $200$ is the ratio $\\tfrac23$ upside down."
+  },
+  {
+   "l": "b0-7-1",
+   "q": "A small loudspeaker sends sound out equally in all directions. At $2.0\\ \\text{m}$ from it the amplitude of the sound is $A$. Its power is now made four times as large. What is the amplitude at $6.0\\ \\text{m}$?",
+   "o": [
+    "$\\tfrac29A$",
+    "$\\tfrac49A$",
+    "$\\tfrac23A$",
+    "$\\tfrac43A$"
+   ],
+   "a": 2,
+   "y": "Intensity goes as power over distance squared: $4\\times\\tfrac19=\\tfrac49$ of the first. Amplitude goes as the square root of intensity, so it is $\\tfrac23A$. Faster: amplitude goes as $\\sqrt P/r$, and $2\\times\\tfrac13=\\tfrac23$. $\\tfrac49A$ stops at the intensity. $\\tfrac43A$ takes the amplitude as proportional to the power, and $\\tfrac29A$ takes the root of the power but leaves the distance squared."
+  },
+  {
+   "l": "b0-8-1",
+   "q": "Light of frequency $f$ falls on a metal and frees electrons with kinetic energy up to $0.50\\ \\text{eV}$. With light of frequency $1.5f$ the greatest kinetic energy is $2.0\\ \\text{eV}$. What is the work function of the metal?",
+   "o": [
+    "$1.5\\ \\text{eV}$",
+    "$2.5\\ \\text{eV}$",
+    "$3.0\\ \\text{eV}$",
+    "$4.5\\ \\text{eV}$"
+   ],
+   "a": 1,
+   "y": "The photon energy rises by half of $hf$, and all of the extra goes to the electrons: $0.5hf=2.0-0.50=1.5\\ \\text{eV}$, so $hf=3.0\\ \\text{eV}$. The work function is what the electron does not keep: $3.0-0.50=2.5\\ \\text{eV}$. Check: $4.5-2.5=2.0$. $1.5\\ \\text{eV}$ is the difference of the kinetic energies, and $3.0\\ \\text{eV}$ and $4.5\\ \\text{eV}$ are the two photon energies."
+  },
+  {
+   "l": "b0-8-1",
+   "q": "An electron and a proton have the same kinetic energy, and both are slow compared with light. The mass of a proton is $1840$ times the mass of an electron. About how many times the de Broglie wavelength of the proton is that of the electron?",
+   "o": [
+    "$\\tfrac{1}{43}$",
+    "$1$",
+    "$43$",
+    "$1840$"
+   ],
+   "a": 2,
+   "y": "$\\lambda=h/p$ and, for a fixed kinetic energy, $p=\\sqrt{2mE}$. So $\\lambda$ goes as $1/\\sqrt m$, and the light electron has the longer wave by $\\sqrt{1840}$. As $40^2=1600$ and $45^2=2025$, that is about $43$. $1840$ would be right for equal *speeds*, where $p$ goes as $m$. $1$ would need equal momenta, and $\\tfrac1{43}$ gives the longer wave to the heavy particle."
+  },
+  {
+   "l": "b0-8-2",
+   "q": "In the first hour after a radioactive sample is made, $6000$ of its nuclei decay. The half-life is $30\\ \\text{minutes}$ and the product is stable. About how many nuclei will have decayed in all when the sample has died away completely?",
+   "o": [
+    "$8000$",
+    "$9000$",
+    "$12\\,000$",
+    "$24\\,000$"
+   ],
+   "a": 0,
+   "y": "One hour is two half-lives, which leaves a quarter, so the $6000$ decays are three quarters of all the nuclei: $6000\\div\\tfrac34=8000$. Check: $4000+2000=6000$ in the first hour, and $2000$ are left. $12\\,000$ treats the hour as one half-life and $24\\,000$ takes $6000$ as the quarter that is left. $9000$ adds half as many again, but the second hour brings only a quarter as many as the first."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A balloon of total mass $600\\ \\text{kg}$ sinks at a steady speed. The upthrust on it is $5800\\ \\text{N}$ and does not change. How much sand must be thrown out so that it rises at the same steady speed? The air drag depends only on the speed. Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$10\\ \\text{kg}$",
+    "$20\\ \\text{kg}$",
+    "$40\\ \\text{kg}$",
+    "$80\\ \\text{kg}$"
+   ],
+   "a": 2,
+   "y": "Sinking steadily, drag acts upwards: $6000=5800+D$, so $D=200\\ \\text{N}$. Rising at the same speed the drag has the same size but acts downwards: weight $=5800-200=5600\\ \\text{N}$, a mass of $560\\ \\text{kg}$, so $40\\ \\text{kg}$ goes overboard. $20\\ \\text{kg}$ only makes the weight equal to the upthrust, and the balloon comes to rest. The drag changes sides, so its effect counts twice. $10\\ \\text{kg}$ halves where it should double, and $80\\ \\text{kg}$ doubles twice."
+  },
+  {
+   "l": "b0-4-1",
+   "q": "An upright cylindrical tank is full of water to the brim. A pump empties it by lifting the water just over the rim. How many times as much useful work does it do on the lower half of the water as on the upper half?",
+   "o": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "a": 2,
+   "y": "Use the average lift of each half. If the depth is $H$, the middle of the upper half is $\\tfrac14H$ below the rim and the middle of the lower half is $\\tfrac34H$ below it. The masses are equal, so the work is in the ratio $3$. $2$ compares the tops or the bottoms of the halves, not their middles. $4$ is the whole tank compared with the upper half, and $1$ forgets that the lower water has further to go."
+  },
+  {
+   "l": "b0-6-1",
+   "q": "A heater is a uniform wire connected across an ideal supply. It gives power $P$. The wire is cut into three equal pieces, and two of them are connected side by side, in parallel, across the same supply. The resistance of the material does not change as it warms. What is the power now?",
+   "o": [
+    "$9P$",
+    "$6P$",
+    "$3P$",
+    "$\\tfrac32P$"
+   ],
+   "a": 1,
+   "y": "Each piece has $\\tfrac13R$, and at the same voltage $V^2/R$ makes it give $3P$. In parallel each piece gets the full voltage, so two of them give $6P$. Counting the power piece by piece is quicker than finding the joint resistance of $\\tfrac16R$. $3P$ is one piece alone, $9P$ uses all three pieces, and $\\tfrac32P$ puts the two pieces end to end."
+  },
+  {
+   "l": "b0-2-1",
+   "q": "The waves made by a ship of length $L$ at speed $v$ have the same pattern for every ship of the same shape with the same value of $v^2/(gL)$. A ship $100\\ \\text{m}$ long will sail at $10\\ \\text{m}\\,\\text{s}^{-1}$. At what speed should a model $4.0\\ \\text{m}$ long be towed to make the same pattern?",
+   "o": [
+    "$0.40\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$2.0\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$10\\ \\text{m}\\,\\text{s}^{-1}$",
+    "$50\\ \\text{m}\\,\\text{s}^{-1}$"
+   ],
+   "a": 1,
+   "y": "$v^2/(gL)$ stays the same, so $v$ goes as $\\sqrt L$. The model is $\\tfrac1{25}$ of the length, so it needs $\\tfrac15$ of the speed: $2.0\\ \\text{m}\\,\\text{s}^{-1}$. $0.40\\ \\text{m}\\,\\text{s}^{-1}$ scales the speed with the length itself and forgets the square. $10\\ \\text{m}\\,\\text{s}^{-1}$ keeps the speed and lets $v^2/(gL)$ grow by $25$. $50\\ \\text{m}\\,\\text{s}^{-1}$ multiplies by $5$ where it should divide, and no model tank is towed that fast."
+  }
+ ]
+}

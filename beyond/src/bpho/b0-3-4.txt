@@ -1,0 +1,160 @@
+== b0-3-4
+S: A body is in balance when the forces on it add to zero *and* their turning effects add to zero. The whole skill is choosing the point to take moments about, because a good choice wipes out the forces you do not want to know. With it come beams, ladders, mobiles, odd shapes hanging from nails, and the question of whether a crate slides or falls over. We use $g = 10\ \text{m s}^{-2}$, and triangles with sides 3, 4, 5, as Round 0 has no calculator.
+<<<
+## Cut a broom at its balance point
+Balance a broom across one finger. The balance point is close to the brush. Now saw it in two exactly there and put the pieces on a pair of scales. Are they the same weight?
+Most people say yes, since it balanced. In fact the short piece with the brush is clearly heavier. Balance never meant equal weights. It meant equal *turning effects*: a large weight close to the finger on one side, a small weight far away on the other.
+Put in some numbers. A uniform handle $1.2\ \text{m}$ long has mass $0.5\ \text{kg}$, and a small heavy head of $0.5\ \text{kg}$ sits at one end. The two centres of mass are $0.6\ \text{m}$ apart and the masses are equal, so the broom balances half way between them, $0.3\ \text{m}$ from the head. Cut there. The head piece has $0.5 + 0.125 = 0.625\ \text{kg}$ and the other piece only $0.375\ \text{kg}$.
+## The moment of a force
+!def Moment | The turning effect of a force about a point: the size of the force times the *perpendicular* distance from the point to the line along which the force acts. Unit: N m.
+!fig {"t":"draw","h":245,"e":["line 90 85 390 85 ink","disc 90 85 7 ink","arrow 390 85 458 46 red","text 440 31 red |F","dash 390 85 139 230 red","dash 90 85 165 215 blue","text 84 161 blue |d","text 240 67 ink |L","arc 390 85 44 180 210 dim","text 326 101 dim |30°","path 156 199 170 191 180 206 dim"]} | A force $F$ at $30^\circ$ to a spanner of length $L$. Slide the force back along its own line and the perpendicular distance from the bolt is $d = L\sin 30^\circ$.
+There are three equal ways to see it. Use whichever is quickest.
+- The whole force times the perpendicular distance: $F \times L\sin\theta$.
+- The part of the force at right angles to the arm, times the whole arm: $F\sin\theta \times L$.
+- Slide the force along its own line to any handy place first. That never changes a moment.
+A force whose line passes *through* the point has no moment about it at all. That sounds like a small remark. It is the most useful sentence in this lecture.
+### Worked example 1: a slanted pull
+A spanner is $0.30\ \text{m}$ long. You pull its end with $40\ \text{N}$ at $30^\circ$ to the handle. Find the moment about the bolt.
+Perpendicular distance: $0.30\sin30^\circ = 0.15\ \text{m}$.
+Moment: $40\times0.15 = 6\ \text{N m}$, half of what a pull at right angles would give.
+The options $12\ \text{N m}$ (no angle used) and about $10\ \text{N m}$ (cosine in place of sine) will be waiting for you. To choose, imagine the angle shrinking to zero. You would be pulling along the handle, with no turning at all, so it must be the sine.
+## Couples
+!def Couple | Two forces, equal and opposite, along different parallel lines. They have no resultant force, only a turning effect, and its moment is *one* of the forces times the perpendicular distance between their lines.
+Two hands on a steering wheel make a couple. Its moment is the same about every point, so there is no need to choose a pivot. The common slip is to add both forces first and get double.
+## The two conditions, and the point you choose
+!key A rigid body at rest needs both: the forces add to zero in every direction, **and** the moments about any one point add to zero. If the forces already balance and the moments balance about one point, they balance about every point.
+"Any point" is your freedom. Every unknown force whose line passes through your point drops out. So put the point where the forces you do *not* want meet: a hinge, a support, the foot of a ladder.
+The weight of a body acts as if it were all at the **centre of mass**, at the middle of anything uniform.
+### Worked example 2: who carries more?
+A uniform plank $6\ \text{m}$ long and of weight $200\ \text{N}$ lies on supports A and B at its two ends. A $600\ \text{N}$ person stands $1.5\ \text{m}$ from A. Find both support forces.
+Moments about A remove $R_A$: $R_B\times6 = 200\times3 + 600\times1.5 = 1500$, so $R_B = 250\ \text{N}$.
+Forces up and down: $R_A = 800 - 250 = 550\ \text{N}$.
+**Faster**: share out each load in turn. The plank's weight is in the middle, so each support takes $100\ \text{N}$. The person is a quarter of the way along, so A takes three quarters of $600\ \text{N}$ and B takes one quarter: $450$ and $150$. Add them up: $550$ and $250$. That is a fifteen-second answer.
+!key A load on a beam with two supports is shared in the inverse ratio of its distances from them. The nearer support takes the bigger share.
+### Worked example 3: walking off the end
+A uniform plank $4\ \text{m}$ long and of weight $300\ \text{N}$ rests on a support A at its left end and a support B $3\ \text{m}$ from A. A $600\ \text{N}$ person walks past B towards the free end. How far beyond B can they go?
+!fig {"t":"draw","h":240,"e":["box 40 104 400 12 gold","poly 40 118 28 142 52 142 ink","text 40 158 ink |A","poly 340 118 328 142 352 142 ink","text 340 158 ink |B","arrow 240 116 240 182 red","text 240 198 red |300 N","arrow 390 40 390 102 red","text 390 26 red |600 N","both 240 80 340 80 blue |1 m","dash 340 60 340 104 dim","both 340 222 390 222 blue","text 366 206 blue |x","dash 390 118 390 226 dim"]} | At the moment of tipping the plank has just left A, so only B holds it up.
+At the moment of tipping, the plank is just leaving A, so $R_A = 0$. A support can push but it cannot pull.
+Take moments about B. The plank's weight acts $2\ \text{m}$ from A, which is $1\ \text{m}$ from B: $300\times1 = 600\times x$.
+So $x = 0.5\ \text{m}$, only half way along the overhang. At that moment B carries all $900\ \text{N}$.
+!exam "On the point of tipping", "about to lose contact" and "just lifts" all mean the same: one support force is zero. Write that down first and the question is one line long.
+## Mobiles: start from the bottom
+A hanging mobile is a set of small see-saws. Each rod balances about its own string, and each string carries everything below it. So solve the lowest rod first and work upwards.
+### Worked example 4: a two-storey mobile
+The rods and strings are light. The lower rod is $30\ \text{cm}$ long and carries $4\ \text{N}$ and $2\ \text{N}$ at its ends. It hangs from the left end of the upper rod, $10\ \text{cm}$ from the top string. Where is the lower rod's string, and what weight $X$ hangs on the right end, $15\ \text{cm}$ from the top string?
+!fig {"t":"draw","h":270,"e":["line 200 14 300 14 ink","line 250 14 250 60 ink","line 170 60 370 60 gold","line 170 60 170 140 ink","line 90 140 330 140 gold","line 90 140 90 180 ink","line 330 140 330 180 ink","box 70 180 40 40 blue |4 N","box 314 180 32 32 blue |2 N","line 370 60 370 92 ink","box 352 92 38 38 red |X","text 210 44 dim |10 cm","text 310 44 dim |15 cm","text 128 124 dim |10 cm","text 246 124 dim |20 cm"]} | Each rod is balanced about its own string. The string at the upper left carries $6\ \text{N}$.
+Lower rod: the distances are in the inverse ratio of the weights, $1 : 2$, and add up to $30\ \text{cm}$. So the string is $10\ \text{cm}$ from the $4\ \text{N}$ and $20\ \text{cm}$ from the $2\ \text{N}$.
+Its string carries $4 + 2 = 6\ \text{N}$.
+Upper rod, about the top string: $6\times10 = X\times15$, so $X = 4\ \text{N}$.
+The top string carries $6 + 4 = 10\ \text{N}$.
+## Centres of mass of odd shapes
+Cut the shape into pieces whose centres you know, and take the average of the positions, weighted by mass. For a uniform sheet use area in place of mass.
+$$\bar x = \frac{m_1x_1 + m_2x_2 + \dots}{m_1 + m_2 + \dots}$$
+Use symmetry first: the centre of mass lies on every line of symmetry. A hole counts as a piece of *negative* mass.
+### Worked example 5: an L made of squares
+An L is made of three equal squares of side $6\ \text{cm}$ cut from one sheet. How far is its centre of mass from the two long outer edges? It is then hung from a nail at the end of one arm, at the outer corner. What angle does the long edge make with the vertical?
+!fig {"t":"draw","h":205,"e":["poly 150 165 290 165 290 95 220 95 220 25 150 25 blue","dash 220 95 220 165 dim","dash 150 95 220 95 dim","disc 185 130 4 dim","disc 255 130 4 dim","disc 185 60 4 dim","disc 208 107 7 red","arrow 330 65 218 105 red","text 388 57 red |centre of mass","disc 150 25 6 ink","text 120 13 ink |nail","dash 150 25 208 107 gold","both 150 185 220 185 dim","text 185 199 dim |6 cm","both 130 25 130 165 dim","text 98 95 dim |12 cm"]} | Three equal squares. The centre of mass is the average of their three centres, 5 cm from each long outer edge.
+Measure from the outer corner of the L. The centres of the squares are at $(3, 3)$, $(9, 3)$ and $(3, 9)$, in cm.
+Average: $\bar x = \dfrac{3 + 9 + 3}{3} = 5\ \text{cm}$, and by symmetry $\bar y = 5\ \text{cm}$.
+Check with negative mass: a full $12\ \text{cm}$ square is $4$ squares at $6$, less one square at $9$. So $\dfrac{4\times6 - 9}{3} = 5$. Good.
+Hanging: the only forces are the weight and the push of the nail. Two forces balance only if they are in one line, so **the centre of mass hangs straight below the nail**.
+From the nail, at $(0, 12)$, the centre of mass is $5$ across and $12 - 5 = 7$ along the edge. So $\tan\phi = \tfrac57$.
+## Three forces must meet
+!thm Three-force rule | If exactly three forces that are not parallel keep a body in balance, their lines meet at one point.
+The reason is short. Two of the lines meet somewhere. About that point those two forces have no moment. So the third can have none either, and its line must pass through the same point.
+It gives you directions for nothing. Draw the two lines you know, find where they cross, and the third force points there.
+### Worked example 6: a ball on a wall
+A smooth ball of weight $40\ \text{N}$ hangs on a string fixed to a smooth wall, resting against the wall. The string makes an angle $\theta$ with the wall, where $\sin\theta = 0.6$. Find the tension and the push of the wall.
+!fig {"t":"draw","h":300,"e":["line 120 20 120 285 ink","ring 190 200 70 blue","dash 120 107 190 200 dim","arrow 190 200 130 120 green","text 178 156 green |T","arrow 190 200 190 284 red","text 212 276 red |W","arrow 190 200 250 200 gold","text 236 184 gold |N","arrow 350 70 350 190 red","text 328 132 red |W","arrow 350 190 440 190 gold","text 396 208 gold |N","arrow 440 190 350 70 green","text 412 118 green |T"]} | All three lines pass through the centre of the ball. Placed tip to tail the forces make a closed triangle, here 3, 4, 5.
+The weight and the wall's push both pass through the centre of the ball. So the string's line must too.
+Up and down: $T\cos\theta = 40$, and $\cos\theta = 0.8$, so $T = 50\ \text{N}$.
+Across: $N = T\sin\theta = 30\ \text{N}$.
+At a glance: the forces form a triangle with sides in the ratio $3 : 4 : 5$, and the $4$ is $40\ \text{N}$. Done.
+## A ladder in one line
+Against a *smooth* wall the wall can only push straight out. Then there are four forces: the weight $W$, the floor's normal force $R$, the friction $F$ at the foot, and the wall's push $S$. Up and down, $R = W$. Across, $F = S$. Moments about the foot remove both floor forces at once.
+### Worked example 7: a 3, 4, 5 ladder
+A uniform ladder $5\ \text{m}$ long and of weight $240\ \text{N}$ leans on a smooth wall. Its foot is $3\ \text{m}$ from the wall. Find the friction at the foot and the least coefficient of friction that will hold it.
+The top is $4\ \text{m}$ up. The weight acts half way along, so its line is $1.5\ \text{m}$ from the foot.
+Moments about the foot: $S\times4 = 240\times1.5$, so $S = 90\ \text{N}$.
+Friction: $F = S = 90\ \text{N}$, towards the wall.
+Normal force: $R = 240\ \text{N}$, so $\mu \ge \dfrac{90}{240} = 0.375$.
+!warn The normal force of the floor is the *whole* weight. A smooth wall pushes sideways and cannot hold anything up, however much it feels as if the wall and the floor should share the load.
+## Slide or fall over?
+A block on a slope stays on its base as long as the vertical line through its centre of mass passes through the base. When that line reaches the lower edge it is about to go.
+!fig {"t":"draw","h":240,"e":["poly 40 220 400 220 400 40","poly 180 150 233.7 123.2 180 15.9 126.3 42.7 blue","dash 206.9 136.6 153.1 29.3 dim","disc 180 83 5 red","arrow 180 83 180 206 red","text 202 196 red |W","text 222 150 ink |b","text 138 106 ink |h","arc 40 220 60 0 26.6 dim |θ","disc 180 150 5 ink"]} | On the point of falling over. The weight acts through the lower edge, so $\tan\theta = b/h$.
+For a uniform block of base $b$ and height $h$ the two limits are
+$$\text{falls over when } \tan\theta = \frac bh,\qquad \text{slides when } \tan\theta = \mu.$$
+As the slope is tilted slowly, **the smaller of the two numbers happens first**. Compare $\mu$ with $b/h$ and you are finished.
+For a push $P$ at height $H$ on a level floor: it slides at $P = \mu W$, and tips about the far edge at $PH = W\times\tfrac12b$. Again the smaller push wins.
+### Worked example 8: moving a crate
+A uniform crate is $0.6\ \text{m}$ wide and $1.2\ \text{m}$ tall, weighs $300\ \text{N}$, and has $\mu = 0.4$ with the floor. (a) It stands on a board that is slowly tilted. What happens first? (b) On the level, it is pushed at its top edge. What happens? (c) How high can you push and still make it slide?
+(a) $b/h = 0.5$ and $\mu = 0.4$. The smaller is $\mu$, so it slides, when $\tan\theta = 0.4$.
+(b) Slide: $0.4\times300 = 120\ \text{N}$. Tip: $P\times1.2 = 300\times0.3$, so $P = 75\ \text{N}$. It tips first.
+(c) Both at once: $120\times H = 90$, so $H = 0.75\ \text{m}$. Push below that and it slides.
+Notice that (a) and (b) disagree about the same crate. *How* the force is applied matters, so never decide from the shape alone.
+!exam In Round 0 a statics question is usually one equation. Before writing it, name the point you take moments about and say which forces vanish there. Then use proportion. "Twice as far, half the force" is faster than any algebra.
+### Olympiad corner
+#### Two fingers under a broom
+Hold a broom level on your two index fingers, far apart. Now bring the fingers slowly together. You might expect it to fall at some point. It never does. First one finger slides, then it sticks and the other slides, then they swap again, and they always meet exactly under the centre of mass.
+Let the fingers be $x_1$ and $x_2$ from the centre of mass. Moments about the centre of mass give $N_1x_1 = N_2x_2$. So **the finger further away carries less weight**, and with it less friction. That finger slides while the other sticks.
+As it slides in, its share of the weight grows, and its friction too. Sliding friction is a little weaker than the largest static friction, $\mu_k < \mu_s$, so it goes on past the point of equal distances. It stops when its kinetic friction reaches the other finger's limit, $\mu_kN_1 = \mu_sN_2$. With $N_1/N_2 = x_2/x_1$ that is
+$$x_1 = \frac{\mu_k}{\mu_s}\,x_2.$$
+Now it is the nearer one, it sticks, and the other finger takes its turn. Each turn brings a finger closer in the same ratio, and the centre of mass is always between them. So it cannot fall, and there is only one place for them to meet.
+### Worked example 9: counting the turns
+Fingers start $50\ \text{cm}$ and $30\ \text{cm}$ from the centre of mass, and $\mu_k/\mu_s = 0.8$. Which finger moves first, and where does it stop? Where does the other stop?
+The one at $50\ \text{cm}$ carries less, so it moves first.
+It stops at $0.8\times30 = 24\ \text{cm}$.
+Then the one at $30\ \text{cm}$ moves, and stops at $0.8\times24 = 19.2\ \text{cm}$.
+Then the first again, to $0.8\times19.2 \approx 15.4\ \text{cm}$, and so on towards zero.
+!note To find the centre of mass of anything long, a fishing rod, a hockey stick or a broom, no measuring is needed. Two fingers will do.
+!key Statics in four questions. Which body? Which point kills the forces I do not want? Is some force zero, because it is about to tip? Do three forces meet?
+>>>
+F: $\text{moment} = F \times d_\perp = FL\sin\theta$ :: $\theta$ between the force and the arm
+F: $\text{couple} = F \times d$ :: one of the two forces, times the distance between their lines
+F: $\bar x = \dfrac{m_1x_1 + m_2x_2 + \dots}{m_1 + m_2 + \dots}$ :: centre of mass; area in place of mass for a uniform sheet
+F: $\dfrac{R_A}{R_B} = \dfrac{d_B}{d_A}$ :: one load on two supports, at distances $d_A$ and $d_B$ from them
+F: $\tan\theta = \dfrac bh$ (falls over), $\tan\theta = \mu$ (slides) :: block on a tilted board; the smaller comes first
+F: $H = \dfrac{b}{2\mu}$ :: pushed above this height a uniform crate tips before it slides
+W: Using the distance along the arm in place of the perpendicular distance to the line of the force.
+W: Thinking that a balance point divides the *mass* in half. It balances the moments.
+W: Keeping both support forces when a beam is about to tip. One of them is zero, as a support cannot pull.
+W: Letting a smooth wall hold up part of a ladder's weight. It only pushes sideways.
+W: Adding both forces of a couple before multiplying by the distance.
+C: [1] A $20\ \text{N}$ force acts at the end of a spanner $0.50\ \text{m}$ long, at $30^\circ$ to the handle. Its moment about the other end is | $10\ \text{N m}$ | *$5.0\ \text{N m}$ | $8.7\ \text{N m}$ | $40\ \text{N m}$ | The perpendicular distance is $0.50\sin30^\circ = 0.25\ \text{m}$, and $20\times0.25 = 5.0\ \text{N m}$. The $8.7$ uses the cosine and $10$ ignores the angle.
+C: [1] Two forces of $8\ \text{N}$ act in opposite directions along parallel lines $0.5\ \text{m}$ apart. Together they give | *$4\ \text{N m}$ and no resultant force | $8\ \text{N m}$ and no resultant force | $4\ \text{N m}$ and a resultant of $16\ \text{N}$ | no moment and no resultant force | A couple: one force times the distance between the lines, $8\times0.5 = 4\ \text{N m}$, and the forces cancel. $8\ \text{N m}$ counts both forces.
+C: [1] A broom balances on one finger, which is nearer to the brush than to the end of the handle. It is cut in two at the balance point. Which piece is heavier? | the long handle piece | neither, they are equal | *the piece with the brush | it depends on the length of the handle | The moments are equal, not the weights. The mass of the brush piece is closer to the finger, so there must be more of it.
+C: [1] A child of weight $300\ \text{N}$ sits $2.0\ \text{m}$ from the pivot of a see-saw. A child of weight $400\ \text{N}$ balances it by sitting on the other side at a distance of | $1.0\ \text{m}$ | $2.0\ \text{m}$ | $2.7\ \text{m}$ | *$1.5\ \text{m}$ | $300\times2.0 = 400\times d$ gives $d = 1.5\ \text{m}$. The heavier child must be nearer, so $2.0$ and $2.7$ go at once.
+C: [1] A plank rests on supports A and B at its ends. A person walks from A to the middle. Meanwhile the *sum* of the two support forces | falls | *stays the same | rises | falls, then rises | The sum balances the total weight, and that does not change. Only the way it is shared changes.
+N: [2] A uniform plank $6\ \text{m}$ long and of weight $100\ \text{N}$ rests on supports A and B at its ends. A $300\ \text{N}$ load is $2\ \text{m}$ from A. Find the force at A in N. = 250 ~ 1
+C: [2] A uniform trapdoor of weight $W$ is hinged along one edge. It is held horizontal by a vertical rope at the opposite edge. The tension in the rope is | *$\tfrac12W$ | $W$ | $2W$ | $\tfrac14W$ | About the hinge the weight acts at half the width and the rope at the full width, so the rope needs half the force. The hinge carries the other half.
+C: [2] A uniform rod hangs at rest and horizontal from two strings, one at each end. The left string makes $40^\circ$ with the vertical. The angle of the right string to the vertical is | $0^\circ$ | $50^\circ$ | *$40^\circ$ | $20^\circ$ | There are three forces, so their lines meet. The weight's line is the vertical through the middle, so the strings cross above the middle and the picture is symmetrical.
+C: [2] A light rod $60\ \text{cm}$ long carries $6\ \text{N}$ at one end and $3\ \text{N}$ at the other. It hangs level from one string. How far is the string from the $6\ \text{N}$ end? | $15\ \text{cm}$ | $30\ \text{cm}$ | $40\ \text{cm}$ | *$20\ \text{cm}$ | The distances are in the ratio $1 : 2$ and add up to $60\ \text{cm}$, with the heavier load nearer. $40\ \text{cm}$ is the distance from the other end.
+C: [2] A uniform plank $4\ \text{m}$ long and of weight $200\ \text{N}$ rests on a support at its left end and on another $1\ \text{m}$ from its right end. How far past the second support can a $400\ \text{N}$ person walk before it tips? | $0.25\ \text{m}$ | *$0.50\ \text{m}$ | $0.75\ \text{m}$ | $1.0\ \text{m}$ | The plank's centre is $1\ \text{m}$ from the second support, so $200\times1 = 400x$ and $x = 0.50\ \text{m}$. At that moment the left support carries nothing.
+N: [2] A uniform metre rule of mass $100\ \text{g}$ is pivoted at its $30\ \text{cm}$ mark. What mass, in g, hung at the $5\ \text{cm}$ mark keeps it level? = 80 ~ 0.5
+C: [2] Three equal squares of side $6\ \text{cm}$ form a uniform L. How far is its centre of mass from each long outer edge? | $4.0\ \text{cm}$ | $4.5\ \text{cm}$ | *$5.0\ \text{cm}$ | $6.0\ \text{cm}$ | The centres are at $3$, $9$ and $3\ \text{cm}$ from an edge, and the average is $5.0\ \text{cm}$. $6.0$ would be right for the full square.
+C: [2] A uniform ladder of weight $W$ leans on a smooth wall with its foot on a rough floor. The normal force of the floor on the ladder is | *$W$ | $\tfrac12W$ | between $\tfrac12W$ and $W$ | more than $W$ | The smooth wall only pushes sideways, so the floor alone holds the ladder up. The angle makes no difference to this.
+C: [2] A uniform block with a base $0.30\ \text{m}$ long and a height of $0.50\ \text{m}$ stands on a board with $\mu = 0.50$. The board is tilted slowly, lifting one end of that base. What happens first? | it falls over when $\tan\theta = 0.60$ | it falls over when $\tan\theta = 0.50$ | it slides when $\tan\theta = 0.60$ | *it slides when $\tan\theta = 0.50$ | It slides at $\tan\theta = \mu = 0.50$ and would fall over at $\tan\theta = b/h = 0.60$. The smaller comes first.
+C: [3] A uniform crate $1.0\ \text{m}$ wide weighs $400\ \text{N}$ and stands on a level floor with $\mu = 0.60$. A horizontal push at a height of $1.0\ \text{m}$ is slowly increased. The crate | slides at $240\ \text{N}$ | *tips at $200\ \text{N}$ | tips at $400\ \text{N}$ | slides at $200\ \text{N}$ | It tips when $P\times1.0 = 400\times0.50$, so at $200\ \text{N}$, before the push reaches the $240\ \text{N}$ needed to slide it. $400\ \text{N}$ uses the full width.
+C: [3] A picture of weight $W$ hangs from a nail by a cord. Each half of the cord makes $30^\circ$ with the horizontal. The tension in the cord is | *$W$ | $\tfrac12W$ | $\dfrac{W}{\sqrt3}$ | $2W$ | Two halves lift: $2T\sin30^\circ = W$, so $T = W$. $\tfrac12W$ would need vertical cords, and $W/\sqrt3$ uses the cosine.
+C: [3] A uniform wire is bent in the middle into a right angle, with two arms of length $L$. How far is its centre of mass from the corner? | $0.25L$ | $0.50L$ | *$0.35L$ | $0.71L$ | The arms have centres $\tfrac12L$ along each arm. Half way between them is $\tfrac14L$ along each direction, and $\sqrt2\times\tfrac14L = 0.35L$. It lies outside the wire.
+N: [3] A light rod $50\ \text{cm}$ long hangs level from one string. A weight of $2\ \text{N}$ hangs at its left end, and at its right end hangs a small mobile of total weight $8\ \text{N}$. How far is the string from the right end, in cm? = 10 ~ 0.1
+C: [3] A uniform ladder $5\ \text{m}$ long and of weight $200\ \text{N}$ leans on a smooth wall with its foot $3\ \text{m}$ from the wall. The friction at the foot is | $267\ \text{N}$ | $200\ \text{N}$ | $150\ \text{N}$ | *$75\ \text{N}$ | Moments about the foot: $S\times4 = 200\times1.5$, so $S = 75\ \text{N}$, and friction balances it. $150\ \text{N}$ forgets that the weight acts half way along.
+N: [3] A uniform ladder $5\ \text{m}$ long leans on a smooth wall with its foot $3\ \text{m}$ from the wall. Find the least coefficient of friction at the floor that keeps it at rest. = 0.375 ~ 0.005
+C: [3] The wheels of a van are $2.0\ \text{m}$ apart across the van, and its centre of mass is $1.0\ \text{m}$ above the road, midway between them. It is tilted sideways on a rough ramp that stops it sliding. It tips over when the ramp is at | *$45^\circ$ | $30^\circ$ | $27^\circ$ | $63^\circ$ | It tips when the centre of mass is above the lower wheels: $\tan\theta = 1.0/1.0$. Using the full width of $2.0\ \text{m}$ gives $63^\circ$, and that ratio upside down gives $27^\circ$.
+X: [3] A uniform beam of weight $W$ rests on two supports. Its centre of mass is a distance $a$ inside one of them. A person of weight $P$ walks outwards past that support. How far past it can they go before the beam tips? (in W,a,P) = W*a/P
+Q: [3] A broom is balanced on one finger and then cut in two at the balance point. Explain, using moments, which piece is heavier.
++ balance means the moments of the two parts about the finger are equal :: moments are equal|equal moments|same moment|moments balance|turning effects
++ the centre of mass of the brush piece is closer to the finger :: closer|nearer|shorter distance|smaller distance
++ moment is weight times distance, so the brush piece must be heavier :: brush piece is heavier|brush end is heavier|brush is heavier|heavier|greater weight
+A: When the broom balances, the weights of the two parts have equal and opposite moments about the finger. The mass of the brush piece is concentrated near the finger, so its centre of mass is at a shorter distance than that of the long handle piece. Moment is weight times distance, so the piece at the shorter distance must have the greater weight. The brush piece is heavier.
+C: [4] A broom rests level on two fingers held far apart, and the fingers are slowly brought together. Where do they meet? | at the middle of the broom | wherever the broom happens to fall | *under the centre of mass | nearer the finger that moved first | The finger further from the centre of mass carries less weight and has less friction, so it is the one that slides. The centre of mass therefore stays between them until they meet.
+C: [4] A uniform L of three equal squares of side $6\ \text{cm}$ hangs freely from the outer corner at the end of one arm. The long edge through the nail makes an angle $\phi$ with the vertical, where $\tan\phi$ is | $1$ | $\tfrac{5}{12}$ | $\tfrac75$ | *$\tfrac57$ | The centre of mass is $5\ \text{cm}$ from the long edge and $12 - 5 = 7\ \text{cm}$ along it from the nail, and it hangs straight below the nail.
+X: [4] A uniform crate of width $b$ stands on a level floor, and the coefficient of friction is $k$. Below what height must it be pushed horizontally so that it slides and does not tip? (in b,k) = b/(2*k)
+Q: [4] A broom is held level on two fingers, $50\ \text{cm}$ and $30\ \text{cm}$ from its centre of mass. The fingers are slowly moved together. Explain which finger slides first, why it stops sliding, and why the broom never falls.
++ moments about the centre of mass: N₁x₁ = N₂x₂, so the further finger carries less :: N1x1|N₁x₁|moments|carries less|smaller normal|less weight|less force
++ less normal force means less friction, so the finger at 50 cm slides first :: less friction|smaller friction|50 cm|further finger|farther finger
++ as it moves in, its normal force and its friction grow :: grow|increas|gets larger|more weight|rises
++ it stops when its friction reaches the largest static friction at the other finger, which then slides :: static|limit|other finger|equal to the friction|swap
++ the centre of mass is always between the fingers, so it cannot fall :: between the fingers|always between|between them|stays between
+A: Moments about the centre of mass give $N_1x_1 = N_2x_2$, so the finger at $50\ \text{cm}$ carries the smaller normal force. Its friction is smaller too, so it slides while the other sticks. As it moves in, its share of the weight grows, and its friction grows with it. It stops when its sliding friction equals the largest static friction at the other finger, and then the other finger slides. Each finger only ever moves towards the centre of mass and stops before reaching it, so the centre of mass is always between the two fingers and the broom cannot fall.
+C: [5] A heavy roller of radius $5\ \text{cm}$ and weight $W$ touches a step $2\ \text{cm}$ high. A horizontal force is applied at the *top* of the roller, towards the step. The least force that starts to lift it over the step is | $\tfrac14W$ | *$\tfrac12W$ | $\tfrac34W$ | $\tfrac43W$ | Take moments about the edge of the step. It is $3\ \text{cm}$ below the centre, so $4\ \text{cm}$ to the side: $W\times4 = F\times(5 + 3)$, which gives $\tfrac12W$. A force at the centre would have to be $\tfrac43W$.

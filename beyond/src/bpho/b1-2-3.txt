@@ -1,0 +1,193 @@
+== b1-2-3
+S: Force is the rate at which momentum changes hands. Most problems hide this, because one lump of mass speeds up. Here the mass arrives in a stream: water on a wall, sand on a belt, gas from a rocket, a chain landing on a kitchen scale that reads three times too much. Then come collisions, which turn simple the moment you ride along with the centre of mass. At the end you will push an asteroid aside by less than a millimetre per second, and find that it can be enough.
+<<<
+## The scale that reads three times too much
+Hold a fine chain by its top end, so that the bottom just touches a kitchen scale. Let go. The links pile up, and the reading climbs. When half of the chain has landed, you would expect to read half its weight.
+It reads one and a half times the weight of the whole chain. Right up to the last link the scale shows three times the weight of what is lying on it. Then the last link lands, and the reading drops at once to the plain weight of the chain.
+!fig {"t":"chart","x":[0,1.5],"y":[0,3.4],"h":290,"lx":"time ÷ time to fall","ly":"reading ÷ weight of chain","xt":[[0.5,"0.5"],[1,"1"]],"yt":[[1,"1"],[2,"2"],[3,"3"]],"c":[{"f":"3*x^2","from":0,"to":1,"col":"t","lab":"scale reads","at":0.76,"dx":-52,"dy":-4},{"f":"x^2","from":0,"to":1,"col":"blue","dash":1,"lab":"weight on it","at":0.8,"dx":44,"dy":26},{"f":"1+0*x","from":1,"to":1.45,"col":"t"}],"v":[{"x":1,"y0":1,"y1":3}]} | The reading of the scale. It falls from three weights to one at the instant the last link stops.
+No link knows about the others. Something else is pressing on the scale besides weight, and this lesson is about that something.
+## Force is momentum per second
+Newton's second law in its full form is $F = \dfrac{dp}{dt}$. For a lump of fixed mass that is $ma$. For a stream it is better to ask: how much mass arrives each second, and by how much does the velocity of each kilogram change?
+$$F = \frac{dm}{dt}\,\Delta v$$
+!key For a steady stream: force $=$ mass per second $\times$ change of velocity. Choose the piece of stream that arrives in a time $\Delta t$, write its change of momentum, divide by $\Delta t$.
+The mass per second of a jet with density $\rho$, cross-section $A$ and speed $v$ is $\rho Av$, because a length $v\,\Delta t$ goes past in $\Delta t$. Notice what this does to the force. Water that hits a wall and runs down it loses all its speed $v$, so
+$$F = \rho Av\times v = \rho Av^2.$$
+One $v$ counts how much arrives, the other counts what each bit brings. If the water bounced straight back, $\Delta v$ would be $2v$ and so would the force be doubled.
+### Worked example 1: a hose, a wall and a trolley
+Water leaves a hose of cross-section $3.0\ \text{cm}^2$ at $25\ \text{m s}^{-1}$ and hits a wall without bouncing back. Find the force. Then find the force if the "wall" is a plate moving away at $10\ \text{m s}^{-1}$. ($\rho = 1000\ \text{kg m}^{-3}$)
+Mass per second: $\rho Av = 1000\times3.0\times10^{-4}\times25 = 7.5\ \text{kg s}^{-1}$.
+Force on the wall: $7.5\times25 = 188\ \text{N}$. That is the weight of a $19\ \text{kg}$ bag.
+Moving plate: ride on the plate. Water comes at $25 - 10 = 15\ \text{m s}^{-1}$, and the stream that catches it is $\rho A\times15 = 4.5\ \text{kg s}^{-1}$.
+Force: $4.5\times15 = 67.5\ \text{N}$. The relative speed enters twice, so $0.6$ of the speed gives $0.36$ of the force.
+### Worked example 2: the chain on the scale
+A chain of length $L$ and mass per unit length $\lambda$ falls from rest with its bottom end just touching the scale. Find the force on the scale when a length $x$ has landed.
+The top of the chain has fallen $x$ in free fall, so the links that arrive now have $v^2 = 2gx$.
+Weight of the part at rest on the scale: $\lambda xg$.
+Mass landing each second: $\lambda v$. Each kilogram loses a speed $v$, so the stopping force is $\lambda v\times v = \lambda v^2 = 2\lambda gx$.
+Total: $F = \lambda gx + 2\lambda gx = 3\lambda gx$. Three times the weight of what has landed.
+At the end $x = L$ and $F$ just reaches $3Mg$. Then nothing more arrives, and the reading is $Mg$.
+Half way, $F = \tfrac32Mg$.
+!warn The falling part does not press on anything. It is in free fall, and there is no tension in it. Do not add its weight.
+## A belt that is never done
+Sand falls straight down on a belt at $\mu$ kilograms per second. The belt moves at a constant $v$. Each kilogram has to be given a forward velocity $v$, so the belt needs a force $\mu v$ although nothing seems to speed up. Its power is
+$$P = Fv = \mu v^2.$$
+The sand gains kinetic energy at a rate of only $\tfrac12\mu v^2$. The other half is lost as the grains skid to the speed of the belt. This is the bag on the belt from the last lesson, without the bag.
+It works backwards too. Let sand leak from a hole in a truck that rolls freely. Each grain leaves with the forward speed it had, so the truck gets no push at all, and its speed stays the same. Rain that falls straight down into the truck does slow it: that rain arrives with no forward momentum.
+## Rockets
+A rocket throws gas backwards at a speed $u$ relative to itself. In a time $dt$ it throws out a mass $dm$ of gas. Stand in the frame in which the rocket is at rest at that moment. Before: nothing moves. After: gas has momentum $u\,dm$ backwards, and the rocket, of mass $m$, has gained $m\,dv$ forwards. So
+$$m\,dv = u\,dm_{\text{gas}},\qquad\text{and the thrust is}\quad T = u\,\frac{dm_{\text{gas}}}{dt}.$$
+The rocket loses what the gas takes. Write $dm$ for the change of the rocket's own mass, which is negative: $m\,dv = -u\,dm$. Divide by $m$ and add up from $m_0$ to $m$:
+$$\Delta v = u\ln\frac{m_0}{m}.$$
+!def Rocket equation | With no outside forces, a rocket that burns from mass $m_0$ to mass $m$ gains $\Delta v = u\ln(m_0/m)$. Burning fast or slowly makes no difference.
+The logarithm is bad news. To gain $u$ once, the mass must fall by a factor $e = 2.7$. To gain $2u$, by $7.4$. To gain $3u$, by $20$. Most of a launcher is fuel that is there to lift fuel.
+!fig {"t":"chart","x":[1,21],"y":[0,3.3],"h":280,"lx":"starting mass ÷ final mass","ly":"Δv ÷ u","xt":[[2.718,"2.7"],[7.389,"7.4"],[20.086,"20"]],"yt":[[1,"1"],[2,"2"],[3,"3"]],"c":[{"f":"ln(x)","from":1,"to":21,"col":"t"}],"pts":[{"x":2.718,"y":1,"col":"red","drop":1},{"x":7.389,"y":2,"col":"red","drop":1},{"x":20.086,"y":3,"col":"red","drop":1}]} | Each extra $u$ of speed multiplies the starting mass by $2.7$ again.
+Near the ground, gravity takes $g$ off the acceleration all the time the engine burns: $\Delta v = u\ln(m_0/m) - gt$. So now speed of burning does matter. Burn slowly and you spend your fuel on hovering.
+### Worked example 3: a small rocket
+A rocket has mass $500\ \text{kg}$, of which $350\ \text{kg}$ is fuel. It throws out $5.0\ \text{kg s}^{-1}$ at $2500\ \text{m s}^{-1}$ and rises vertically. Find the thrust, the first and last accelerations and the final speed. ($g = 9.81\ \text{m s}^{-2}$, no air)
+Thrust: $T = 2500\times5.0 = 12\,500\ \text{N}$, constant.
+At the start: $a = \dfrac{12\,500}{500} - 9.81 = 15.2\ \text{m s}^{-2}$.
+At the end the mass is $150\ \text{kg}$: $a = \dfrac{12\,500}{150} - 9.81 = 73.5\ \text{m s}^{-2}$. Same push, less to push.
+Burning time: $350/5.0 = 70\ \text{s}$.
+Final speed: $2500\ln\dfrac{500}{150} - 9.81\times70 = 3010 - 687 = 2320\ \text{m s}^{-1}$.
+Gravity has eaten almost a quarter of it.
+### Worked example 4: how to hover
+A $1.5\ \text{kg}$ drone hovers by pushing down a column of air of area $A = 0.20\ \text{m}^2$. Air has density $1.2\ \text{kg m}^{-3}$. Estimate the speed of the air and the power needed.
+Force on the air, equal to the weight: $\rho Av^2 = mg$.
+So $v = \sqrt{\dfrac{1.5\times9.81}{1.2\times0.20}} = 7.83\ \text{m s}^{-1}$.
+The air gains kinetic energy at the rate $\tfrac12(\rho Av)v^2 = \tfrac12mg\,v$.
+Power: $\tfrac12\times14.7\times7.83 = 57.6\ \text{W}$. A real drone needs more, since its rotors are not perfect.
+Halve $v$ by using four times the area and the power halves. This is why helicopters have long blades, and why hovering on a small jet is hopeless.
+## Ride with the centre of mass
+Two bodies collide. Their centre of mass moves at
+$$V = \frac{m_1u_1 + m_2u_2}{m_1 + m_2},$$
+and nothing the two do to each other can change it. So move along with it. In that frame the total momentum is zero. The two come in with equal and opposite momenta, and must leave with equal and opposite momenta. All that can change is the size.
+!key In the centre-of-mass frame a head-on collision does one thing: it reverses each velocity and multiplies it by $e$. Elastic: $e = 1$, just reversed. Sticking: $e = 0$, both at rest.
+!def Coefficient of restitution | $e = \dfrac{\text{speed of separation}}{\text{speed of approach}}$ along the line of the hit. It lies between $0$ and $1$ when no energy is added.
+Three steps, then: subtract $V$, multiply by $-e$, add $V$ back. There is no quadratic to solve.
+!fig {"t":"draw","h":262,"e":["text 120 16 ink |seen from the table","text 360 16 ink |from the centre of mass","line 240 30 240 250 dim","text 34 48 dim |before","ring 50 90 17 blue |2","arrow 72 90 132 90 t","text 102 72 t |6","ring 210 90 13 gold |1","arrow 192 90 162 90 t","text 178 72 t |3","text 34 148 dim |after","ring 62 190 17 blue |2","arrow 84 190 99 190 t","text 92 172 t |1.5","ring 150 190 13 gold |1","arrow 168 190 228 190 t","text 198 172 t |6","ring 280 90 17 blue |2","arrow 302 90 332 90 t","text 317 72 t |3","ring 450 90 13 gold |1","arrow 432 90 372 90 t","text 402 72 t |6","ring 342 190 17 blue |2","arrow 320 190 305 190 t","text 312 172 t |1.5","ring 384 190 13 gold |1","arrow 402 190 432 190 t","text 417 172 t |3","disc 360 138 5 red","text 394 138 red |at rest","text 120 238 dim |V = 3 to the right","text 360 238 dim |turned round and halved"]} | Masses 2 and 1, with $e = 0.5$. On the right each velocity simply turns round and shrinks by a half.
+### Worked example 5: three steps
+A $2.0\ \text{kg}$ trolley at $6.0\ \text{m s}^{-1}$ meets a $1.0\ \text{kg}$ trolley coming at $3.0\ \text{m s}^{-1}$. The coefficient of restitution is $0.50$. Find the final velocities and the energy lost.
+Centre of mass: $V = \dfrac{2.0\times6.0 - 1.0\times3.0}{3.0} = 3.0\ \text{m s}^{-1}$.
+Subtract $V$: the velocities are $+3.0$ and $-6.0$. Momenta $+6$ and $-6$, as they should be.
+Multiply by $-0.50$: $-1.5$ and $+3.0$.
+Add $V$ back: $+1.5\ \text{m s}^{-1}$ and $+6.0\ \text{m s}^{-1}$.
+Energy before: $36 + 4.5 = 40.5\ \text{J}$. After: $2.25 + 18 = 20.25\ \text{J}$. Lost: $20\ \text{J}$.
+## The energy that can be lost
+Split each velocity into $V$ plus the velocity in the centre-of-mass frame. The cross terms cancel because the momenta there add to zero, and with the reduced mass $\mu = \dfrac{m_1m_2}{m_1+m_2}$ and the relative speed $w$,
+$$E_k = \tfrac12(m_1+m_2)V^2 + \tfrac12\mu w^2.$$
+The first part belongs to the centre of mass and is untouchable. The second is all that a collision can spend. Since $w$ becomes $ew$,
+$$\text{energy lost} = \tfrac12\mu w^2(1 - e^2).$$
+Check the last example: $\tfrac12\times\tfrac23\times9.0^2\times0.75 = 20.25\ \text{J}$. One line.
+This is why a fixed target is wasteful. When a body hits an equal one at rest, half of the energy sits in the motion of the centre of mass. Fire two equal bodies at each other and all of it is available.
+### Something very heavy comes the other way
+A ball at speed $u$ meets a huge lorry at speed $V$, head-on. The centre of mass is the lorry. In its frame the ball comes in at $u + V$ and, if the hit is elastic, goes out at $u + V$. Seen from the road that is $u + 2V$. The heavy body adds twice its own speed. A bat, a tennis racket and, with gravity in place of contact, a planet that flings a spacecraft onwards all use this one line.
+### A go-between
+A light ball $m$ hits a heavy one $9m$ at rest, elastically. The heavy one leaves at $\dfrac{2m}{10m}u = 0.20u$ and takes $36\%$ of the energy. Put a ball of mass $3m$ between them. It leaves at $\tfrac12u$, and the heavy one then at $\tfrac12\times\tfrac12u = 0.25u$, with $56\%$. The best go-between has the geometric mean $\sqrt{m_1m_3}$. Steps in mass reflect energy, and two small steps reflect less than one big one. The same idea puts a coating on a camera lens.
+## Glancing blows
+Two identical smooth balls, one at rest. The force between them acts along the line that joins their centres, and nowhere else. So:
+- the struck ball leaves along that line,
+- the moving ball keeps all of its velocity across that line,
+- for an elastic hit, equal masses swap their velocities along the line, so the moving ball keeps none of it there.
+!thm The right-angle rule | After an elastic glancing collision between equal masses, one of them at rest at first, the two paths are at right angles.
+### Proof: two laws and Pythagoras
+Momentum, with the equal masses cancelled: $\vec u = \vec v_1 + \vec v_2$. The three vectors close into a triangle.
+Energy: $u^2 = v_1^2 + v_2^2$.
+That is the theorem of Pythagoras for the same triangle, so the angle between $\vec v_1$ and $\vec v_2$ is a right angle.
+If some energy is lost, then $v_1^2 + v_2^2 < u^2$, and the angle is less than $90^\circ$. A snooker player lives with this.
+!fig {"t":"draw","h":290,"e":["ring 70 170 24 gold","arrow 96 170 150 170 t |u","dash 20 170 340 170 dim","ring 190 170 24 gold","ring 231.6 146 24 blue","disc 190 170 3 ink","disc 231.6 146 3 ink","arrow 256 132 317 97 blue |v_2 = u cos 30°","arrow 202 194 222 228.6 gold |v_1 = u sin 30°","arc 190 170 100 0 30 red","text 312 150 red |30°","text 230 268 dim |offset of the centres: one radius, so sin = r ÷ 2r"]} | The instant of contact. The line of centres fixes everything, and the offset fixes the line of centres.
+### Worked example 6: aiming by half a ball
+A smooth ball at $4.0\ \text{m s}^{-1}$ hits an identical ball at rest, elastically. Its line of motion passes one ball radius $r$ from the centre of the other. Find both final velocities.
+At contact the centres are $2r$ apart and offset by $r$, so the line of centres makes $\arcsin\dfrac{r}{2r} = 30^\circ$ with the motion.
+Along this line the velocity is $4.0\cos30^\circ = 3.46\ \text{m s}^{-1}$. The struck ball takes all of it.
+Across it: $4.0\sin30^\circ = 2.0\ \text{m s}^{-1}$. The first ball keeps this, and moves off at $60^\circ$ on the other side.
+Check: $30^\circ + 60^\circ = 90^\circ$, and $3.46^2 + 2.0^2 = 16$.
+## Nudging an asteroid
+A spacecraft of mass $m$ hits an asteroid of mass $M$ at speed $v$ and stays in it. Momentum gives the asteroid $\Delta V = \dfrac{mv}{M}$, absurdly small. But a small change of velocity has years to grow into a distance.
+There is a bonus. The crash throws rock back the way the craft came from, and that rock carries momentum backwards, so the asteroid gets more than $mv$. Write the total as $\beta mv$ with $\beta > 1$. It is the hose whose water bounces back.
+### Worked example 7: less than a millimetre per second
+A $600\ \text{kg}$ craft at $6.0\ \text{km s}^{-1}$ hits an asteroid of mass $5.0\times10^9\ \text{kg}$. Ignore the thrown-back rock. Find its change of speed, and how far it is from its old position after $10$ years ($3.16\times10^8\ \text{s}$), treating the motion as a straight line.
+$\Delta V = \dfrac{600\times6000}{5.0\times10^9} = 7.2\times10^{-4}\ \text{m s}^{-1}$, or $0.72\ \text{mm s}^{-1}$.
+Distance: $7.2\times10^{-4}\times3.16\times10^8 = 2.3\times10^5\ \text{m}$, about $230\ \text{km}$.
+The radius of the Earth is $6400\ \text{km}$, about $28$ times more. So one such craft is not enough for a direct hit ten years away. A lighter asteroid, a heavier craft, a big $\beta$ or more years would do it. This is why people look for asteroids early.
+### Worked example 8: how much of the energy went in?
+For the same crash, what fraction of the craft's kinetic energy does the asteroid get?
+Momentum $p = mv$ is shared with a body of mass $M$, and $E_k = \dfrac{p^2}{2M}$.
+Fraction: $\dfrac{p^2/2M}{p^2/2m} = \dfrac mM = \dfrac{600}{5.0\times10^9} = 1.2\times10^{-7}$.
+Practically all of the $1.1\times10^{10}\ \text{J}$ goes into heating, breaking and throwing rock. Momentum does the steering and energy digs the crater.
+### Olympiad corner
+#### The circle that limits the turn
+A heavy ball $M$ hits a light one $m$ at rest, elastically. How far can it be turned aside? In the centre-of-mass frame the heavy ball comes in and goes out with the same speed $\dfrac{m}{M+m}u$, in any direction. So the tip of its velocity lies on a circle. To return to the table, add $V = \dfrac{M}{M+m}u$. Since $M > m$, the circle does not reach back to the start of $V$.
+!fig {"t":"draw","h":280,"e":["disc 60 150 4 ink","ring 300 150 80 blue","arrow 60 150 300 150 t","text 160 170 t |V","disc 300 150 4 blue","arrow 60 150 273.3 74.6 red |","text 150 92 red |v after","arrow 300 150 273.3 74.6 blue |","arc 60 150 56 0 19.5 red |θ","text 330 30 blue |radius: its speed in the","text 330 49 blue |centre-of-mass frame","text 240 262 dim |turned most when the red line just touches the circle"]} | Every possible final velocity of the heavy ball ends on this circle. Drawn for $M = 3m$.
+The greatest angle is that of the tangent from the start of $V$ to the circle:
+$$\sin\theta_{\max} = \frac{m}{M}.$$
+A ball can never be turned by more than this, however it hits. A ball three times heavier than its target turns by $19.5^\circ$ at most. When physicists in Manchester saw alpha particles bounce backwards, they knew that the thing they had hit was heavier than an alpha particle.
+#### The chain pulled up from a heap
+Lift a chain from a heap on the floor at a constant speed $v$. When a length $y$ hangs from your hand, you carry its weight $\lambda gy$ and you also start $\lambda v$ kilograms of links each second from rest. Your force is $\lambda(gy + v^2)$. Your power is $\lambda(gyv + v^3)$, while the chain gains only $\lambda(gyv + \tfrac12v^3)$. The difference is lost in the jerks, as on the belt.
+!exam In a Round 1 answer on streams, define your piece of stream in words: "in a time $\Delta t$ a mass $\rho Av\,\Delta t$ hits the wall". Everything after that is one line, and the marker can see where each factor comes from.
+!exam "Show that" questions on collisions reward a stated principle. Write "momentum is conserved because there is no external impulse", then the equation. And say which frame you are in each time you change it.
+>>>
+F: $F = \dfrac{dm}{dt}\,\Delta v$ :: force of a steady stream
+F: $F = \rho Av^2$ :: jet that hits a wall and does not bounce
+F: $P = \dfrac{dm}{dt}\,v^2$ :: power of a belt fed with sand
+F: $T = u\,\dfrac{dm}{dt}$, $\Delta v = u\ln\dfrac{m_0}{m}$ :: thrust and the rocket equation
+F: $V = \dfrac{m_1u_1+m_2u_2}{m_1+m_2}$ :: velocity of the centre of mass
+F: $v_1 = V - e(u_1 - V)$ :: subtract $V$, turn round and shrink, add $V$
+F: $\Delta E = \tfrac12\mu w^2(1-e^2)$, $\mu = \dfrac{m_1m_2}{m_1+m_2}$ :: energy lost in a head-on collision
+F: $\sin\theta_{\max} = \dfrac mM$ :: greatest turn of a heavy ball that hits a light one at rest
+W: Using $F = ma$ for a body whose mass changes, with $m$ the mass that is left. Write the momentum of a fixed set of particles before and after instead.
+W: Forgetting that speed counts twice in a stream: more mass arrives each second, and each kilogram brings more momentum.
+W: Adding the weight of the falling part of the chain to the scale reading. It is in free fall and presses on nothing.
+W: Conserving kinetic energy in a belt, a chain or a collision with $e < 1$. Momentum is safe; energy is not.
+W: Using the right-angle rule for unequal masses, or for a hit that loses energy.
+C: [1] A jet of water hits a wall and runs down it. The speed of the jet is doubled and its cross-section stays the same. The force on the wall becomes | twice as large | *four times as large | eight times as large | $\sqrt2$ times as large | Twice the mass arrives each second, and each kilogram loses twice the speed, so $F = \rho Av^2$ is four times as large. Eight is the factor for the power of the jet.
+C: [1] A ball at $20\ \text{m s}^{-1}$ meets a heavy bat coming at $15\ \text{m s}^{-1}$, head-on and elastically. The ball leaves at | $35\ \text{m s}^{-1}$ | $20\ \text{m s}^{-1}$ | $40\ \text{m s}^{-1}$ | *$50\ \text{m s}^{-1}$ | In the bat's frame the ball comes in at $35$ and leaves at $35$. Add the bat's $15$ to get $50$. Stopping at $35$ forgets to go back to the ground's frame.
+N: [2] A hose of cross-section $2.5\ \text{cm}^2$ sends out water at $30\ \text{m s}^{-1}$. The water hits a wall and does not bounce. Take $\rho = 1000\ \text{kg m}^{-3}$ and find the force on the wall. Give your answer in N to 3 s.f. = 225 ~ 1
+C: [2] A chain hangs with its bottom end just touching a scale, and is let go. At the moment when half of it has landed, the scale reads | half the weight of the chain | the weight of the chain | *$\tfrac32$ times the weight of the chain | three times the weight of the chain | The reading is three times the weight of the part that has landed, so $3\times\tfrac12$. Three whole weights are reached only at the very end.
+C: [2] An open truck of sand rolls along level rails without friction. Sand leaks out through a hole in the floor. The speed of the truck | *stays the same | rises, because its mass falls | falls, because it loses momentum | rises, like a rocket's | The sand leaves with the same forward velocity as the truck, so it takes only its own share of the momentum and gives no push. A rocket throws its gas backwards relative to itself.
+N: [2] Gravel falls straight down at $50\ \text{kg s}^{-1}$ on a horizontal belt that moves at $2.4\ \text{m s}^{-1}$. Find the extra power that the motor needs. Give your answer in W to 3 s.f. = 288 ~ 1
+C: [2] A ball is dropped from a height $h$ on a hard floor, with $e = 0.50$. To what height does it rise after its second bounce? | $h/2$ | $h/4$ | $h/8$ | *$h/16$ | Each bounce halves the speed, so it divides the height by four. Two bounces divide it by $16$. $h/4$ treats $e$ as a ratio of heights.
+N: [2] A rocket of total mass $2.0\times10^4\ \text{kg}$ stands on its pad. Its gas comes out at $2800\ \text{m s}^{-1}$. What is the smallest rate of burning that lifts it off? Use $g = 9.81\ \text{m s}^{-2}$ and give your answer in kg s⁻¹ to 3 s.f. = 70.1 ~ 0.3
+C: [2] A cue ball hits an identical ball at rest, elastically. The struck ball goes off at $25^\circ$ to the cue ball's first direction. The cue ball goes off at | $25^\circ$, on the other side | $75^\circ$, on the other side | *$65^\circ$, on the other side | $65^\circ$, on the same side | The two paths are at right angles, so $90^\circ - 25^\circ = 65^\circ$. It must be on the other side, or the sideways momenta could not cancel.
+N: [3] In free space a rocket burns until its mass falls from $1200\ \text{kg}$ to $400\ \text{kg}$. The gas leaves at $3100\ \text{m s}^{-1}$ relative to it. Find the speed gained. Give your answer in m s⁻¹ to 3 s.f. = 3410 ~ 10
+C: [3] In free space a rocket is to gain twice the speed of its own exhaust gas. The ratio of its starting mass to its final mass must be about | *$7.4$ | $2.7$ | $2.0$ | $4.0$ | $\ln(m_0/m) = 2$, so $m_0/m = e^2 = 7.4$. $2.7$ gives a gain of one $u$, and $4.0$ squares the wrong number.
+X: [3] A mass $m$ hits a mass $M$ at rest, head-on and elastically. What fraction of its kinetic energy does it hand over? (in m,M) = 4*m*M/(m+M)^2
+N: [3] A $3.0\ \text{kg}$ trolley at $4.0\ \text{m s}^{-1}$ hits a $1.0\ \text{kg}$ trolley at rest, with $e = 0.60$. Find the kinetic energy lost. Give your answer in J to 3 s.f. = 3.84 ~ 0.02
+C: [3] A ball of mass $m$ hits a ball of mass $3m$ at rest, head-on and elastically. The heavy ball takes what fraction of the energy? | $\tfrac14$ | *$\tfrac34$ | $\tfrac12$ | all of it | It leaves at $\dfrac{2m}{4m}u = \tfrac12u$, and $3\times\left(\tfrac12\right)^2 = \tfrac34$. The light ball bounces back at $\tfrac12u$ and keeps $\tfrac14$.
+Q: [4] Two identical smooth balls collide on a table, one of them at rest at first. Prove that after an elastic collision that is not head-on the balls move at right angles. Say what changes if some kinetic energy is lost.
++ momentum is conserved as a vector: u = v₁ + v₂ for equal masses :: u = v|momentum|vector
++ kinetic energy: u² = v₁² + v₂² :: u²|u^2|energy
++ the vectors form a triangle that obeys Pythagoras, so the angle is 90° (or v₁·v₂ = 0) :: Pythagoras|right angle|90|dot|v₁·v₂
++ with a loss v₁² + v₂² < u², so the angle is less than 90° :: less than 90|smaller|acute
+A: There is no external impulse, so momentum is conserved: $m\vec u = m\vec v_1 + m\vec v_2$, and $\vec u = \vec v_1 + \vec v_2$. The vectors close into a triangle with $\vec u$ as its longest side. The collision is elastic, so $\tfrac12mu^2 = \tfrac12mv_1^2 + \tfrac12mv_2^2$, or $u^2 = v_1^2 + v_2^2$. By the converse of Pythagoras the angle between $\vec v_1$ and $\vec v_2$ is $90^\circ$. In general $u^2 = v_1^2 + v_2^2 + 2\vec v_1\cdot\vec v_2$. If energy is lost then $\vec v_1\cdot\vec v_2 > 0$, and the angle is less than $90^\circ$.
+N: [3] A drone of mass $0.90\ \text{kg}$ hovers by pushing down a column of air of area $0.15\ \text{m}^2$. Air has density $1.2\ \text{kg m}^{-3}$ and $g = 9.81\ \text{m s}^{-2}$. Find the least power it needs. Give your answer in W to 3 s.f. = 30.9 ~ 0.2
+N: [3] A smooth ball at $5.0\ \text{m s}^{-1}$ hits an identical ball at rest, elastically. At contact the line of centres makes an angle with the motion whose sine is $0.80$. Find the speed of the first ball afterwards. Give your answer in m s⁻¹ to 2 s.f. = 4.0 ~ 0.02
+Q: [5] A uniform chain of mass $M$ and length $L$ hangs at rest with its lower end just touching the pan of a scale. It is released. Show that while it falls the scale reads three times the weight of the part that has landed, and sketch the reading against time in words.
++ the links that land when a length x is down have v² = 2gx :: 2gx|free fall|√(2gx)
++ mass landing per second is (M/L)v :: (M/L)v|λv|λ v|mass per
++ stopping force is (M/L)v² = 2(M/L)gx :: v²|v^2|2(M/L)gx|2λgx
++ add the weight (M/L)gx at rest to get 3(M/L)gx :: 3(M/L)gx|3λgx|three times
++ x = ½gt², so the reading grows as t² to 3Mg, then falls at once to Mg :: t²|t^2|3Mg|drops|falls
+A: Let $\lambda = M/L$. The chain falls freely, with no tension, so when a length $x$ has landed the links arriving have fallen $x$ and have $v^2 = 2gx$. In a time $\Delta t$ a mass $\lambda v\,\Delta t$ lands and loses its momentum $\lambda v^2\,\Delta t$, so the pan gives a stopping force $\lambda v^2 = 2\lambda gx$. It also holds up the chain at rest on it, $\lambda gx$. The reading is $3\lambda gx$, three times the weight of the landed part. Since $x = \tfrac12gt^2$, the reading rises as $t^2$ from zero to $3Mg$ at $t = \sqrt{2L/g}$, then drops at once to $Mg$ and stays there.
+C: [3] An alpha particle with twice the mass of a deuteron hits the deuteron, which is at rest, and the collision is elastic. The largest angle through which the alpha particle can be turned is | $90^\circ$ | $60^\circ$ | *$30^\circ$ | $180^\circ$ | $\sin\theta_{\max} = m/M = \tfrac12$. It can never bounce back from something lighter. $90^\circ$ is the limit for equal masses.
+N: [4] A craft of mass $1000\ \text{kg}$ hits an asteroid of mass $2.0\times10^{10}\ \text{kg}$ at $10\ \text{km s}^{-1}$. Rock thrown back makes the momentum given to the asteroid $2.5$ times that of the craft. How far has the asteroid shifted after $8.0$ years, in a straight-line estimate? Take $1$ year as $3.16\times10^7\ \text{s}$ and give your answer in km to 3 s.f. = 316 ~ 2
+X: [4] A chain of mass $k$ per metre is lifted from a heap on the floor at a constant speed $v$. Find the force on the hand when a length $y$ hangs clear of the floor. (in k,g,y,v) = k*(g*y+v^2)
+X: [4] A drone of mass $m$ hovers by pushing down a column of air of density $r$ and cross-section $A$. Find the least power it needs. (in m,g,r,A) = m*g/2*sqrt(m*g/(r*A))
+C: [4] A jet of water at speed $v$ drives a wheel with so many flat blades that all the water hits one blade or another and then drops off with the blade's speed $u$. The power given to the wheel is largest when $u/v$ is | $\tfrac13$ | *$\tfrac12$ | $\tfrac23$ | $1$ | The mass per second is the whole $\rho Av$, so $P = \rho Av(v-u)u$, which peaks at $u = \tfrac12v$. One third is right for a single blade running away from the jet, which catches less water.
+N: [4] A ball of mass $6.0\ \text{kg}$ hits a $1.5\ \text{kg}$ ball at rest, elastically. Find the largest angle through which the heavy ball can be turned. Give your answer in degrees to 3 s.f. = 14.5 ~ 0.1
+Q: [5] Two bodies of masses $m_1$ and $m_2$ approach head-on with relative speed $w$ and collide with coefficient of restitution $e$. Show that the kinetic energy lost is $\tfrac12\mu w^2(1-e^2)$, where $\mu = m_1m_2/(m_1+m_2)$.
++ the velocity V of the centre of mass is unchanged by the collision :: centre of mass|V|unchanged|constant
++ in its frame the speeds are m₂w/(m₁+m₂) and m₁w/(m₁+m₂) :: m₂w|m₁w|m_2 w|m_1 w
++ kinetic energy in that frame is ½μw² :: ½μw²|1/2 μ w^2|reduced mass
++ after the collision the relative speed is ew, so that part is ½μe²w² :: ew|e²|e^2
++ subtract, since ½(m₁+m₂)V² is the same before and after :: subtract|difference|1 − e²|1 - e^2|cancel
+A: With no external impulse, the centre of mass keeps its velocity $V$. In its frame the momenta are equal and opposite and the relative speed is $w$, so the speeds are $\dfrac{m_2w}{m_1+m_2}$ and $\dfrac{m_1w}{m_1+m_2}$. The kinetic energy there is $\tfrac12m_1\dfrac{m_2^2w^2}{(m_1+m_2)^2} + \tfrac12m_2\dfrac{m_1^2w^2}{(m_1+m_2)^2} = \tfrac12\mu w^2$. In the original frame $E_k = \tfrac12(m_1+m_2)V^2 + \tfrac12\mu w^2$, since the cross terms contain the total momentum of the centre-of-mass frame, which is zero. Afterwards the relative speed is $ew$ and $V$ is the same, so $E_k' = \tfrac12(m_1+m_2)V^2 + \tfrac12\mu e^2w^2$. The difference is $\tfrac12\mu w^2(1-e^2)$.
+Q: [8] A rocket in free space throws out gas at speed $u$ relative to itself. (a) Derive $\Delta v = u\ln(m_0/m)$. (b) A rocket has total mass $1000\ \text{kg}$: $800\ \text{kg}$ of fuel, $160\ \text{kg}$ of tanks and engines and a $40\ \text{kg}$ payload. Find the speed it gains, as a multiple of $u$. (c) The same rocket is built as two stages, each with half the fuel and half the tanks. The empty first stage is dropped. Find the speed gained now. (d) Say in one sentence why staging helps.
++ momentum in the frame of the rocket, for a small mass of gas: m dv = −u dm :: m dv|momentum|−u dm|-u dm
++ separate and integrate from m₀ to m :: integrat|ln|∫
++ one stage: final mass 200 kg, so ln 5 :: ln 5|ln5|200|1.61
++ Δv = 1.61u :: 1.61|1.609
++ first stage: 1000 kg to 600 kg, ln(5/3) = 0.511 :: 600|0.51|ln(5/3)|ln 1.67
++ second stage: 520 kg to 120 kg, ln(4.33) = 1.466 :: 520|120|1.47|1.466
++ total 1.98u :: 1.98|1.977
++ the second stage does not have to speed up the empty tanks of the first :: empty|dead|tanks|carry|useless
+A: (a) In the frame in which the rocket is at rest for a moment, it throws out a small mass of gas backwards at $u$. If the rocket's mass changes by $dm$ (negative), momentum gives $m\,dv = -u\,dm$. So $\displaystyle\Delta v = -u\int_{m_0}^{m}\frac{dm'}{m'} = u\ln\frac{m_0}{m}$. (b) The final mass is $200\ \text{kg}$, so $\Delta v = u\ln5 = 1.61u$. (c) Stage one burns $400\ \text{kg}$: from $1000$ to $600\ \text{kg}$, a gain of $u\ln\tfrac53 = 0.511u$. Drop its $80\ \text{kg}$ of tanks: $520\ \text{kg}$ are left. Stage two burns $400\ \text{kg}$, down to $120\ \text{kg}$: $u\ln\tfrac{520}{120} = 1.466u$. Together $1.98u$. (d) The second half of the fuel does not have to speed up tanks that are already empty.

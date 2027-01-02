@@ -1,0 +1,169 @@
+== b0-2-2
+S: Many Round 0 questions give you no useful numbers at all. They tell you that something doubled, or shrank to a third, and ask what happened to something else. Put real values in and you waste two minutes. Put a ratio in and the constants vanish, leaving arithmetic you can do in your head. This lesson turns that into a habit: how to read a formula as a set of factors, why areas and volumes refuse to grow together, what stretching a wire really does, how to chain percentage changes, and how to read a power from a graph with logarithmic axes.
+<<<
+## The flea that disappoints everyone
+A flea is about $2\ \text{mm}$ long and can jump about $20\ \text{cm}$ up, a hundred times its own length. So people say that a flea the size of a person could jump over a skyscraper. Make it a thousand times longer, $2\ \text{m}$, and it should reach $200\ \text{m}$.
+It would not. Look at what decides the height. The jump turns energy stored in the animal into height, so $h = E/(mg)$. The energy comes from a volume of muscle and springy tissue, so it grows as the cube of the length: a thousand million times more. The weight grows as the cube too: a thousand million times more. Divide one by the other and nothing has changed. The giant flea jumps about $20\ \text{cm}$. (Real large animals do a little better because their legs push for longer, and air slows a real flea, but a grasshopper, a cat and a person all stay within about a factor of ten.)
+Nothing in that argument was calculated. We never knew the energy, the mass or even what a flea is made of. We followed the factors.
+## Reading a formula as factors
+!def Proportional | $y \propto x^n$ means $y = kx^n$ with $k$ fixed. When $x$ is multiplied by a factor $f$, $y$ is multiplied by $f^n$.
+| Relation | Double $x$ | Triple $x$ | Where you meet it |
+| $y \propto x$ | $\times2$ | $\times3$ | extension and load |
+| $y \propto x^2$ | $\times4$ | $\times9$ | kinetic energy and speed |
+| $y \propto x^3$ | $\times8$ | $\times27$ | mass and length |
+| $y \propto \sqrt{x}$ | $\times1.4$ | $\times1.7$ | period and pendulum length |
+| $y \propto 1/x$ | $\times\tfrac12$ | $\times\tfrac13$ | photon energy and wavelength |
+| $y \propto 1/x^2$ | $\times\tfrac14$ | $\times\tfrac19$ | light from a small lamp and distance |
+!fig {"t":"chart","x":[0,3.1],"y":[0,9.4],"h":300,"lx":"factor for x","ly":"factor for y","xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[1,"1"],[3,"3"],[4,"4"],[9,"9"]],"c":[{"f":"x^2","from":0,"to":3,"col":"t","lab":"square","at":2.5,"dx":-36,"dy":-8},{"f":"x","from":0,"to":3,"col":"gold","lab":"straight","at":2.7,"dx":0,"dy":-14},{"f":"1/x","from":0.12,"to":3,"col":"red","lab":"inverse","at":2.5,"dx":0,"dy":-14}],"pts":[{"x":1,"y":1},{"x":2,"y":4,"col":"t"},{"x":3,"y":9,"col":"t"}]} | All three pass through the point (1, 1): change nothing and nothing changes. After that the power decides everything.
+The method never varies.
+1. Write the one formula that links the two quantities.
+2. Cross out everything that stays the same, including numbers like $\tfrac12$ and $\pi$.
+3. Put the factors into what is left.
+Throughout this lesson $g = 10\ \text{m s}^{-2}$ on the rare occasion that it does not cancel.
+### Worked example 1
+A car needs $10\ \text{m}$ to brake from $30\ \text{km h}^{-1}$ with the wheels locked. How far does it need from $90\ \text{km h}^{-1}$ on the same road?
+The friction does work equal to the kinetic energy: $Fd = \tfrac12mv^2$.
+$F$, $m$ and $\tfrac12$ do not change, so $d \propto v^2$.
+The speed has gone up by a factor of $3$, so the distance goes up by $3^2 = 9$.
+The car needs $90\ \text{m}$. There was no need to change km/h into m/s, because a ratio of two speeds does not care about the unit.
+### Worked example 2
+Two copper wires: $P$ has resistance $6\ \Omega$. $Q$ is twice as long and has half the diameter. Find the resistance of $Q$.
+Write $R = \dfrac{\rho L}{A}$. The metal is the same, so $\rho$ goes.
+Length: $\times2$ on top.
+Diameter: $\times\tfrac12$, so area $\times\tfrac14$. It is on the bottom, so it multiplies $R$ by $4$.
+Together: $2\times4 = 8$, and $Q$ has $48\ \Omega$.
+A quick look at the options would have helped already. Longer and thinner both raise the resistance, so anything below $12\ \Omega$ was dead on arrival.
+!exam In Round 0, decide first whether the answer should go up or down. With four options on a scaling question that usually kills two of them, and it protects you from the commonest slip, turning a factor upside down.
+### Worked example 3
+A bubble of air rises from the bottom of a lake $30\ \text{m}$ deep to the surface. The temperature is the same all the way. By what factor do its volume and its radius grow?
+Ten metres of water adds about one atmosphere: $\rho gh = 1000\times10\times10 = 10^5\ \text{Pa}$.
+So the pressure is $1 + 3 = 4$ atmospheres at the bottom and $1$ at the top. Do not forget the air above the lake; using $3$ is the trap here.
+At a fixed temperature $pV$ is constant, so $V \propto 1/p$ and the volume is multiplied by $4$.
+The radius goes as the cube root of the volume: $\sqrt[3]{4} \approx 1.6$.
+### Running it backwards
+Often you are given the change you want and asked what to do to get it. If $y \propto x^n$, then $x \propto y^{1/n}$. To double the kinetic energy of a car, multiply the speed by $\sqrt2 \approx 1.4$. To halve the resistance of a cable, double its area, which means a diameter $1.4$ times as big. To double the volume of a balloon you need only $26\%$ more radius, because $\sqrt[3]{2} \approx 1.26$. It pays to know three roots by heart: $\sqrt2 \approx 1.41$, $\sqrt3 \approx 1.73$ and $\sqrt[3]2 \approx 1.26$.
+## Lengths, areas and volumes
+!thm Similar shapes | If every length of a shape is multiplied by $f$, every area is multiplied by $f^2$ and every volume by $f^3$. The shape does not matter. For the same material the mass also grows by $f^3$.
+!fig {"t":"draw","h":250,"e":["box 42 150 40 40 t |","text 62 212 ink |length 1","text 62 232 dim |face 1, volume 1","box 200 110 40 40 t |","box 240 110 40 40 t |","box 200 150 40 40 t |","box 240 150 40 40 t |","path 200 110 222 88 302 88 280 110 t","path 302 88 302 168 280 190 t","path 240 110 262 88 t","path 211 99 291 99 t","path 291 99 291 179 t","path 280 150 302 128 t","text 250 212 ink |length 2","text 250 232 dim |each face 4, volume 8","text 405 110 blue |skin × 4","text 405 140 red |weight × 8","text 405 170 gold |skin per weight ÷ 2"]} | Double the size and there are eight blocks. Four of them fit on a face. Anything that depends on surface is left behind by anything that depends on volume.
+That gap between $f^2$ and $f^3$ explains a good deal of the world. Heat escapes through the skin but is made in the volume, so small animals lose heat fast for their mass and must eat all day. The strength of a bone or a cable depends on its cross-section, while the load it carries is a weight, so large animals need bones that are thick out of proportion.
+### Worked example 4
+Eight equal raindrops merge into one. By what factor does the total surface area change?
+Volume is conserved, so the big drop has $8$ times the volume of a small one.
+Volume goes as the cube of the radius, so the radius is multiplied by $\sqrt[3]{8} = 2$.
+The big drop has $2^2 = 4$ times the area of one small drop. Before, there were $8$ small areas.
+So the total area is multiplied by $4/8 = \tfrac12$. In general $n$ drops merging gives $n^{2/3}/n = n^{-1/3}$.
+### Worked example 5
+A steel model of a hanging chain is a copy at one thirtieth of full size. In the model, the stress at the top link under the chain's own weight is $1\%$ of the stress that would break it. Will the full-size chain hold?
+Stress is $\dfrac{\text{weight}}{\text{area}}$.
+Going up by $f$, weight is multiplied by $f^3$ and area by $f^2$, so stress is multiplied by $f^3/f^2 = f$.
+Here $f = 30$, so the stress is $30\%$ of the breaking stress. It holds.
+The same chain could be made $100$ times the size of the model and no more. This is why a model that stands up proves nothing about the real thing until you have done the scaling.
+!warn Do not square a diameter and then square it again. If "the area doubles", use $2$. If "the diameter doubles", use $4$. Read which of the two you were given.
+## Stretching a wire
+Here is a favourite trap. A wire is stretched to double its length. What happens to its resistance? "Doubles" is the answer of somebody who forgot that the metal had to come from somewhere. The volume of metal stays the same, so a longer wire is a thinner one.
+!fig {"t":"draw","h":220,"e":["box 40 40 160 36 gold |","text 120 24 ink |before","both 40 94 200 94 dim |","text 120 110 dim |L","text 232 58 dim |area A","box 40 150 320 18 gold |","text 200 134 ink |after","both 40 186 360 186 dim |","text 200 202 dim |2L","text 405 159 dim |area A/2"]} | The same metal, twice as long and half the area. Both changes push the resistance up.
+### Derivation: resistance of a stretched wire
+The volume $V = AL$ is fixed, so $A = V/L$.
+Put this into $R = \rho L/A$:
+$$R = \frac{\rho L^2}{V}$$
+With $\rho$ and $V$ fixed, $R \propto L^2$.
+### Worked example 6
+A wire of resistance $5\ \Omega$ is drawn out until it is three times as long. Find its new resistance. What would a stretch of just $1\%$ do?
+The volume is fixed, so $R \propto L^2$ and the factor is $3^2 = 9$.
+The new resistance is $45\ \Omega$.
+For a stretch of $1\%$ the factor is $1.01^2 = 1.0201$, so the resistance rises by about $2\%$.
+That small effect is useful. A strain gauge is a thin wire glued to a bridge or an aircraft wing, and the change in its resistance tells engineers how far the metal has stretched.
+## What is being held fixed?
+Is the power in a resistor proportional to $R$ or to $1/R$? You know both formulas: $P = I^2R$ and $P = V^2/R$. Neither is wrong. They answer different questions. At the same current the larger resistor gets hotter; at the same voltage the smaller one does. A formula only becomes a proportion once you know what stays constant.
+!key Before you write $\propto$, say aloud what is fixed. Same current or same voltage? Same force or same extension? Same speed or same period? Choose the form of the formula that contains the fixed quantity, and then cross it out.
+The same question rescues circular motion. Swing a mass in a bigger circle. If the speed is fixed, use $F = mv^2/r$: twice the radius halves the force. If the period is fixed, use $F = m\omega^2r$: twice the radius doubles it.
+### Worked example 7
+A lamp marked $60\ \text{W}$ and a lamp marked $100\ \text{W}$ are made for the same mains voltage. They are wrongly connected in series across the mains. Which is brighter, and by what factor? Treat their resistances as constant.
+At the marked power both have the same voltage, so use $P = V^2/R$: the $60\ \text{W}$ lamp has the larger resistance, in the ratio $\dfrac{R_{60}}{R_{100}} = \dfrac{100}{60} = \dfrac53$.
+In series they share the same current, so now use $P = I^2R$: power goes as resistance.
+The $60\ \text{W}$ lamp is brighter, by a factor of $\tfrac53$.
+It feels upside down, and that is why it is asked. The marked power is a fact about one particular voltage and nothing else.
+!warn Proportion fails as soon as something is added on. The greatest kinetic energy of a photoelectron is $hf - \phi$. Take $\phi = 2\ \text{eV}$ and photons of $3\ \text{eV}$: the electrons have $1\ \text{eV}$. Double the frequency and they have $6 - 2 = 4\ \text{eV}$, four times as much. Only the photon energy doubled.
+## Chains of percentages
+A rise of $20\%$ is a factor of $1.2$. A fall of $20\%$ is a factor of $0.8$. Multiply factors; never add percentages that are large. Up $20\%$ and then down $20\%$ is $1.2\times0.8 = 0.96$, a loss of $4\%$.
+When the changes are small, a shortcut works: for $y = a^nb^m$, the percentage change in $y$ is about $n$ times that of $a$ plus $m$ times that of $b$, with the signs kept. Here signs do matter, unlike in uncertainties, because you know which way each change went.
+### Worked example 8
+The power of a wind turbine goes as the area swept by its blades times the cube of the wind speed. A new turbine has blades $10\%$ longer but stands where the wind is $10\%$ slower. Does it gain or lose?
+Blades: area goes as length squared, $1.1^2 = 1.21$.
+Wind: $0.9^3 = 0.729$.
+Together: $1.21\times0.729 \approx 0.88$, a loss of about $12\%$.
+The shortcut says $2\times10 - 3\times10 = -10\%$. It gives the right sign in five seconds, and it is close enough to choose between options of $-10\%$ and $+33\%$. For changes as large as $10\%$, use the factors if the options are close.
+## Powers from a graph
+Suppose you measure $y$ at several values of $x$ and suspect that $y = kx^n$. Take logarithms:
+$$\log y = \log k + n\log x$$
+Plot $\log y$ against $\log x$ and you get a straight line whose gradient is the power $n$. On such a graph equal steps mean equal factors, so you can read $n$ by asking a simple question: when $x$ goes up by a factor of $10$, how many factors of $10$ does $y$ climb?
+!fig {"t":"chart","x":[0,3.3],"y":[0,5],"h":300,"lx":"log x","ly":"log y","xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"c":[{"f":"0.5+1.5*x","from":0,"to":2.7,"col":"t","lab":"slope 3/2","at":2.5,"dx":-52,"dy":-4},{"p":[[1,2],[2,2]],"col":"gold","dash":1,"lab":"1 along","at":1.5,"dx":0,"dy":16},{"p":[[2,2],[2.0001,3.5]],"col":"red","dash":1}],"pts":[{"x":1,"y":2},{"x":2,"y":3.5},{"x":2,"y":2.75,"col":"red","lab":"1.5 up","dx":12,"dy":0}]} | One step along is a factor of 10 in $x$. The line climbs one and a half steps, so $y \propto x^{3/2}$.
+### Worked example 9
+When $x = 2$, $y = 5$. When $x = 8$, $y = 40$. Assume $y = kx^n$ and find $n$, and then $y$ when $x = 32$.
+Take ratios and $k$ disappears: $\dfrac{40}{5} = \left(\dfrac82\right)^n$, so $8 = 4^n$.
+Write both as powers of two: $2^3 = 2^{2n}$, so $n = \tfrac32$.
+From $8$ to $32$ is another factor of $4$, so $y$ gains another factor of $8$: $y = 320$.
+Equal factors in, equal factors out. If instead equal steps of $x$ gave equal factors of $y$, you would be looking at an exponential and not a power.
+!exam When the options are formulas in the factor $f$, try $f = 1$ in each. Changing nothing must change nothing, so every sensible option has to give $1$ there. An option such as $1 + f$ or $2f$ dies at once. Then try a very large $f$ and ask whether the answer should blow up or fade away.
+### Olympiad corner
+Why do you break into a run at all, and why did astronauts on the Moon hop?
+When you walk, your hips ride over a straight leg of length $L$, along an arc of a circle whose centre is your foot. Moving at speed $v$ you need a force $mv^2/L$ towards that foot. Only your weight can supply it, because the ground cannot pull you down. So walking works only while
+$$\frac{mv^2}{L} \le mg \qquad\Rightarrow\qquad v \le \sqrt{gL}.$$
+!fig {"t":"draw","h":250,"e":["line 90 215 400 215 ink","line 240 215 240 75 t","arc 240 215 140 55 125 gold","disc 240 75 9 red |","arrow 240 86 240 150 red","text 262 138 red |mg","arrow 250 62 330 62 blue","text 345 62 blue |v","text 250 182 t |L","text 240 234 dim |foot","line 240 215 160 100 dim","line 240 215 320 100 dim"]} | Each step is an arc about the foot. If the body goes too fast for its weight to bend the path, it leaves the ground, and you are running.
+With $L = 0.9\ \text{m}$ the limit is $\sqrt{9} = 3\ \text{m s}^{-1}$. A child whose legs are a quarter as long has half the limit, and so trots to keep up. On the Moon $g$ is a sixth of ours, and the limit falls to about $1.2\ \text{m s}^{-1}$, a slow stroll. Anyone in a hurry there has to hop.
+The useful thing here is the number $v^2/(gL)$. It has no units, and it is $1$ at the limit for a child, an adult or a giraffe, on any planet. Two motions with the same value of it look alike. In Round 1 this kind of argument often lets you skip a page of algebra, provided you say what you have assumed: here, a stiff leg and a body that acts like a single mass at the hips.
+>>>
+F: $y \propto x^n\ \Rightarrow\ \dfrac{y_2}{y_1} = \left(\dfrac{x_2}{x_1}\right)^n$ :: the whole method in one line
+F: length $f$, area $f^2$, volume and mass $f^3$ :: similar shapes of the same material
+F: $R = \dfrac{\rho L^2}{V} \propto L^2$ :: a wire stretched at constant volume
+F: $\text{stress} = \dfrac{\text{weight}}{\text{area}} \propto f$ :: an object under its own weight, scaled up
+F: $\log y = \log k + n\log x$ :: the gradient of a log-log graph is the power
+F: $v \le \sqrt{gL}$ :: the fastest walk on legs of length $L$
+W: Forgetting that a stretched wire is also thinner. Its resistance goes as the square of its length.
+W: Mixing up diameter and area. Twice the diameter is four times the area; twice the area is $1.4$ times the diameter.
+W: Writing $P \propto R$ or $P \propto 1/R$ without asking whether the current or the voltage is fixed.
+W: Adding percentages that are large. Up $50\%$ and down $50\%$ leaves $75\%$, not $100\%$.
+W: Using proportion where something is added on, as in $E_k = hf - \phi$ or a spring with a natural length.
+C: [1] The speed of a car is tripled. Its kinetic energy is multiplied by | $3$ | $6$ | *$9$ | $27$ | $E_k = \tfrac12mv^2$ with $m$ fixed, so the factor is $3^2 = 9$. $6$ comes from doubling the $3$ and not squaring it.
+C: [1] A small lamp gives an intensity of $12\ \text{W m}^{-2}$ at a distance of $1\ \text{m}$. What is it at $2\ \text{m}$? | $24\ \text{W m}^{-2}$ | $6\ \text{W m}^{-2}$ | $1.5\ \text{W m}^{-2}$ | *$3\ \text{W m}^{-2}$ | The light spreads over a sphere whose area goes as $r^2$, so twice the distance leaves a quarter: $3\ \text{W m}^{-2}$.
+N: [1] A car needs $12\ \text{m}$ to brake from $40\ \text{km h}^{-1}$. With the same braking force, how many metres does it need from $60\ \text{km h}^{-1}$? = 27 ~ 0.1
+A: The distance goes as $v^2$. The factor is $1.5^2 = 2.25$, and $12\times2.25 = 27\ \text{m}$.
+C: [1] Two wires are made of the same metal. The second is three times as long and has three times the diameter. Its resistance is that of the first multiplied by | *$\tfrac13$ | $1$ | $3$ | $\tfrac19$ | $R = \rho L/A$: $\times3$ for the length and $\div9$ for the area. $1$ comes from treating the diameter as if it were the area.
+C: [2] A wire is drawn out to three times its length with no change in volume. Its resistance is multiplied by | $3$ | *$9$ | $6$ | $27$ | Three times the length and a third of the area: $3\times3 = 9$. $3$ forgets that the wire gets thinner.
+C: [2] The wire in a strain gauge is stretched by $0.5\%$ at constant volume. Its resistance rises by about | $0.25\%$ | $0.5\%$ | *$1.0\%$ | $5.0\%$ | $R \propto L^2$, so a small percentage change is doubled: $1.005^2 \approx 1.010$.
+C: [2] A bronze model of a statue is made at one twentieth of full size and has a mass of $3\ \text{kg}$. The solid bronze statue has a mass of | $60\ \text{kg}$ | $1200\ \text{kg}$ | $480\,000\ \text{kg}$ | *$24\,000\ \text{kg}$ | Mass goes as the cube: $20^3 = 8000$ and $3\times8000 = 24\,000\ \text{kg}$. $1200$ uses the square and $60$ uses the length.
+N: [2] A model of a statue, one twentieth of full size, needs $5.0\ \text{g}$ of varnish. How many kilograms does the statue need for a coat of the same thickness? = 2 ~ 0.02
+A: The coat covers an area, so the factor is $20^2 = 400$: $5.0\times400 = 2000\ \text{g} = 2.0\ \text{kg}$.
+C: [2] A heater gives $2000\ \text{W}$ on a $240\ \text{V}$ supply. It is used on a $120\ \text{V}$ supply. If its resistance does not change, it gives | *$500\ \text{W}$ | $1000\ \text{W}$ | $2000\ \text{W}$ | $4000\ \text{W}$ | The resistance is fixed, so $P = V^2/R$ goes as $V^2$: half the voltage gives a quarter of the power. $1000$ assumes that the current stays the same.
+C: [2] A charged capacitor discharges until its potential difference has halved. What fraction of its energy has it given out? | $\tfrac14$ | *$\tfrac34$ | $\tfrac12$ | $\tfrac18$ | $E = \tfrac12CV^2$ with $C$ fixed, so a quarter of the energy is left and three quarters has gone. $\tfrac14$ is what remains.
+C: [2] A mass moves in a horizontal circle. The radius is doubled and the time for one turn is kept the same. The force towards the centre is | halved | unchanged | *doubled | multiplied by four | The period is fixed, so $\omega$ is fixed and $F = m\omega^2r$ goes as $r$. "Halved" would be right for a fixed speed.
+C: [2] Light of a certain wavelength frees electrons from a metal. The wavelength is halved. The greatest kinetic energy of the electrons | halves | doubles exactly | rises, but does not double | *more than doubles | The photon energy doubles from $E$ to $2E$, and $2E - \phi = 2(E - \phi) + \phi$, which is twice the old value and $\phi$ more.
+C: [2] A price of copper wire rises by $25\%$ and then falls by $20\%$. Compared with the start it is | *unchanged | higher by $5\%$ | lower by $5\%$ | higher by $2.5\%$ | $1.25\times0.80 = 1.00$. Adding the percentages gives $5\%$, which is wrong because the $20\%$ is taken from a larger price.
+C: [2] Each side of a metal cube is made $10\%$ longer. Its mass rises by about | $10\%$ | $21\%$ | *$33\%$ | $46\%$ | $1.1^3 = 1.331$. $21\%$ is the rise in the area of a face, and $46\%$ is the fourth power.
+N: [2] Two bottles have the same shape. They are $20\ \text{cm}$ and $30\ \text{cm}$ tall, and the small one holds $0.80$ litres. How many litres does the large one hold? = 2.7 ~ 0.01
+A: The length factor is $1.5$, so the volume factor is $1.5^3 = 3.375$, and $0.80\times3.375 = 2.7$ litres.
+C: [2] Twenty-seven equal droplets merge into one drop. The total surface area is multiplied by | $\tfrac19$ | *$\tfrac13$ | $1$ | $3$ | The radius is multiplied by $3$, so the one drop has $9$ times the area of a droplet, where there used to be $27$: $9/27 = \tfrac13$.
+X: [2] A wire of resistance $R$ is drawn out at constant volume to $n$ times its length. Write its new resistance. (in R,n) = R*n^2
+C: [3] A graph of $\log y$ against $\log x$ is a straight line of gradient $-2$. When $x = 1$, $y = 80$. What is $y$ when $x = 4$? | $20$ | $40$ | $10$ | *$5$ | The gradient is the power, so $y = 80/x^2 = 80/16 = 5$. $20$ uses a gradient of $-1$.
+C: [3] Two readings are $x = 2$, $y = 4$ and $x = 18$, $y = 108$. If $y = kx^n$, then $n$ is | $\tfrac23$ | *$\tfrac32$ | $2$ | $3$ | $108/4 = 27$ and $18/2 = 9$, so $27 = 9^n$, which is $3^3 = 3^{2n}$ and $n = \tfrac32$.
+N: [3] The string of a pendulum is made $44\%$ longer. By what percentage does the period rise? = 20 ~ 0.1
+A: $T \propto \sqrt{L}$, and $\sqrt{1.44} = 1.20$, a rise of $20\%$.
+C: [3] A rope hangs straight down and breaks under its own weight when it is $5\ \text{km}$ long. A rope of the same material with twice the diameter breaks when its length is | $2.5\ \text{km}$ | $10\ \text{km}$ | *$5\ \text{km}$ | $20\ \text{km}$ | The thicker rope is four times as strong and, for the same length, four times as heavy. The stress at the top is $\rho gL$, with no diameter in it.
+C: [3] Two steel wires carry the same load. The second is twice as long and has twice the diameter. The elastic energy stored in it is that in the first multiplied by | *$\tfrac12$ | $\tfrac14$ | $1$ | $2$ | The extension is $FL/(AE)$: $\times2$ and $\div4$, so $\times\tfrac12$. The energy $\tfrac12Fx$ at the same force follows the extension.
+C: [3] A falling animal reaches a steady speed when the drag, which goes as area times speed squared, equals its weight. A person falls at about $50\ \text{m s}^{-1}$. An animal of the same shape and density but $\tfrac1{25}$ of the length falls at about | $0.4\ \text{m s}^{-1}$ | $2\ \text{m s}^{-1}$ | $25\ \text{m s}^{-1}$ | *$10\ \text{m s}^{-1}$ | $L^3 \propto L^2v^2$ gives $v \propto \sqrt{L}$, so the factor is $\tfrac15$ and the speed is $10\ \text{m s}^{-1}$. $2$ forgets the root.
+X: [3] A number $n$ of equal drops of radius $r$ merge into a single drop. Write its radius. (in n,r) = r*n^(1/3)
+Q: [3] A mouse is about $\tfrac1{20}$ of the length of a person. Assume the two have the same shape and density, the same body temperature, and lose heat at a rate proportional to their surface area. Compare the food energy that each needs per kilogram of body mass each day, and explain your reasoning.
++ heat lost goes as surface area, which goes as length squared :: L²|L^2|length squared|square of the length|area|1/400|400
++ mass goes as length cubed :: L³|L^3|length cubed|cube|1/8000|8000
++ so the energy per kilogram goes as one over length :: 1/L|inversely|one over|L²/L³|ratio of area to|surface per
++ the mouse needs about 20 times as much per kilogram :: 20 times|×20|× 20|twenty|factor of 20
+A: The energy eaten must replace the heat lost, which is proportional to surface area and so to $L^2$. The mass is proportional to volume and so to $L^3$. Hence the energy per kilogram goes as $L^2/L^3 = 1/L$. The mouse has $\tfrac1{20}$ of the length, so it needs about $20$ times as much energy per kilogram as the person. (Real mice need somewhat less than this, because fur keeps heat in, but they still eat a large part of their own mass every day.)
+C: [4] The stress in a thin hoop spinning about its centre can depend only on its density, its radius and the speed of its rim. A hoop of the same metal with twice the radius spins with the same rim speed. Its stress is | halved | doubled | *the same | four times as big | Stress is in $\text{kg m}^{-1}\,\text{s}^{-2}$. Density gives the kilogram and $v^2$ the seconds, and $\rho v^2$ already has the right metres, so the radius cannot appear.
+C: [4] Two blocks of the same metal have the same shape and the same starting temperature. Each loses heat at a rate proportional to its surface area. The first cools from $90\ ^\circ\text{C}$ to $50\ ^\circ\text{C}$ in $10$ minutes. The second has sides twice as long. It takes | $5$ minutes | *$20$ minutes | $40$ minutes | $80$ minutes | It has $8$ times the heat to lose and $4$ times the area to lose it through, so it takes $8/4 = 2$ times as long. $80$ forgets the area and $40$ forgets the volume.
+Q: [5] Engineers test a model of a footbridge built from the real materials at $\tfrac1{25}$ of full size. Under its own weight, the stress in the model's cables is $2\%$ of the breaking stress. Find the stress in the full-size bridge under its own weight, as a percentage of the breaking stress. What is the largest scale, compared with the model, at which the bridge could hold itself up? Suggest how masses could be hung on the model so that its cables feel the same stress as the real ones.
++ weight scales as the cube of the length and area as the square :: cube|f³|f^3|L³|25³|cubed
++ so stress scales as the length :: stress ∝|proportional to length|stress scales|× 25|times 25|25 times|f³/f²|factor of 25
++ full-size stress is 50% of breaking :: 50%|50 %|half|fifty
++ largest scale is 50 times the model (twice the planned bridge) :: 50 times|×50|× 50|factor of 50|twice the
++ hang extra masses so the total weight of the model is 25 times its own (add 24 times its weight, spread along it) :: 24|25 times its|25 times the weight|extra mass|hang|added
+A: When all lengths are multiplied by $f$, weight is multiplied by $f^3$ and the area of a cable by $f^2$, so the stress is multiplied by $f$. For $f = 25$ the stress is $25\times2\% = 50\%$ of the breaking stress, so the bridge holds itself up but has only half its strength left for people and wind. It would just break at $100\%$, when $f = 50$: fifty times the model, twice the planned size. To give the model's cables the real stress of $50\%$, its weight must be made $25$ times as large with its size unchanged. So masses of $24$ times the model's own mass should be hung on it, spread along it in the same way as its own weight.

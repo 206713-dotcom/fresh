@@ -1,0 +1,171 @@
+== b1-3-2
+S: Nobody has visited another star, yet we know the masses, sizes, temperatures and speeds of millions of them. All of it comes from light and from Newton's laws, used with care. This lesson weighs pairs of stars from their wobble, finds planets and black holes that cannot be seen, shows how a spacecraft takes speed from a planet without touching it, and ends with the age of the universe worked out from two measurements.
+<<<
+## The Sun goes round an empty point
+Jupiter does not go round the Sun. Both go round their common centre of mass, and that point lies just outside the Sun, in empty space. From the masses ($1.99\times10^{30}$ and $1.90\times10^{27}\ \text{kg}$) and their separation ($7.78\times10^{11}\ \text{m}$), the Sun's centre is
+$$\frac{1.90\times10^{27}}{1.992\times10^{30}}\times7.78\times10^{11}=7.42\times10^8\ \text{m}$$
+from it, and the Sun's radius is $6.96\times10^8\ \text{m}$. So the Sun swings round a point it does not even contain, once in $11.9$ years, at $12\ \text{m s}^{-1}$. That is the pace of a top sprinter. An astronomer far away who could measure $12\ \text{m s}^{-1}$ in starlight would know that Jupiter exists without ever seeing it. We can measure less than that now, and this is how the first planets of other Sun-like stars were found.
+## Two bodies, one period
+!def Centre of mass of two bodies | The point on the line joining them with $m_1r_1=m_2r_2$, where $r_1$ and $r_2$ are the distances from it. With no outside force it moves at constant velocity, or stays at rest.
+Two stars pull each other with equal and opposite forces and stay on opposite sides of that point, so they must keep step: same period, same $\omega$. Their circles differ. From $m_1r_1=m_2r_2$ and $v=r\omega$,
+$$\frac{r_1}{r_2}=\frac{v_1}{v_2}=\frac{m_2}{m_1}.$$
+The light one runs fast round the big circle; the heavy one strolls round the small one.
+!fig {"t":"draw","h":250,"e":["ring 240 125 110 dim","ring 240 125 44 dim","disc 196 125 15 gold","disc 350 125 8 blue","line 211 125 342 125 dim","line 234 119 246 131 red","line 246 119 234 131 red","arrow 196 140 196 172 gold","arrow 350 117 350 40 blue","text 176 176 gold |v_1","text 372 50 blue |v_2","text 222 108 ink |r_1","text 300 108 ink |r_2","text 240 212 red |centre of mass"]} | A binary star. Both go round the cross in the same time, always on opposite sides of it.
+### Derivation: the mass of the pair
+Let $d=r_1+r_2$ be the separation. Gravity depends on $d$, but star 1 moves on a circle of radius $r_1$:
+$$\frac{Gm_1m_2}{d^2}=m_1r_1\omega^2\quad\Rightarrow\quad r_1\omega^2=\frac{Gm_2}{d^2}.$$
+In the same way $r_2\omega^2=\dfrac{Gm_1}{d^2}$. Add the two lines:
+$$d\,\omega^2=\frac{G(m_1+m_2)}{d^2}\quad\Rightarrow\quad m_1+m_2=\frac{4\pi^2d^3}{GT^2}.$$
+It is Kepler's third law with the total mass in the middle and the full separation as the radius. For a planet and the Sun the planet's mass is a tiny correction. For two stars it is the whole point.
+!warn Two different distances appear in the first line. The force uses the separation $d$. The centripetal acceleration uses the star's own radius $r_1$. Using one letter for both is the commonest way to lose the marks.
+## Starlight with a shift
+Hot gas leaves dark lines in a star's spectrum at wavelengths we know from the laboratory. If the star moves towards us, each wave crest sets out from a little nearer than the one before, and the waves arrive bunched up. If it moves away they arrive stretched. For speeds far below that of light,
+$$\frac{\Delta\lambda}{\lambda}=\frac{v}{c},$$
+where $v$ is only the part of the velocity along our line of sight. Away means longer (redder), towards means shorter (bluer). Sideways motion gives no shift at this level.
+### Derivation: the shift
+The source sends a crest every $T_0=\lambda/c$. In that time it moves $vT_0$ away from us.
+So the next crest sets out $vT_0$ further back, and the gap between crests becomes $\lambda'=\lambda+vT_0=\lambda+\dfrac{v\lambda}{c}$.
+Hence $\Delta\lambda/\lambda=v/c$. (Relativity changes this by parts in $(v/c)^2$, which is nothing for a star in orbit.)
+Now look at a binary from the side. Each star's lines swing to and fro in a sine curve, once an orbit. The two are in antiphase: when one comes, the other goes. The lines of the pair split, merge, split and merge again.
+!fig {"t":"chart","x":[0,2.2],"y":[-150,160],"h":270,"lx":"time","ly":"v, km/s","v":[{"x":1,"lab":"one period"}],"yt":[[-120,"−120"],[-80,"−80"],[80,"80"],[120,"120"]],"c":[{"f":"80*sin(2*pi*x)","to":2,"col":"gold","lab":"heavy star","at":0.25,"dx":14,"dy":-12},{"f":"-120*sin(2*pi*x)","to":2,"col":"blue","lab":"light star","at":1.75,"dx":0,"dy":-12}]} | Line-of-sight velocities of two stars seen exactly edge-on. The heights give the speeds, and their ratio gives the ratio of the masses.
+### Worked example 1
+A binary is seen edge-on. Its two stars have orbital speeds of $80$ and $120\ \text{km s}^{-1}$ and a period of $10.0$ days. Find both masses. ($G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$.)
+The speeds give the circles: $2\pi r=vT$ for each, so $d=r_1+r_2=\dfrac{(v_1+v_2)T}{2\pi}=\dfrac{2.00\times10^5\times8.64\times10^5}{2\pi}=2.75\times10^{10}\ \text{m}$.
+Total mass: $m_1+m_2=\dfrac{4\pi^2d^3}{GT^2}=1.65\times10^{31}\ \text{kg}$.
+Share it out by $m_1v_1=m_2v_2$: the star at $80\ \text{km s}^{-1}$ has $\tfrac{120}{200}$ of the mass, $9.9\times10^{30}\ \text{kg}$.
+The other has $6.6\times10^{30}\ \text{kg}$. They are about $5$ and $3.3$ times as heavy as the Sun.
+No telescope needs to show two dots. One wavering spectrum has done it.
+### Worked example 2
+A hydrogen line, $656.28\ \text{nm}$ in the laboratory, is seen in a star's light swinging between $655.98$ and $656.72\ \text{nm}$. Find the star's orbital speed (the orbit is edge-on) and the velocity of the whole system.
+The middle of the swing is $656.35\ \text{nm}$: that is the steady part. It is $0.07\ \text{nm}$ too long.
+System: $v=\dfrac{0.07}{656.28}\times3.00\times10^5=32\ \text{km s}^{-1}$, away from us.
+The swing each side of the middle is $0.37\ \text{nm}$: orbital speed $\dfrac{0.37}{656.28}\times3.00\times10^5=169\ \text{km s}^{-1}$.
+Always split the data this way: the average for the drift, half the range for the orbit.
+!note Usually we do not know how the orbit is tilted. We see only $v\sin i$, where $i=90^\circ$ is edge-on, so masses found like this are the least they can be. If the stars pass in front of each other, and the light dips, then we know we are seeing them edge-on.
+## Borrowing speed from a planet
+Spacecraft that leave the Solar System have never carried enough fuel to do it alone. They pass close behind a planet and come out faster. Gravity is a conservative force, so how can anything come out faster than it went in?
+Think of a tennis ball thrown at $10\ \text{m s}^{-1}$ at the front of a train coming at $30\ \text{m s}^{-1}$. In the driver's frame the ball arrives at $40$ and bounces back at $40$: nothing strange. But the driver is moving at $30$, so someone by the track sees the ball leave at $70\ \text{m s}^{-1}$. The train has lost a little energy and will never notice.
+!key Go into the planet's frame. There the craft comes in and goes out with the same speed, and only its direction changes. Then add the planet's velocity back, as a vector.
+With planet speed $U$ and a full U-turn, a craft arriving head-on at $v$ leaves at $v+2U$. Real flybys turn the craft through less than $180^\circ$, so draw the vectors.
+!fig {"t":"draw","h":250,"e":["text 110 20 ink |planet's frame","disc 82 130 13 gold","curl 30 210 190 130 30 50 blue","arrow 2 224 32 209 blue","text 76 216 blue |in: u","text 76 44 blue |out: u","dash 212 20 212 240 dim","text 345 20 ink |Sun's frame","arrow 440 110 320 110 gold","text 388 127 gold |U","arrow 320 110 260 80 blue","text 278 104 blue |u","arrow 440 110 260 80 red","text 366 74 red |out: long","arrow 440 210 320 210 gold","text 360 227 gold |U","arrow 320 210 380 180 blue","text 338 184 blue |u","arrow 440 210 380 180 red","text 430 176 red |in: short"]} | A flyby. In the planet's frame the speed $u$ does not change, only its direction. Adding the planet's velocity $U$ gives a short arrow (red) going in and a long one coming out.
+### Worked example 3
+A spacecraft moves at $10.0\ \text{km s}^{-1}$ at right angles to the path of a giant planet, which moves at $13.0\ \text{km s}^{-1}$. In the planet's frame the flyby turns the craft through $90^\circ$, towards the planet's direction of motion. Find its final speed in the Sun's frame.
+Let $x$ be along the planet's motion and $y$ along the craft's. In the Sun's frame the craft starts as $(0,\ 10.0)$.
+Subtract the planet's velocity: $(-13.0,\ 10.0)$. Its size is $16.4\ \text{km s}^{-1}$, and that size is fixed.
+Turn it through $90^\circ$: it becomes $(10.0,\ 13.0)$, which has the same size and is at right angles to the old one, as the dot product $-130+130=0$ shows.
+Add the planet's velocity back: $(23.0,\ 13.0)$.
+Final speed: $\sqrt{23.0^2+13.0^2}=26.4\ \text{km s}^{-1}$. Its kinetic energy has grown seven times, with the engine off.
+To slow down, pass in front of the planet instead, so that the turn goes the other way. That is how probes drop in towards Mercury.
+## What starlight tells you
+!def Flux | The power crossing unit area facing the source. At distance $d$ from a star of luminosity (total power) $L$, $F=\dfrac{L}{4\pi d^2}$, in $\text{W m}^{-2}$, if nothing absorbs the light on the way.
+A star is close to a black body, and two laws describe its light:
+- Stefan–Boltzmann: $L=4\pi R^2\sigma T^4$, with $\sigma=5.67\times10^{-8}\ \text{W m}^{-2}\,\text{K}^{-4}$.
+- Wien: $\lambda_{max}T=2.90\times10^{-3}\ \text{m K}$. Hotter means bluer.
+Put them in a row and you have a size: colour gives $T$, flux and distance give $L$, and then $R$ is the only thing left.
+!fig {"t":"chart","x":[0,1.6],"y":[0,1.15],"h":290,"lx":"wavelength / μm","ly":"intensity (each curve to its own scale)","xt":[[0.4,"0.4"],[0.8,"0.8"],[1.2,"1.2"],[1.6,"1.6"]],"c":[{"f":"142.3*(0.29/x)^5/(exp(4.965*0.29/x)-1)","from":0.05,"col":"blue","lab":"10 000 K","at":0.29,"dx":0,"dy":-12},{"f":"142.3*(0.5/x)^5/(exp(4.965*0.5/x)-1)","from":0.08,"col":"gold","lab":"5800 K","at":0.58,"dx":34,"dy":-8},{"f":"142.3*(0.97/x)^5/(exp(4.965*0.97/x)-1)","from":0.15,"col":"red","lab":"3000 K","at":1.0,"dx":14,"dy":-12}]} | Three black bodies, each scaled to the same height. At their true heights the hottest would tower over the others: the peak grows as $T^5$.
+### Worked example 4
+A star's spectrum peaks at $290\ \text{nm}$ and its luminosity is $3.5\times10^{28}\ \text{W}$. Find its radius.
+Temperature from Wien: $T=\dfrac{2.90\times10^{-3}}{290\times10^{-9}}=1.00\times10^4\ \text{K}$.
+Radius from Stefan: $R=\sqrt{\dfrac{L}{4\pi\sigma T^4}}=\sqrt{\dfrac{3.5\times10^{28}}{4\pi\times5.67\times10^{-8}\times10^{16}}}=2.2\times10^9\ \text{m}$.
+That is about three times the Sun's radius.
+Ratio check: $(3.2)^2\times(10\,000/5770)^4=92$ Suns, and $3.5\times10^{28}/3.83\times10^{26}=91$. The two agree.
+## How warm is a planet?
+A planet of radius $R_p$ stops a disc of sunlight of area $\pi R_p^2$, its shadow. It glows from its whole surface, $4\pi R_p^2$. At a steady temperature the two powers are equal. If it absorbs all the light that falls on it, and spins fast enough to be warm all round,
+$$\frac{L}{4\pi d^2}\,\pi R_p^2=4\pi R_p^2\,\sigma T_p^4.$$
+The planet's size cancels: a pebble and a giant at the same distance reach the same temperature. Put in $L=4\pi R_s^2\sigma T_s^4$ and $\sigma$ goes too:
+$$T_p=T_s\sqrt{\frac{R_s}{2d}}.$$
+!fig {"t":"draw","h":230,"e":["arrow 20 72 205 72 gold","arrow 20 96 198 96 gold","arrow 20 120 196 120 gold","arrow 20 144 198 144 gold","arrow 20 168 205 168 gold","ring 250 120 52 blue","line 250 68 250 172 dim","text 250 120 ink |πR^2","arrow 303 120 345 120 red","arrow 288 83 318 53 red","arrow 288 157 318 187 red","arrow 250 67 250 32 red","arrow 250 173 250 208 red","arrow 213 82 190 48 red","arrow 213 158 190 192 red","text 90 44 gold |light in: a disc","text 405 112 red |heat out:","text 405 134 red |all of 4πR^2"]} | A planet blocks a disc of light but glows from its whole sphere. The factor of four between the areas sets its temperature.
+### Worked example 5
+The flux of sunlight at the Earth is $1361\ \text{W m}^{-2}$, and the Earth reflects $30\%$ of it. Find the temperature the Earth should have.
+Power in: $0.70\times1361\times\pi R^2$. Power out: $4\pi R^2\sigma T^4$.
+So $T^4=\dfrac{0.70\times1361}{4\times5.67\times10^{-8}}=4.20\times10^9\ \text{K}^4$ and $T=255\ \text{K}$, which is $-18\ ^\circ\text{C}$.
+The real average at the ground is about $288\ \text{K}$. The sum is not wrong: from space the Earth does glow like a body at about $255\ \text{K}$. That glow comes mostly from high, cold air, because greenhouse gases absorb the infrared from the ground and send part of it back down.
+## The whole universe has a Doppler shift
+The light of distant galaxies is stretched, and the further away they are the more it is stretched. For galaxies that are not too distant the recession speed obeys
+$$v=H_0d,\qquad H_0\approx70\ \text{km s}^{-1}\ \text{per Mpc}=2.3\times10^{-18}\ \text{s}^{-1}.$$
+A megaparsec is $3.09\times10^{22}\ \text{m}$. Look at the unit: $H_0$ is one over a time. If speeds had never changed, a galaxy at distance $d$ would have needed $d/v=1/H_0$ to get there, and that is the same for every galaxy. So everything was together about $1/H_0$ ago.
+This does not put us in the middle. In a loaf of raisin bread that is rising, every raisin sees every other move away, and those twice as far move twice as fast. It is space that stretches, and the wavelength of the light stretches with it.
+### Worked example 6
+A calcium line of laboratory wavelength $393.4\ \text{nm}$ is found at $401.3\ \text{nm}$ in the light of a galaxy. Using $H_0=70\ \text{km s}^{-1}\,\text{Mpc}^{-1}$, find its distance, and estimate the age of the universe.
+Shift: $\dfrac{\Delta\lambda}\lambda=\dfrac{7.9}{393.4}=0.0201$, so $v=0.0201c=6.02\times10^3\ \text{km s}^{-1}$.
+Distance: $d=\dfrac v{H_0}=\dfrac{6020}{70}=86\ \text{Mpc}$.
+Age: $\dfrac1{H_0}=\dfrac{3.09\times10^{19}\ \text{km}}{70\ \text{km s}^{-1}}=4.4\times10^{17}\ \text{s}=14$ billion years.
+The careful value is about $13.8$ billion. The agreement is partly luck, because the expansion first slowed down and later sped up.
+### Olympiad corner
+#### Weighing something you cannot see
+Some stars go round nothing. One set of lines swings to and fro, and no second star shows. What can we say about the partner?
+Let the visible star have mass $m_1$ and speed $v_1$, and the hidden one mass $m_2$. We know only $v_1$ and $T$.
+Centre of mass: $r_1=\dfrac{m_2}{m_1+m_2}d$. Kepler: $d^3=\dfrac{G(m_1+m_2)T^2}{4\pi^2}$. Cube the first, put in the second, and use $r_1=v_1T/2\pi$:
+$$\frac{m_2^3}{(m_1+m_2)^2}=\frac{v_1^3T}{2\pi G}.$$
+The right side is measured. The left side is always less than $m_2$, since $m_2<m_1+m_2$. So whatever the visible star weighs,
+$$m_2>\frac{v_1^3T}{2\pi G}.$$
+### Worked example 7
+A faint star moves in a circle at $400\ \text{km s}^{-1}$ with period $0.50$ days, and no companion is visible. Find the least mass the companion can have.
+$m_2>\dfrac{(4.00\times10^5)^3\times4.32\times10^4}{2\pi\times6.67\times10^{-11}}=6.6\times10^{30}\ \text{kg}$.
+That is $3.3$ times the Sun's mass. An ordinary star that heavy would shine far more brightly than the faint one we see, and a neutron star is thought to collapse above about two or three solar masses. What is left is a black hole.
+If the orbit is tilted, the true speed is greater than the measured one, and the partner is heavier still. The inequality only gets stronger.
+!exam Section 2 of Round 1 likes long questions on a theme, and the stars are a good one: a page of story, then a chain of short steps in which each part uses the one before. Keep four figures until the end, and if you cannot do a part, take its stated result and go on. Check bpho.org.uk for this year's rules.
+!exam In this topic say which frame you are in, in words, before you write a velocity. "In the frame of the planet" is the sentence that earns the method mark.
+>>>
+F: $m_1r_1=m_2r_2,\quad \dfrac{v_1}{v_2}=\dfrac{m_2}{m_1}$ :: two bodies about their centre of mass, same period
+F: $m_1+m_2=\dfrac{4\pi^2d^3}{GT^2}$ :: total mass from the separation $d$
+F: $\dfrac{\Delta\lambda}{\lambda}=\dfrac vc$ :: Doppler shift for $v\ll c$; away means longer
+F: $F=\dfrac{L}{4\pi d^2},\quad L=4\pi R^2\sigma T^4$ :: flux, and the power of a black-body star
+F: $\lambda_{max}T=2.90\times10^{-3}\ \text{m K}$ :: Wien's law
+F: $T_p=T_s\sqrt{\dfrac{R_s}{2d}}$ :: temperature of a fast-spinning planet that absorbs everything
+F: $v=H_0d,\quad \text{age}\approx\dfrac1{H_0}$ :: the expanding universe
+W: Using the separation as the radius of each star's circle. The force has $d^2$ in it; the acceleration has $r_1$ or $r_2$.
+W: Halving the wrong thing in Doppler data. Half the range gives the orbital speed; the average gives the drift of the whole system.
+W: Saying that gravity gives the craft energy from nowhere. In the planet's frame its speed is unchanged; in the Sun's frame the planet loses exactly what the craft gains.
+W: Letting a planet absorb over $4\pi R^2$ or over $2\pi R^2$. It stops a disc of light, $\pi R^2$.
+W: Putting a temperature in Celsius into $T^4$ or into Wien's law.
+C: [1] Two stars of mass $M$ and $4M$ are a distance $d$ apart. The radius of the heavier star's orbit is | *$\tfrac15d$ | $\tfrac14d$ | $\tfrac12d$ | $\tfrac45d$ | $m_1r_1=m_2r_2$ with $r_1+r_2=d$ gives the heavy star $\tfrac15d$; $\tfrac14$ is the ratio of the two radii, and $\tfrac45d$ belongs to the light star.
+X: [1] A planet moves at speed $U$ in the Sun's frame. A spacecraft coming head-on at speed $v$ swings round it and goes back the way it came. Find its final speed in the Sun's frame. (in v,U) = v + 2*U
+C: [1] Two stars of different mass go round each other in circles. Which quantity is the same for both? | speed | acceleration | kinetic energy | *angular speed | They stay on opposite sides of the centre of mass, so they turn together; the forces are equal too, but the lighter star has the greater speed, acceleration and kinetic energy.
+N: [1] A line of laboratory wavelength $656.3\ \text{nm}$ is seen at $656.9\ \text{nm}$ in the light of a star. Find the star's speed along the line of sight, with $c=3.00\times10^8\ \text{m s}^{-1}$. Give your answer in km s⁻¹ to 3 s.f. = 274 ~ 1
+C: [2] A star in a circular orbit is watched from the side. At the moment when its lines have their longest wavelength, the star is | at its nearest to us | *moving straight away from us | at its furthest from us | moving across our line of sight | The shift depends on velocity, not on distance, and it is largest when the whole velocity points away; at the nearest and furthest points the star moves sideways.
+C: [2] A spacecraft moves at $5\ \text{km s}^{-1}$ straight towards a planet that is coming at $20\ \text{km s}^{-1}$. It swings round the planet and goes back the way it came. Its final speed in the Sun's frame is | $15\ \text{km s}^{-1}$ | $25\ \text{km s}^{-1}$ | *$45\ \text{km s}^{-1}$ | $50\ \text{km s}^{-1}$ | In the planet's frame it goes in and out at $25$; add the planet's $20$ to get $45$. The answer $25$ forgets to come back to the Sun's frame.
+N: [2] Two stars $2.40\times10^{11}\ \text{m}$ apart go round each other in $190$ days. Using $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$, find their total mass. Give your answer in units of 10³¹ kg to 3 s.f. = 3.04 ~ 0.02
+C: [2] Star X has half the radius of star Y and twice its surface temperature. The luminosity of X divided by that of Y is | $2$ | *$4$ | $8$ | $16$ | $L\propto R^2T^4$, so the ratio is $\tfrac14\times16=4$; $8$ comes from halving for $R$ instead of quartering.
+C: [2] A planet is moved to four times its distance from its star. Its temperature in kelvin becomes | *$\tfrac12$ of what it was | $\tfrac14$ of what it was | $\tfrac1{16}$ of what it was | $\tfrac1{\sqrt2}$ of what it was | The flux falls to $\tfrac1{16}$ and $T\propto F^{1/4}$, so $T$ halves; $\tfrac1{16}$ is the flux itself.
+N: [2] A star has luminosity $7.70\times10^{27}\ \text{W}$, and its flux at the Earth is $1.90\times10^{-9}\ \text{W m}^{-2}$. Find its distance. Give your answer in units of 10¹⁷ m to 3 s.f. = 5.68 ~ 0.03
+C: [2] Two stars look equally bright from the Earth, but star P gives out $100$ times as much power as star Q. Compared with Q, star P is | $100$ times further away | $50$ times further away | *$10$ times further away | $10\,000$ times further away | Equal flux means $L/d^2$ is the same, so $d\propto\sqrt L$ and $\sqrt{100}=10$.
+N: [2] A small planet goes round a star of surface temperature $3500\ \text{K}$ and radius $2.40\times10^8\ \text{m}$ at a distance of $2.20\times10^{10}\ \text{m}$. It absorbs all the light that falls on it and is equally warm all over. Find its temperature. Give your answer in K to 3 s.f. = 258 ~ 2
+X: [2] A star has surface temperature $T$ and radius $R$. A planet at distance $d$ absorbs all the light that falls on it and glows equally from its whole surface. Find the planet's temperature. (in T,R,d) = T*sqrt(R/(2*d))
+N: [3] A planet of mass $5.00\times10^{27}\ \text{kg}$ goes round a star of mass $2.20\times10^{30}\ \text{kg}$ in a circle, $3.00\times10^{10}\ \text{m}$ from it. Using $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$, find the speed of the star about the centre of mass. Give your answer in m s⁻¹ to 3 s.f. = 159 ~ 1
+C: [3] The same planet is put at the same distance from the same star in two ways. In the first it spins fast and glows equally from its whole surface. In the second one face always looks at the star, and only that half of the planet glows, evenly. The second planet's bright side is hotter than the first planet by a factor of | $2$ | $1.41$ | $1$ (no change) | *$1.19$ | The same power leaves through half the area, so $T^4$ doubles and $T$ rises by $2^{1/4}=1.19$; $1.41$ takes a square root instead of a fourth root.
+Q: [4] A spacecraft flies close past a planet and leaves moving faster in the Sun's frame, with its engine off. Explain how this is possible, and where the energy comes from.
++ in the planet's frame the speed is the same before and after (gravity is conservative, the planet hardly moves) :: planet's frame|frame of the planet|relative to the planet|conservative|same speed
++ only the direction of the velocity changes in that frame :: direction|turned|deflected|bends
++ the planet's velocity is added as a vector to get back to the Sun's frame, and the sum can be larger :: add|vector|sun's frame
++ the planet loses an equal amount of kinetic energy, far too little to notice because its mass is so large :: planet loses|planet slows|from the planet|planet's kinetic energy|loses kinetic
+A: Work first in the frame of the planet. There the craft falls in and climbs out again through the same potential, so far from the planet it has the same speed before and after: only its direction has changed. In the Sun's frame the planet's velocity must be added as a vector, both before and after. If the craft has been turned towards the planet's direction of motion, the sum is longer after than before, so it is faster in the Sun's frame. The craft pulled back on the planet with an equal force all the time, so the planet lost the same amount of kinetic energy. Its mass is so great that the change in its speed cannot be noticed.
+C: [3] To gain the most speed in the Sun's frame from a flyby, a spacecraft should pass | in front of the planet, across its path | *behind the planet, so that it is pulled forwards | over the planet's north pole | far from the planet, where the pull is steady | Passing behind, the craft is pulled along the planet's direction of motion and gains momentum from it; passing in front, it is pulled back and loses speed.
+N: [3] A spacecraft moves at $12.0\ \text{km s}^{-1}$ at right angles to the path of a planet whose speed is $9.60\ \text{km s}^{-1}$. In the planet's frame its velocity is turned through $90^\circ$, towards the planet's direction of motion. Find its final speed in the Sun's frame. Give your answer in km s⁻¹ to 3 s.f. = 23.6 ~ 0.2
+N: [2] Suppose the Hubble constant were $2.20\times10^{-18}\ \text{s}^{-1}$. Estimate the age of the universe, assuming that it has always expanded at the same rate. Take $1$ year as $3.156\times10^7\ \text{s}$. Give your answer in billions of years to 3 s.f. = 14.4 ~ 0.1
+C: [3] Nearly all distant galaxies move away from us, and faster the further away they are. What follows? | *Observers in any other galaxy would see the same pattern | Our galaxy is at the centre of the expansion | The galaxies have been speeding up since they passed us | The galaxies are being pushed by the light they give out | If $\vec v=H_0\vec r$ as seen from us, then from a galaxy at $\vec r_1$ another moves at $H_0(\vec r-\vec r_1)$: the same law, so nobody is at the centre.
+X: [3] Two stars seen edge-on have orbital speeds $u$ and $v$ about their centre of mass, and period $T$. Find the sum of their masses. (in u,v,T,G) = (u+v)^3*T/(2*pi*G)
+Q: [4] A planet at distance $d$ from a star of radius $R_s$ and surface temperature $T_s$ absorbs all the light that falls on it. Show that its temperature is $T_p=T_s\sqrt{R_s/2d}$, state one assumption about the planet, and explain why its own size does not matter.
++ flux at the planet is 4πR_s²σT_s⁴/(4πd²) :: flux|4πd²|inverse square|R_s²σ|L/
++ power absorbed uses the disc πR_p² :: disc|πR_p|πr²|cross-section|shadow
++ power emitted is 4πR_p²σT_p⁴, equal to the power absorbed in a steady state; R_p cancels because both are proportional to R_p² :: 4πR_p|whole surface|cancel|equal
++ assumption: equally warm all over (spins fast, or moves heat round well), no greenhouse effect, no inner heat :: spins|same temperature|greenhouse|uniform|equally warm|rotat|evenly
+A: The star gives out $4\pi R_s^2\sigma T_s^4$, so the flux at the planet is $\sigma T_s^4R_s^2/d^2$. The planet stops the light that would have fallen on its shadow, a disc of area $\pi R_p^2$. It radiates $4\pi R_p^2\sigma T_p^4$ from its whole surface. In a steady state these are equal: $\pi R_p^2\,\sigma T_s^4\dfrac{R_s^2}{d^2}=4\pi R_p^2\,\sigma T_p^4$. Both sides are proportional to $R_p^2$, so the size cancels: a bigger planet catches more light and loses more heat in the same proportion. Then $T_p^4=T_s^4\dfrac{R_s^2}{4d^2}$ and $T_p=T_s\sqrt{\dfrac{R_s}{2d}}$. This assumes that the planet is equally warm all over, for example because it spins fast, and that no atmosphere traps its heat.
+N: [3] A star moves in a circle at $250\ \text{km s}^{-1}$ with a period of $1.20$ days about a companion that cannot be seen. Using $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$, find the least possible mass of the companion, whatever the mass of the star. Give your answer in units of 10³⁰ kg to 3 s.f. = 3.87 ~ 0.03
+Q: [5] The spectrum of a close pair of identical stars, seen edge-on, shows a $500.0\ \text{nm}$ line that splits into two, merges, and splits again. The greatest splitting is $0.300\ \text{nm}$, and the lines merge every $4.00$ days. Find the separation of the stars and the mass of each. ($c=3.00\times10^8\ \text{m s}^{-1}$, $G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$.)
++ the lines merge twice in each orbit, so T = 8.00 days :: 8.00|8 days|twice|8.0 days
++ the greatest splitting gives the sum of the two speeds: 1.80 × 10⁵ m s⁻¹ (9.0 × 10⁴ each) :: 1.8|180|9.0|90 km|sum of
++ separation d = (v₁+v₂)T/2π = 2.0 × 10¹⁰ m :: 1.98|2.0
++ total mass 4π²d³/(GT²) = 9.6 × 10³⁰ kg :: 9.6|4π²|9.62
++ each star has 4.8 × 10³⁰ kg :: 4.8|4.81
+A: The lines merge when both stars move across our line of sight, which happens twice in each orbit, so $T=8.00$ days $=6.91\times10^5\ \text{s}$. At the greatest splitting one star comes straight towards us and the other goes straight away, so the splitting measures the sum of their speeds: $v_1+v_2=\dfrac{0.300}{500.0}\times3.00\times10^8=1.80\times10^5\ \text{m s}^{-1}$. Each circle has circumference $vT$, so $d=\dfrac{(v_1+v_2)T}{2\pi}=1.98\times10^{10}\ \text{m}$. Then $m_1+m_2=\dfrac{4\pi^2d^3}{GT^2}=9.6\times10^{30}\ \text{kg}$. The stars are identical, so each has $4.8\times10^{30}\ \text{kg}$.
+Q: [8] A star of mass $1.70\times10^{30}\ \text{kg}$, radius $7.60\times10^8\ \text{m}$ and surface temperature $5400\ \text{K}$ dims by $0.90\%$ for a few hours every $12.0$ days, and its velocity swings by $\pm95\ \text{m s}^{-1}$ with the same period. ($G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}$.) (a) Explain why the dimming tells us that the orbit is seen nearly edge-on. (b) Find the radius of the planet's orbit. (c) Find the planet's mass. (d) Find the planet's radius. (e) Estimate the planet's temperature, and say what sort of planet it is.
++ (a) the planet passes in front of the star, so our line of sight lies nearly in the plane of the orbit :: in front|passes across|transit|plane of the orbit|blocks
++ (b) a³ = GMT²/(4π²), the planet's own mass being negligible :: GMT²|Kepler|4π²|centripetal
++ (b) a = 1.46 × 10¹⁰ m :: 1.46|1.5
++ (c) the planet's speed is 2πa/T = 8.8 × 10⁴ m s⁻¹, and momentum balances: m v_p = M v_s :: 8.8|momentum|centre of mass|m_1v_1|balance
++ (c) m = 1.8 × 10²⁷ kg :: 1.8|1.83
++ (d) the fraction of light lost is (R_p/R_s)², so R_p = 0.095 R_s = 7.2 × 10⁷ m :: 7.2|0.095|ratio of areas|area
++ (e) T = T_s√(R_s/2a) = 870 K :: 870|872|870 K
++ (e) about the mass and size of Jupiter but very hot: a gas giant close to its star :: Jupiter|gas giant|giant|gas
+A: (a) The light dips because the planet passes in front of the star. That can only happen if we look almost along the plane of its orbit. (b) The planet's mass is negligible, so $a^3=\dfrac{GMT^2}{4\pi^2}$ with $T=1.037\times10^6\ \text{s}$, giving $a=1.46\times10^{10}\ \text{m}$. (c) The planet's speed is $2\pi a/T=8.82\times10^4\ \text{m s}^{-1}$. About the centre of mass the momenta are equal and opposite, so $m=\dfrac{1.70\times10^{30}\times95}{8.82\times10^4}=1.8\times10^{27}\ \text{kg}$. (d) The planet hides a fraction $(R_p/R_s)^2=0.0090$ of the disc, so $R_p=0.095R_s=7.2\times10^7\ \text{m}$. (e) $T_p=5400\sqrt{\dfrac{7.60\times10^8}{2\times1.46\times10^{10}}}=870\ \text{K}$. It has nearly the mass and size of Jupiter, with a density about that of water, so it is a gas giant, and a very hot one.

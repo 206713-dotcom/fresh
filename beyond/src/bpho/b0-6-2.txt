@@ -1,0 +1,168 @@
+== b0-6-2
+S: A battery is a pump with a narrow pipe built into it. Each coulomb is given the same energy, the EMF, but some of that energy is spent pushing the charge through the battery's own resistance, so the voltage you can use sags as the current grows: $V = \mathcal{E} - Ir$. The same idea of two resistances sharing one voltage runs the potential divider, explains why a cheap voltmeter lies, and tells you which load takes the most power.
+<<<
+## Two twelve-volt batteries
+Eight AA cells in a row give 12 V. A car battery also gives 12 V. Connect the eight AAs to a car's starter motor and nothing happens: the motor does not even groan. The voltmeter said 12 V for both, so what is different?
+The difference is hidden inside the case. Every battery has some resistance of its own. A fresh AA cell has about $0.15\ \Omega$ (a typical value), so eight in series have about $1.2\ \Omega$. A healthy car battery has about $0.01\ \Omega$. When only a voltmeter is connected, almost no current flows and that resistance does nothing. Ask for hundreds of amps and it decides everything.
+!def EMF | The electrical energy given to each coulomb that passes through the source, $\mathcal{E} = W/Q$, in volts ($1\ \text{V} = 1\ \text{J C}^{-1}$). It is an energy per charge and not a force, whatever its full name (electromotive force) says.
+!def Internal resistance | The resistance $r$ of the source itself. We draw it as a small resistor in series with a perfect cell, although you can never reach in and touch the point between them.
+!def Terminal p.d. | The voltage $V$ you can measure between the two terminals of the source. It is the energy per coulomb that reaches the outside circuit.
+!fig {"t":"draw","h":240,"e":["dash 40 34 236 34 dim","dash 236 34 236 226 dim","dash 236 226 40 226 dim","dash 40 226 40 34 dim","text 138 18 dim 15 |inside the case","path 120 175 120 210 300 210 300 195 ink","line 104 165 136 165 ink","line 112 175 128 175 ink","line 112 176.5 128 176.5 ink","path 120 165 120 80 145 80 ink","box 148.0 66 64 28 red |r","path 212 80 300 80 300 100 ink","text 82 170 ink 16 |EMF","disc 236 80 4 ink","disc 236 210 4 ink","path 300 80 420 80 420 113 ink","box 403.0 113.0 34 64 t |R","path 420 177 420 210 300 210 ink","path 300 100 300 128 ink","ring 300 145 17 blue |V","path 300 162 300 210 ink","arrow 335 80 372 80 gold","text 354 62 gold  |I"]} | A real battery is a perfect cell with a small resistor $r$ stuck to it. The voltmeter reaches only the two terminals, so it reads $\mathcal{E} - Ir$.
+## The one equation
+Follow one coulomb round the loop. It is given $\mathcal{E}$ joules by the chemistry. It spends $Ir$ joules getting through the inside of the battery and $IR$ joules in the load. Energy is conserved, so
+$$\mathcal{E} = IR + Ir \quad\Rightarrow\quad I = \frac{\mathcal{E}}{R+r},\qquad V = \mathcal{E} - Ir.$$
+The missing part, $Ir$, is often called the lost volts. It turns into heat inside the battery, which is why a phone gets warm on fast charge and why a hard-working battery feels hot.
+This is true while the battery drives the current and as long as $\mathcal{E}$ and $r$ stay constant, which is a good model for a battery that is not nearly flat.
+Three cases are worth knowing without any algebra:
+- Nothing connected ($R \to \infty$): $I = 0$, so $V = \mathcal{E}$. A good voltmeter on a lonely battery reads the EMF.
+- Short circuit ($R = 0$): $I = \mathcal{E}/r$ and $V = 0$. All the energy is turned into heat inside the battery.
+- Load equal to $r$: the voltage is shared equally, so $V = \mathcal{E}/2$.
+!key When something is switched on in parallel with a load already running, the total resistance falls, the current from the battery rises, $Ir$ rises and the terminal p.d. falls. Everything else on that battery gets a little less. That is the whole story of car headlights dimming when the engine is started.
+### Worked example 1: the starter motor
+A starter motor behaves like a $0.05\ \Omega$ load. Find the current from (a) the car battery, 12 V and $0.01\ \Omega$, (b) eight AA cells, 12 V and $1.2\ \Omega$.
+(a) Total resistance: $0.05 + 0.01 = 0.06\ \Omega$, so $I = 12/0.06 = 200\ \text{A}$.
+Terminal p.d.: $12 - 200\times0.01 = 10\ \text{V}$. The motor gets most of it.
+(b) Total resistance: $0.05 + 1.2 = 1.25\ \Omega$, so $I = 12/1.25 = 9.6\ \text{A}$.
+Terminal p.d.: $IR = 9.6\times0.05 = 0.48\ \text{V}$. Almost all the 12 V is used up inside the cells.
+The motor needs something like 200 A. It gets less than 10. Same EMF, different $r$.
+## The straight line that tells you everything
+Change the load, and plot the terminal p.d. against the current. Since $V = -rI + \mathcal{E}$, compare with $y = mx + c$: the intercept on the $V$ axis is $\mathcal{E}$, and the gradient is $-r$. The line meets the $I$ axis at the short-circuit current $\mathcal{E}/r$.
+!fig {"t":"chart","x":[0,7],"y":[0,7],"lx":"I / A","ly":"V / V","h":280,"xt":[[2,"2"],[4,"4"],[6,"6"]],"yt":[[2,"2"],[4,"4"],[6,"6"]],"c":[{"f":"6-x","to":6}],"pts":[{"x":0.5,"y":5.5,"lab":"5.5 V at 0.5 A"},{"x":2,"y":4,"lab":"4.0 V at 2.0 A"},{"x":6,"y":0,"lab":"short circuit","col":"red","dx":-4,"dy":-26}]} | Terminal p.d. against current for the battery of Worked example 2. Top end: the EMF. Steepness: the internal resistance. Bottom end: the short-circuit current.
+You do not need the whole line. Two readings give it:
+$$r = \frac{\text{fall in } V}{\text{rise in } I}.$$
+Do this first, before any simultaneous equations. Then climb back to $I = 0$ to find $\mathcal{E}$.
+### Worked example 2: two readings
+A battery's terminal p.d. is 5.5 V when it supplies 0.5 A, and 4.0 V when it supplies 2.0 A. Find $r$, $\mathcal{E}$ and the largest current it could give.
+Fall in $V$: $1.5\ \text{V}$. Rise in $I$: $1.5\ \text{A}$. So $r = 1.0\ \Omega$.
+Go back from the first reading to zero current: add $0.5\times1.0 = 0.5\ \text{V}$, so $\mathcal{E} = 6.0\ \text{V}$.
+Short circuit: $6.0/1.0 = 6.0\ \text{A}$.
+Under a minute, and nothing was squared or solved.
+!warn If the current axis does not begin at zero, the line does not meet the left edge of the graph at $\mathcal{E}$. Exam writers like that trick. Check the scale, then use two points.
+## Getting the most power out
+How much power reaches the load?
+$$P = I^2R = \frac{\mathcal{E}^2R}{(R+r)^2}.$$
+Look at the ends. If $R$ is tiny, a big current flows but there is hardly any voltage across the load: $P \to 0$. If $R$ is huge, there is plenty of voltage and hardly any current: $P \to 0$ again. So somewhere between there is a best load.
+### Why the best load is R = r
+Write $(R+r)^2 = (R-r)^2 + 4Rr$ and divide top and bottom by $R$:
+$$P = \frac{\mathcal{E}^2}{4r + \dfrac{(R-r)^2}{R}}.$$
+The bottom is smallest when the squared part is zero, at $R = r$. No calculus was needed.
+$$P_{\max} = \frac{\mathcal{E}^2}{4r}\quad\text{when } R = r.$$
+!fig {"t":"chart","x":[0,12.5],"y":[0,21],"lx":"R / Ω","ly":"P / W","h":280,"xt":[[1,"1"],[2,"2"],[4,"4"],[8,"8"],[12,"12"]],"yt":[[8,"8"],[16,"16"],[18,""]],"c":[{"f":"144*x/(x+2)^2","lab":"P","at":10,"dy":-16}],"v":[{"x":2,"y0":0,"y1":18}],"pts":[{"x":1,"y":16,"col":"blue"},{"x":4,"y":16,"col":"blue","lab":"16 W again","dx":10,"dy":-8},{"x":2,"y":18,"col":"red","lab":"18 W at R = r","dx":-6,"dy":-14}]} | Power in the load for a 12 V battery with $r = 2\ \Omega$. The peak, 18 W, is at $R = r$. Loads of $1\ \Omega$ and $4\ \Omega$ both get 16 W.
+Two things to take from the graph. First, the top is flat: a load twice as big as $r$ still gets $8/9$ of the greatest power. Second, every other power is reached twice, once on each side. If two loads $R_1$ and $R_2$ take the same power, then
+$$R_1R_2 = r^2.$$
+You can prove it by setting $R_1(R_2+r)^2 = R_2(R_1+r)^2$ and multiplying out.
+!warn Most power is not best efficiency. The fraction of the energy that reaches the load is $R/(R+r)$. At the best load for power, that is only one half: the battery turns as much energy into heat inside itself as it delivers. A well-designed supply has $r$ far smaller than $R$.
+### Worked example 3: same power twice
+A battery has an EMF of 12 V and an internal resistance of $2\ \Omega$. Find the power in a load of $4\ \Omega$, name another load that gets the same power, and find the greatest power.
+Current: $12/(4+2) = 2\ \text{A}$. Power: $I^2R = 4\times4 = 16\ \text{W}$.
+The partner obeys $R_1R_2 = r^2 = 4$, so it is $1\ \Omega$. Check: $I = 12/3 = 4\ \text{A}$ and $P = 16\times1 = 16\ \text{W}$.
+Greatest power at $R = 2\ \Omega$: $I = 3\ \text{A}$, $P = 9\times2 = 18\ \text{W}$, which is $\mathcal{E}^2/4r = 144/8$.
+## Sharing a voltage on purpose
+Internal resistance is two resistances sharing one voltage by accident. A potential divider does it on purpose. The same current goes through both resistors, so the bigger resistance takes the bigger share, in proportion:
+$$V_2 = V_{\text{in}}\,\frac{R_2}{R_1+R_2},\qquad \frac{V_1}{V_2} = \frac{R_1}{R_2}.$$
+In Round 0, work in shares, not in the formula. Resistors of $2\ \text{k}\Omega$ and $4\ \text{k}\Omega$ on 12 V: six shares of 2 V, so 4 V and 8 V. You never need the current.
+Swap one resistor for a sensor and the output follows the world. A light-dependent resistor (LDR) has less resistance in brighter light. The usual thermistor (NTC) has less resistance when hotter. Then the reasoning has two steps and no formula: its resistance falls, so its share of the voltage falls, so the other resistor's share rises.
+### Worked example 4: a night light
+An LDR and a $2\ \text{k}\Omega$ resistor are in series across 9 V. The LDR is $1\ \text{k}\Omega$ in daylight and $16\ \text{k}\Omega$ at night. Find the voltage across each part, day and night. Which part should the lamp's electronic switch watch, if it turns on at high voltage?
+Day: three shares of 3 V. The LDR has 3 V and the resistor 6 V.
+Night: eighteen shares of 0.5 V. The LDR has 8 V and the resistor 1 V.
+The voltage that is high at night is the one across the LDR. Connect the switch there.
+## Loading: why a cheap voltmeter lies
+The divider's formula assumes that nothing is connected to the output. Connect anything there and it sits in parallel with $R_2$. The lower part now has less resistance, so its share falls.
+!fig {"t":"draw","h":260,"e":["path 60 120 60 30 200 30 200 42 ink","line 44 120 76 120 ink","line 52 130 68 130 ink","line 52 131.5 68 131.5 ink","path 60 130 60 230 200 230 200 208 ink","text 24 125 ink  |12 V","box 170.0 42.0 60 68 t |6 kΩ","path 200 110 200 140 ink","box 170.0 140.0 60 68 t |6 kΩ","disc 200 125 4 ink","path 200 125 330 125 330 157 ink","ring 330 174 17 blue |V","path 330 191 330 230 200 230 ink","disc 200 230 4 ink","text 404 166 blue 15 |meter","text 404 186 blue 15 |6 kΩ","text 400 60 dim 15 |no meter: 6 V","text 400 84 red 15 |with meter: 4 V"]} | The meter is in parallel with the lower resistor. The pair make 3 kΩ, so the lower share is 3 parts out of 9.
+A voltmeter is a load too. An ideal voltmeter has infinite resistance, so it takes no current. An ideal ammeter has zero resistance, so it takes no voltage. A question says "ideal" to tell you that you can ignore them.
+!key Ideal voltmeter: treat it as a gap in the wire. Ideal ammeter: treat it as a piece of wire. Redraw the circuit like that first, then ask what each one reads. A voltmeter put in series stops the current, and then reads the whole EMF. An ammeter put in parallel short-circuits whatever it is across.
+### Worked example 5: a loaded divider
+Two $6\ \text{k}\Omega$ resistors are in series across an ideal 12 V supply. A voltmeter of resistance $6\ \text{k}\Omega$ is connected across one of them. What does it read?
+Without the meter each resistor would have 6 V.
+The meter and its resistor in parallel make $3\ \text{k}\Omega$.
+The shares are now 6 to 3, so the lower part gets one third of 12 V: the meter reads 4 V.
+It is not faulty. It tells the truth about the circuit it has changed.
+## Curves of current against voltage
+!fig {"t":"chart","x":[-3,6.4],"y":[-0.42,0.62],"lx":"V","ly":"I","h":300,"c":[{"f":"0.07*x","col":"ink","lab":"resistor","at":3.6,"dx":14,"dy":18},{"f":"x/abs(x)*0.2621*(sqrt(abs(x)+0.3)-sqrt(0.3))","col":"gold","lab":"lamp","at":3,"dy":-16},{"p":[[-3,0],[0,0],[0.4,0.002],[0.6,0.03],[0.7,0.12],[0.78,0.3],[0.84,0.5],[0.88,0.62]],"col":"red","lab":"diode","at":0.84,"dx":34,"dy":0}]} | Current against voltage for three components (not all to the same scale). The diode passes almost nothing until about 0.7 V, and nothing backwards.
+For a resistor at constant temperature the graph of $I$ against $V$ is a straight line through the origin. A filament lamp bends over: more current makes the wire hotter, the ions shake more, electrons are scattered more often, and the resistance goes up. A diode passes almost nothing backwards, and almost nothing forwards until about 0.6 to 0.7 V for silicon. Then the current shoots up.
+!warn Resistance is $V/I$ at the point, from the coordinates. It is not one over the gradient of the tangent. The two agree only for a straight line through the origin.
+An ideal diode is simpler still: a wire one way round and a gap the other way. If a question gives a fixed forward voltage, take it off first and use what is left on the resistor.
+### Worked example 6: saving an LED
+An LED needs 2.0 V across it and a current of 20 mA. It runs from a 9.0 V supply with a resistor in series. What resistor?
+The LED takes its 2.0 V, so 7.0 V is left for the resistor.
+They are in series, so the same 20 mA goes through both: $R = 7.0/0.020 = 350\ \Omega$.
+Dividing 9.0 V by 20 mA gives $450\ \Omega$. That forgets the LED's own share.
+### Worked example 7: lamp and resistor together
+A lamp whose graph is drawn below is in series with a $5.0\ \Omega$ resistor and an ideal 6.0 V supply. What current flows?
+You cannot use one value of $R$ for the lamp, because it changes. Use the graph instead.
+If the lamp has voltage $V$, the resistor has $6.0 - V$, so $I = (6.0 - V)/5.0$.
+That is a straight line: 1.2 A at $V = 0$, and zero at $V = 6.0\ \text{V}$. Draw it on the same axes.
+The lamp must be on its own curve and on this line. They cross at 4.0 V and 0.40 A.
+Check: the resistor has $0.40\times5.0 = 2.0\ \text{V}$, and $4.0 + 2.0 = 6.0$.
+!fig {"t":"chart","x":[0,6.6],"y":[0,1.35],"lx":"V across lamp / V","ly":"I / A","h":290,"xt":[[2,"2"],[4,"4"],[6,"6"]],"yt":[[0.4,"0.4"],[0.8,"0.8"],[1.2,"1.2"]],"c":[{"f":"0.2621*(sqrt(x+0.3)-sqrt(0.3))","col":"gold","lab":"lamp","at":2.6,"dx":10,"dy":22,"to":6.2},{"f":"(6-x)/5","to":6,"lab":"supply and 5 Ω","at":2.3,"dx":66,"dy":-10}],"pts":[{"x":4,"y":0.4,"col":"red","lab":"4.0 V, 0.40 A","drop":1,"dx":-4,"dy":-36}]} | The lamp must sit on its own curve. The resistor and supply allow only the straight line. The circuit settles where they cross.
+## Two batteries in one circuit
+Go round the loop with a sign for each battery. Batteries pushing the same way add; batteries pushing against each other subtract. Internal resistances always add, since the current goes through all of them.
+$$I = \frac{\mathcal{E}_1 \pm \mathcal{E}_2}{\text{total resistance of the loop}}$$
+When two batteries oppose, the stronger one pushes current backwards through the weaker one. That is charging. The current now enters at the weaker battery's positive terminal, so the sign of $Ir$ turns round: $V = \mathcal{E} + Ir$. A battery being charged shows more than its EMF.
+Identical cells side by side, in parallel: the EMF stays $\mathcal{E}$ and the internal resistance becomes $r/n$. In series: $n\mathcal{E}$ and $nr$. Series helps when $R$ is large, parallel when $R$ is small.
+### Worked example 8: a charger
+A 14 V charger of internal resistance $0.5\ \Omega$ is joined, plus to plus, to a 12 V battery of internal resistance $0.5\ \Omega$. Find the current, the p.d. across the battery's terminals, and where the charger's power goes.
+The EMFs oppose: $14 - 12 = 2\ \text{V}$ is left to drive $1.0\ \Omega$, so $I = 2\ \text{A}$.
+Battery: $12 + 2\times0.5 = 13\ \text{V}$. From the charger's side: $14 - 2\times0.5 = 13\ \text{V}$. They agree, as they must, because they are the same two points.
+Power from the charger's EMF: $14\times2 = 28\ \text{W}$. Stored in the battery: $12\times2 = 24\ \text{W}$. Heat: $I^2\times1.0 = 4\ \text{W}$. Total 28 W.
+!exam Round 0 is 25 multiple-choice questions in one hour with no calculator, so about two minutes each. In battery questions, two options usually die at once: any terminal p.d. above the EMF when the battery is the only source, and any current above $\mathcal{E}/r$. Then look for the shares before you look for a formula. Nothing is taken off for a wrong answer, so never leave a blank.
+### Olympiad corner
+#### A divider is a battery
+Stand at the output of a divider and pretend you cannot see inside. With nothing connected you measure $V_{\text{out}} = V_{\text{in}}R_2/(R_1+R_2)$. Short the output with a wire, and the current is $V_{\text{in}}/R_1$. A real battery with that open-circuit voltage and that short-circuit current would have
+$$r = \frac{V_{\text{out}}}{I_{\text{short}}} = \frac{R_1R_2}{R_1+R_2}.$$
+So from outside, a divider is a battery, with EMF $V_{\text{out}}$ and with $R_1$ and $R_2$ in parallel as its internal resistance. Loading is just lost volts. In Worked example 5 the divider is a 6 V battery with $r = 3\ \text{k}\Omega$, and the meter is a $6\ \text{k}\Omega$ load: it gets two thirds of 6 V, which is 4 V. One line. This is called Thévenin's theorem, and you will use it in Round 1.
+#### The bad voltmeter that still tells the truth
+Two resistors are in series across an ideal supply. The same poor voltmeter is put across $R_1$, then moved to $R_2$. Both readings are too low, and they do not add up to the supply. Yet their ratio is exactly $R_1/R_2$. Here is why. In both cases the divider's "internal resistance" is $R_1$ and $R_2$ in parallel, the same number, so the meter takes the same fraction of the true value each time. Both readings are spoiled by the same factor, and a ratio does not notice.
+>>>
+F: $\mathcal{E} = I(R+r),\qquad V = \mathcal{E} - Ir$ :: a battery driving current round a circuit
+F: $r = \dfrac{\text{fall in }V}{\text{rise in }I},\qquad I_{\text{short}} = \dfrac{\mathcal{E}}{r}$ :: from two readings, or the gradient of the $V$ against $I$ graph
+F: $P_{\max} = \dfrac{\mathcal{E}^2}{4r}\ \text{at } R = r,\qquad R_1R_2 = r^2$ :: greatest power; two loads that take equal power
+F: $\text{efficiency} = \dfrac{R}{R+r}$ :: fraction of the energy that reaches the load
+F: $V_2 = V_{\text{in}}\dfrac{R_2}{R_1+R_2},\qquad \dfrac{V_1}{V_2} = \dfrac{R_1}{R_2}$ :: potential divider with nothing connected to its output
+F: $V = \mathcal{E} + Ir$ :: a battery being charged
+W: Reading the EMF from a voltmeter while current flows. That reading is $\mathcal{E} - Ir$.
+W: Saying that the greatest power means the greatest efficiency. At $R = r$ exactly half the energy is wasted.
+W: Using the divider formula when something is connected across the output. Combine the parallel pair first.
+W: Finding the resistance of a lamp or diode from the gradient of its curve. Use $V/I$ at the point.
+W: Adding EMFs without looking at which way round the batteries are.
+C: [1] The EMF of a cell is $1.5\ \text{V}$. What does this tell you? | the cell holds $1.5\ \text{J}$ of energy when it is new | *each coulomb passing through the cell is given $1.5\ \text{J}$ | a charge of $1.5\ \text{C}$ leaves the cell every second | the p.d. across its terminals is $1.5\ \text{V}$ in any circuit | EMF is energy per coulomb. The stored energy depends on the size of the cell, and the terminal p.d. falls when current flows.
+C: [1] A battery of EMF $6.0\ \text{V}$ and internal resistance $1.0\ \Omega$ is connected to a $5.0\ \Omega$ resistor. What is the p.d. across its terminals? | $6.0\ \text{V}$ | $1.0\ \text{V}$ | $7.0\ \text{V}$ | *$5.0\ \text{V}$ | The current is $6.0/6.0 = 1.0\ \text{A}$, so $V = 6.0 - 1.0 = 5.0\ \text{V}$. $1.0\ \text{V}$ is the lost volts, and $7.0\ \text{V}$ adds them in place of taking them off.
+C: [1] An ideal voltmeter across a cell reads $1.5\ \text{V}$. When a lamp is connected to the cell the reading falls to $1.2\ \text{V}$ and the current is $0.60\ \text{A}$. What is the internal resistance? | *$0.50\ \Omega$ | $2.0\ \Omega$ | $2.5\ \Omega$ | $0.18\ \Omega$ | The lost volts are $0.3\ \text{V}$ and $r = 0.3/0.60 = 0.50\ \Omega$. $2.0\ \Omega$ is the lamp, $2.5\ \Omega$ is lamp and cell together, and $0.18$ multiplies where it should divide.
+C: [1] A graph of terminal p.d. against current for a battery passes through $(0,\ 9.0\ \text{V})$ and $(2.0\ \text{A},\ 5.0\ \text{V})$. What current flows if the terminals are joined by a thick wire? | $2.0\ \text{A}$ | $3.6\ \text{A}$ | *$4.5\ \text{A}$ | $10\ \text{A}$ | The gradient gives $r = 4.0/2.0 = 2.0\ \Omega$ and the line reaches $V = 0$ at $9.0/2.0 = 4.5\ \text{A}$. $3.6\ \text{A}$ divides by the load at the second point, $5.0/2.0 = 2.5\ \Omega$.
+C: [1] By mistake, an ideal voltmeter is put in series with a lamp and a $6.0\ \text{V}$ battery. What happens? | the lamp is bright and the meter reads $6.0\ \text{V}$ | the lamp is dim and the meter reads $3.0\ \text{V}$ | *the lamp is dark and the meter reads $6.0\ \text{V}$ | the lamp is dark and the meter reads zero | An ideal voltmeter is a gap, so no current flows and the lamp has no voltage across it. The whole EMF then appears across the gap.
+C: [2] Three identical cells, each of EMF $1.5\ \text{V}$ and internal resistance $0.60\ \Omega$, are connected in parallel (plus to plus). They drive a $0.30\ \Omega$ resistor. What is the current in the resistor? | *$3.0\ \text{A}$ | $5.0\ \text{A}$ | $1.7\ \text{A}$ | $2.1\ \text{A}$ | In parallel the EMF stays $1.5\ \text{V}$ and $r$ becomes $0.20\ \Omega$, so $I = 1.5/0.50 = 3.0\ \text{A}$. One cell alone gives $1.7\ \text{A}$, three in series $4.5/2.1 = 2.1\ \text{A}$, and $5.0\ \text{A}$ forgets $r$.
+C: [2] A battery of internal resistance $3\ \Omega$ delivers the same power to a $1\ \Omega$ resistor as to another resistor. What is the other resistance? | $2\ \Omega$ | *$9\ \Omega$ | $5\ \Omega$ | $3\ \Omega$ | Equal powers need $R_1R_2 = r^2 = 9$, so the partner is $9\ \Omega$. $5\ \Omega$ is as far above $3$ as $1$ is below, but the power graph is not symmetrical. $3\ \Omega$ takes the greatest power.
+C: [2] A load equal to the internal resistance $r$ of a battery is replaced by a load of $3r$. Compared with before, what are the power in the load and the efficiency? | $\tfrac13$ of the old power, efficiency $75\%$ | $\tfrac34$ of the old power, efficiency $25\%$ | the same power, efficiency $50\%$ | *$\tfrac34$ of the old power, efficiency $75\%$ | Before, $P = \mathcal{E}^2/4r$. Now $I = \mathcal{E}/4r$ and $P = 3\mathcal{E}^2/16r$, which is $\tfrac34$ of it. The efficiency is $3r/4r = 75\%$.
+C: [2] An NTC thermistor and a fixed resistor are in series across an ideal battery. The thermistor is warmed. What happens to the current, and to the p.d. across the thermistor? | both rise | *the current rises, the p.d. falls | the current falls, the p.d. rises | both fall | Its resistance falls, so the total falls and the current rises. Its share of the fixed total voltage is now smaller, so its p.d. falls.
+C: [2] Resistors of $2\ \text{k}\Omega$ and $4\ \text{k}\Omega$ are in series across an ideal $12\ \text{V}$ supply. A voltmeter of resistance $4\ \text{k}\Omega$ is connected across the $4\ \text{k}\Omega$ resistor. What does it read? | $8.0\ \text{V}$ | $4.0\ \text{V}$ | *$6.0\ \text{V}$ | $9.6\ \text{V}$ | Meter and resistor in parallel make $2\ \text{k}\Omega$, so the shares are equal: $6.0\ \text{V}$. $8.0\ \text{V}$ is right for an ideal meter, and $9.6\ \text{V}$ adds the meter in series.
+C: [2] A filament lamp carries $0.50\ \text{A}$ when the p.d. across it is $6.0\ \text{V}$. Which could be its current at $1.5\ \text{V}$? | $0.125\ \text{A}$ | *$0.22\ \text{A}$ | $0.50\ \text{A}$ | $0.08\ \text{A}$ | At a quarter of the voltage a fixed resistance would give $0.125\ \text{A}$. The cooler filament has less resistance, so the current is more than that, and still less than $0.50\ \text{A}$.
+C: [2] An ideal $6.0\ \text{V}$ battery feeds two branches in parallel. One has an ideal diode pointing forwards and a $3.0\ \Omega$ resistor, the other an ideal diode pointing backwards and a $2.0\ \Omega$ resistor. What is the battery current now, and after the battery is turned round? | *$2.0\ \text{A}$, then $3.0\ \text{A}$ | $3.0\ \text{A}$, then $2.0\ \text{A}$ | $5.0\ \text{A}$, then $5.0\ \text{A}$ | $2.0\ \text{A}$, then $0$ | Only one branch is a wire at a time. First $6.0/3.0 = 2.0\ \text{A}$. Turned round, the other diode conducts and $6.0/2.0 = 3.0\ \text{A}$.
+C: [2] A $9.0\ \text{V}$ battery and a $3.0\ \text{V}$ battery, each of internal resistance $1.0\ \Omega$, are joined so that they oppose, in one loop with a $4.0\ \Omega$ resistor. What is the p.d. across the terminals of the $3.0\ \text{V}$ battery? | $2.0\ \text{V}$ | $3.0\ \text{V}$ | $8.0\ \text{V}$ | *$4.0\ \text{V}$ | $I = (9.0 - 3.0)/6.0 = 1.0\ \text{A}$, pushed backwards through the weaker battery, so $V = 3.0 + 1.0 = 4.0\ \text{V}$. $2.0\ \text{V}$ has the wrong sign, and $8.0\ \text{V}$ belongs to the other battery.
+C: [2] The graph of current against p.d. for a component is a curve. It passes through $2.0\ \text{V}$, $0.40\ \text{A}$, where its gradient is $0.10\ \text{A V}^{-1}$. What is its resistance at that point? | *$5.0\ \Omega$ | $10\ \Omega$ | $0.20\ \Omega$ | $0.80\ \Omega$ | $R = V/I = 2.0/0.40 = 5.0\ \Omega$. $10\ \Omega$ is one over the gradient, which is the resistance only for a straight line through the origin.
+C: [3] A battery drives $3.0\ \text{A}$ through a $2.0\ \Omega$ resistor, or $1.5\ \text{A}$ through a $5.0\ \Omega$ resistor. What is its EMF? | $6.0\ \text{V}$ | $7.5\ \text{V}$ | *$9.0\ \text{V}$ | $12\ \text{V}$ | The terminal p.d.s are $6.0\ \text{V}$ and $7.5\ \text{V}$. A rise of $1.5\ \text{A}$ costs $1.5\ \text{V}$, so $r = 1.0\ \Omega$ and $\mathcal{E} = 6.0 + 3.0 = 9.0\ \text{V}$.
+C: [3] Two resistors are in series across an ideal $9.0\ \text{V}$ supply. The same voltmeter, which is not ideal, reads $4.0\ \text{V}$ across the first and then $2.0\ \text{V}$ across the second. What is the p.d. across the first when no meter is connected? | $4.0\ \text{V}$ | $7.0\ \text{V}$ | $5.5\ \text{V}$ | *$6.0\ \text{V}$ | The readings are both too low by the same factor, so their ratio, $2:1$, is the ratio of the resistances. The true shares of $9.0\ \text{V}$ are $6.0\ \text{V}$ and $3.0\ \text{V}$.
+C: [3] Five cells, each of EMF $1.5\ \text{V}$ and internal resistance $0.20\ \Omega$, are put in series in a torch, but one is the wrong way round. The lamp has resistance $3.5\ \Omega$. What current flows? | $1.3\ \text{A}$ | *$1.0\ \text{A}$ | $1.7\ \text{A}$ | $1.1\ \text{A}$ | The reversed cell cancels one good one, leaving $3\times1.5 = 4.5\ \text{V}$, but all five internal resistances count: $I = 4.5/(3.5+1.0) = 1.0\ \text{A}$. $1.3\ \text{A}$ only leaves the bad cell out.
+C: [3] A $12\ \text{V}$ ideal supply is connected to the two ends of a $100\ \Omega$ sliding resistor. A $50\ \Omega$ heater is connected between one end and the slider, which is exactly half way along. What is the current in the heater? | $0.12\ \text{A}$ | $0.16\ \text{A}$ | *$0.080\ \text{A}$ | $0.24\ \text{A}$ | The heater and half the track make $25\ \Omega$, in series with the other $50\ \Omega$. The heater gets a third of $12\ \text{V}$, and $4.0/50 = 0.080\ \text{A}$. $0.12\ \text{A}$ assumes $6\ \text{V}$, and $0.16\ \text{A}$ is the supply current.
+C: [3] The greatest power a battery can deliver to an outside resistor is $P$. What is the power turned into heat inside it when its terminals are short-circuited? | $P$ | zero | $2P$ | *$4P$ | $P = \mathcal{E}^2/4r$. In a short circuit the whole EMF is across $r$, so the heat is $\mathcal{E}^2/r = 4P$. At best load the inside takes only $P$, because the current is half as big.
+C: [3] An LDR is in series with a $3.0\ \text{k}\Omega$ resistor across an ideal $9.0\ \text{V}$ supply. A buzzer circuit that draws no current sounds when the p.d. across the resistor is more than $6.0\ \text{V}$. When does it sound? | *when the LDR is below $1.5\ \text{k}\Omega$ | when the LDR is above $1.5\ \text{k}\Omega$ | when the LDR is below $6.0\ \text{k}\Omega$ | when the LDR is above $6.0\ \text{k}\Omega$ | With $6.0\ \text{V}$ on the resistor, $3.0\ \text{V}$ is left for the LDR, half as much, so it is $1.5\ \text{k}\Omega$. For a bigger share on the resistor the LDR must be smaller, so it sounds in bright light.
+C: [4] A real battery drives $1.0\ \text{A}$ through a resistor, and $0.60\ \text{A}$ through two such resistors in series. What current does it drive through two of them in parallel? | $2.0\ \text{A}$ | $1.8\ \text{A}$ | *$1.5\ \text{A}$ | $1.7\ \text{A}$ | $R + r = 0.60(2R + r)$ gives $R = 2r$, and $\mathcal{E} = 3r$ in volts for a current of $1.0\ \text{A}$. In parallel the load is $r$, so $I = 3r/2r = 1.5\ \text{A}$. $2.0\ \text{A}$ would need $r = 0$.
+N: [2] A battery's terminal p.d. is $8.6\ \text{V}$ at $0.20\ \text{A}$ and $7.4\ \text{V}$ at $0.80\ \text{A}$. Find its EMF. Give your answer in V. = 9.0 ~ 0.05
+N: [2] A divider must give $5.0\ \text{V}$ from an ideal $12\ \text{V}$ supply, taken across a $10\ \text{k}\Omega$ resistor. What is the other resistor? Give your answer in kΩ. = 14 ~ 0.1
+N: [2] An LED with $2.0\ \text{V}$ across it must carry $15\ \text{mA}$. What series resistor is needed with a $5.0\ \text{V}$ supply? Give your answer in Ω. = 200 ~ 1
+N: [3] What is the greatest power that a battery of EMF $9.0\ \text{V}$ and internal resistance $1.5\ \Omega$ can deliver to a resistor? Give your answer in W. = 13.5 ~ 0.1
+X: [3] A battery has open-circuit voltage $V$ and internal resistance $r$. It is connected to a resistor $R$. Find the power turned into heat inside the battery. (in V,R,r) = V^2*r/(R+r)^2
+X: [4] Two equal resistors $R$ are in series across an ideal supply of voltage $V$. A voltmeter of resistance $M$ is connected across one of them. What does it read? (in V,R,M) = V*M/(2*M+R)
+Q: [4] The headlights of a car dim for a moment when the driver starts the engine, and then recover. Explain why, using the idea of internal resistance.
++ the starter motor is in parallel with the lights and draws a very large current :: large current|big current|more current|current increases|current rises
++ the battery has internal resistance, so the lost volts Ir increase :: lost volts|internal resistance|Ir
++ the terminal p.d. V = E − Ir falls, so the lamps have less voltage and less power :: terminal|less voltage|p.d. falls|voltage falls|voltage drops|lower voltage
++ when the motor is switched off the current falls and the terminal p.d. recovers :: recovers|switched off|stops|current falls|goes back
+A: The lights and the starter motor are connected in parallel across the same battery. The motor has a very small resistance and draws a very large current. That current passes through the battery's internal resistance, so the lost volts $Ir$ become large and the terminal p.d. $V = \mathcal{E} - Ir$ falls. The lamps now have less voltage across them, so less power and less light. When the engine has started the motor is switched off, the current falls, and the terminal p.d. recovers.
+Q: [5] A battery of EMF $\mathcal{E}$ and internal resistance $r$ feeds a load $R$. Without calculus, show that the power in the load is greatest when $R = r$, and find the fraction of the energy that is then wasted.
++ current I = E/(R + r) :: E/(R+r)|E/(R + r)|emf/(R+r)|total resistance
++ power P = E²R/(R + r)² :: I^2R|I²R|E^2R/(R+r)^2|E²R/(R+r)²|R/(R+r)^2|R/(R+r)²
++ rewrites (R + r)² as (R − r)² + 4Rr :: 4Rr|(R-r)^2|(R−r)²|(R - r)^2|(R-r)²|R - r
++ a square is never negative, so the bottom is least when R = r :: never negative|smallest|least|minimum|zero when|R = r
++ at R = r half the energy is wasted in the battery :: half|50%|1/2|50 %
+A: The current is $I = \mathcal{E}/(R+r)$, so the power in the load is $P = I^2R = \mathcal{E}^2R/(R+r)^2$. Since $(R+r)^2 = (R-r)^2 + 4Rr$, dividing top and bottom by $R$ gives $P = \mathcal{E}^2/\big(4r + (R-r)^2/R\big)$. A square is never negative, so the bottom is smallest when $(R-r)^2 = 0$, that is $R = r$, and then $P = \mathcal{E}^2/4r$. The load and the internal resistance are then equal and carry the same current, so they take equal power: half the energy is wasted inside the battery.

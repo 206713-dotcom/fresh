@@ -1,0 +1,185 @@
+== b1-4-3
+S: Turn on a heater in a cold room. The thermometer climbs, and yet the energy of the air in the room stays exactly the same. To see why, you need two views of a gas: from outside, where you count moles with $pV = nRT$, and from inside, where pressure is a hail of molecules. This lesson uses both on joined flasks, pumps, damp air, leaks and a diving bell. Take $R = 8.31\ \text{J mol}^{-1}\,\text{K}^{-1}$, $k = 1.38\times10^{-23}\ \text{J K}^{-1}$, $N_A = 6.02\times10^{23}\ \text{mol}^{-1}$ and $g = 9.81\ \text{m s}^{-2}$.
+<<<
+## Use the gas law to count
+For an ideal gas
+$$pV = nRT = NkT,$$
+where $n$ is the number of moles, $N$ the number of molecules, $p$ the absolute pressure in pascals and $T$ the temperature in kelvin. Real air at room conditions obeys it to better than one per cent. It fails when the gas is so dense, or so cold, that the molecules pull on each other or take up a good part of the space.
+At school you meet it as $p_1V_1/T_1 = p_2V_2/T_2$. That form is true only if no gas gets in or out. In Round 1 gas is nearly always getting in or out. So turn the law round and let it count for you:
+$$n = \frac{pV}{RT}.$$
+!key Gas moves between containers, but molecules are not made or lost. Write $n = pV/RT$ for each container, add them up, and say that the total stays the same.
+### Worked example 1: the room that will not take the heat
+A room of volume $50\ \text{m}^3$ is heated from $5\ ^\circ\text{C}$ to $25\ ^\circ\text{C}$. Air can leak out round the door, so the pressure stays at $1.01\times10^5\ \text{Pa}$. What mass of air leaves, and by how much does the energy of the air in the room change? (Molar mass of air $0.029\ \text{kg mol}^{-1}$. In air the molecules have energy $\tfrac52kT$ each: $\tfrac32kT$ from moving along and $kT$ from tumbling.)
+Before: $n_1 = \dfrac{1.01\times10^5\times50}{8.31\times278} = 2186\ \text{mol}$.
+After: $n_2 = \dfrac{1.01\times10^5\times50}{8.31\times298} = 2039\ \text{mol}$.
+So $147\ \text{mol}$ leave, which is $4.3\ \text{kg}$ of air.
+Energy inside: $U = N\times\tfrac52kT = \tfrac52pV$. Neither $p$ nor $V$ has changed, so $U$ has not changed. It is $1.26\times10^7\ \text{J}$ before and after.
+Each molecule has more energy, and there are fewer of them, in exactly the same proportion. The heater's energy has gone out round the door and into the walls. You heat a room because you want fast molecules hitting your skin. You do not get a room with more energy in its air.
+## Joined vessels
+Two flasks joined by a tube settle to the **same pressure**. If they did not, gas would flow. They need not have the same temperature, and then they do not have the same number of molecules per cubic metre.
+!fig {"t":"draw","h":220,"e":["ring 120 110 56 blue |","ring 350 110 74 red |","line 175 102 277 102 |","line 175 118 277 118 |","text 120 92 blue |2.0 litres","text 120 122 blue |300 K","text 350 92 red |3.0 litres","text 350 122 red |450 K","text 226 82 dim |same p","arrow 262 150 196 150 gold |","text 229 172 gold |gas moves"]} | One flask is heated. Gas moves into the cool one until the pressures are equal again.
+With total amount $n$ shared between volumes $V_1$ and $V_2$ at $T_1$ and $T_2$:
+$$n = \frac p R\left(\frac{V_1}{T_1} + \frac{V_2}{T_2}\right).$$
+The quantity in the bracket does all the work. Each flask counts for $V/T$, which is how much gas it holds at a given pressure. A hot flask holds less.
+### Worked example 2: heating one of a pair
+Flasks of $2.0$ and $3.0$ litres are joined by a thin tube. At first both are at $300\ \text{K}$ and $1.00\times10^5\ \text{Pa}$. The larger one is heated to $450\ \text{K}$ and the smaller one is held at $300\ \text{K}$. Find the new pressure, and the fraction of the gas in the large flask that leaves it.
+The total $n$ is the same before and after, so $p\,\Sigma(V/T)$ is the same.
+Before: $\Sigma = 5.0/300 = 0.01667$. After: $\Sigma = 2.0/300 + 3.0/450 = 0.01333$, in litres per kelvin.
+$p = 1.00\times10^5\times\dfrac{0.01667}{0.01333} = 1.25\times10^5\ \text{Pa}$.
+In the large flask $n\propto p/T$: it goes to $1.25\times\dfrac{300}{450} = \dfrac56$ of what it was. One sixth has left.
+Litres are safe here because they cancel. Celsius would not be.
+## Pumps: one adds, the other multiplies
+A bicycle pump and a vacuum pump look alike, and their sums are quite different.
+**Pumping up.** Each stroke takes in one pumpful of outside air, always at atmospheric pressure. Each stroke adds the same amount of gas. The pressure in the tyre goes up in equal steps, if the tyre's volume and temperature stay the same.
+**Pumping out.** Each stroke lets the gas in the flask spread into the pump as well, and throws away the pumpful. What it removes is a fixed **fraction** of what is there. So the pressure falls by the same factor each time:
+$$p_N = p_0\left(\frac{V}{V + v}\right)^N.$$
+!fig {"t":"chart","h":280,"x":[0,12.5],"y":[0,3.2],"lx":"strokes","ly":"pressure / atmospheres","xt":[[4,"4"],[8,"8"],[12,"12"]],"yt":[[1,"1"],[2,"2"],[3,"3"]],"c":[{"f":"1+x/6","from":0,"to":12,"col":"red","lab":"pumping up","at":6,"dx":-30,"dy":-20},{"f":"0.8^x","from":0,"to":12,"col":"blue","lab":"pumping out","at":6,"dx":24,"dy":-22}]} | The same number of strokes. One line climbs in equal steps; the other falls by the same factor each time and never reaches zero.
+### Worked example 3: a bicycle tyre
+A tyre holds a fixed $1.5$ litres. The pump takes in $0.10$ litres of air at $1.0\times10^5\ \text{Pa}$ on each stroke. How many strokes take the tyre from $1.0\times10^5\ \text{Pa}$ to $6.0\times10^5\ \text{Pa}$ (absolute), with the temperature unchanged? The pump is $30\ \text{cm}$ long inside. On the last stroke, how far do you push before any air goes in?
+Gas to be added, measured at $1.0\times10^5\ \text{Pa}$: $\dfrac{(6.0 - 1.0)\times10^5\times1.5}{1.0\times10^5} = 7.5$ litres.
+Strokes: $7.5/0.10 = 75$.
+The valve opens only when the air in the pump is as squashed as the air in the tyre. At six times the pressure it has one sixth of the volume, so $5\ \text{cm}$ of length is left. You push $25\ \text{cm}$ against a closed valve. That is why the last strokes feel so different from the first.
+!warn A tyre gauge reads the pressure **above** the atmosphere. This tyre would read $5.0\times10^5\ \text{Pa}$. The gas law wants the absolute pressure, so add the atmosphere first.
+### Worked example 4: pumping out a flask
+A $2.0$ litre flask is emptied by a pump of $0.50$ litres, at a steady temperature. How many strokes bring the pressure below one hundredth of its starting value?
+On each stroke the gas spreads from $2.0$ to $2.5$ litres, so $p$ is multiplied by $2.0/2.5 = 0.80$.
+We need $0.80^N < 0.010$. Take logs: $N > \dfrac{\ln100}{\ln1.25} = 20.6$.
+So $21$ strokes. Check: $0.80^{20} = 0.0115$ and $0.80^{21} = 0.0092$.
+Twenty-one more are needed for the next factor of a hundred.
+## Pressure from inside
+Now go in among the molecules. The model: a great many tiny molecules, moving at random, far apart, with no forces between them except when they hit, and no energy lost in the hits.
+!fig {"t":"draw","h":230,"e":["box 130 30 220 160 |","disc 190 110 8 blue |","arrow 200 110 262 110 blue |u","dash 190 128 350 128 dim","both 130 206 350 206 dim |","text 240 220 dim |L","arrow 352 84 410 84 red |push","text 420 130 dim |wall, area A","text 62 110 dim |before: +mu","text 62 134 dim |after: −mu"]} | One molecule in a box. Each visit to the right-hand wall turns its momentum round.
+### Derivation: the pressure of a gas
+One molecule of mass $m$ moves at speed $u$ towards the right-hand wall. It bounces back. Its momentum goes from $+mu$ to $-mu$, so it gives the wall $2mu$.
+It is back after a trip of $2L$, so it hits this wall every $2L/u$ seconds.
+Average force from one molecule: $\dfrac{2mu}{2L/u} = \dfrac{mu^2}{L}$.
+The pressure from all $N$ of them, on area $A$: $p = \dfrac{Nm\langle u^2\rangle}{LA} = \dfrac{Nm\langle u^2\rangle}{V}$.
+No direction is special, and $c^2 = u^2 + v^2 + w^2$, so $\langle u^2\rangle = \tfrac13\langle c^2\rangle$. Therefore
+$$pV = \tfrac13Nm\langle c^2\rangle,\qquad p = \tfrac13\rho\langle c^2\rangle.$$
+Speed comes in twice. Faster molecules hit harder, and they also hit more often. That is where the square comes from.
+Put this beside $pV = NkT$ and you have the meaning of temperature:
+$$\tfrac12m\langle c^2\rangle = \tfrac32kT,\qquad c_{\text{rms}} = \sqrt{\frac{3kT}{m}} = \sqrt{\frac{3RT}{M}}.$$
+!def Root-mean-square speed | Square all the speeds, take the mean, take the square root. It is a little larger than the ordinary mean speed, because squaring favours the fast ones.
+!warn $M$ is in kilograms per mole. Nitrogen is $0.028$, and not $28$. With $28$ you get $16\ \text{m s}^{-1}$ at room temperature, slower than a cyclist downhill. You have lost a factor of $\sqrt{1000} = 32$.
+### Worked example 5: molecular speed from a barometer
+The air in a laboratory is at $1.01\times10^5\ \text{Pa}$ and has density $1.20\ \text{kg m}^{-3}$. Find the rms speed of its molecules. You are not told the temperature or what air is made of.
+Use the form with the density: $c_{\text{rms}} = \sqrt{\dfrac{3p}{\rho}}$.
+$c_{\text{rms}} = \sqrt{\dfrac{3\times1.01\times10^5}{1.20}} = 502\ \text{m s}^{-1}$.
+A barometer and a balance have measured the speed of something that nobody had seen. James Joule did this kind of sum in the 1840s. It is faster than sound, as it must be, since sound is carried by the molecules.
+## Mixtures
+In a mixture each gas fills the whole box and hits the walls as if the others were absent. So each has a **partial pressure** $p_i = n_iRT/V$, and the pressures add. This is Dalton's law.
+Collisions share out the energy until the **mean kinetic energy** is the same for every kind of molecule. The speeds are then different: $c_{\text{rms}}\propto1/\sqrt M$.
+!key Same temperature means same mean kinetic energy. Same temperature and same pressure means the same number of molecules in each cubic metre, whatever the gas.
+### Worked example 6: is damp air heavy?
+On a day at $30\ ^\circ\text{C}$ and $1.01\times10^5\ \text{Pa}$ the air is as damp as it can be: the water vapour in it has a partial pressure of $4.24\times10^3\ \text{Pa}$. Compare its density with that of dry air. ($M$: dry air $0.029$, water $0.018\ \text{kg mol}^{-1}$.)
+The density of a gas is $\rho = pM/RT$, and partial densities add.
+Dry: $\rho = \dfrac{1.01\times10^5\times0.029}{8.31\times303} = 1.163\ \text{kg m}^{-3}$.
+Damp: $\rho = \dfrac{(1.01\times10^5 - 4240)\times0.029 + 4240\times0.018}{8.31\times303} = 1.145\ \text{kg m}^{-3}$.
+Damp air is $1.6\%$ **lighter**. Each water molecule has taken the place of a heavier molecule of nitrogen or oxygen. Damp air rises, and that helps to build thunderclouds. Cricketers who say that the ball swings because the air is heavy with moisture need another reason.
+## How many hit, and how many leak
+Count the molecules that hit one square metre of wall in one second. If all moved at speed $c$ and a sixth of them headed for the wall, it would be $\tfrac16(N/V)c$. Averaging properly over directions and speeds gives
+$$\text{hits per second per square metre} = \tfrac14\,\frac NV\,\bar c,\qquad \bar c = \sqrt{\frac{8RT}{\pi M}}.$$
+Here $\bar c$ is the mean speed, $0.92$ of the rms speed. You may use the $\tfrac14$ when it is given. The **proportions** you should be able to argue for yourself.
+Make a hole smaller than the distance a molecule goes between collisions, and every molecule that would have hit there goes out. This is **effusion**. At the same pressure and temperature, light gases leak faster, as $1/\sqrt M$.
+### Worked example 7: a slow leak
+A $1.0$ litre bulb holds helium ($0.0040\ \text{kg mol}^{-1}$) at $10\ \text{Pa}$ and $300\ \text{K}$, inside a large vacuum tank. It has a hole of area $1.0\times10^{-8}\ \text{m}^2$. How long until half of the gas has gone?
+Mean speed: $\bar c = \sqrt{\dfrac{8\times8.31\times300}{\pi\times0.0040}} = 1260\ \text{m s}^{-1}$.
+Loss: $\dfrac{\Delta N}{\Delta t} = -\tfrac14\dfrac NV\bar c\,A$. The rate is proportional to what is left, so $N$ falls exponentially.
+Time constant: $\tau = \dfrac{4V}{\bar cA} = \dfrac{4\times1.0\times10^{-3}}{1260\times1.0\times10^{-8}} = 318\ \text{s}$.
+Half-life: $\tau\ln2 = 220\ \text{s}$.
+The starting pressure does not matter, as with any exponential decay. (It has to be low, or the molecules would collide in the hole and come out as a jet.)
+## The distance between collisions
+!fig {"t":"draw","h":190,"e":["line 50 50 410 50 blue","line 50 130 410 130 blue","disc 70 90 20 blue |","arrow 94 90 160 90 blue |","disc 220 108 20 |","disc 330 24 20 dim |","disc 380 74 20 |","both 430 50 430 130 dim |2d","text 236 168 dim |it hits every molecule whose centre is in the tube"]} | A molecule of diameter $d$ sweeps out a tube of radius $d$.
+### Derivation: the mean free path
+A molecule of diameter $d$ hits another if their centres come within $d$. So as it moves it sweeps a tube of cross-section $\pi d^2$.
+In a length $\lambda$ that tube contains $(N/V)\,\pi d^2\lambda$ centres. The mean free path is the length that contains one: $\lambda = \dfrac{1}{(N/V)\pi d^2}$.
+The others are moving too. That makes meetings more frequent by a factor $\sqrt2$:
+$$\lambda = \frac{1}{\sqrt2\,\pi d^2(N/V)}.$$
+For air at $293\ \text{K}$ and $1.01\times10^5\ \text{Pa}$, $N/V = 2.5\times10^{25}\ \text{m}^{-3}$. With $d = 3.7\times10^{-10}\ \text{m}$ this gives $\lambda = 6.6\times10^{-8}\ \text{m}$: about 180 molecular diameters, and about 20 times the distance between neighbours. Each molecule has some $7\times10^9$ collisions a second.
+!note $\lambda$ depends on how many molecules there are in a cubic metre, and not on how fast they go. Warm a **sealed** flask and $\lambda$ stays the same. The collisions come more often only because the trips are made faster.
+This settles an old objection. If molecules move at $500\ \text{m s}^{-1}$, why does a smell take so long to cross a room? Because it does not go straight. After $j$ steps in random directions it is about $\lambda\sqrt j$ from its start. To get $5\ \text{m}$ away it needs $j = (5/\lambda)^2$ steps, a path of $25/\lambda = 3.8\times10^8\ \text{m}$. That takes more than a week. The smells you meet sooner than that came on a draught.
+## Air under water
+### Worked example 8: a diving bell
+A bell $2.0\ \text{m}$ tall, open at the bottom, is full of air at $1.01\times10^5\ \text{Pa}$. It is lowered into the sea ($\rho = 1030\ \text{kg m}^{-3}$) until its bottom edge is $10.0\ \text{m}$ down. How tall is the air space? How much air from the surface must be pumped in to drive the water out?
+The atmosphere presses as hard as $\dfrac{1.01\times10^5}{1030\times9.81} = 10.0\ \text{m}$ of sea water. Measure every pressure in metres of sea water.
+Let the air space be $h$ tall. The water surface **inside** is at depth $10.0 - (2.0 - h) = 8.0 + h$, so the air is at pressure $10.0 + 8.0 + h$.
+Constant temperature: $(18.0 + h)\,h = 10.0\times2.0$.
+So $h^2 + 18h - 20 = 0$, and $h = -9 + \sqrt{101} = 1.05\ \text{m}$.
+With the water driven out, the air is at $10.0 + 10.0 = 20.0\ \text{m}$ of sea water, twice atmospheric. The bell then holds twice the air it started with. So one more bellful of surface air is needed.
+!fig {"t":"draw","h":270,"e":["line 20 40 460 40 blue","text 64 24 blue |sea level","path 180 220 180 130 300 130 300 220 ink","line 180 175 300 175 blue","text 240 153 ink |air","text 240 200 blue |water","both 330 130 330 175 dim |h","both 420 40 420 175 dim |","text 380 108 dim |8 + h","both 110 40 110 220 dim |","text 86 130 dim |10"]} | Depths in metres, not to scale. The pressure of the air belongs to the water surface inside, and not to the top or the bottom edge of the bell.
+!exam Round 1 often gives a gas and a flow of events: a tap is opened, one side is warmed, a pump is worked. Begin with a sentence: "The total number of moles is unchanged" or "The pressures become equal." Each is worth a mark, and the algebra follows from them.
+!exam Watch the words "at constant temperature", "sealed" and "open to the atmosphere". They tell you which of $T$, $n$ and $p$ is fixed. If a question is silent, say what you assume.
+### Olympiad corner
+#### A hole that is not a tube
+Two flasks at $T_1$ and $T_2$ hold the same gas. Join them by a wide tube: the pressures become equal. Now join them by a hole so tiny, in gas so thin, that molecules fly through it one at a time without meeting. Are the pressures equal now?
+Nothing pushes the gas as a whole. All that matters is that as many cross one way as the other. Crossings go as $(N/V)\,\bar c$, with $N/V\propto p/T$ and $\bar c\propto\sqrt T$. So in the steady state
+$$\frac{p_1}{\sqrt{T_1}} = \frac{p_2}{\sqrt{T_2}}.$$
+With one side at $300\ \text{K}$ and the other at $1200\ \text{K}$, the hot side settles at **twice** the pressure. Heat alone is holding up a pressure difference, with no moving parts. People who measure very low pressures in cold chambers with a gauge at room temperature have to correct for it.
+#### Who keeps an atmosphere?
+The Moon is as far from the Sun as we are, and has no air. Compare speeds. On the Moon a gas needs $2.4\ \text{km s}^{-1}$ to escape; on the Earth, $11.2\ \text{km s}^{-1}$. At $300\ \text{K}$ nitrogen has an rms speed of $0.52\ \text{km s}^{-1}$ and hydrogen $1.93\ \text{km s}^{-1}$. Nitrogen on the Moon looks safe, at nearly five times too slow. But the speeds are spread out, and the fastest few leave first. Collisions then make a new fastest few. Over thousands of millions of years a factor of about six is needed. The Earth keeps its nitrogen with a factor of 22 and has lost its hydrogen, with a factor of 5.8. (The upper air, where gas really escapes, is hotter than this.)
+>>>
+F: $pV = nRT = NkT$ :: ideal gas, absolute pressure, kelvin
+F: $n = \dfrac{p}{R}\left(\dfrac{V_1}{T_1} + \dfrac{V_2}{T_2}\right)$ :: joined vessels at the same pressure
+F: $p_N = p_0\left(\dfrac{V}{V + v}\right)^N$ :: vacuum pump after $N$ strokes, steady temperature
+F: $pV = \tfrac13Nm\langle c^2\rangle,\quad p = \tfrac13\rho\langle c^2\rangle$ :: pressure from molecules
+F: $\tfrac12m\langle c^2\rangle = \tfrac32kT,\quad c_{\text{rms}} = \sqrt{\dfrac{3RT}{M}}$ :: the meaning of temperature
+F: $p = p_1 + p_2 + \dots$ :: partial pressures add (Dalton)
+F: $\tfrac14\,\dfrac NV\,\bar c$ :: molecules hitting a square metre each second
+F: $\lambda = \dfrac{1}{\sqrt2\,\pi d^2(N/V)}$ :: mean free path
+W: Using $p_1V_1/T_1 = p_2V_2/T_2$ when gas has got in or out. Count moles with $n = pV/RT$.
+W: Putting Celsius in the gas law. From $27\ ^\circ\text{C}$ to $54\ ^\circ\text{C}$ is a rise of $9\%$, and not a doubling.
+W: Taking a gauge reading as the absolute pressure. Add the atmosphere.
+W: Saying that two gases at the same temperature have the same molecular speed. They have the same mean kinetic energy.
+W: Using $M$ in grams per mole in $\sqrt{3RT/M}$.
+W: Subtracting the same amount of gas for every stroke of a vacuum pump. It removes the same fraction.
+C: [1] A sealed steel cylinder of gas is warmed from $27\ ^\circ\text{C}$ to $54\ ^\circ\text{C}$. Its pressure is multiplied by | $2.00$ | $1.50$ | *$1.09$ | $0.92$ | In kelvin it goes from $300$ to $327$, and $327/300 = 1.09$; doubling comes from using Celsius.
+C: [1] Helium and neon are mixed in one flask and have reached the same temperature. Which quantity is the same for the two kinds of molecule? | The mean momentum | *The mean kinetic energy | The rms speed | The number of hits on the wall each second | Temperature fixes the mean kinetic energy, $\tfrac32kT$; the lighter helium atoms then move faster.
+N: [1] The best vacuum in a laboratory is about $1.0\times10^{-8}\ \text{Pa}$. How many molecules are left in one cubic centimetre at $300\ \text{K}$? Give your answer in millions to 3 s.f. = 2.42 ~ 0.02
+C: [2] A heater warms the air in a room. Air can leak out, so the pressure does not change. Which of these stays the same? | The density of the air in the room | The number of molecules in the room | The mean speed of the molecules | *The total energy of the molecules in the room | The energy is $\tfrac52pV$, and neither $p$ nor $V$ changes; fewer molecules each have more.
+N: [2] A bubble of volume $2.00\ \text{cm}^3$ leaves the bed of a lake $20.0\ \text{m}$ deep, where the water is at $6\ ^\circ\text{C}$. At the surface it is at $18\ ^\circ\text{C}$. Atmospheric pressure is $1.01\times10^5\ \text{Pa}$, the density of the water is $1000\ \text{kg m}^{-3}$ and $g = 9.81\ \text{m s}^{-2}$. Find its volume at the surface. Give your answer in cm³ to 3 s.f. = 6.14 ~ 0.04
+C: [2] Two equal flasks joined by a thin tube hold gas at pressure $p$ and $300\ \text{K}$. One is heated to $600\ \text{K}$ and the other kept at $300\ \text{K}$. The new pressure is | *$\tfrac43p$ | $\tfrac32p$ | $2p$ | $p$ | $\Sigma(V/T)$ falls from $2/300$ to $1/300 + 1/600 = 1.5/300$, so $p$ rises by $2/1.5$; $\tfrac32$ averages the temperatures.
+N: [2] A gas at $2.00\times10^5\ \text{Pa}$ has a density of $1.60\ \text{kg m}^{-3}$. Find the rms speed of its molecules. Give your answer in m s⁻¹ to 3 s.f. = 612 ~ 2
+C: [2] A vacuum pump has half the volume of the flask it is emptying. The temperature is steady. After three full strokes the pressure, as a fraction of its first value, is | $\tfrac18$ | $\tfrac1{27}$ | $\tfrac49$ | *$\tfrac8{27}$ | Each stroke spreads the gas from $V$ to $1.5V$, a factor of $\tfrac23$, and $(\tfrac23)^3 = \tfrac8{27}$; $\tfrac18$ thinks that half is removed each time.
+N: [2] A football has a fixed volume of $5.5$ litres. Its pressure is to go from $0.20\times10^5\ \text{Pa}$ to $0.80\times10^5\ \text{Pa}$ above atmospheric. The pump takes in $0.25$ litres of air at $1.00\times10^5\ \text{Pa}$ on each stroke, and the temperature is steady. How many strokes are needed? Give the least whole number. = 14 ~ 0
+C: [2] At what temperature do oxygen molecules ($M = 32$) have the same rms speed as hydrogen molecules ($M = 2$) at $300\ \text{K}$? | $1200\ \text{K}$ | *$4800\ \text{K}$ | $300\ \text{K}$ | $76\,800\ \text{K}$ | $c_{\text{rms}}^2\propto T/M$, so $T$ must be $16$ times larger; $1200$ uses $\sqrt{16}$ and the largest uses $16^2$.
+X: [2] Two flasks of equal volume, joined by a thin tube, hold gas at pressure $p$ and the same kelvin temperature. One of them is then heated until its kelvin temperature is $k$ times larger, and the other is kept as it was. Find the new pressure. (in p,k) = 2*k*p/(k+1)
+Q: [4] A gas in a rigid sealed can is heated. Explain, in terms of molecules, why its pressure rises.
++ a higher temperature means a higher mean kinetic energy, so the molecules move faster :: faster|speed|kinetic energy|quicker
++ each hit changes the momentum by more (2mu) :: momentum|harder|2mu|greater force|impulse
++ they come back to the wall sooner, so there are more hits each second :: more often|frequent|more hits|more collisions|each second|per second|sooner|rate
++ force is the rate of change of momentum, and the area is the same, so the pressure rises :: rate of change|force per|area|F/A|pressure is force|force on the wall
+A: Heating raises the mean kinetic energy of the molecules, so they move faster. Each time one hits a wall its momentum changes by $2mu$, which is now larger. It also crosses the can in less time, so it hits the wall more often. The force on the wall is the momentum handed over each second, and both effects make it larger. The area of the wall has not changed, so the pressure, force per unit area, rises. Two factors of speed make the pressure proportional to the mean square speed, and so to the kelvin temperature.
+C: [2] Half of the molecules are let out of a rigid flask, and the temperature is brought back to its old value. For the gas that is left | the mean free path stays the same and the rms speed halves | the mean free path doubles and the rms speed doubles | *the mean free path doubles and the rms speed stays the same | the mean free path halves and the rms speed stays the same | $\lambda\propto V/N$ doubles when $N$ halves, and the rms speed depends only on the temperature.
+N: [3] A $3.0$ litre flask is emptied by a vacuum pump of volume $0.60$ litres, at a steady temperature. How many full strokes are needed before the pressure is below one fiftieth of its starting value? = 22 ~ 0
+C: [3] Damp air is compared with dry air at the same temperature and pressure. The damp air is | denser, because water is denser than air | denser, because water molecules fill the gaps between the others | equally dense, because the pressure is the same | *less dense, because lighter molecules replace heavier ones | At the same $p$ and $T$ there are the same number of molecules in each cubic metre, and water (18) is lighter than the average for air (29).
+X: [3] A flask of volume $V$ holds gas at pressure $p$. A vacuum pump of volume $v$ is worked for $n$ full strokes at a steady temperature. Find the pressure left in the flask. (in p,V,v,n) = p*(V/(V+v))^n
+N: [3] A $1.0$ litre vessel at $400\ \text{K}$ holds a gas at $3.00\times10^5\ \text{Pa}$. A $4.0$ litre vessel at $300\ \text{K}$ holds the same gas at $1.00\times10^5\ \text{Pa}$. A tap between them is opened, and each vessel is kept at its own temperature. Find the final pressure. Give your answer in units of 10⁵ Pa to 3 s.f. = 1.32 ~ 0.01
+C: [3] A gas is squeezed slowly to half its volume at a steady temperature, and its pressure doubles. Why? | Each hit on the wall is twice as hard | The molecules move faster, so they hit harder and more often | *Each square metre of wall is hit twice as often, just as hard as before | The molecules hit each other more, and this pushes on the wall | The temperature is the same, so the speeds and the force of each hit are the same; there are twice as many molecules in each cubic metre to do the hitting.
+N: [3] A hot-air balloon of volume $2500\ \text{m}^3$, open at the bottom, has a total mass of $650\ \text{kg}$ without the air in it. Outside, the air is at $10\ ^\circ\text{C}$ and has density $1.25\ \text{kg m}^{-3}$. To what temperature must the air inside be heated for it to lift off? Give your answer in °C to 3 s.f. = 84.3 ~ 0.6
+X: [3] A tube of length $L$, closed at the top, is full of air at atmospheric pressure $p$. It is pushed straight down into water of density $d$, open end first, until the water surface inside is a depth $h$ below the surface outside. The temperature is steady. Find the length of the air column. (in L,p,d,g,h) = p*L/(p + d*g*h)
+Q: [4] A room with a gap under the door is heated at constant pressure from $T_1$ to $T_2$. Show that the total energy of the air in it does not change, and say where the heater's energy goes.
++ the energy of each molecule is proportional to T (so U ∝ NT, or U = (5/2)NkT) :: proportional to T|5/2|3/2|NkT|nRT|∝ T|energy of each|N T
++ pV = NkT, so U is proportional to pV :: pV|p V
++ p and V are both constant, so U is constant :: constant|unchanged|does not change|fixed|same
++ the number of molecules falls as 1/T: warm air leaves and carries energy out (and some goes into the walls) :: leaves|escapes|out|fewer|leak|walls|outside
+A: In an ideal gas the energy of each molecule is proportional to the kelvin temperature, $\tfrac52kT$ for air. So the total is $U = \tfrac52NkT$. But $NkT = pV$, so $U = \tfrac52pV$. The pressure is that of the atmosphere outside and the volume is that of the room. Neither changes, so $U$ does not change. As $T$ rises, $N = pV/kT$ falls: air is driven out through the gap and carries energy with it. The heater's energy ends up in the air outside, where the expelled air has also had to push the atmosphere back, and in the walls.
+C: [4] A flask holds equal numbers of hydrogen ($M = 2$) and oxygen ($M = 32$) molecules at very low pressure. A tiny hole is made in it. At first, how many hydrogen molecules leak out for every oxygen molecule? | $1$ | $2$ | *$4$ | $16$ | The rate goes as the mean speed, which goes as $1/\sqrt M$, and $\sqrt{32/2} = 4$; $16$ forgets the square root.
+N: [4] At what pressure does the mean free path in air at $293\ \text{K}$ become $0.50\ \text{m}$, the width of a vacuum chamber? Take the molecular diameter as $3.7\times10^{-10}\ \text{m}$ and use $\lambda = 1/(\sqrt2\,\pi d^2N/V)$. Give your answer in mPa to 3 s.f. = 13.3 ~ 0.1
+Q: [9] Flask A, of volume $1.0$ litre, holds helium ($M = 4$) at $3.0\times10^5\ \text{Pa}$. Flask B, of volume $2.0$ litres, holds argon ($M = 40$) at $1.5\times10^5\ \text{Pa}$. Both are at $300\ \text{K}$. A tap in the narrow tube between them is opened. (a) Find the final pressure and the partial pressure of each gas. (b) Find the ratio of the rms speeds of helium and argon atoms. (c) Explain why the temperature is the same after mixing as before. (d) B is now heated to $400\ \text{K}$ while A is kept at $300\ \text{K}$. Find the new pressure.
++ each gas spreads through 3.0 litres at the same temperature, so its partial pressure is p V/3.0 :: 3.0 l|3 l|spreads|each gas|total volume|pV|partial
++ partial pressures 1.0 × 10^5 Pa each :: 1.0 × 10|1.0×10|1 × 10|1×10|100000|100 kPa|1.0e5
++ total 2.0 × 10^5 Pa :: 2.0 × 10|2.0×10|2 × 10|2×10|200000|200 kPa|2.0e5
++ same mean kinetic energy, so the speeds go as 1/√M :: kinetic energy|√M|sqrt|1/√|root
++ ratio √10 = 3.2 (helium faster) :: 3.2|3.16|√10|root 10|root ten
++ no heat enters and no work is done on the outside, so the total kinetic energy is unchanged :: no work|no heat|insulated|energy is conserved|total energy|total kinetic
++ the temperature depends only on the mean kinetic energy of the molecules (ideal gas, no forces between them) :: ideal|mean kinetic|average kinetic|no forces|depends only
++ total moles unchanged: p Σ(V/T) is the same before and after :: moles|V/T|Σ|number of molecules|total n
++ new pressure 2.4 × 10^5 Pa :: 2.4
+A: (a) Each gas spreads from its own flask through the whole $3.0$ litres at the same temperature. Helium: $3.0\times10^5\times1.0/3.0 = 1.0\times10^5\ \text{Pa}$. Argon: $1.5\times10^5\times2.0/3.0 = 1.0\times10^5\ \text{Pa}$. By Dalton's law the total is $2.0\times10^5\ \text{Pa}$. (b) At one temperature the mean kinetic energies are equal, $\tfrac12m\langle c^2\rangle = \tfrac32kT$, so $c_{\text{rms}}\propto1/\sqrt M$ and the ratio is $\sqrt{40/4} = 3.2$, helium being the faster. (c) The flasks are rigid, so no work is done on anything outside, and both gases were at $300\ \text{K}$, so no heat flows in or out. The total kinetic energy is unchanged. In an ideal gas the molecules exert no forces on each other at a distance, so there is no other store of energy to change, and the temperature depends only on the mean kinetic energy. (d) The total number of moles is unchanged and the pressure is the same in both flasks, so $p\left(\dfrac{V_A}{T_A} + \dfrac{V_B}{T_B}\right)$ is constant. Before: $2.0\times10^5\times\dfrac{3.0}{300}$. After: $p\left(\dfrac{1.0}{300} + \dfrac{2.0}{400}\right)$. So $p = 2.0\times10^5\times\dfrac{0.01000}{0.008333} = 2.4\times10^5\ \text{Pa}$.
+Q: [5] Two flasks of the same gas at very low pressure are held at $T_1$ and $T_2$. They are joined by a hole so small that molecules pass through it without meeting each other. The number hitting unit area each second is $\tfrac14(N/V)\bar c$. Show that in the steady state $p_1/\sqrt{T_1} = p_2/\sqrt{T_2}$, and explain why the pressures would be equal if the hole were replaced by a wide tube.
++ steady state: equal numbers cross each way every second :: equal numbers|same number|same rate|equal rate|as many|balance
++ so (N/V) c̄ is the same on both sides :: N/V|n c|number density|density|c̄|mean speed
++ N/V = p/kT and c̄ ∝ √T :: p/kT|p/(kT)|p/T|√T|sqrt(T)|root T
++ so p/√T is the same on both sides :: p/√T|p₁/√T|p1/√T|p_1/√T|p/sqrt
++ in a wide tube molecules collide, so a pressure difference pushes the gas along as a whole until the pressures are equal :: collide|collisions|as a whole|bulk|net force|flows|push|resultant
+A: In the steady state as many molecules cross from left to right each second as from right to left. The hole has one area, so $\tfrac14(N/V)\bar c$ must be equal on the two sides. From the gas law $N/V = p/kT$, and the mean speed is proportional to $\sqrt T$. So $\dfrac{p}{T}\sqrt T = \dfrac{p}{\sqrt T}$ is the same on both sides, which is the result. In a wide tube the molecules hit each other far more often than they hit the walls, and the gas moves as a fluid. A difference of pressure between the ends is then a net force on the gas in the tube. It flows from high to low pressure, and it stops only when the pressures are equal.

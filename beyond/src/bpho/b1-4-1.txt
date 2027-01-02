@@ -1,0 +1,194 @@
+== b1-4-1
+S: Tie a helium balloon to the floor of a car and drive off. The balloon leans forwards. One idea explains it, along with siphons, tap water and bubbles: a fluid pushes harder on one side than on the other, and the difference does the work. This lesson follows pressure differences through fluids at rest, fluids that accelerate, fluids that flow, thin skins of soap, and drops falling slowly through air. Use $g = 9.81\ \text{m s}^{-2}$ and atmospheric pressure $1.01\times10^5\ \text{Pa}$.
+<<<
+## Pressure is the weight of what is above
+Take any slab of still fluid: water in a glass, air in the sky. It has weight and it does not fall. So the fluid below must push up on it harder than the fluid above pushes down. That is the whole of hydrostatics.
+!fig {"t":"draw","h":240,"e":["line 140 20 140 220 dim","line 340 20 340 220 dim","box 140 90 200 60 blue |slab, area A","arrow 190 38 190 86 red |","text 76 56 red 15 |push from above","arrow 190 212 190 156 red |","text 76 192 red 15 |push from below","arrow 290 154 290 206 ink |","text 372 190 ink |weight","both 362 90 362 150 dim |Δh"]} | The push from below wins by exactly the weight of the slab.
+For a slab of area $A$ and thickness $\Delta h$ the weight is $\rho A\,\Delta h\,g$. Divide by $A$:
+$$\Delta p = \rho g\,\Delta h.$$
+In a liquid $\rho$ is the same everywhere, so the pressure at depth $h$ is $p_0 + \rho gh$, where $p_0$ is the pressure at the surface. In a gas $\rho$ changes with height, and the formula holds only for a slab thin enough for its density to be one number.
+!def Gauge pressure | The pressure above atmospheric, $p - p_0$. A tyre gauge reads gauge pressure; the gas laws need the absolute pressure $p$.
+### Worked example 1: weighing the sky
+The pressure at sea level is $1.01\times10^5\ \text{Pa}$ and the radius of the Earth is $6.37\times10^6\ \text{m}$. Estimate the mass of the atmosphere. How high would it reach if its density were $1.20\ \text{kg m}^{-3}$ all the way up?
+Every square metre of ground holds up the air above it, so the weight of air is $p_0\times4\pi R^2$. (The air is thin compared with $R$, so $g$ is nearly the same all the way through it.)
+Mass: $M = \dfrac{4\pi R^2p_0}{g} = \dfrac{4\pi(6.37\times10^6)^2(1.01\times10^5)}{9.81} = 5.2\times10^{18}\ \text{kg}$.
+With constant density: $H = \dfrac{p_0}{\rho g} = \dfrac{1.01\times10^5}{1.20\times9.81} = 8.6\times10^3\ \text{m}$.
+That is lower than the top of Everest, where people do breathe, just about. So the density cannot be constant.
+### The atmosphere in layers
+Suppose the air has the same temperature $T$ all the way up. From $pV = nRT$ the density is $\rho = \dfrac{pM}{RT}$, where $M$ is the molar mass. So a thin layer $\Delta h$ takes away
+$$\Delta p = \rho g\,\Delta h = p\,\frac{Mg}{RT}\,\Delta h.$$
+Each layer takes the same **fraction** of the pressure that is there. Equal steps of height multiply the pressure by equal factors, like the decay of a radioactive sample, and so
+$$p = p_0\,e^{-h/H},\qquad H = \frac{RT}{Mg}.$$
+For air at $288\ \text{K}$ with $M = 0.029\ \text{kg mol}^{-1}$, $H = 8.4\ \text{km}$. The pressure halves every $H\ln2 = 5.8\ \text{km}$.
+## When the whole fluid accelerates
+Put the water in a lorry that accelerates forwards at $a$. The water must accelerate too. Look at a thin horizontal rod of water, of length $L$ and area $A$, lying along the lorry. Its mass is $\rho AL$, and the only horizontal forces on it are the pressures on its two ends:
+$$(p_{\text{back}} - p_{\text{front}})A = \rho AL\,a.$$
+So the pressure at the back is higher. But below the surface the pressure is $p_0 + \rho g\times$depth, so the water must be deeper at the back: $\rho g(h_{\text{back}} - h_{\text{front}}) = \rho La$. The surface slopes at an angle $\theta$ with
+$$\tan\theta = \frac ag.$$
+!fig {"t":"draw","h":230,"e":["path 50 70 50 200 230 200 230 70 ink","poly 50 101 230 139 230 200 50 200 blue","dash 50 120 230 120 dim","arrow 100 40 170 40 gold |a","both 28 101 28 200 dim |","text 140 218 dim 15 |water","path 270 200 270 60 450 60 450 200 270 200 ink","arrow 320 32 390 32 gold |a","line 340 200 359 110 red","ring 362 96 14 red","text 360 218 dim 15 |air in a car","line 410 60 393 140 ink","disc 391 148 7 ink","text 314 96 red 15 |helium","text 420 150 ink 15 |lead"]} | Both boxes accelerate to the right. The water is deepest at the back. A lead weight on a thread leans back, and a helium balloon leans forwards by the same angle.
+A passenger in the lorry can treat it as a change of gravity. In the lorry's frame everything feels $g$ downwards and $a$ backwards, which add to an effective gravity of size $\sqrt{g^2 + a^2}$ tilted towards the back. The surface is at right angles to it. In a lift with upward acceleration $a$ the two point the same way, so $g$ becomes $g + a$; in free fall it becomes zero and there are no pressure differences at all.
+!key Inside an accelerating container, hydrostatics works as usual with $\vec g_{\text{eff}} = \vec g - \vec a$.
+### The balloon
+The air in a closed car is a fluid like any other. When the car accelerates forwards, the pressure at the back of the car rises a little above the pressure at the front. That difference is exactly enough to accelerate a car-shaped lump of **air**. The same pressures act on a balloon that takes the place of some air. But the balloon is lighter than the air it replaces, so the same force gives it more acceleration than the car has. It moves forwards until its string holds it back.
+!warn "Everything gets thrown backwards" is true for things denser than the air around them. Nothing throws them. They are late.
+### Worked example 2: lorry, tank and balloon
+A lorry accelerates at $2.00\ \text{m s}^{-2}$. It carries an open tank $0.800\ \text{m}$ long, measured along the lorry. How much deeper is the water at the back than at the front? At what angle does the string of a helium balloon in the cab settle?
+Slope of the surface: $\tan\theta = a/g = 2.00/9.81 = 0.204$.
+Difference in depth: $0.800\times0.204 = 0.163\ \text{m}$, or $16\ \text{cm}$. Half of that is a rise at the back and half a fall at the front.
+The string lies along the effective gravity, so its angle to the vertical is $\tan^{-1}0.204 = 11.5^\circ$, leaning forwards.
+A lead weight hung from the roof makes the same $11.5^\circ$, leaning backwards. The density of the liquid never mattered.
+## Flow: what goes in comes out
+In **steady flow** nothing changes with time at any fixed place. Water does not pile up, so the same volume crosses every section of a pipe each second:
+$$A_1v_1 = A_2v_2.$$
+This is continuity. Halve the diameter and the speed goes up four times.
+## Bernoulli: an energy account
+Follow a small volume $V$ of water along a pipe from place 1 to place 2. The water behind pushes it with $p_1$ and does work $p_1V$ on it. It does work $p_2V$ on the water ahead. The difference goes into kinetic and potential energy:
+$$p_1V - p_2V = \tfrac12\rho V(v_2^2 - v_1^2) + \rho Vg(h_2 - h_1).$$
+Divide by $V$ and collect the terms:
+$$p + \tfrac12\rho v^2 + \rho gh = \text{constant along a streamline}.$$
+!def Bernoulli's equation | $p + \tfrac12\rho v^2 + \rho gh$ has the same value all along a streamline, when the flow is steady, the fluid does not change density, and friction inside it can be neglected.
+Every term is an energy per cubic metre. So water going from a wide pipe to a narrow one must speed up, and something has to push it: the pressure in the wide part is higher. That is why **fast** water in a level pipe is at **lower** pressure. The pressure difference causes the speed, and not the other way round.
+!warn Pinch a hose and the speed goes up, but you cannot use Bernoulli from the tap to the nozzle of a long thin hose. Friction takes most of the pressure on the way.
+### Worked example 3: the tap that gets thinner
+Water leaves a tap in a smooth stream $12\ \text{mm}$ across. At a point $10\ \text{cm}$ lower the stream is $8.0\ \text{mm}$ across. How long does it take to fill a $300\ \text{ml}$ glass?
+The outside of the stream is at atmospheric pressure all the way down, so the pressure cancels and the water is simply falling: $v_2^2 = v_1^2 + 2gh$.
+Continuity: $v_2 = v_1\times(12/8.0)^2 = 2.25v_1$.
+Together: $(2.25^2 - 1)v_1^2 = 2gh$, so $v_1 = \sqrt{\dfrac{2\times9.81\times0.10}{4.06}} = 0.695\ \text{m s}^{-1}$.
+Volume each second: $\pi(6.0\times10^{-3})^2\times0.695 = 7.86\times10^{-5}\ \text{m}^3\,\text{s}^{-1}$.
+Time: $\dfrac{3.00\times10^{-4}}{7.86\times10^{-5}} = 3.8\ \text{s}$. You can measure the flow of a tap with a ruler.
+### Worked example 4: a siphon
+A wide tank is emptied by a tube that goes up over the edge and down outside. The top of the tube is $2.0\ \text{m}$ above the water surface, and the open end is $1.5\ \text{m}$ below the surface. Find the speed of the water in the tube and the pressure at the top.
+!fig {"t":"draw","h":300,"e":["path 50 130 50 260 200 260 200 130 ink","poly 50 160 200 160 200 260 50 260 blue","path 150 240 150 40 262 40 262 250 t","path 162 240 162 52 250 52 250 250 t","dash 200 160 420 160 dim","dash 268 40 420 40 dim","dash 268 250 420 250 dim","both 330 40 330 160 dim |2.0 m","both 330 160 330 250 dim |1.5 m","text 104 148 ink |1","text 206 26 ink |2","text 256 274 ink |3"]} | Compare point 1 with point 3 for the speed, then point 2 with point 3 for the pressure.
+Compare the surface (1) with the open end (3). Both are at atmospheric pressure, and the surface hardly moves: $\rho g(1.5) = \tfrac12\rho v^2$.
+$v = \sqrt{2\times9.81\times1.5} = 5.42\ \text{m s}^{-1}$. The hump does not matter.
+Compare the top (2) with the open end (3). The tube has one width, so the speeds are equal and $\tfrac12\rho v^2$ cancels.
+$p_2 = p_0 - \rho g(2.0 + 1.5) = 1.01\times10^5 - 3.43\times10^4 = 6.7\times10^4\ \text{Pa}$.
+If the top were about $10\ \text{m}$ above the open end, $p_2$ would reach zero. Water boils before that, a bubble of vapour forms at the top, and the siphon breaks.
+## Holes and jets
+A small hole at depth $h$ below the surface of a wide tank gives a jet with
+$$v = \sqrt{2gh},$$
+because both the surface and the jet are at atmospheric pressure. A stone dropped through $h$ has the same speed.
+The jet carries momentum away. Each second a mass $\rho Av$ leaves with speed $v$, so the force on the water is $\rho Av^2$, and by Newton's third law the tank is pushed back with the same force:
+$$F = \rho Av^2 = 2\rho gh\,A.$$
+Look at that 2. A cork in the hole needs only $\rho gh\,A$ to hold it in. Pull out the cork and the tank feels twice as much. The extra comes from the wall around the hole, where the water now moves towards the hole and presses less than it did.
+### Worked example 5: the cork and the jet
+A full barrel stands on a trolley with very good wheels. A cork of area $2.0\ \text{cm}^2$ sits in its side $0.90\ \text{m}$ below the water surface. Find the friction that holds the cork in, and the horizontal force needed to hold the trolley still just after the cork is pulled.
+Cork: the water pushes out with pressure $p_0 + \rho gh$ and the air pushes in with $p_0$. Friction balances the difference: $\rho ghA = 1000\times9.81\times0.90\times2.0\times10^{-4} = 1.8\ \text{N}$.
+Jet: $v^2 = 2gh = 17.7\ \text{m}^2\,\text{s}^{-2}$.
+Force: $\rho Av^2 = 1000\times2.0\times10^{-4}\times17.7 = 3.5\ \text{N}$, twice as much, and in the direction opposite to the jet.
+## The skin of a liquid
+It costs energy to make new surface, because molecules at the surface have fewer neighbours to hold on to.
+!def Surface tension | The energy $\gamma$ needed to make one square metre of new surface, in $\text{J m}^{-2}$. The same number is the force per metre with which a surface pulls across any line drawn in it, in $\text{N m}^{-1}$. For water near $20\ ^\circ\text{C}$, $\gamma = 0.072\ \text{N m}^{-1}$; for soapy water about $0.025\ \text{N m}^{-1}$.
+### Derivation: the pressure inside a soap bubble
+Cut a bubble of radius $r$ in half in your mind and look at one half.
+The air inside is at a pressure $\Delta p$ above the air outside. It pushes the half away with a force $\Delta p\times\pi r^2$, using the flat area of the cut.
+The film of the other half pulls it back along the edge, whose length is $2\pi r$. A soap film has two surfaces, an inner one and an outer one, so the pull is $2\times\gamma\times2\pi r$.
+Balance them: $\Delta p\,\pi r^2 = 4\pi r\gamma$, so
+$$\Delta p = \frac{4\gamma}{r}\ \text{(soap bubble)},\qquad \Delta p = \frac{2\gamma}{r}\ \text{(a drop, or a bubble of gas inside a liquid: one surface)}.$$
+!fig {"t":"draw","h":230,"e":["arc 210 115 80 90 270 blue","arc 210 115 74 90 270 blue","dash 210 35 210 195 dim","arrow 198 80 148 80 red |","arrow 198 115 148 115 red |","text 108 115 red |Δp","arrow 198 150 148 150 red |","arrow 210 38 280 38 gold |","arrow 210 192 280 192 gold |","text 352 38 gold 15 |film pulls","text 352 192 gold 15 |film pulls","both 236 115 236 189 dim |r"]} | Half a bubble. The air pushes it to the left over an area $\pi r^2$; the film pulls it to the right along an edge $2\pi r$, with two surfaces.
+**Small means high pressure.** Join two soap bubbles of different sizes by a tube and the small one blows itself into the big one.
+### Worked example 6: drops that merge
+A thousand water droplets of radius $0.10\ \text{mm}$ merge into one drop. How much surface energy is set free?
+Volume is kept: $R^3 = 1000r^3$, so $R = 10r = 1.0\ \text{mm}$.
+Area before: $1000\times4\pi r^2 = 1000\times4\pi(1.0\times10^{-4})^2 = 1.257\times10^{-4}\ \text{m}^2$.
+Area after: $4\pi R^2 = 1.257\times10^{-5}\ \text{m}^2$, ten times less.
+Energy: $\gamma\times(1.257\times10^{-4} - 1.257\times10^{-5}) = 0.072\times1.131\times10^{-4} = 8.1\times10^{-6}\ \text{J}$.
+Turn it round: a spray has to be given this energy, which is why it takes effort to make a fine mist.
+### Worked example 7: two bubbles that share a wall
+Two soap bubbles of radii $3.0\ \text{cm}$ and $6.0\ \text{cm}$ stick together. They are separated by a curved film. Which way does it bulge, and what is its radius?
+Excess pressures: $4\gamma/a$ in the small bubble and $4\gamma/b$ in the large one. The small one wins, so the wall bulges into the large bubble.
+The wall is a soap film too, so the pressure difference across it is $4\gamma/R$.
+$\dfrac{4\gamma}{R} = \dfrac{4\gamma}{a} - \dfrac{4\gamma}{b}$, so $\dfrac1R = \dfrac1{3.0} - \dfrac1{6.0} = \dfrac1{6.0}$ and $R = 6.0\ \text{cm}$.
+Check with a limit: equal bubbles give $1/R = 0$, a flat wall, as symmetry demands.
+## Falling slowly: viscosity
+A sphere of radius $r$ moving slowly at speed $v$ through a fluid of viscosity $\eta$ feels a drag
+$$F = 6\pi\eta rv\qquad\text{(Stokes' law)}.$$
+Slowly means that the fluid slides round it smoothly, with no swirling wake. The test is that $\rho_{\text{fluid}}v(2r)/\eta$ is well below 1.
+Let a ball of density $\rho_s$ fall in a fluid of density $\rho_f$. It speeds up until weight = upthrust + drag:
+$$\tfrac43\pi r^3\rho_sg = \tfrac43\pi r^3\rho_fg + 6\pi\eta rv_t\quad\Rightarrow\quad v_t = \frac{2r^2(\rho_s - \rho_f)g}{9\eta}.$$
+Terminal speed goes as $r^2$. At half the terminal speed the drag is half its final value, so the acceleration is half what it was at the start.
+!fig {"t":"chart","h":250,"x":[0,5],"y":[0,1.25],"lx":"time","ly":"speed","yt":[[1,"v_t"],[0.25,"v_t/4"]],"c":[{"f":"1-exp(-x)","col":"blue","lab":"radius r","at":3.9,"dy":22},{"f":"0.25*(1-exp(-4*x))","col":"gold","lab":"radius r/2","at":3.9,"dy":-14}]} | Two balls of the same material in the same liquid. Half the radius means a quarter of the speed, reached in a quarter of the time.
+### Worked example 8: why clouds stay up
+Find the terminal speed in still air of a cloud droplet of radius $10\ \mu\text{m}$ and, by the same formula, of a raindrop of radius $1.0\ \text{mm}$. ($\eta = 1.8\times10^{-5}\ \text{Pa s}$ and $\rho = 1.2\ \text{kg m}^{-3}$ for air; leave out the upthrust.)
+Droplet: $v_t = \dfrac{2(1.0\times10^{-5})^2(1000)(9.81)}{9(1.8\times10^{-5})} = 1.2\times10^{-2}\ \text{m s}^{-1}$.
+Check that it is slow: $1.2\times0.012\times2.0\times10^{-5}/(1.8\times10^{-5}) = 0.016$. Stokes' law is safe.
+To fall $1\ \text{km}$ it needs about $23$ hours. The gentlest rising air keeps it up.
+Raindrop: $100^2$ times faster, $121\ \text{m s}^{-1}$. Nobody has met rain like that. The test number is now about $16\,000$, so Stokes' law does not apply.
+A fast drop pushes air out of its way: drag $= \tfrac12C\rho_{\text{air}}\pi r^2v^2$ with $C\approx0.5$. Setting this equal to the weight gives $v = \sqrt{\dfrac{8r\rho_wg}{3C\rho_{\text{air}}}} = 6.6\ \text{m s}^{-1}$, which is what real rain does.
+!exam Round 1 likes to put two of these ideas in one short question: surface tension with a gas law, continuity with free fall, a jet with Newton's third law. Write one line that says which two points you compare, then the equation, then the numbers. A bare final answer earns no credit.
+!exam Say your conditions in a few words: "steady flow, no friction, wide tank so the surface is at rest". It takes five seconds and it stops you using Bernoulli where it fails.
+### Olympiad corner
+#### A bubble that should accelerate at 800g
+Let go of a small air bubble deep in water. The upthrust is the weight of the water it displaces, about 800 times its own weight. Newton's second law for the bubble seems to give an acceleration of about $800g$. Real bubbles start at about $2g$.
+What went wrong is the mass. The bubble cannot move up unless water moves down past it, and that water has to be accelerated as well. For a sphere of volume $V$ in a large body of fluid, the moving water acts like an extra mass of $\tfrac12\rho V$. This is called the added mass. (The factor $\tfrac12$ comes from adding up the kinetic energy of the water around a moving sphere. A question would give it to you.)
+Leave out the mass of the air. Then $\rho Vg = \tfrac12\rho V\,a$, so $a = 2g$.
+The density of the water has gone. The same step for a ball of density $s$ times that of the water gives
+$$a = \frac{(1 - s)g}{s + \tfrac12}\quad\text{upwards}.$$
+Check it: $s = 0$ gives $2g$; $s = 1$ gives $0$; very large $s$ gives $-g$, free fall.
+#### How long does a tank take to drain?
+The surface of a tank of cross-section $S$ with a small hole of area $A$ sinks at $u = \dfrac AS\sqrt{2gh}$. So $u^2 = \dfrac{2gA^2}{S^2}\,h$: the speed squared is proportional to the distance still to go. You have met that before. It is $v^2 = 2as$, a body braking steadily to a stop. So the surface sinks with constant deceleration $gA^2/S^2$, and every formula for constant acceleration works. The time to empty is twice the time it would take if the first rate of flow never changed. In the first half of the time, three quarters of the water leaves.
+>>>
+F: $\Delta p = \rho g\,\Delta h$ :: a fluid at rest; for a gas, only a thin layer
+F: $p = p_0e^{-h/H},\quad H = \dfrac{RT}{Mg}$ :: atmosphere at one temperature
+F: $\tan\theta = \dfrac ag$ :: slope of a liquid surface in a container accelerating horizontally
+F: $A_1v_1 = A_2v_2$ :: continuity
+F: $p + \tfrac12\rho v^2 + \rho gh = \text{constant}$ :: Bernoulli: steady, no friction, along a streamline
+F: $F = \rho Av^2$ :: push of a jet; $2\rho ghA$ for a hole at depth $h$
+F: $\Delta p = \dfrac{4\gamma}{r}$ (soap bubble), $\dfrac{2\gamma}{r}$ (drop, or bubble in a liquid) :: excess pressure inside
+F: $v_t = \dfrac{2r^2(\rho_s - \rho_f)g}{9\eta}$ :: terminal speed in slow, smooth flow
+W: Using $2\gamma/r$ for a soap bubble. It has two surfaces, so $4\gamma/r$.
+W: Writing $\tfrac12\rho(v_2 - v_1)^2$ for a pressure drop. It is the difference of the squares, $\tfrac12\rho(v_2^2 - v_1^2)$.
+W: Taking the push of a jet as $\rho ghA$. That holds in a cork; the jet pushes back with $2\rho ghA$.
+W: Using Stokes' law for raindrops, footballs or people. It is for small, slow spheres or very thick liquids.
+W: Saying that a helium balloon is thrown backwards when a car speeds up. It leans forwards, because the denser air gets to the back first.
+C: [1] Water flows at $0.40\ \text{m s}^{-1}$ in a pipe $3.0\ \text{cm}$ across. The pipe narrows to $1.0\ \text{cm}$ across. What is the speed there? | $1.2\ \text{m s}^{-1}$ | *$3.6\ \text{m s}^{-1}$ | $0.13\ \text{m s}^{-1}$ | $32\ \text{m s}^{-1}$ | The area falls by $3^2 = 9$, so the speed rises 9 times to $3.6\ \text{m s}^{-1}$; $1.2$ uses the ratio of the diameters, and $32$ squares it twice.
+C: [1] A soap bubble has radius $2.0\ \text{cm}$ and $\gamma = 0.025\ \text{N m}^{-1}$. By how much is the pressure inside above the pressure outside? | $1.25\ \text{Pa}$ | $2.5\ \text{Pa}$ | *$5.0\ \text{Pa}$ | $10\ \text{Pa}$ | $4\gamma/r = 0.10/0.020 = 5.0\ \text{Pa}$; $2.5$ forgets that a soap film has two surfaces.
+N: [1] The pressure of the air at sea level is $1.01\times10^5\ \text{Pa}$, the radius of a planet like ours is $6.37\times10^6\ \text{m}$ and $g = 9.81\ \text{m s}^{-2}$. Find the mass of its atmosphere. Give your answer in units of $10^{18}\ \text{kg}$ to 3 s.f. = 5.25 ~ 0.03
+C: [2] A helium balloon floats at the end of a string tied to the floor of a closed bus. The bus brakes hard. What does the balloon do? | It swings forwards, like the passengers | It stays exactly above the knot | It is pulled down towards the floor | *It swings towards the back | The air is denser than the balloon and moves to the front, where the pressure rises; the pressure difference pushes the balloon to the back.
+C: [2] A tin full of water has a hole in its side, with water shooting out of it. The tin is dropped. While it falls freely, the water | *stops coming out | comes out at the same speed | comes out faster | comes out more slowly, but does not stop | In free fall the water needs no pressure difference to keep up with the tin, so the pressure at the hole is atmospheric and nothing pushes the water out.
+N: [2] An open tank $3.0\ \text{m}$ long stands on a lorry that accelerates at $1.5\ \text{m s}^{-2}$ along the length of the tank. Use $g = 9.81\ \text{m s}^{-2}$. How much deeper is the water at the back than at the front? Give your answer in m to 3 s.f. = 0.459 ~ 0.003
+C: [2] In air at one temperature the pressure falls to half in $5.8\ \text{km}$. What is the pressure at $17.4\ \text{km}$, as a fraction of its value at the ground? | $\tfrac13$ | $\tfrac16$ | *$\tfrac18$ | $0$ | That is three halvings: $\tfrac12\times\tfrac12\times\tfrac12 = \tfrac18$. Each layer takes the same fraction, not the same amount.
+N: [2] A tube facing the wind on an aircraft stops the air in front of it. The pressure in it is $1.50\ \text{kPa}$ above the pressure of the air streaming past. The density of the air is $1.20\ \text{kg m}^{-3}$. Find the speed of the aircraft through the air. Give your answer in m s⁻¹ to 3 s.f. = 50.0 ~ 0.3
+N: [2] Water leaves a tap at $0.50\ \text{m s}^{-1}$ in a smooth stream $10\ \text{mm}$ across. Use $g = 9.81\ \text{m s}^{-2}$. How far below the tap is the stream $5.0\ \text{mm}$ across? Give your answer in m to 3 s.f. = 0.191 ~ 0.002
+C: [2] Eight equal small oil droplets fall slowly through air at the same terminal speed $v$. They merge into one drop, and Stokes' law still holds. Its terminal speed is | $2v$ | *$4v$ | $8v$ | $16v$ | Eight times the volume is twice the radius, and $v_t\propto r^2$ gives $4v$; $8v$ counts the weight but forgets that the drag grows with the radius as well.
+C: [2] A hole of area $A$ is opened in the side of a wide tank at depth $h$. With what horizontal force does the jet push the tank back? | $\tfrac12\rho ghA$ | $\rho ghA$ | $\sqrt2\,\rho ghA$ | *$2\rho ghA$ | Momentum leaves at the rate $\rho Av\times v = \rho A\times2gh$; $\rho ghA$ is only the force on a cork in the hole.
+X: [2] A pump takes still water and throws it out of a nozzle of area $A$ at speed $v$. The density of the water is $d$. Find the least power of the pump. (in d,A,v) = d*A*v^3/2
+N: [2] A siphon empties a wide tank. Its open end is $0.80\ \text{m}$ below the water surface and the tube has an inside area of $1.0\times10^{-4}\ \text{m}^2$. The surface hardly falls. Use $g = 9.81\ \text{m s}^{-2}$ and leave out friction. How long does it take to move $10\ \text{litres}$? Give your answer in s to 3 s.f. = 25.2 ~ 0.2
+C: [2] Two soap bubbles, of radii $2\ \text{cm}$ and $4\ \text{cm}$, sit on the two ends of a tube with a closed tap in the middle. The tap is opened. What happens? | Air flows until the two radii are equal | Nothing, because each bubble is in balance | *The small one shrinks and the big one grows | The big one shrinks and the small one grows | The excess pressure is $4\gamma/r$, so it is higher in the small bubble and air flows from small to big, which makes the difference larger still.
+N: [2] Find the work needed to make the surface of a soap bubble of radius $5.0\ \text{cm}$, with $\gamma = 0.025\ \text{N m}^{-1}$. (Leave out the work done in squeezing the air.) Give your answer in mJ to 3 s.f. = 1.57 ~ 0.01
+Q: [4] A boy holds a helium balloon by its string inside a closed car. The car accelerates forwards. Explain, using forces and pressure, why the balloon moves forwards relative to the car.
++ the air in the car must accelerate forwards with the car, so it needs a net forward force :: air must accelerate|air accelerates|net forward|resultant force on the air|accelerate the air
++ so the air pressure is higher at the back of the car than at the front :: higher at the back|greater at the back|pressure at the back|lower at the front|pressure difference|pressure gradient
++ the same pressure difference acts on the balloon, which has less mass than the air it displaces :: less mass|lighter|less dense|smaller mass|displaces|lower density
++ so it would accelerate forwards more than the car, and moves forwards until the string holds it :: more than the car|greater acceleration|larger acceleration|faster than the car|moves forward|string
+A: The air in the car has to accelerate forwards with the car, so there must be a net forward force on it. The pressure of the air is therefore slightly higher at the back of the car than at the front. This pressure difference gives each volume of air just the force it needs to have the acceleration of the car. The balloon takes the place of some air, so the same pressure difference acts on it, with the same force. But the balloon has less mass than the air it displaces, so this force would give it a greater acceleration than the car's. It moves forwards relative to the car until the sloping string pulls it back with the difference.
+C: [3] A wind of $30\ \text{m s}^{-1}$ blows across a flat roof of area $100\ \text{m}^2$. The air in the house is still and there are no open windows. Take $\rho = 1.2\ \text{kg m}^{-3}$ and use Bernoulli's equation between still air outside, at the same pressure as the air in the house, and the air above the roof. The force on the roof from this is about | *$54\ \text{kN}$ upwards | $54\ \text{kN}$ downwards | $108\ \text{kN}$ upwards | $1.8\ \text{kN}$ upwards | $\tfrac12\rho v^2A = 0.5\times1.2\times900\times100 = 54\,000\ \text{N}$, and the lower pressure is above the roof; $108$ forgets the half and $1.8$ forgets to square $v$.
+N: [3] An oil droplet of density $900\ \text{kg m}^{-3}$ falls through air at a steady $1.0\times10^{-4}\ \text{m s}^{-1}$. The viscosity of air is $1.8\times10^{-5}\ \text{Pa s}$. Use $g = 9.81\ \text{m s}^{-2}$ and leave out the upthrust of the air. Find the radius of the droplet. Give your answer in $\mu\text{m}$ to 3 s.f. = 0.958 ~ 0.006
+C: [3] A steel ball is let go in thick oil. Its acceleration at the start is $6.0\ \text{m s}^{-2}$. What is its acceleration when it has half its terminal speed? The flow is slow and smooth. | $6.0\ \text{m s}^{-2}$ | $4.5\ \text{m s}^{-2}$ | *$3.0\ \text{m s}^{-2}$ | $1.5\ \text{m s}^{-2}$ | Stokes drag is proportional to speed, so half the resultant force is left; $4.5$ is for a drag that goes as $v^2$.
+X: [3] A sphere of radius $r$ and density $s$ falls through a liquid of density $f$ and viscosity $n$. Stokes' law holds. Find its terminal speed. (in r,s,f,g,n) = 2*r^2*(s-f)*g/(9*n)
+Q: [4] Show that the pressure inside a soap bubble of radius $r$ is higher than the pressure outside by $4\gamma/r$, where $\gamma$ is the surface tension of the soap solution.
++ consider one half of the bubble; the excess pressure pushes on it with a force Δp × πr² :: πr²|πr^2|pi r^2|area of the cut|cross-section|half
++ the surface tension acts along the circular edge, of length 2πr :: 2πr|2 pi r|circumference|edge
++ the film has two surfaces, so the force is 2 × γ × 2πr = 4πrγ :: two surfaces|inner and outer|both surfaces|4πrγ|4πγr
++ balancing the two gives Δp = 4γ/r :: 4γ/r|balance|equilibrium|equal
+A: Imagine the bubble cut in half by a plane through its centre and consider the forces on one half. The excess pressure $\Delta p$ inside gives a net force $\Delta p\times\pi r^2$ on it, at right angles to the cut. The film of the other half pulls on it round the edge of the cut, which has length $2\pi r$. The film has an inner and an outer surface and each pulls with $\gamma$ per unit length, so the total pull is $2\gamma\times2\pi r = 4\pi r\gamma$. The half bubble is in equilibrium, so $\Delta p\,\pi r^2 = 4\pi r\gamma$ and $\Delta p = 4\gamma/r$.
+N: [3] Two soap bubbles of radii $3.0\ \text{cm}$ and $4.0\ \text{cm}$ stick together with a curved film between them. Find the radius of curvature of that film. Give your answer in cm to 3 s.f. = 12.0 ~ 0.1
+X: [4] Two soap bubbles of radii $a$ and $b$ float in a vacuum and merge into one. The temperature of the gas does not change and none escapes. Find the radius of the new bubble. (in a,b) = sqrt(a^2+b^2)
+C: [4] A light plastic ball has density $0.25$ times the density of water. It is let go deep under water. The moving water adds an extra mass equal to half the mass of the water displaced. What is its acceleration at the start? | $3g$ | $0.75g$ | $2g$ | *$g$ | The resultant force is $(1 - 0.25)\rho Vg$ and the mass to be moved is $(0.25 + 0.5)\rho V$, so $a = 0.75g/0.75 = g$; $3g$ leaves out the added mass.
+Q: [5] A small air bubble of volume $V$ is let go deep under water of density $\rho$. A student calculates an acceleration of about $800g$. (a) Show how the student got this, taking the density of the air in the bubble as $\rho/800$. (b) To move a sphere through water you must also move water round it, which acts as an extra mass $\tfrac12\rho V$. Find the true acceleration at the start. (c) State one reason why the acceleration then falls.
++ (a) upthrust is the weight of water displaced, ρVg :: ρVg|ρgV|weight of water displaced|weight of the water displaced|upthrust
++ (a) the mass of air is ρV/800, so a = (ρVg − ρVg/800)/(ρV/800) = 799g, about 800g :: 799|800g|ρV/800|/800|mass of the air|mass of air
++ (b) total mass to be accelerated is ρV/2, with the air negligible :: ½ρV|ρV/2|1/2ρV|0.5ρV|half|added mass|extra mass
++ (b) a = ρVg/(½ρV) = 2g :: 2g|2 g|19.6|20 m
++ (c) drag from the water grows as the bubble speeds up :: drag|viscous|resistance|friction
+A: (a) The upthrust equals the weight of the water displaced, $\rho Vg$. The mass of the air is $\rho V/800$ and its weight is $\rho Vg/800$. Using only the mass of the air, $a = \dfrac{\rho Vg - \rho Vg/800}{\rho V/800} = 799g$, about $800g$. (b) The water that moves round the bubble must be accelerated too, so the mass to be moved is $\tfrac12\rho V + \rho V/800\approx\tfrac12\rho V$. The resultant force is about $\rho Vg$, so $a = \dfrac{\rho Vg}{\frac12\rho V} = 2g$. (c) The drag of the water grows with the speed, so the resultant force gets smaller, until the bubble rises at a steady speed.
+Q: [8] A water tank with vertical sides and a horizontal cross-section of $0.50\ \text{m}^2$ stands on a smooth icy floor. The water is $1.80\ \text{m}$ deep. A plug of area $4.0\ \text{cm}^2$ near the bottom of one side is pulled out. Use $g = 9.81\ \text{m s}^{-2}$. (a) Find the speed of the jet at the start. (b) Find the horizontal force needed at the start to keep the tank still. (c) Show that the surface sinks with constant deceleration, and find how long it takes for the depth to fall to $0.45\ \text{m}$.
++ (a) Bernoulli between surface and jet, both at atmospheric pressure: ρgh = ½ρv² :: ½ρv²|1/2ρv²|½ρv^2|v²=2gh|v^2=2gh|√(2gh)|2gh|Bernoulli|atmospheric
++ (a) v = √(2 × 9.81 × 1.80) = 5.94 m/s :: 5.94|5.9
++ (b) force = rate of change of momentum = ρAv² :: ρAv²|ρAv^2|rate of change of momentum|momentum per second|momentum
++ (b) F = 1000 × 4.0×10⁻⁴ × 35.3 = 14.1 N :: 14.1|14 N
++ (c) continuity: surface speed u = (A/S)√(2gh) :: A/S|continuity|Su|Av|8.0×10⁻⁴
++ (c) so u² is proportional to h, which is the form of v² = 2as: constant deceleration :: u²|u^2|v² = 2as|v^2=2as|proportional to h|constant deceleration|uniform
++ (c) surface speeds 4.75 mm/s and 2.38 mm/s, mean 3.57 mm/s :: 4.75|2.38|3.57|3.6|mean|average
++ (c) time = 1.35/(3.57×10⁻³) = 380 s :: 379|380|378|6.3 min
+A: (a) The surface and the jet are both at atmospheric pressure and the surface is almost at rest, so $\rho gh = \tfrac12\rho v^2$ and $v = \sqrt{2\times9.81\times1.80} = 5.94\ \text{m s}^{-1}$. (b) Each second a mass $\rho Av$ leaves with speed $v$, so momentum leaves at the rate $\rho Av^2 = 1000\times4.0\times10^{-4}\times35.3 = 14.1\ \text{N}$. The tank is pushed back with this force, so $14.1\ \text{N}$ is needed to hold it. (c) The surface, of area $S$, sinks at $u$ with $Su = Av$, so $u = (A/S)\sqrt{2gh}$ and $u^2 = 2g(A/S)^2h$. This has the form $v^2 = 2as$, where $h$ is the distance left before it stops, so the deceleration is constant, $g(A/S)^2$. With $A/S = 8.0\times10^{-4}$ the surface speed is $4.75\times10^{-3}\ \text{m s}^{-1}$ at $1.80\ \text{m}$ and $2.38\times10^{-3}\ \text{m s}^{-1}$ at $0.45\ \text{m}$. The deceleration is constant, so the mean is $3.57\times10^{-3}\ \text{m s}^{-1}$ and the time is $1.35/(3.57\times10^{-3}) = 380\ \text{s}$, a little over six minutes.

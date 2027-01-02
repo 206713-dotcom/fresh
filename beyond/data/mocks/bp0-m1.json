@@ -1,0 +1,306 @@
+{
+ "id": "m1",
+ "title": "Round 0 mock 1",
+ "q": [
+  {
+   "l": "b0-2-1",
+   "q": "Energy can be written in many combinations of units. Which of these can **not** be a unit of energy?",
+   "o": [
+    "$\\text{kg}\\,\\text{m}^{2}\\,\\text{s}^{-3}$",
+    "$\\text{Pa}\\,\\text{m}^{3}$",
+    "$\\text{V}\\,\\text{C}$",
+    "$\\text{N}^{2}\\,\\text{s}^{2}\\,\\text{kg}^{-1}$"
+   ],
+   "a": 0,
+   "y": "The joule is $\\text{kg}\\,\\text{m}^2\\,\\text{s}^{-2}$ (think of $\\tfrac12mv^2$), so the one with $\\text{s}^{-3}$ is a joule per second: a watt. The others are energies in disguise. Pressure times volume is $\\text{N}\\,\\text{m}^{-2}\\times\\text{m}^3=\\text{N}\\,\\text{m}$. A volt is a joule per coulomb, so a volt times a coulomb is a joule. The last one looks strangest, but $\\text{N}\\,\\text{s}$ is momentum, and $p^2/(2m)$ is kinetic energy."
+  },
+  {
+   "l": "b0-3-1",
+   "q": "A drone is rising at $6\\ \\text{m}\\,\\text{s}^{-1}$. Its upward velocity then falls steadily, and $8\\ \\text{s}$ later it is moving down at $2\\ \\text{m}\\,\\text{s}^{-1}$. How far above its position at the start of these $8\\ \\text{s}$ is it?",
+   "o": [
+    "$16\\ \\text{m}$",
+    "$18\\ \\text{m}$",
+    "$20\\ \\text{m}$",
+    "$32\\ \\text{m}$"
+   ],
+   "a": 0,
+   "y": "The velocity changes steadily, so use the average velocity with its sign: $\\tfrac12(6+(-2))=2\\ \\text{m}\\,\\text{s}^{-1}$, and $2\\times8=16\\ \\text{m}$. It turns round after $6\\ \\text{s}$, so $18\\ \\text{m}$ is its greatest height (the area of the first triangle) and $20\\ \\text{m}$ is the distance it has travelled, $18+2$. Leaving out the minus sign gives an average of $4$ and $32\\ \\text{m}$."
+  },
+  {
+   "l": "b0-7-2",
+   "q": "A ray inside a block of clear plastic of refractive index $1.6$ reaches the flat surface of the block, making an angle of $60^\\circ$ with the surface. Outside is air. What is the sine of the angle between the ray in the air and the normal?",
+   "o": [
+    "$0.31$",
+    "$0.50$",
+    "$0.80$",
+    "There is no such ray: it is all reflected"
+   ],
+   "a": 2,
+   "y": "Angles are measured from the normal, so the angle inside is $90^\\circ-60^\\circ=30^\\circ$. Then $\\sin r=1.6\\times\\sin30^\\circ=0.80$, and the ray bends away from the normal as it should. Using $60^\\circ$ itself gives $1.6\\times0.87$, more than $1$, and the false conclusion that all the light is reflected. $0.31$ divides by $1.6$, which bends the ray the wrong way, and $0.50$ does not bend it at all."
+  },
+  {
+   "l": "b0-6-1",
+   "q": "A torch lamp turns $90\\ \\text{J}$ of electrical energy into light and heat in one minute. In the same minute $30\\ \\text{C}$ of charge passes through it. What is the resistance of the lamp?",
+   "o": [
+    "$0.17\\ \\Omega$",
+    "$1.5\\ \\Omega$",
+    "$3.0\\ \\Omega$",
+    "$6.0\\ \\Omega$"
+   ],
+   "a": 3,
+   "y": "A volt is a joule per coulomb: $V=90/30=3.0\\ \\text{V}$. The current is $30\\ \\text{C}$ in $60\\ \\text{s}$, so $I=0.50\\ \\text{A}$, and $R=V/I=6.0\\ \\Omega$. The other numbers are right numbers for the wrong quantity: $3.0$ is the voltage in volts and $1.5$ is the power in watts ($90/60$). $0.17$ is $I/V$, the fraction upside down."
+  },
+  {
+   "l": "b0-4-1",
+   "q": "A box of mass $2.0\\ \\text{kg}$ slides down a rough ramp from rest. It starts $5.0\\ \\text{m}$ higher than the bottom and arrives there at $6.0\\ \\text{m}\\,\\text{s}^{-1}$. How much energy has friction turned into heat? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$36\\ \\text{J}$",
+    "$64\\ \\text{J}$",
+    "$100\\ \\text{J}$",
+    "$136\\ \\text{J}$"
+   ],
+   "a": 1,
+   "y": "The gravitational energy given up is $mgh=2\\times10\\times5=100\\ \\text{J}$. The box still has $\\tfrac12\\times2\\times6^2=36\\ \\text{J}$, so friction took the difference, $64\\ \\text{J}$. $100\\ \\text{J}$ would leave the box at rest at the bottom, $36\\ \\text{J}$ is what is left and not what is lost, and $136\\ \\text{J}$ adds the two, which is more energy than there was. The length of the ramp is not needed."
+  },
+  {
+   "l": "b0-8-2",
+   "q": "A counter near a radioactive source shows $500$ counts per minute. With a sheet of paper in between it still shows $500$. With $5\\ \\text{mm}$ of aluminium it shows $200$. With a very thick block of lead it shows $20$, the same as when the source is taken away. Which radiations from the source reach the counter?",
+   "o": [
+    "$\\beta$ and $\\gamma$ only",
+    "$\\beta$ only",
+    "$\\alpha$ and $\\gamma$ only",
+    "$\\alpha$, $\\beta$ and $\\gamma$"
+   ],
+   "a": 0,
+   "y": "Go through the absorbers in order. Paper stops $\\alpha$ and changes nothing here, so no $\\alpha$ arrives, which removes two options at once. Aluminium stops $\\beta$ and the count falls by $300$, so $\\beta$ is there. But $200$ is still far above the background of $20$, so something passes through the aluminium and is stopped only by thick lead: $\\gamma$. \"$\\beta$ only\" forgets to compare the $200$ with the background."
+  },
+  {
+   "l": "b0-4-2",
+   "q": "A $3.0\\ \\text{kg}$ trolley moves to the right at $2.0\\ \\text{m}\\,\\text{s}^{-1}$ and meets a $1.0\\ \\text{kg}$ trolley moving to the left. They stick together and stop dead. How much kinetic energy is lost?",
+   "o": [
+    "$6.0\\ \\text{J}$",
+    "$12\\ \\text{J}$",
+    "$18\\ \\text{J}$",
+    "$24\\ \\text{J}$"
+   ],
+   "a": 3,
+   "y": "They stop, so the total momentum was zero: the light trolley had momentum $6.0$ to the left and a speed of $6.0\\ \\text{m}\\,\\text{s}^{-1}$. All the kinetic energy is lost: $\\tfrac12\\times3\\times2^2=6.0\\ \\text{J}$ and $\\tfrac12\\times1\\times6^2=18\\ \\text{J}$, which makes $24\\ \\text{J}$. $6.0\\ \\text{J}$ and $18\\ \\text{J}$ each count only one trolley. $12\\ \\text{J}$ subtracts them, but energy has no direction, so energies always add."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A parcel lies on the floor of a van that is moving at $12\\ \\text{m}\\,\\text{s}^{-1}$ along a level road. The coefficient of static friction between parcel and floor is $0.40$. What is the shortest distance in which the van can stop, braking steadily, without the parcel sliding? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$7.2\\ \\text{m}$",
+    "$14\\ \\text{m}$",
+    "$18\\ \\text{m}$",
+    "$36\\ \\text{m}$"
+   ],
+   "a": 2,
+   "y": "Only friction can slow the parcel, and it can give at most $\\mu g=4.0\\ \\text{m}\\,\\text{s}^{-2}$, whatever the mass. So the van may not brake harder than that: $s=\\dfrac{v^2}{2a}=\\dfrac{144}{8}=18\\ \\text{m}$. $36\\ \\text{m}$ loses the $2$ in $v^2=2as$. $7.2\\ \\text{m}$ uses $a=g$, as if $\\mu$ were $1$, and $14\\ \\text{m}$ makes both of these slips together."
+  },
+  {
+   "l": "b0-5-2",
+   "q": "A wire is $2.0\\ \\text{m}$ long with a cross-section of $1.0\\times10^{-6}\\ \\text{m}^2$, and its Young modulus is $2.0\\times10^{11}\\ \\text{Pa}$. It obeys Hooke's law. How much energy is stored in it when it has been stretched by $1.0\\ \\text{mm}$?",
+   "o": [
+    "$0.050\\ \\text{J}$",
+    "$0.10\\ \\text{J}$",
+    "$0.20\\ \\text{J}$",
+    "$50\\ \\text{J}$"
+   ],
+   "a": 0,
+   "y": "Strain $=10^{-3}/2=5\\times10^{-4}$, stress $=2\\times10^{11}\\times5\\times10^{-4}=10^8\\ \\text{Pa}$, force $=10^8\\times10^{-6}=100\\ \\text{N}$. The force grew from zero, so the energy is $\\tfrac12Fx=\\tfrac12\\times100\\times10^{-3}=0.050\\ \\text{J}$. $0.10\\ \\text{J}$ forgets the half. $0.20\\ \\text{J}$ also takes the strain as $10^{-3}$, forgetting that the wire is $2.0\\ \\text{m}$ long. $50\\ \\text{J}$ leaves the extension in millimetres."
+  },
+  {
+   "l": "b0-7-1",
+   "q": "The lowest note of a guitar string is $200\\ \\text{Hz}$. A finger now touches it very lightly, one third of the way along, so that this point stays still while both sides can go on vibrating. What is the lowest frequency the string can give?",
+   "o": [
+    "$67\\ \\text{Hz}$",
+    "$300\\ \\text{Hz}$",
+    "$400\\ \\text{Hz}$",
+    "$600\\ \\text{Hz}$"
+   ],
+   "a": 3,
+   "y": "Both ends and the point one third of the way along must be nodes. The longest loop that fits is one third of the string, so there are three loops and the frequency is $3\\times200=600\\ \\text{Hz}$. $300\\ \\text{Hz}$ is the note if the finger presses hard and only two thirds of the string vibrates. $400\\ \\text{Hz}$ needs the touch in the middle. $67\\ \\text{Hz}$ divides by $3$: more loops mean shorter waves and a *higher* note."
+  },
+  {
+   "l": "b0-6-2",
+   "q": "An ideal $12\\ \\text{V}$ battery feeds two chains in parallel. In the first, a $2.0\\ \\Omega$ resistor is joined to the positive side and a $4.0\\ \\Omega$ to the negative side. In the second, the $4.0\\ \\Omega$ is on the positive side and the $2.0\\ \\Omega$ on the negative side. What does an ideal voltmeter between the midpoints of the chains read?",
+   "o": [
+    "$0\\ \\text{V}$",
+    "$4.0\\ \\text{V}$",
+    "$8.0\\ \\text{V}$",
+    "$12\\ \\text{V}$"
+   ],
+   "a": 1,
+   "y": "Measure both midpoints from the negative side. In the first chain the lower resistor has $\\tfrac46$ of the voltage, so its midpoint is at $8.0\\ \\text{V}$. In the second the lower one has $\\tfrac26$, so its midpoint is at $4.0\\ \\text{V}$. The meter reads the difference, $4.0\\ \\text{V}$. $0\\ \\text{V}$ would be right if the chains were the same way up: equal currents do not mean equal midpoints. $8.0\\ \\text{V}$ is one midpoint on its own, and $12\\ \\text{V}$ adds them."
+  },
+  {
+   "l": "b0-3-4",
+   "q": "A lorry is weighed in two steps. With only its front wheels on the scales the reading is $18\\ \\text{kN}$. With only its back wheels on them it is $30\\ \\text{kN}$. The road is level and the axles are $4.0\\ \\text{m}$ apart. How far behind the front axle is its centre of mass?",
+   "o": [
+    "$1.5\\ \\text{m}$",
+    "$2.0\\ \\text{m}$",
+    "$2.4\\ \\text{m}$",
+    "$2.5\\ \\text{m}$"
+   ],
+   "a": 3,
+   "y": "The weight is $18+30=48\\ \\text{kN}$. Moments about the front axle: $48x=30\\times4$, so $x=2.5\\ \\text{m}$. Check by sense: the back wheels carry more, so the point is more than half way back, and $1.5\\ \\text{m}$ and the middle, $2.0\\ \\text{m}$, cannot be right. ($1.5\\ \\text{m}$ is the distance from the back axle.) $2.4\\ \\text{m}$ is $\\tfrac{18}{30}$ of $4.0\\ \\text{m}$: it divides one axle by the other instead of by the whole weight."
+  },
+  {
+   "l": "b0-4-3",
+   "q": "A car goes round a left-hand bend at a steady speed. A passenger on a smooth seat is pressed against the right-hand door and does not move relative to the car. Seen by someone standing on the road, what horizontal force or forces act on the passenger?",
+   "o": [
+    "only the push of the door, to the left",
+    "a push of the door to the left and an equal force outwards",
+    "a force outwards, larger than the push of the door",
+    "none, because the speed is not changing"
+   ],
+   "a": 0,
+   "y": "Ask what touches the passenger sideways. The seat is smooth, so there is only the door, and it pushes inwards, to the left. That single force is the resultant that turns the velocity. An equal outward force would leave no resultant, and the passenger would go straight on. A larger outward force would curve the path to the right. A steady speed does not mean no force: the direction changes, so there is an acceleration."
+  },
+  {
+   "l": "b0-8-1",
+   "q": "An atom in its ground level can be raised to levels $5.0\\ \\text{eV}$ and $7.0\\ \\text{eV}$ higher, and it is ionised by $9.0\\ \\text{eV}$. Gas of these atoms is hit by beam X, of photons of $6.0\\ \\text{eV}$ each, and then by beam Y, of electrons with kinetic energy $6.0\\ \\text{eV}$ each. Which beam can raise atoms to a higher level?",
+   "o": [
+    "X only",
+    "Y only",
+    "both X and Y",
+    "neither X nor Y"
+   ],
+   "a": 1,
+   "y": "A photon is taken in whole or not at all, so its energy must match a gap exactly. $6.0\\ \\text{eV}$ matches neither $5.0\\ \\text{eV}$ nor $7.0\\ \\text{eV}$, and beam X does nothing. An electron can give up part of its kinetic energy: it hands over $5.0\\ \\text{eV}$ and leaves with $1.0\\ \\text{eV}$. So Y works. \"Both\" forgets that a photon cannot pay and take change, and \"neither\" treats the electron as if it were a photon."
+  },
+  {
+   "l": "b0-7-3",
+   "q": "Light of wavelength $600\\ \\text{nm}$ gives fringes on a screen behind two slits. The distance between the slits is now halved, the screen is moved three times as far away, and light of $400\\ \\text{nm}$ is used. By what factor is the fringe spacing multiplied?",
+   "o": [
+    "$1.0$",
+    "$1.3$",
+    "$2.3$",
+    "$4.0$"
+   ],
+   "a": 3,
+   "y": "The spacing is $w=\\lambda D/a$, so multiply the three changes: $\\tfrac23$ for the wavelength, $3$ for the screen and $2$ for the slits, since closer slits spread the fringes. $\\tfrac23\\times3\\times2=4.0$. Using $\\tfrac12$ for the slits gives $1.0$, and turning the wavelength upside down as well gives $2.3$. $1.3$ leaves out the screen."
+  },
+  {
+   "l": "b0-3-2",
+   "q": "A ball is kicked from level ground at $13\\ \\text{m}\\,\\text{s}^{-1}$. At the highest point of its flight it is moving at $5.0\\ \\text{m}\\,\\text{s}^{-1}$. Air resistance is negligible. How high does it go? Take $g=10\\ \\text{m}\\,\\text{s}^{-2}$.",
+   "o": [
+    "$7.2\\ \\text{m}$",
+    "$8.5\\ \\text{m}$",
+    "$14\\ \\text{m}$",
+    "$17\\ \\text{m}$"
+   ],
+   "a": 0,
+   "y": "At the top only the horizontal velocity is left, and it never changes, so $u_x=5$. The triangle $5,12,13$ gives $u_y=12\\ \\text{m}\\,\\text{s}^{-1}$, and $h=\\dfrac{12^2}{2\\times10}=7.2\\ \\text{m}$. By energy: $\\tfrac12(169-25)=10h$, the same. $8.5\\ \\text{m}$ uses the whole $13\\ \\text{m}\\,\\text{s}^{-1}$ as if the ball went straight up. $14\\ \\text{m}$ and $17\\ \\text{m}$ are these two with the $2$ of $2g$ forgotten."
+  },
+  {
+   "l": "b0-6-3",
+   "q": "A graph of the charge on a capacitor against the p.d. across it is a straight line from the origin to the point $10\\ \\text{V}$, $50\\ \\text{mC}$. How much energy does the capacitor give out while its p.d. falls from $10\\ \\text{V}$ to $6.0\\ \\text{V}$?",
+   "o": [
+    "$0.040\\ \\text{J}$",
+    "$0.090\\ \\text{J}$",
+    "$0.16\\ \\text{J}$",
+    "$0.25\\ \\text{J}$"
+   ],
+   "a": 2,
+   "y": "The stored energy is the triangle under the line. At $10\\ \\text{V}$ it is $\\tfrac12\\times10\\times0.050=0.25\\ \\text{J}$. It goes as $V^2$, so at $0.6$ of the voltage $0.36$ of it is left, $0.090\\ \\text{J}$, and $0.64\\times0.25=0.16\\ \\text{J}$ has gone. $0.040\\ \\text{J}$ puts the fall of $4.0\\ \\text{V}$ into $\\tfrac12CV^2$, but squares must be subtracted after squaring. $0.25\\ \\text{J}$ is the energy at the start and $0.090\\ \\text{J}$ is what remains."
+  },
+  {
+   "l": "b0-4-1",
+   "q": "The battery of an electric car stores $50\\ \\text{kWh}$. At a certain steady speed on a level road the total resisting force is $400\\ \\text{N}$, and $80\\%$ of the energy from the battery goes into work against it. How far can the car go at this speed?",
+   "o": [
+    "$100\\ \\text{km}$",
+    "$288\\ \\text{km}$",
+    "$360\\ \\text{km}$",
+    "$450\\ \\text{km}$"
+   ],
+   "a": 2,
+   "y": "$50\\ \\text{kWh}$ is $50\\times3.6=180\\ \\text{MJ}$, and $80\\%$ of it is $144\\ \\text{MJ}$. Work is force times distance, so $d=\\dfrac{144\\times10^6}{400}=3.6\\times10^5\\ \\text{m}=360\\ \\text{km}$. The speed is not needed. $450\\ \\text{km}$ leaves out the efficiency and $288\\ \\text{km}$ uses it twice. $100\\ \\text{km}$ divides $40\\ \\text{kWh}$ by $400\\ \\text{N}$ with no change into joules."
+  },
+  {
+   "l": "b0-3-3",
+   "q": "A woman of weight $600\\ \\text{N}$ stands on a platform of weight $200\\ \\text{N}$. A light rope goes from the platform straight up over a smooth light pulley on the ceiling and straight down to her hands. She holds the rope so that she and the platform hang at rest. What is the tension in the rope?",
+   "o": [
+    "$200\\ \\text{N}$",
+    "$400\\ \\text{N}$",
+    "$600\\ \\text{N}$",
+    "$800\\ \\text{N}$"
+   ],
+   "a": 1,
+   "y": "Draw the boundary round woman and platform together. Two lengths of rope cross it, one at the platform and one at her hands, and each pulls up with $T$. So $2T=600+200$ and $T=400\\ \\text{N}$. $800\\ \\text{N}$ counts only one of the two ropes. $200\\ \\text{N}$ supports the platform but forgets that she is pressing down on it, and $600\\ \\text{N}$ would lift her own weight off the platform. She presses on it with $600-400=200\\ \\text{N}$."
+  },
+  {
+   "l": "b0-5-1",
+   "q": "A hollow ball of weight $5.0\\ \\text{N}$ floats in water with one quarter of its volume below the surface. What downward push is needed to hold it just completely under the water?",
+   "o": [
+    "$3.8\\ \\text{N}$",
+    "$5.0\\ \\text{N}$",
+    "$15\\ \\text{N}$",
+    "$20\\ \\text{N}$"
+   ],
+   "a": 2,
+   "y": "Floating, a quarter of the volume gives an upthrust of $5.0\\ \\text{N}$. All of it gives four times as much, $20\\ \\text{N}$. The weight supplies $5.0\\ \\text{N}$ of the downward force, so the push is $20-5=15\\ \\text{N}$. $20\\ \\text{N}$ is the upthrust and forgets that the weight helps. $3.8\\ \\text{N}$ takes three quarters of the weight instead of three quarters of the full upthrust. $5.0\\ \\text{N}$ would be right only for a ball that floats half under."
+  },
+  {
+   "l": "b0-2-2",
+   "q": "A ball of ice melts from its whole surface, and the mass that melts each second is proportional to the surface area. The ball keeps its shape and takes $6.0\\ \\text{h}$ to melt away completely. How long after the start is one eighth of its mass left?",
+   "o": [
+    "$0.75\\ \\text{h}$",
+    "$3.0\\ \\text{h}$",
+    "$3.9\\ \\text{h}$",
+    "$5.3\\ \\text{h}$"
+   ],
+   "a": 1,
+   "y": "Melting in proportion to area means that the surface moves inwards by the same thickness every hour, so the *radius* falls steadily. One eighth of the mass means half the radius, and that is half the time: $3.0\\ \\text{h}$. $5.3\\ \\text{h}$ lets the mass fall steadily, so that $\\tfrac78$ of it takes $\\tfrac78$ of the time, and $0.75\\ \\text{h}$ is $\\tfrac18$ of the time. $3.9\\ \\text{h}$ treats the mass as going with the square of the radius."
+  },
+  {
+   "l": "b0-6-1",
+   "q": "Three identical resistors are in series across an ideal battery. A fourth, the same as the others, is now connected in parallel with the middle one. By what factor is the power in the middle resistor multiplied?",
+   "o": [
+    "$0.60$",
+    "$0.50$",
+    "$0.36$",
+    "$0.25$"
+   ],
+   "a": 2,
+   "y": "Call each resistor $R$. The total falls from $3R$ to $2.5R$, so the battery current rises by $\\tfrac{3}{2.5}=1.2$. Half of it goes through the middle resistor: $0.60$ of the old current. Power goes as $I^2$, so the factor is $0.36$. $0.60$ is the current, not the power. $0.25$ halves the current and forgets that the battery now drives more, and $0.50$ simply shares the old power between two resistors."
+  },
+  {
+   "l": "b0-4-2",
+   "q": "Sand drops straight down onto a level conveyor belt at $30\\ \\text{kg}$ every second. The belt moves at a steady $2.0\\ \\text{m}\\,\\text{s}^{-1}$ and the sand is soon carried along at the same speed. How much extra power does the sand demand from the motor?",
+   "o": [
+    "$30\\ \\text{W}$",
+    "$60\\ \\text{W}$",
+    "$120\\ \\text{W}$",
+    "$240\\ \\text{W}$"
+   ],
+   "a": 2,
+   "y": "Every second $30\\ \\text{kg}$ of sand gains $30\\times2=60\\ \\text{kg}\\,\\text{m}\\,\\text{s}^{-1}$ of momentum, so the belt pushes with $60\\ \\text{N}$. The belt moves at $2.0\\ \\text{m}\\,\\text{s}^{-1}$, so the power is $Fv=120\\ \\text{W}$. The trap is $60\\ \\text{W}$, the kinetic energy the sand gains each second, $\\tfrac12\\times30\\times2^2$. The other half becomes heat while the sand slips on the belt. $30\\ \\text{W}$ halves this once more and $240\\ \\text{W}$ doubles the right answer."
+  },
+  {
+   "l": "b0-7-3",
+   "q": "Two small loudspeakers stand $2.0\\ \\text{m}$ apart, facing each other, and give out the same note of $680\\ \\text{Hz}$ in step. Sound travels at $340\\ \\text{m}\\,\\text{s}^{-1}$. You move a microphone along the straight line from one to the other. How many places of least sound does it pass between them?",
+   "o": [
+    "$4$",
+    "$8$",
+    "$9$",
+    "$16$"
+   ],
+   "a": 1,
+   "y": "The wavelength is $340/680=0.50\\ \\text{m}$. Along the line the path difference goes from $-2.0\\ \\text{m}$ to $+2.0\\ \\text{m}$. It is quiet where it is an odd number of half wavelengths: $\\pm0.25$, $\\pm0.75$, $\\pm1.25$, $\\pm1.75\\ \\text{m}$, which makes $8$. Or: quiet places are $\\lambda/2=0.25\\ \\text{m}$ apart, and $2.0/0.25=8$. $4$ uses a whole wavelength as the gap, $16$ a quarter, and $9$ counts fence posts where there are only gaps."
+  },
+  {
+   "l": "b0-8-2",
+   "q": "A liquid with an activity of $10\\ \\text{MBq}$ and a half-life of $6.0\\ \\text{h}$ is injected into a patient and mixes evenly with the blood. After $12\\ \\text{h}$ a sample of $5.0\\ \\text{cm}^{3}$ of blood has an activity of $2.5\\ \\text{kBq}$. None of the liquid has left the blood. What is the volume of the blood?",
+   "o": [
+    "$20\\ \\text{litres}$",
+    "$10\\ \\text{litres}$",
+    "$5.0\\ \\text{litres}$",
+    "$1.0\\ \\text{litres}$"
+   ],
+   "a": 2,
+   "y": "$12\\ \\text{h}$ is two half-lives, so the whole activity is now $10/4=2.5\\ \\text{MBq}$. That is $1000$ times the sample, so the blood has $1000$ times the volume: $5000\\ \\text{cm}^3=5.0$ litres, which is what a person has. $20\\ \\text{litres}$ forgets the decay and $10\\ \\text{litres}$ counts one half-life. $1.0\\ \\text{litres}$ finds the factor $1000$ and then treats the sample as if it were $1.0\\ \\text{cm}^{3}$."
+  }
+ ]
+}

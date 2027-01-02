@@ -1,0 +1,120 @@
+{
+ "course": "bp2",
+ "part": "bp2-b",
+ "files": [
+  "src/bpho/b2-5-1.txt",
+  "src/bpho/b2-5-2.txt",
+  "src/bpho/b2-5-3.txt",
+  "src/bpho/b2-5-4.txt",
+  "src/bpho/b2-5-5.txt",
+  "src/bpho/b2-6-1.txt",
+  "src/bpho/b2-6-2.txt",
+  "src/bpho/b2-7-1.txt",
+  "src/bpho/b2-7-2.txt",
+  "src/bpho/b2-7-3.txt",
+  "src/bpho/b2-8-1.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Electricity and magnetism",
+   "lectures": [
+    {
+     "id": "b2-5-1",
+     "code": "5.1",
+     "title": "Fields, flux and stored energy",
+     "blurb": "Gauss's idea used with sense, conductors, capacitors and the energy in empty space.",
+     "mins": 60
+    },
+    {
+     "id": "b2-5-2",
+     "code": "5.2",
+     "title": "Circuits that change with time",
+     "blurb": "Capacitors and inductors while the switch is still warm.",
+     "mins": 60
+    },
+    {
+     "id": "b2-5-3",
+     "code": "5.3",
+     "title": "Alternating current",
+     "blurb": "Peaks, averages, phase and power.",
+     "mins": 60
+    },
+    {
+     "id": "b2-5-4",
+     "code": "5.4",
+     "title": "Charges in fields",
+     "blurb": "Beams steered, sorted and trapped.",
+     "mins": 60
+    },
+    {
+     "id": "b2-5-5",
+     "code": "5.5",
+     "title": "Induction in moving conductors",
+     "blurb": "Rails, brakes, rings and motors.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Waves and light",
+   "lectures": [
+    {
+     "id": "b2-6-1",
+     "code": "6.1",
+     "title": "Waves that add: slits, films and arrays",
+     "blurb": "Many sources, one pattern.",
+     "mins": 60
+    },
+    {
+     "id": "b2-6-2",
+     "code": "6.2",
+     "title": "Light paths, lenses and least time",
+     "blurb": "Fermat's principle, mirages and optical instruments.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Modern physics",
+   "lectures": [
+    {
+     "id": "b2-7-1",
+     "code": "7.1",
+     "title": "Relativistic energy and momentum",
+     "blurb": "E² = (pc)² + (mc²)², used and not feared. No Lorentz transformations.",
+     "mins": 60
+    },
+    {
+     "id": "b2-7-2",
+     "code": "7.2",
+     "title": "Quantum atoms and uncertainty",
+     "blurb": "Standing waves, sizes of atoms and energies of boxes.",
+     "mins": 60
+    },
+    {
+     "id": "b2-7-3",
+     "code": "7.3",
+     "title": "Nuclear energy",
+     "blurb": "Q-values, barriers, chains and reactors.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Evidence",
+   "lectures": [
+    {
+     "id": "b2-8-1",
+     "code": "8.1",
+     "title": "Data, graphs and uncertainty",
+     "blurb": "Turn a table of readings into a law, with an honest error.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

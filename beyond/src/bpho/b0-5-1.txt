@@ -1,0 +1,156 @@
+== b0-5-1
+S: Three short ideas carry this whole topic. Density is mass shared over volume. Pressure in a still liquid depends on depth and on nothing else about the container. And a fluid pushes up on anything in it with a force equal to the weight of the fluid that has been pushed aside. With those you can answer floating, weighing and balancing questions in your head, including the famous ones about boats, stones and melting ice.
+<<<
+## A finger on the scale
+Put a glass of water on a kitchen scale. Dip a finger into the water without touching the glass. Does the reading change? Most people say no. It goes up, by about $20\ \text{g}$ for an ordinary finger, and it stays up.
+The water pushes your finger upwards. So your finger pushes the water downwards, just as hard, and the scale holds up whatever pushes on the water. How hard is that push? Exactly the weight of the water your finger has moved aside. This lesson builds up to that sentence and then uses it.
+Throughout, $g = 10\ \text{m s}^{-2}$, water has density $1000\ \text{kg m}^{-3}$ and the air presses with $1.0\times10^5\ \text{Pa}$.
+## Density, and what happens when you mix
+!def Density | Mass divided by volume, $\rho = \dfrac mV$, in $\text{kg m}^{-3}$. Water is $1000\ \text{kg m}^{-3}$, which is $1\ \text{g cm}^{-3}$, or one tonne for each cubic metre.
+To change units, remember that pair: multiply $\text{g cm}^{-3}$ by $1000$ to get $\text{kg m}^{-3}$.
+For a mixture, go back to the definition: total mass over total volume, as long as nothing shrinks when the parts are mixed. What is shared equally, volume or mass, decides the answer.
+### Worked example 1: equal volumes or equal masses
+Two liquids have densities $800$ and $1200\ \text{kg m}^{-3}$. Find the density of a mixture of (a) equal volumes and (b) equal masses.
+(a) Take $1\ \text{m}^3$ of each. The mass is $800 + 1200 = 2000\ \text{kg}$ in $2\ \text{m}^3$, so the density is $1000\ \text{kg m}^{-3}$. Equal volumes give the plain average.
+(b) Choose an easy mass, $2400\ \text{kg}$ of each. The volumes are $3\ \text{m}^3$ and $2\ \text{m}^3$.
+The density is $\dfrac{4800}{5} = 960\ \text{kg m}^{-3}$.
+Equal masses always give *less* than the average, because the light liquid takes up more of the room. That one remark often kills two options.
+## Pressure in a still liquid
+!def Pressure | Force divided by the area it acts on at right angles, $p = \dfrac FA$, in pascals ($1\ \text{Pa} = 1\ \text{N m}^{-2}$). In a fluid at rest it pushes equally in every direction.
+Picture a column of liquid of height $h$ standing on an area $A$. Its volume is $Ah$, its weight is $\rho Ahg$, and the area has to carry it. Divide by $A$:
+$$p = \rho gh, \qquad p_{\text{total}} = p_0 + \rho gh,$$
+where $p_0$ is the pressure of the air on the surface.
+The area has cancelled. So the pressure at a depth does not care how wide the container is, what shape it is, or how much liquid there is. It cares about depth, density and $g$.
+!key Along a level line, inside one connected piece of one still liquid, the pressure is the same everywhere. Every U-tube question is solved by choosing the right level line.
+A number worth keeping: $10\ \text{m}$ of water gives $1000\times10\times10 = 1.0\times10^5\ \text{Pa}$. Every ten metres down adds another atmosphere. A bubble at $30\ \text{m}$ is under four atmospheres, so if it stays at the same temperature it grows to four times its volume on the way up.
+### Worked example 2: oil in a U-tube
+A U-tube holds water. Oil of density $800\ \text{kg m}^{-3}$ is poured into the right arm until the oil column is $10\ \text{cm}$ tall. How much higher is the top of the oil than the water surface in the left arm?
+Draw the level line through the bottom of the oil. Below it there is only water, so the pressure on that line is the same in both arms.
+Right arm: $10\ \text{cm}$ of oil stands on the line. Left arm: $h$ of water stands on it. The air pressure is on both, so it drops out.
+$800\times10 = 1000\times h$, so $h = 8\ \text{cm}$.
+The oil is $2\ \text{cm}$ higher.
+Notice that centimetres were fine: $g$ and the units cancelled.
+!fig {"t":"draw","h":285,"e":["path 130 60 130 250 320 250 320 30 ink","path 170 60 170 210 280 210 280 30 ink","line 130 102 170 102 blue","line 280 190 320 190 t","line 280 80 320 80 gold","dash 100 190 355 190 red","text 412 190 red |same pressure","both 345 80 345 190 gold |10 cm of oil","both 105 102 105 190 blue","text 62 146 blue |8 cm","text 62 166 blue |of water","text 300 135 gold |oil","text 225 231 blue |water"]} | The level line goes through the lowest point of the oil. Ten centimetres of oil balance eight of water.
+### Worked example 3: a hydraulic lift
+The two pistons of a lift have areas in the ratio $1:50$. You push the small one with $200\ \text{N}$ and it moves down $25\ \text{cm}$. What load can the large one hold, and how far does it rise?
+The pistons are at nearly the same level, so the pressure under them is the same: force is proportional to area.
+Load: $50\times200 = 10\,000\ \text{N}$, the weight of a small car.
+The liquid pushed out of one side goes into the other, so the distance is $50$ times *smaller*: $25/50 = 0.5\ \text{cm}$.
+Check the work: $200\times0.25 = 50\ \text{J}$ in and $10\,000\times0.005 = 50\ \text{J}$ out. You gain force and pay for it in distance.
+If a question gives radii or diameters, square the ratio first. Radii $1:5$ mean areas $1:25$.
+## Upthrust
+Put a block in water. The water presses on every face. The sideways pushes cancel, but the bottom is deeper than the top, so the push up on the bottom is bigger than the push down on the top.
+!fig {"t":"draw","h":270,"e":["line 40 45 300 45 blue","text 84 30 blue |water surface","box 120 110 100 90 ink |block","arrow 145 72 145 108 blue","arrow 170 72 170 108 blue","arrow 195 72 195 108 blue","arrow 145 258 145 203 red","arrow 170 258 170 203 red","arrow 195 258 195 203 red","arrow 78 155 118 155 dim","arrow 262 155 222 155 dim","both 330 110 330 200 ink |h","text 412 82 blue |small push down","text 412 235 red |bigger push up","text 412 262 dim |sides cancel"]} | Why there is an upthrust. The pressure is greater at the bottom face, by ρgh, and the sideways pushes cancel in pairs.
+For a block of height $h$ and top area $A$ the difference in pressure is $\rho_{\text{liquid}}gh$, so the upthrust is $\rho_{\text{liquid}}gh\times A = \rho_{\text{liquid}}gV$. That is the weight of the liquid that would fill the block's space.
+For any other shape, use a swap. Take the object out and fill its space with the same liquid. That piece of liquid hangs at rest, so the liquid round it must push up with exactly its weight. The liquid round the space cannot tell what is inside, so it pushes on the object in the same way.
+!def Archimedes' principle | The upthrust on an object in a fluid equals the weight of the fluid it displaces: $U = \rho_{\text{fluid}}V_{\text{under}}\,g$, where $V_{\text{under}}$ is the volume below the surface.
+!warn The upthrust uses the density of the *fluid* and the volume that is *under*. The object's own density is not in it. Once an object is fully covered, going deeper does not change the upthrust.
+### Worked example 4: three weighings
+A stone weighs $6.0\ \text{N}$ in air, $4.0\ \text{N}$ hanging in water and $4.4\ \text{N}$ hanging in an oil. Find the density of the stone and of the oil.
+The loss of weight is the upthrust: $2.0\ \text{N}$ in water, $1.6\ \text{N}$ in oil.
+The volume is the same each time, so weights are in the ratio of densities.
+Stone against water: $\dfrac{6.0}{2.0} = 3$, so the stone has density $3000\ \text{kg m}^{-3}$.
+Oil against water: $\dfrac{1.6}{2.0} = 0.8$, so the oil has density $800\ \text{kg m}^{-3}$.
+There was no need to find the volume, and $g$ never appeared.
+## Floating
+A floating object is in balance, so upthrust equals weight: $\rho_{\text{liquid}}V_{\text{under}}g = \rho_{\text{object}}Vg$. Then
+$$\frac{V_{\text{under}}}{V} = \frac{\rho_{\text{object}}}{\rho_{\text{liquid}}}.$$
+The fraction under the surface is the ratio of densities. Wood of density $600\ \text{kg m}^{-3}$ floats in water with $60\%$ under. If you are told that a quarter sticks out, the density is three quarters of the liquid's. Read the words "out of the water" and "under the water" with care. That is where the marks go.
+Why does a steel ship float, when steel is eight times as dense as water? Because the density that matters is the ship's average, steel and air together: total mass over the whole volume inside the hull. A sealed steel ball of density $8000\ \text{kg m}^{-3}$ just floats, fully covered, if its steel fills one eighth of it and the other seven eighths are hollow. Let water into the hull and the average climbs. At $1000\ \text{kg m}^{-3}$ the ship goes down.
+### Worked example 5: a cube between two liquids
+Oil of density $800\ \text{kg m}^{-3}$ lies on water. A cube of density $950\ \text{kg m}^{-3}$ settles at the boundary, covered by the oil. What fraction of it is in the water?
+Let the fraction in the water be $x$. The cube displaces both liquids, and the total weight displaced equals its own weight:
+$1000x + 800(1 - x) = 950$.
+$200x = 150$, so $x = \tfrac34$.
+Faster: $950$ is three quarters of the way from $800$ to $1000$, so three quarters of the cube is in the denser liquid. Test the ends: density $800$ would sit wholly in the oil, and $1000$ wholly in the water.
+## Scales and things in water
+Questions with a beaker on a scale have one safe method: decide what the scale is holding up, and list every force on it.
+!fig {"t":"draw","h":300,"e":["line 130 20 240 20 ink","line 185 20 185 120 t","box 160 120 50 50 t","path 90 75 90 230 280 230 280 75 ink","line 90 92 280 92 blue","box 70 232 230 36 ink |scale","arrow 185 170 185 212 red","text 140 200 red |weight","arrow 228 178 228 130 blue |U","text 128 145 t |block","text 395 60 ink |on the block:","text 395 84 dim |string and U up,","text 395 108 dim |weight down","text 395 160 ink |on the water:","text 395 184 blue |U pushes it down,","text 395 208 dim |so the scale reads more"]} | A block hangs in the water without touching the beaker. The water pushes the block up with U, so the block pushes the water down with U, and the scale carries it.
+### Worked example 6: the scale and the string
+A beaker of water weighs $20\ \text{N}$. A metal block of weight $9\ \text{N}$ and volume $300\ \text{cm}^3$ hangs from a newton meter and is lowered into the water until it is covered, without touching the bottom. What does each instrument read? What happens if the string is cut?
+Water displaced: $300\ \text{cm}^3$, which has mass $300\ \text{g}$ and weight $3\ \text{N}$. That is the upthrust.
+Newton meter: $9 - 3 = 6\ \text{N}$.
+Scale: the block pushes down on the water with $3\ \text{N}$, so it reads $20 + 3 = 23\ \text{N}$.
+Check: $6 + 23 = 29\ \text{N}$, which is $20 + 9$. Between them they hold up everything.
+Cut the string and let the block rest on the bottom. Now the scale alone holds up everything and reads $29\ \text{N}$.
+!fig {"t":"chart","h":280,"x":[0,11],"y":[0,33],"lx":"depth of the block's lower face / cm","ly":"reading / N","xt":[[5,"5"],[10,"10"]],"yt":[[6,"6"],[9,"9"],[20,"20"],[23,"23"],[29,"29"]],"c":[{"p":[[0,20],[5,23],[10,23]],"col":"blue","lab":"scale","at":8,"dy":-14},{"p":[[0,9],[5,6],[10,6]],"col":"gold","lab":"newton meter","at":8,"dy":-14},{"p":[[0,29],[10,29]],"col":"dim","dash":1,"lab":"total","at":8,"dy":-14}]} | The two readings as a block 5 cm tall is lowered in. What one loses the other gains, until the block is covered. After that nothing changes with depth.
+The same method settles a favourite trap. A table-tennis ball is tied by a thread to the *bottom* of the beaker, under the water. Here the thread is part of what stands on the scale. Nothing outside holds anything up, so the scale reads the total weight, and it reads the same after the thread is cut and the ball is floating.
+## The stone in the boat
+A boat with a stone in it floats in a small pool. You drop the stone overboard and it sinks. Does the water level at the side of the pool rise, fall or stay the same?
+Ask how much water is pushed aside each time.
+- **In the boat** the stone is held up by floating. It makes the boat displace water of the stone's own *weight*.
+- **On the bottom** the stone displaces only its own *volume*.
+Stone is denser than water, so its weight of water is a bigger volume than the stone. Less water is pushed aside at the end, and the level falls.
+Test the idea at an extreme. Imagine a stone as small as a pea that weighs a tonne. In the boat it pushes aside a cubic metre of water. On the bottom it pushes aside a pea. The level must fall.
+!fig {"t":"draw","h":240,"e":["path 20 60 20 215 225 215 225 60 ink","line 20 95 225 95 blue","poly 70 75 180 75 162 135 88 135 t","disc 125 120 12 ink","text 122 40 ink |stone in the boat","text 122 175 dim |displaces its weight","path 255 60 255 215 460 215 460 60 ink","line 255 115 460 115 blue","poly 285 80 395 80 377 133 303 133 t","disc 360 202 12 ink","text 358 40 ink |stone on the bottom","text 358 165 dim |displaces its volume","dash 228 95 458 95 red","text 430 83 red |before"]} | Once the stone has gone the boat sits higher in the water, and the surface of the pool has dropped.
+Anything that *floats* when you drop it displaces its own weight both times, so the level stays the same. Ice is the standard case: floating ice displaces its own weight of water, and when it melts it becomes that same weight of water, which exactly fills the hole. The level does not move.
+### Worked example 7: how far does it fall?
+The pool has area $15\ \text{m}^2$. The stone has mass $90\ \text{kg}$ and density $3000\ \text{kg m}^{-3}$.
+In the boat it displaces $90\ \text{kg}$ of water: $0.090\ \text{m}^3$.
+On the bottom it displaces its volume: $90/3000 = 0.030\ \text{m}^3$.
+The difference is $0.060\ \text{m}^3$ over $15\ \text{m}^2$, which is $0.004\ \text{m}$. The level falls by $4\ \text{mm}$.
+## Balloons
+Air is a fluid too, so it pushes up on everything in it. A balloon of volume $V$ feels an upthrust equal to the weight of the air it displaces. It has to lift its own gas, its skin and its load.
+!key The load a balloon can just hold up, counting its skin, has mass $(\rho_{\text{air}} - \rho_{\text{gas}})V$. With air at $1.2$ and helium at $0.2\ \text{kg m}^{-3}$ (rounded), each cubic metre lifts one kilogram.
+### Worked example 8: a hot-air balloon
+The air outside is at $300\ \text{K}$ with density $1.2\ \text{kg m}^{-3}$. The air in a balloon of volume $2000\ \text{m}^3$ is heated to $360\ \text{K}$. What mass can it lift, skin and basket included?
+The balloon is open at the bottom, so the pressure inside and outside is the same. At fixed pressure, density is proportional to $1/T$.
+Inside: $1.2\times\dfrac{300}{360} = 1.0\ \text{kg m}^{-3}$.
+Lift: $(1.2 - 1.0)\times2000 = 400\ \text{kg}$.
+!exam Round 0: most questions here are ratios, so refuse to work out volumes you do not need. Compare with water: a loss of weight of $2\ \text{N}$ in water "is" the weight of that volume of water. Then test options at an extreme, as with the heavy pea. And check which way the fraction goes: only an object less dense than the liquid can float with part of it showing.
+### Olympiad corner
+**Floating in a lift.** A block floats in a bucket, and the bucket stands in a lift that starts to accelerate upwards. Does the block sink lower? In the lift everything behaves as if $g$ had become $g + a$. The weight of the block grows, and so does the weight of the water it displaces, by the same factor. In $\rho_{\text{liquid}}V_{\text{under}}g = \rho_{\text{object}}Vg$ the $g$ cancels. Nothing moves. The block would float at the same depth on the Moon.
+**The balloon that leans the wrong way.** A helium balloon floats on a string tied to the floor of a car. The car pulls away. You are pressed back in your seat, and the balloon leans *forwards*. The air in the car is heavier than helium. As the car speeds up, air crowds towards the back, so the pressure is a little higher there, and that difference pushes the light balloon to the front. It is upthrust again, tilted: in the speeding car "down" has become down and back, so "up" is up and forward.
+!exam For Round 1 you will be asked to explain answers like these in sentences. Name the two forces, say which two are equal and why, and only then write the equation.
+>>>
+F: $\rho = \dfrac mV$ :: density; a mixture is total mass over total volume
+F: $p = p_0 + \rho gh$ :: pressure at depth $h$ in a still liquid
+F: $\dfrac{F_1}{A_1} = \dfrac{F_2}{A_2}$ :: hydraulic lift, equal pressure
+F: $U = \rho_{\text{fluid}}V_{\text{under}}\,g$ :: upthrust, the weight of fluid displaced
+F: $\dfrac{V_{\text{under}}}{V} = \dfrac{\rho_{\text{object}}}{\rho_{\text{liquid}}}$ :: fraction under the surface when floating
+F: $\dfrac{\rho_{\text{object}}}{\rho_{\text{liquid}}} = \dfrac{\text{weight in air}}{\text{loss of weight}}$ :: density from two weighings, fully covered
+F: $m = (\rho_{\text{air}} - \rho_{\text{gas}})V$ :: mass a balloon can hold up, skin included
+W: Averaging densities when the *masses* are equal. Only equal volumes give the plain average.
+W: Using the object's density in the upthrust. It is the fluid's density and the volume under the surface.
+W: Setting upthrust equal to weight for something that hangs or has sunk. That is true only when it floats freely.
+W: Using a ratio of radii as a ratio of areas in a hydraulic lift.
+W: Adding the whole weight of a hanging block to the scale. The scale gains only the upthrust until the string is cut.
+C: [1] Equal volumes of two liquids of densities $800$ and $1200\ \text{kg m}^{-3}$ are mixed, and the volumes simply add. The density of the mixture, in $\text{kg m}^{-3}$, is | *$1000$ | $960$ | $2000$ | $1040$ | Equal volumes give the plain average. The value $960$ is for equal masses, and $2000$ forgets that the volume has doubled.
+C: [1] Take $g = 10\ \text{m s}^{-2}$. The pressure due to the water alone at a depth of $5.0\ \text{m}$ in a lake is | $5\ \text{kPa}$ | *$50\ \text{kPa}$ | $150\ \text{kPa}$ | $500\ \text{kPa}$ | $\rho gh = 1000\times10\times5.0 = 50\,000\ \text{Pa}$. The option $150\ \text{kPa}$ adds the air, which the question leaves out.
+C: [1] Three vases have bases of the same area. One has straight sides, one widens upwards and one narrows upwards. All hold water to the same depth. The force of the water on the base is greatest in | the one that widens | the one that narrows | *none of them, it is equal | the one with straight sides | Pressure depends only on depth, and the areas are the same, so the forces are equal, though the weights of water are not.
+C: [1] The pistons of a hydraulic lift have radii $1.0\ \text{cm}$ and $5.0\ \text{cm}$. A force of $20\ \text{N}$ on the small piston can hold up a load on the large one of | $4.0\ \text{N}$ | $100\ \text{N}$ | $250\ \text{N}$ | *$500\ \text{N}$ | The areas are in the ratio $1:25$, so the force is $25\times20 = 500\ \text{N}$. The option $100\ \text{N}$ uses the ratio of the radii.
+C: [1] A block floats in water with one quarter of its volume above the surface. Its density, in $\text{kg m}^{-3}$, is | $250$ | *$750$ | $1330$ | $400$ | Three quarters is under, so the density is $\tfrac34$ of $1000$. The option $250$ uses the part that is out of the water.
+N: [1] Two volumes of a metal of density $9000\ \text{kg m}^{-3}$ are melted together with one volume of a metal of density $3000\ \text{kg m}^{-3}$. The volumes add. Find the density of the alloy. Give your answer in kg m⁻³. = 7000 ~ 10
+C: [2] The pressure of the air on a lake is $1.0\times10^5\ \text{Pa}$. Take $g = 10\ \text{m s}^{-2}$. At what depth is the total pressure twice its value at the surface? | *$10\ \text{m}$ | $20\ \text{m}$ | $5\ \text{m}$ | $1\ \text{m}$ | The water must add another $1.0\times10^5\ \text{Pa}$, so $h = 10^5/(1000\times10) = 10\ \text{m}$. At $20\ \text{m}$ the total is three times as big.
+C: [2] Equal masses of two liquids of densities $800$ and $1200\ \text{kg m}^{-3}$ are mixed, and the volumes simply add. The density of the mixture, in $\text{kg m}^{-3}$, is | $1000$ | $1040$ | *$960$ | $800$ | Take $2400\ \text{kg}$ of each: $4800\ \text{kg}$ in $3 + 2 = 5\ \text{m}^3$. It must come out below the average, and above the lighter liquid.
+C: [2] Oil of density $800\ \text{kg m}^{-3}$ is poured into one arm of a U-tube that holds water, until the oil column is $20\ \text{cm}$ tall. The difference in height between the two open surfaces is | $16\ \text{cm}$ | $20\ \text{cm}$ | $2\ \text{cm}$ | *$4\ \text{cm}$ | The oil balances $16\ \text{cm}$ of water above its lower end, so its top is $20 - 16 = 4\ \text{cm}$ higher.
+N: [2] A U-tube of water is connected to a gas pipe at one end and is open at the other. The levels differ by $12\ \text{cm}$. Take $g = 10\ \text{m s}^{-2}$. By how much does the gas pressure differ from that of the air? Give your answer in Pa. = 1200 ~ 5
+C: [2] A stone weighs $5.0\ \text{N}$ in air and $3.0\ \text{N}$ when it hangs fully covered in water. Its density, in $\text{kg m}^{-3}$, is | $1670$ | *$2500$ | $1500$ | $400$ | The upthrust is $2.0\ \text{N}$, so the density is $\tfrac{5.0}{2.0}$ times that of water. The option $1670$ divides by the apparent weight.
+C: [2] A glass of water stands on a scale. A finger of density $1.1\ \text{g cm}^{-3}$ is dipped in until $20\ \text{cm}^3$ of it is under the water, without touching the glass. The reading goes up by | *$20\ \text{g}$ | $0$ | $22\ \text{g}$ | $2\ \text{g}$ | The finger pushes on the water with the upthrust, the weight of $20\ \text{cm}^3$ of water. Your arm holds up the rest, so the density of the finger does not matter.
+C: [2] Oil of density $800\ \text{kg m}^{-3}$ lies on top of water. A cube of density $850\ \text{kg m}^{-3}$ rests at the boundary, covered by the oil. The fraction of the cube in the water is | $\tfrac34$ | $\tfrac12$ | *$\tfrac14$ | $\tfrac{17}{20}$ | $850$ is a quarter of the way from $800$ to $1000$. The option $\tfrac{17}{20}$ is the answer with no oil.
+C: [2] Ice floats in a glass that is full to the brim with water at $0\ ^\circ\text{C}$. As the ice melts, the water | overflows | falls below the brim | falls and then overflows | *stays level with the brim | The ice displaces its own weight of water, and it melts into that same weight of water, which fills exactly the space the ice took up below the surface.
+C: [2] A boat in a small pool carries a large stone. The stone is dropped overboard and sinks. The water level at the side of the pool | *falls | rises | stays the same | rises only if the stone is denser than the boat | In the boat the stone displaces its own weight of water. On the bottom it displaces only its own volume, which is less.
+N: [2] A flat raft of area $2.0\ \text{m}^2$ and thickness $0.10\ \text{m}$ is made of wood of density $600\ \text{kg m}^{-3}$. What is the greatest mass it can carry on water with its top just level with the surface? Give your answer in kg. = 80 ~ 0.5
+C: [2] A boat in a small pool carries a log of density $600\ \text{kg m}^{-3}$. The log is pushed overboard. The water level at the side of the pool | falls | *stays the same | rises | falls, then rises above its first level | The log floats, so it displaces its own weight of water both in the boat and out of it.
+N: [2] An air bubble has volume $1.0\ \text{cm}^3$ at a depth of $30\ \text{m}$ in a lake. The air presses on the lake with $1.0\times10^5\ \text{Pa}$, $g = 10\ \text{m s}^{-2}$ and the temperature is the same all the way up. Find the volume of the bubble just below the surface. Give your answer in cm³. = 4 ~ 0.05
+C: [3] Two identical beakers are filled to the brim with water. A block of wood floats in one of them, and the water it pushed out has been wiped away. On a balance, the beaker with the wood is | heavier | lighter | *equal to the other | lighter only if most of the wood is above the brim | The wood has pushed out its own weight of water, so each beaker holds the same total weight.
+C: [3] A beaker of water on a scale reads $10.0\ \text{N}$. A steel ball of weight $4.0\ \text{N}$ and volume $50\ \text{cm}^3$ hangs from a thread and is lowered until it is covered, without touching the beaker. Take $g = 10\ \text{m s}^{-2}$. The scale now reads | $14.0\ \text{N}$ | $10.0\ \text{N}$ | $13.5\ \text{N}$ | *$10.5\ \text{N}$ | The ball displaces $50\ \text{g}$ of water, weight $0.5\ \text{N}$, and pushes down on the water with that force. The thread carries the other $3.5\ \text{N}$.
+C: [3] A table-tennis ball is held under water by a thread tied to the bottom of a beaker that stands on a scale. The thread is cut, and the ball rises and floats at rest. Compared with the first reading, the final reading is | larger | *the same | smaller | larger by the upthrust on the ball | The beaker, water, ball and thread together are held up only by the scale both times, so it reads their total weight.
+C: [3] A block floats in a bucket of water in a lift. The lift begins to accelerate upwards steadily. Once the block has settled, the fraction of it under the water is | larger | smaller | *unchanged | larger only if the block is denser than ice | The weight of the block and the weight of the water it displaces grow by the same factor, so the fraction is still the ratio of densities.
+C: [3] A helium balloon is tied by a string to the floor of a car with its windows shut. As the car speeds up along a straight road, the balloon | leans backwards | stays upright above the knot | leans backwards, then to one side | *leans forwards | The denser air is left behind towards the back, so the pressure is higher there and pushes the balloon forwards.
+C: [3] The air outside a hot-air balloon is at $300\ \text{K}$ and has density $1.2\ \text{kg m}^{-3}$. The air inside, of volume $1000\ \text{m}^3$, is at $400\ \text{K}$ and the same pressure. The greatest total mass of skin, basket and load it can lift is | *$300\ \text{kg}$ | $900\ \text{kg}$ | $1200\ \text{kg}$ | $400\ \text{kg}$ | The density inside is $1.2\times\tfrac34 = 0.9\ \text{kg m}^{-3}$, so the lift is $(1.2 - 0.9)\times1000 = 300\ \text{kg}$. The hot air itself has mass $900\ \text{kg}$.
+X: [2] A cube of side $L$ and density $d$ floats upright in a liquid of greater density $D$. Find the depth of its lower face below the surface. (in L,d,D) = L*d/D
+X: [3] An object weighs $W$ in air and $A$ when it hangs fully covered in a liquid of density $D$. Find the density of the object. (in W,A,D) = D*W/(W-A)
+Q: [4] A glass of water stands on a scale. Explain why the reading goes up when you dip a finger into the water without touching the glass, and say by how much.
++ the water pushes up on the finger with an upthrust :: upthrust|pushes up|upward force|push up
++ by Newton's third law the finger pushes down on the water with an equal force :: third law|equal and opposite|pushes down|push down|finger pushes
++ the scale must hold up this extra force as well as the weight :: scale must|extra force|supports|carries|holds up
++ the increase equals the weight of water displaced by the finger :: weight of water displaced|weight of the water displaced|displaced|pushed aside|moved aside
+A: The water presses harder on the lower part of the finger than on the upper part, so it pushes the finger up with an upthrust. By Newton's third law the finger pushes down on the water with a force of the same size. The water is at rest, so the glass, and then the scale, must hold up this force as well as the weight of the glass and the water. By Archimedes' principle the upthrust equals the weight of the water displaced, so the reading goes up by the mass of water that would fill the covered part of the finger, about one gram for each cubic centimetre. The weight of the finger itself does not matter, because the arm holds it.
+Q: [5] A boat floats in a tank of area $4.0\ \text{m}^2$. It carries a stone of mass $60\ \text{kg}$ and density $3000\ \text{kg m}^{-3}$. The stone is lowered overboard and comes to rest on the bottom. Find the change in the water level and explain its direction.
++ in the boat the stone makes the boat displace its own weight of water :: own weight|weight of water|60 kg of water|displaces its weight
++ that is 0.060 m^3 :: 0.060|0.06
++ on the bottom it displaces its own volume, 60/3000 = 0.020 m^3 :: 0.020|0.02|own volume
++ the difference is 0.040 m^3 so the change is 0.040/4.0 = 0.010 m :: 0.010|0.01|1 cm|1.0 cm|10 mm
++ the level falls because the stone is denser than water :: falls|goes down|drops|lower
+A: While the stone is in the boat it is held up by floating, so it makes the boat displace $60\ \text{kg}$ of water, a volume of $60/1000 = 0.060\ \text{m}^3$. On the bottom the stone displaces only its own volume, $60/3000 = 0.020\ \text{m}^3$. The displaced volume has dropped by $0.040\ \text{m}^3$. Spread over $4.0\ \text{m}^2$ this is $0.040/4.0 = 0.010\ \text{m}$, so the level falls by $1.0\ \text{cm}$. It falls because stone is denser than water: its own weight of water takes up more room than the stone does.

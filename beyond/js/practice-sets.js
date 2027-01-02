@@ -26,7 +26,7 @@
     const D = done(), stages = G().IDX.stages;
     view.innerHTML = `<div class="page ps">${G().crumbs([['', 'Practice sets']])}<header class="page-head"><h1>Practice sets</h1><p>Every topic's questions in numbered sets of ten, the same on every device, so a class can all do “Set 2” together. Each set mixes multiple choice, numbers, formulas and written answers, marked as you go.</p></header>
       <p class="hm-row"><a class="chip" href="#tests">Course tests, against the clock</a><a class="chip" href="#examples">Worked examples</a><a class="chip" href="#sheets">Formula sheets</a></p>
-      ${G().IDX.sections.map(X => `<h2 class="ps-part">${esc(X.title)}</h2>${stages.filter(S => S.sec === X.id).map(S => `<details class="ps-stage" data-sec="${S.sec}"${S.topics.some(T => Object.keys(D).some(x => x.startsWith(T.hash + '/'))) ? ' open' : ''}><summary><h3>${esc(S.label)}</h3><span>${S.topics.length} topics</span></summary>${S.mock && S.all.length ? `<p class="hm-row"><a class="chip is-on" href="#mock/${S.id}">OFM mock: 25 questions in 60 minutes</a></p>` : ""}${S.topics.length ? `<div class="ps-topics">${S.topics.map(T => { const k = Object.keys(D).filter(x => x.startsWith(T.hash + '/')).length; return `<a class="panel ps-topic" href="#practice-sets/${T.hash}"><span class="ps-n">${esc(T.n)}</span><b>${esc(T.title)}</b><small>${T.lectures.length} lectures${k ? ` · ${k} set${k === 1 ? '' : 's'} done` : ''}</small></a>`; }).join('')}</div>` : '<p class="fine">This course is being written.</p>'}</details>`).join('')}`).join('')}</div>`;
+      ${G().IDX.sections.map(X => `<h2 class="ps-part">${esc(X.title)}</h2>${stages.filter(S => S.sec === X.id).map(S => `<details class="ps-stage" data-sec="${S.sec}"${S.topics.some(T => Object.keys(D).some(x => x.startsWith(T.hash + '/'))) ? ' open' : ''}><summary><h3>${esc(S.label)}</h3><span>${S.topics.length} topics</span></summary>${S.mock && S.all.length ? `<p class="hm-row"><a class="chip is-on" href="#mock/${S.id}">${M1(S).name}: 25 questions in 60 minutes</a></p>` : ""}${S.topics.length ? `<div class="ps-topics">${S.topics.map(T => { const k = Object.keys(D).filter(x => x.startsWith(T.hash + '/')).length; return `<a class="panel ps-topic" href="#practice-sets/${T.hash}"><span class="ps-n">${esc(T.n)}</span><b>${esc(T.title)}</b><small>${T.lectures.length} lectures${k ? ` · ${k} set${k === 1 ? '' : 's'} done` : ''}</small></a>`; }).join('')}</div>` : '<p class="fine">This course is being written.</p>'}</details>`).join('')}`).join('')}</div>`;
   }
   async function topicPage(view, T) {
     view.innerHTML = `<div class="page ps">${crumbs([['', T.title]])}<header class="page-head"><p class="kicker">${esc(T.stage.label)} · Topic ${esc(T.n)}</p><h1>${esc(T.title)}</h1><p id="psSub">Loading the sets…</p></header><div class="ps-sets"></div></div>`;
@@ -63,28 +63,33 @@
      drawn at random each time; #mock/<course>/m<n> is one of the fixed, hard full-syllabus papers in data/mocks/. Nothing is
      marked until the end (or until time runs out); then every question is reviewed. */
   const MOCK_N = 25, MOCK_MIN = 60;
+  // what each course's mock is called and says about itself
+  const MOCKS = {
+    ofm: { name: 'OFM mock', p: 'OFM rounds 1 and 2 are papers of 25 multiple-choice questions in 60 minutes on the STPM syllabus.', quick: '${M1(S).quick}', full: 'fixed papers at the hard end of round 2, each across the whole syllabus (Semesters 1 to 3), the same paper on every device. Every question has a worked explanation once you finish.', data: true },
+    bp0: { name: 'Round 0 mock', p: 'BPhO Round 0 is 25 multiple-choice questions in 60 minutes, with no calculator. Nothing is taken off for a wrong answer, so leave no question blank.', quick: 'Quick mock from half the course', full: 'fixed papers across every Round 0 topic, the same paper on every device. Put the calculator away. Every question has a worked explanation once you finish.', data: false },
+  }, M1 = S => MOCKS[S.id] || MOCKS.ofm;
   let mockTimer = 0; window.addEventListener('hashchange', () => { clearInterval(mockTimer); mockTimer = 0; });
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   // the fixed, hard papers (data/mocks/): the same paper on every device, the whole syllabus, with the data booklet beside it
   let mocksP = null;
-  const mocks = () => (mocksP = mocksP || fetch('data/mocks/index.json?v=1').then(r => r.ok ? r.json() : { papers: [] }).catch(() => ({ papers: [] })));
+  const mocks = () => (mocksP = mocksP || fetch('data/mocks/index.json?v=2').then(r => r.ok ? r.json() : { papers: [] }).catch(() => ({ papers: [] })));
   const DATA = [['g', '9.81\\ \\text{m s}^{-2}'], ['G', '6.67\\times10^{-11}\\ \\text{N m}^2\\,\\text{kg}^{-2}'], ['k = \\tfrac{1}{4\\pi\\varepsilon_0}', '8.99\\times10^{9}\\ \\text{N m}^2\\,\\text{C}^{-2}'], ['\\varepsilon_0', '8.85\\times10^{-12}\\ \\text{F m}^{-1}'], ['\\mu_0', '4\\pi\\times10^{-7}\\ \\text{H m}^{-1}'], ['e', '1.60\\times10^{-19}\\ \\text{C}'], ['m_e', '9.11\\times10^{-31}\\ \\text{kg}'], ['m_p', '1.67\\times10^{-27}\\ \\text{kg}'], ['u', '1.66\\times10^{-27}\\ \\text{kg} = 931.5\\ \\text{MeV}/c^2'], ['h', '6.63\\times10^{-34}\\ \\text{J s}'], ['c', '3.00\\times10^{8}\\ \\text{m s}^{-1}'], ['N_A', '6.02\\times10^{23}\\ \\text{mol}^{-1}'], ['k_B', '1.38\\times10^{-23}\\ \\text{J K}^{-1}'], ['R', '8.31\\ \\text{J K}^{-1}\\,\\text{mol}^{-1}'], ['\\sigma', '5.67\\times10^{-8}\\ \\text{W m}^{-2}\\,\\text{K}^{-4}']];
   function mock(view, h) {
     const [, cid, pid] = h.split('/'), courses = G().IDX.stages.filter(S => S.mock), S = courses.find(x => x.id === cid) || (courses.length === 1 ? courses[0] : null);
-    document.title = 'OFM mock · Fresh Beyond'; clearInterval(mockTimer);
+    document.title = `${S ? M1(S).name : 'Mock papers'} · Fresh Beyond`; clearInterval(mockTimer);
     const best = store.get('bx.mock', {});
     if (!S) { view.innerHTML = `<div class="page ps">${G().crumbs([['', 'Mock papers']])}<header class="page-head"><h1>Mock papers</h1><p>${courses.length ? 'Choose a course.' : 'No course has mock papers yet.'}</p></header><div class="ps-topics">${courses.map(c => `<a class="panel ps-topic" href="#mock/${c.id}"><b>${esc(c.label)}</b></a>`).join('')}</div></div>`; return; }
     if (/^m\d+$/.test(pid || '')) return fixed(view, S, pid, h);
     const P = S.parts.find(p => p.id === pid);
     if (!P) {
-      view.innerHTML = `<div class="page ps">${G().crumbs([['#' + S.hash, S.label], ['', 'OFM mock']])}<header class="page-head"><p class="kicker">${esc(S.label)}</p><h1>OFM mock</h1><p>OFM rounds 1 and 2 are papers of ${MOCK_N} multiple-choice questions in ${MOCK_MIN} minutes on the STPM syllabus.</p></header>
+      view.innerHTML = `<div class="page ps">${G().crumbs([['#' + S.hash, S.label], ['', M1(S).name]])}<header class="page-head"><p class="kicker">${esc(S.label)}</p><h1>${M1(S).name}</h1><p>${M1(S).p}</p></header>
         <section id="mockPapers"></section>
-        <h2 class="ps-h">Quick mock from one semester</h2><p class="fine">The questions are drawn at random from one part's lectures each time, and nothing is marked until you finish.</p>
+        <h2 class="ps-h">${M1(S).quick}</h2><p class="fine">The questions are drawn at random from one part's lectures each time, and nothing is marked until you finish.</p>
         ${S.parts.length ? `<div class="ps-sets">${S.parts.map((p, k) => { const b = best[S.id + '/' + p.id]; return `<a class="panel ps-set" href="#mock/${S.id}/${p.id}"><b>${esc((S.partTitles || {})[p.id] || 'Part ' + (k + 1))}</b><span>${MOCK_N} questions · ${MOCK_MIN} minutes</span>${b ? `<em>Best: ${b.got}/${b.n}</em>` : ''}</a>`; }).join('')}</div>` : '<div class="panel empty"><h2>Being written</h2><p>The mock papers appear when the lectures are ready.</p></div>'}</div>`;
       mocks().then(ix => {
-        const host = view.querySelector('#mockPapers'), list = (ix.papers || []).filter(x => (ix.course || 'ofm') === S.id); if (!host || !list.length) return;
-        host.innerHTML = `<h2 class="ps-h">Full mock papers</h2><p class="fine">${list.length} fixed papers at the hard end of round 2, each across the whole syllabus (Semesters 1 to 3), the same paper on every device. Every question has a worked explanation once you finish.</p>
+        const host = view.querySelector('#mockPapers'), list = (ix.papers || []).filter(x => (x.course || ix.course || 'ofm') === S.id); if (!host || !list.length) return;
+        host.innerHTML = `<h2 class="ps-h">Full mock papers</h2><p class="fine">${list.length} ${M1(S).full}</p>
           <div class="ps-sets">${list.map(x => { const b = best[S.id + '/' + x.id]; return `<a class="panel ps-set" href="#mock/${S.id}/${x.id}"><b>${esc(x.title)}</b><span>${MOCK_N} questions · ${MOCK_MIN} minutes${x.sub ? ' · ' + esc(x.sub) : ''}</span>${b ? `<em>Best: ${b.got}/${b.n}</em>` : ''}</a>`; }).join('')}</div>`;
       });
       return;
@@ -101,13 +106,13 @@
   function fixed(view, S, id, h) {
     view.innerHTML = `<div class="page ps"><p class="fine">Setting the paper…</p></div>`;
     mocks().then(ix => {
-      const x = (ix.papers || []).find(p => p.id === id);
+      const x = (ix.papers || []).find(p => p.id === id && (p.course || ix.course || 'ofm') === S.id);
       if (!x) { view.innerHTML = `<div class="page ps"><div class="panel empty"><h2>No such paper</h2><a class="btn" href="#mock/${S.id}">Back</a></div></div>`; return; }
       return fetch('data/mocks/' + x.file + '?v=' + (ix.v || 1)).then(r => r.json()).then(p => {
         if (location.hash !== '#' + h) return;
         const lec = id => S.all.find(L => L.id === id) || S.all[0];
         const paper = p.q.map((q, i) => ({ L: lec(q.l), q, i }));
-        const data = `<details class="panel mock-data"><summary>Data (constants you may use)</summary><dl>${DATA.map(([k, v]) => `<div><dt>${G().inline('$' + k + '$')}</dt><dd>${G().inline('$' + v + '$')}</dd></div>`).join('')}</dl></details>`;
+        const data = !M1(S).data ? '' : `<details class="panel mock-data"><summary>Data (constants you may use)</summary><dl>${DATA.map(([k, v]) => `<div><dt>${G().inline('$' + k + '$')}</dt><dd>${G().inline('$' + v + '$')}</dd></div>`).join('')}</dl></details>`;
         run(view, h, S, id, x.title, paper, data);
       });
     }).catch(() => { view.innerHTML = `<div class="page ps"><div class="panel empty"><h2>The paper could not be loaded</h2><a class="btn" href="#mock/${S.id}">Back</a></div></div>`; });
@@ -115,7 +120,7 @@
   // sit a paper: timed, nothing marked until the end (or until time runs out), then every question reviewed
   // t: { name, mins, back, again } for a test that is not an OFM mock
   function run(view, h, S, id, title, paper, extra, t) {
-    const T = t || { name: 'OFM mock', mins: MOCK_MIN, back: '#mock/' + S.id, again: () => mock(view, h) }, MINS = T.mins;
+    const T = t || { name: M1(S).name, mins: MOCK_MIN, back: '#mock/' + S.id, again: () => mock(view, h) }, MINS = T.mins;
     const picks = new Array(paper.length).fill(-1), end = Date.now() + MINS * 60000, here = t ? '#' + h : `#mock/${S.id}/${id}`;
     view.innerHTML = `<div class="page ps mock">${G().crumbs([['#' + S.hash, S.label], [T.back, T.name], ['', title]])}
       <header class="page-head"><p class="kicker">${T.name} · ${esc(title)}</p><h1>${paper.length} questions, ${MINS} minutes</h1><p>Choose one answer for each question; you can change your mind until you finish. Nothing is marked until the end.</p></header>

@@ -1,0 +1,167 @@
+== b1-2-5
+S: A car is stuck in mud. You cannot pull it out, but tie a rope tightly from the car to a tree, push the middle of the rope sideways with one hand's worth of force, and the car feels five times as much. Nothing moves in this lesson, and yet it is full of surprises: ropes that can never be straight, ladders whose forces nobody can work out, bricks that hang in the air, and a sailor who holds a ship with one hand.
+<<<
+## One hand, one stuck car
+Tie a rope between the car and a tree, as tight as you can get it, and push its middle sideways with a force $F$. The middle moves a little, and each half of the rope makes a small angle $\theta$ with the straight line. Look at the middle point of the rope. Three forces act on it and it is not accelerating: your push $F$, and the two tensions $T$.
+!fig {"t":"draw","h":222,"e":["dash 60 60 420 60 dim","line 60 60 240 112 ink","line 240 112 420 60 ink","disc 240 112 5 t","arrow 240 112 125 79 gold","arrow 240 112 355 79 gold","text 176 114 gold |T","text 304 114 gold |T","arrow 240 190 240 120 red","text 240 206 red |F, your push","box 22 44 36 32 blue","text 40 30 blue |car","disc 434 60 13 green","text 434 30 green |tree","arc 60 60 74 344 360 dim","text 152 72 dim |θ"]} | The rope seen from above. The two tensions nearly cancel each other. Only their small sideways parts are left to oppose F.
+Sideways: $2T\sin\theta = F$, so
+$$T = \frac{F}{2\sin\theta}.$$
+As $\theta$ gets smaller the tension grows without limit. Read it forwards and you have a way to make a big force from a small one. Read it backwards and it is a warning: a rope with anything hanging from it can never be pulled quite straight, because that would need an infinite tension.
+### Worked example 1: how good is the trick?
+A rope $10\ \text{m}$ long joins the car to a tree. You push its middle with $400\ \text{N}$ and it moves $0.50\ \text{m}$ sideways before everything holds still. What is the pull on the car?
+Each half is $5.0\ \text{m}$ long, so $\sin\theta = 0.50/5.0 = 0.10$ to the accuracy we need.
+$T = \dfrac{400}{2(0.10)} = 2000\ \text{N}$, five times your push.
+The price: if the car now moves $0.10\ \text{m}$, the middle moves much further, the angle grows and the gain falls. You work hard for each step, then tighten the rope and do it again. Energy is not being given away.
+## The three equations, and when they are not enough
+A body at rest in a plane obeys three independent equations: forces in two directions, and moments about one point. You may take moments about a second point as a check, but it gives no new information. So three unknowns can be found, and a fourth cannot.
+!warn Count the unknowns before you write anything. A ladder on a rough floor against a rough wall has four: a normal force and a friction at each end. Unless it is about to slip, the question "what is the friction at the wall?" has no answer from statics. It depends on how the ladder was put there. If a question gives you such a ladder, look for the words "about to slip": then $f = \mu N$ at both ends, and that removes two unknowns.
+## Ropes have weight
+Hang a uniform rope or chain of weight $W$ from two points at the same level. It is a smooth curve with the lowest point in the middle. You do not need the equation of that curve. Cut the rope in your mind at the lowest point and look at one half.
+!fig {"t":"draw","h":235,"e":["curve 60 200 260 200 380 60 ink","disc 380 60 5 ink","arrow 60 200 10 200 gold","text 34 182 gold |H","arrow 380 60 434 -3 gold","text 396 20 gold |T","arrow 260 168 260 222 red","text 290 212 red |W/2","dash 380 60 290 60 dim","arc 380 60 52 180 229 dim","text 314 82 dim |θ","text 78 216 dim |lowest point","text 440 62 dim |support"]} | Half of a hanging rope. Three forces: the pull H of the other half, which is level, the pull T of the support along the rope, and the weight of this half.
+At the lowest point the rope is level, so the other half pulls with a horizontal force $H$. At the support the rope makes an angle $\theta$ with the level line and is pulled along itself with $T$. So
+$$T\sin\theta = \tfrac12W,\qquad T\cos\theta = H.$$
+The level part $H$ is the same everywhere along the rope, and the upright part equals the weight of the rope below. That is why the tension is least at the bottom and greatest at the supports.
+### Worked example 2: a chain between two hooks
+A chain of mass $6.0\ \text{kg}$ hangs between two hooks at the same height and makes $40^\circ$ with the horizontal at each. Find the tension at the hooks and at the lowest point.
+Weight: $W = 6.0\times9.81 = 58.9\ \text{N}$.
+At a hook: $T = \dfrac{W}{2\sin40^\circ} = 45.8\ \text{N}$.
+At the lowest point: $H = T\cos40^\circ = 35.1\ \text{N}$.
+### How much bigger at the top?
+Here is a result worth knowing. Let the rope have mass $\rho$ per metre, and let a point on it be a height $y$ above the lowest point. Imagine pulling the whole rope a tiny distance $\delta$ along its own curve. Its shape stays the same. The only change is that a piece of length $\delta$ has gone from the bottom to height $y$, which takes energy $\rho \delta gy$. The two end tensions did that work, $(T-H)\delta$. So
+$$T - H = \rho  g y.$$
+It is as if the tension had to lift the rope from the bottom up to that level, whatever the shape of the curve.
+For a tight cable, with a sag $d$ much less than the span $s$, half of the cable has weight close to $\tfrac12\rho  gs$ and it acts about $\tfrac14s$ from the support. Moments about the support for that half: $Hd = \tfrac12\rho  gs\cdot\tfrac14s$, so
+$$H \approx \frac{\rho  gs^2}{8d}.$$
+### Worked example 3: a cable across a valley
+A cable of mass $0.80\ \text{kg}$ per metre spans $50\ \text{m}$ between two posts of equal height and sags $1.0\ \text{m}$. Find the tension in the middle, and how much greater it is at the posts.
+Middle: $H = \dfrac{(0.80)(9.81)(50)^2}{8(1.0)} = 2450\ \text{N}$, about six times the weight of the whole cable.
+At the posts: $T - H = \rho  gy = (0.80)(9.81)(1.0) = 7.8\ \text{N}$. That is hardly any difference, which is why one usually speaks of "the" tension in a tight cable.
+To halve the sag you must double the tension. In winter, when a cable gets shorter, its sag falls and the tension climbs. Cables are hung slack for a reason.
+## Every contact has a cone
+Put the normal force and the friction at a contact together into one push. It can lean away from the normal by at most the angle of friction $\lambda$, with $\tan\lambda = \mu$. Draw all the directions it can have and you get a cone (in a flat drawing, a wedge). Anything inside is free of charge. Anything outside cannot be had.
+Now use the three-force rule: if three forces keep a body at rest, and they are not parallel, their lines meet at one point. Take a uniform ladder on a rough floor against a smooth wall. The wall pushes level through the top, the weight acts straight down through the middle, and these two lines meet at height $L\sin\theta$ above the floor, a distance $\tfrac12L\cos\theta$ in from the foot. The push of the floor must go through that point too. Its lean from the vertical has tangent
+$$\frac{\tfrac12L\cos\theta}{L\sin\theta} = \frac{1}{2\tan\theta} \le \mu.$$
+One sketch has given the whole condition, with no equations to solve.
+When both ends are rough there are two wedges. The two pushes meet somewhere in the overlap of the wedges, so the ladder can stand exactly when the line of the weight passes through the overlap.
+!fig {"t":"draw","h":305,"e":["poly 212.7 78.2 197.8 115.6 74.5 146.4 29 32.2 gold","line 20 285 300 285 ink","line 280 20 280 285 ink","line 130 285 280 95 t","dash 130 285 222 55 gold","dash 130 285 18 5 gold","dash 280 95 20 30 gold","dash 280 95 20 160 gold","arrow 205 190 205 262 red","dash 205 190 205 40 red","text 232 258 red |W","text 110 92 gold |overlap","text 372 120 dim |wedge at the wall:","text 372 138 dim |within λ₂ of level","text 372 220 dim |wedge at the floor:","text 372 238 dim |within λ₁ of upright"]} | A uniform ladder, rough at both ends. The line of its weight runs through the overlap of the two wedges, so it can stand. Move the weight to the right, out of the overlap, and it slips.
+### Worked example 4: how much does a rough wall help?
+A uniform ladder stands on a floor with $\mu_1 = 0.40$ against a wall with $\mu_2 = 0.25$. What is the least angle to the floor at which it can stand?
+At the least angle both ends are about to slip: friction $\mu_1N_1$ at the foot, towards the wall, and $\mu_2N_2$ at the top, upwards.
+Level: $N_2 = \mu_1N_1$. Upright: $N_1 + \mu_2N_2 = W$.
+Moments about the foot, divided by $L$: $N_2\sin\theta + \mu_2N_2\cos\theta = \tfrac12W\cos\theta$.
+Divide by $N_2\cos\theta$: $\tan\theta = \dfrac{W}{2N_2} - \mu_2$, and $\dfrac{W}{N_2} = \dfrac{1}{\mu_1} + \mu_2$.
+So $\tan\theta_{\min} = \dfrac{1-\mu_1\mu_2}{2\mu_1} = \dfrac{1-0.10}{0.80} = 1.125$, and $\theta_{\min} = 48.4^\circ$.
+With a smooth wall it would be $51.3^\circ$. The rough wall buys three degrees. It is the floor that matters.
+### Worked example 5: someone climbs it
+A $12\ \text{kg}$ ladder stands at $65^\circ$ to a rough floor against a smooth wall. A $72\ \text{kg}$ person climbs it. What coefficient of friction does the floor need when the person is at the bottom, and at the top?
+Find where the total weight acts. Measured from the foot as a fraction of the length, with the person at fraction $x$: $k = \dfrac{12(0.5)+72x}{84}$.
+The floor's push must go through the meeting point again, now $kL\cos\theta$ in from the foot, so the friction needed is $\mu = \dfrac{k}{\tan\theta}$.
+At the bottom, $x = 0$: $k = 0.0714$ and $\mu = 0.033$.
+At the top, $x = 1$: $k = 0.929$ and $\mu = 0.929/2.145 = 0.433$.
+Thirteen times as much. A ladder that feels firm on the first rung has told you nothing about the last one.
+!key Ladder on a smooth wall: the friction needed is $k/\tan\theta$ of the total weight, where $k$ is how far up the centre of the total weight lies. It grows steadily with each rung.
+## Hinged bodies: take them apart
+For two bodies joined by a hinge, write equations for the whole first, since the hinge forces cancel there. Then take one body alone, with moments about the hinge, and the hinge force drops out again.
+### Worked example 6: two rods and a sideways pull
+Two equal uniform rods, each of weight $W$, are hinged end to end and hang from a hinge in the ceiling. The lowest end is pulled sideways with a level force $F$. Find the angle each rod makes with the vertical.
+Lower rod alone, moments about the middle hinge: $F\,L\cos\beta = W\cdot\tfrac12L\sin\beta$, so $\tan\beta = \dfrac{2F}{W}$.
+Upper rod: at its lower end the other rod pulls it with $F$ sideways and $W$ down. Moments about the ceiling hinge: $F\,L\cos\alpha = W\,L\sin\alpha + W\cdot\tfrac12L\sin\alpha$, so $\tan\alpha = \dfrac{2F}{3W}$.
+The lower rod leans more. With $F = \tfrac12W$ it leans at $45^\circ$ and the upper one at only $18.4^\circ$: the upper rod has three times as much holding it down.
+### Worked example 7: a stepladder
+A stepladder has two uniform legs, each $3.0\ \text{m}$ long and of mass $5.0\ \text{kg}$, hinged at the top and tied together by a level cord one third of the way up. It stands on a smooth floor with each leg at $70^\circ$ to it. A $70\ \text{kg}$ person sits on top. Find the tension in the cord.
+!fig {"t":"draw","h":262,"e":["line 60 240 420 240 ink","line 240 30 164 240 t","line 240 30 316 240 t","disc 240 30 6 ink","line 188 172 292 172 gold","text 240 160 gold |cord","arrow 240 30 240 92 red","text 268 82 red |P","arrow 202 135 202 205 red","text 216 200 red |W","arrow 278 135 278 205 red","text 264 200 red |W","arrow 164 240 164 190 green","text 148 196 green |N","arrow 316 240 316 190 green","text 334 196 green |N","arc 316 240 30 110 180 dim","text 280 222 dim |θ"]} | The forces on the stepladder. The hinge forces between the legs are inside it, so they do not show here.
+Whole ladder, upright: $2N = 2W + P$, so $N = W + \tfrac12P = 49.05 + 343.35 = 392.4\ \text{N}$.
+One leg alone, moments about the top hinge. The floor pushes at a level distance $L\cos\theta$, the weight acts at $\tfrac12L\cos\theta$, and the cord pulls at a depth $\tfrac23L\sin\theta$:
+$N\,L\cos\theta = W\cdot\tfrac12L\cos\theta + T\cdot\tfrac23L\sin\theta$.
+So $T = \dfrac{3(N-\tfrac12W)}{2\tan\theta} = \dfrac{3(367.9)}{2(2.747)} = 201\ \text{N}$.
+Tie the cord lower down and the tension falls, because the cord has a longer arm about the hinge.
+## Topple or slide
+The push of the floor on a crate does not have to act at the middle. It moves to wherever moments need it, until it reaches an edge. Beyond that the crate goes over. So toppling is never about a force being too big by itself: it is about the line along which the total push must act leaving the base.
+### Worked example 8: a crate on a braking lorry
+A uniform crate $0.80\ \text{m}$ wide (along the lorry) and $2.0\ \text{m}$ high stands on a lorry, with $\mu = 0.50$. How hard can the lorry brake before the crate slides or topples?
+The crate slows down with the lorry, at $a$. The only level force on it is friction, $f = ma$, and $N = mg$.
+It slides if $ma > \mu mg$: $a > 0.50g = 4.9\ \text{m s}^{-2}$.
+The crate accelerates, so take moments about its centre of mass and nowhere else. Friction acts at a depth $\tfrac12h$ and $N$ at a distance $x$ from the middle: $f\cdot\tfrac12h = Nx$, so $x = \dfrac{ah}{2g}$.
+It topples when $x$ reaches $\tfrac12b$: $a = \dfrac{gb}{h} = 0.40g = 3.9\ \text{m s}^{-2}$.
+The smaller value wins. It topples first.
+!fig {"t":"draw","h":262,"e":["line 60 225 400 225 ink","box 170 45 72 180 blue","disc 206 135 5 ink","arrow 206 135 206 188 red","text 188 180 red |mg","dash 206 135 242 225 gold","arrow 242 225 210 145 gold","arrow 242 236 212 236 green","text 196 246 green |f","text 300 176 gold |total push","text 300 194 gold |of the floor","arrow 400 90 340 90 green","text 366 112 green |acceleration","arrow 300 40 370 40 ink","text 334 24 ink |lorry moves this way"]} | On the point of toppling. The total push of the floor acts at the front edge and points through the centre of mass, leaning back at an angle whose tangent is a/g.
+There is a quicker way to see it. The total push of the floor must pass through the centre of mass, leaning at an angle whose tangent is $a/g$. Braking at $a$ is just like standing on a slope of that angle.
+## Bricks in the air
+How far can a pile of bricks, each of length $L$, lean out past the edge of a table? One on each level, work from the top: the top brick can stick out $\tfrac12L$ beyond the one below, those two together $\tfrac14L$ beyond the next, then $\tfrac16L$, and so on. Three bricks reach $\left(\tfrac12+\tfrac14+\tfrac16\right)L = \tfrac{11}{12}L$. Just short of a whole brick.
+Most people stop there. But nobody said one brick on each level.
+!fig {"t":"draw","h":190,"e":["line 20 100 150 100 ink","line 150 100 150 175 ink","box 50 76 120 24 blue","box 80 52 120 24 blue","box 140 28 120 24 t","dash 150 20 150 100 dim","both 150 118 260 118 gold","text 214 136 gold |11/12 of a brick","text 84 150 ink |table"]} | One brick on each level, worked out from the top.
+!fig {"t":"draw","h":180,"e":["line 20 100 200 100 ink","line 200 100 200 165 ink","box 140 76 120 24 blue","box 80 52 120 24 gold","box 200 52 120 24 t","dash 200 24 200 100 dim","both 200 122 320 122 gold","text 262 140 gold |one whole brick","text 110 36 gold |counterweight","text 90 140 ink |table"]} | Three bricks again. The lower one is balanced on the edge, and the two on top balance each other.
+Centre the lowest brick on the edge. Put one brick on its outer half with its centre over the outer end, and another on its inner half, to match. The pair balances, and the outer brick reaches $\tfrac12L + \tfrac12L = L$. The brick at the back does the work of a counterweight.
+!exam In Round 1 a statics part is often worth three to five marks, and the marks go to the diagram, the choice of point and the two or three equations. Write "moments about A, where two unknown forces act" and you have shown the examiner your reason. A number by itself gets nothing.
+!exam Two checks that take seconds: put in an easy angle ($\theta = 90^\circ$ for a ladder should need no friction), and ask which way your answer moves if a length grows. A tension that falls when the sag gets smaller is upside down.
+### Olympiad corner
+#### One hand holds a ship
+A rope goes round a fixed post. One end is pulled by a ship with tension $T_2$. You hold the other end with $T_1$. How much does the post help?
+Take a small piece of the rope that covers an angle $\delta\phi$ of the post. As for a spinning ring, its two tensions have a total $T\,\delta\phi$ pressing it on the post, so $N = T\,\delta\phi$. If the rope is about to slip, friction takes up $\mu N$, and the tension grows by $\delta T = \mu T\,\delta\phi$ from one end of the piece to the other.
+A quantity that grows in proportion to itself grows exponentially:
+$$\frac{dT}{d\phi} = \mu T \quad\Rightarrow\quad T_2 = T_1e^{\mu\phi}.$$
+The angle is in radians, and the thickness of the post does not matter. With $\mu = 0.25$ and three full turns, $\mu\phi = 0.25\times6\pi = 4.71$ and $e^{4.71} = 111$. A hand that pulls with $200\ \text{N}$ holds $22\ \text{kN}$, the weight of a two-tonne car.
+Each turn multiplies. If two turns give a factor of $23$, four turns give $23^2$. That is why knots hold, and why a cat with a ball of wool is a friction engineer.
+#### Who is right about the top rung?
+A light ladder carries one climber. At the very top of a ladder standing on a floor with $\mu_1$ against a wall with $\mu_2$, the condition for not slipping turns out to be $\tan\theta \ge 1/\mu_1$, whatever $\mu_2$ is. The wedges show it at once. With the climber at the top, the weight passes through the point where the ladder touches the wall, so the floor's push has to go through that point too, straight along the ladder. Either that direction is in the floor's wedge, or it is not. A rough wall cannot help you on the last rung.
+!key Draw first. Lines that must meet, wedges that must overlap, and a base that the push must not leave: most of statics is there before you write an equation.
+>>>
+F: $T = \dfrac{F}{2\sin\theta}$ :: rope pushed sideways at its middle, each half at $\theta$ to the straight line
+F: $T = \dfrac{W}{2\sin\theta},\quad H = \dfrac{W}{2\tan\theta}$ :: hanging rope of weight $W$, at the supports and at the lowest point
+F: $T - H = \rho  gy$ :: a hanging rope's tension at height $y$ above its lowest point
+F: $H \approx \dfrac{\rho  gs^2}{8d}$ :: tight cable of span $s$ and small sag $d$
+F: $\tan\theta_{\min} = \dfrac{1-\mu_1\mu_2}{2\mu_1}$ :: uniform ladder, floor $\mu_1$, wall $\mu_2$
+F: $a = \dfrac{gb}{h}$ :: braking that topples a uniform crate of width $b$ and height $h$
+F: $T_2 = T_1e^{\mu\phi}$ :: rope about to slip round a post, turned through $\phi$ radians
+W: Writing $f = \mu N$ at a contact that is not about to slip. Friction is only as big as it needs to be; $\mu N$ is the most it can be.
+W: Trying to find four forces on a ladder from three equations. Unless both ends are about to slip, the friction at a rough wall cannot be found.
+W: Taking the tension in a hanging rope to be $W/2$ at each end. The ends pull along the rope, so only their upright parts add to $W$.
+W: Taking moments about the edge of a crate that is accelerating. Use the centre of mass, or include $ma$ at the centre of mass in the rotating balance.
+W: Putting the angle in degrees in $e^{\mu\phi}$. Three turns is $6\pi$ radians.
+C: [1] A wet shirt of weight $20\ \text{N}$ hangs from the middle of a light washing line. What tension makes the line perfectly straight? | $10\ \text{N}$ | $20\ \text{N}$ | $40\ \text{N}$ | *No tension is big enough | The upright parts must add to $20\ \text{N}$: $2T\sin\theta = 20$. With $\theta = 0$ the left side is zero for every $T$.
+N: [1] A wet shirt of weight $20\ \text{N}$ hangs from the middle of a light line whose ends are $8.0\ \text{m}$ apart, and the middle sags by $0.20\ \text{m}$. Find the tension in the line. Give your answer in N to 3 s.f. = 200 ~ 1.5
+C: [1] A rope of weight $W$ hangs between two hooks at the same height and makes $30^\circ$ with the horizontal at each. The tension at a hook is | *$W$ | $\tfrac12W$ | $2W$ | $\dfrac{W}{\sqrt3}$ | $2T\sin30^\circ = W$, so $T = W$. The value $\tfrac12W$ would be right only for a rope hanging straight down at both ends.
+C: [2] Where in a heavy hanging rope is the tension least? | At the hooks | *At the lowest point | Halfway down each side | It is the same everywhere | The level part of the tension is the same everywhere, and the upright part is the weight of the rope below, which is zero at the lowest point.
+N: [2] A chain of mass $5.0\ \text{kg}$ hangs between two hooks at the same height and makes $30^\circ$ with the horizontal at each. Using $g = 9.81\ \text{m s}^{-2}$, find the tension at its lowest point. Give your answer in N to 3 s.f. = 42.5 ~ 0.3
+C: [2] A person climbs a ladder that stands on a rough floor against a smooth wall. As the person climbs, the friction at the foot | falls | stays the same | *grows | grows, then falls again | The friction needed is $k/\tan\theta$ of the total weight, and $k$, the height of the centre of the total weight as a fraction, grows with every rung. The normal force at the floor is the one that stays the same.
+C: [2] A uniform ladder leans on a perfectly smooth floor against a very rough wall. It can stand | if it is steep enough | *at no angle short of upright | if the wall is rough enough | only at $45^\circ$ | No level force acts at the floor, so the wall's normal force must be zero, and with it the wall's friction. Nothing is left to balance the moment of the weight about the foot.
+N: [2] A uniform ladder rests on a floor and against a wall, with $\mu = 0.50$ at both. Find the least angle to the floor at which it can stand. Give your answer in degrees to 3 s.f. = 36.9 ~ 0.2
+X: [2] A uniform ladder of weight $W$ stands at angle $\theta$ to a rough floor against a smooth wall. Find the friction at its foot. (in W,θ) = W/(2*tan(θ))
+C: [2] A uniform crate $0.60\ \text{m}$ wide and $1.5\ \text{m}$ high stands on a lorry with $\mu = 0.50$. The lorry brakes harder and harder. What happens first? | *It topples, at $0.40g$ | It topples, at $0.50g$ | It slides, at $0.40g$ | It slides, at $0.50g$ | Toppling needs $a = gb/h = 0.40g$ and sliding needs $\mu g = 0.50g$. The smaller one is reached first.
+N: [2] A fridge is $0.60\ \text{m}$ wide with its centre of mass in the middle, $0.80\ \text{m}$ above the floor. It stands in a van and cannot slide. Using $g = 9.81\ \text{m s}^{-2}$, find the greatest braking that does not topple it. Give your answer in m s⁻² to 3 s.f. = 3.68 ~ 0.03
+C: [3] Ten equal bricks of length $L$ are piled on a floor like a staircase, each pushed out by the same distance $d$ past the one below. The pile stands as long as $d$ is at most | $\dfrac L2$ | *$\dfrac L{10}$ | $\dfrac L9$ | $\dfrac L{20}$ | The centre of the upper nine is $5d$ out from the centre of the lowest brick, and this must not pass its end, at $\tfrac12L$. So $d \le L/10$.
+N: [3] Three bricks, each $24\ \text{cm}$ long, are piled at the edge of a table, one on each level. What is the greatest distance that the top one can reach past the edge? Give your answer in cm to 3 s.f. = 22.0 ~ 0.1
+C: [3] With two turns round a post, a hand pulling with $100\ \text{N}$ can just hold $2000\ \text{N}$. What can the same hand hold with four turns? | $4000\ \text{N}$ | $8000\ \text{N}$ | *$40\,000\ \text{N}$ | $400\,000\ \text{N}$ | Every two turns multiply the tension by $20$, so four turns multiply it by $20^2 = 400$. Doubling, as in $4000\ \text{N}$, would be right if the friction simply added up.
+N: [3] A ladder $5.0\ \text{m}$ long, of mass $10\ \text{kg}$, stands at $60^\circ$ to a floor with $\mu = 0.40$, against a smooth wall. How far along the ladder can a person of mass $60\ \text{kg}$ climb before it slips? Give your answer in m to 3 s.f. = 3.62 ~ 0.03
+X: [3] A tight cable of weight $w$ per unit length spans a distance $s$ with a small sag $d$ in the middle. Find the tension at its lowest point. (in w,s,d) = w*s^2/(8*d)
+C: [3] A uniform ladder stands on a rough floor against a rough wall and is not about to slip at either end. Its weight, its length, its angle and both coefficients of friction are given. The friction at the wall is | zero | $\mu_2N_2$ | half of the weight | *not fixed by these data | There are four unknown forces and three equations. The friction has the value $\mu_2N_2$ only when the top is about to slip.
+C: [3] A light stepladder with a person of weight $W$ on top stands on a smooth floor, each leg at $\theta$ to it. A cord joins the feet. The tension in the cord is | $W\tan\theta$ | $\dfrac{W}{\tan\theta}$ | $\tfrac12W$ | *$\dfrac{W}{2\tan\theta}$ | Each foot carries $\tfrac12W$. Moments about the top for one leg: $\tfrac12W\,L\cos\theta = T\,L\sin\theta$.
+N: [4] Two equal uniform rods, each of weight $12\ \text{N}$, are hinged end to end and hang from the ceiling by a hinge. The lowest end is pulled sideways with a level force of $9.0\ \text{N}$. What angle does the upper rod make with the vertical? Give your answer in degrees to 3 s.f. = 26.6 ~ 0.2
+X: [4] A light ladder stands at angle $\theta$ to a rough floor against a rough wall. Find the least coefficient of friction at the floor that lets a climber reach the very top. (in θ) = 1/tan(θ)
+N: [4] A rope with $\mu = 0.25$ is wound round a post. How many turns are needed for a pull of $100\ \text{N}$ to hold $5000\ \text{N}$? Give your answer as a number of turns to 3 s.f. = 2.49 ~ 0.02
+Q: [3] A driver ties a rope tightly between a stuck car and a tree, then pushes the middle of the rope sideways with a force $F$. Explain, with an equation, why the pull on the car can be much greater than $F$, and why this does not break the law of conservation of energy.
++ forces on the middle of the rope balance, with the two tensions and the push :: balance|equilibrium|resultant|net force
++ 2T sin θ = F, so T = F/(2 sin θ) :: 2T sin|2Tsin|F/(2 sin|F/2 sin|sin θ
++ θ is small, so T is much greater than F :: small|nearly straight
++ the middle of the rope moves much further than the car, so the work done is the same :: further|distance|work
+A: The middle of the rope is in equilibrium under $F$ and two tensions $T$, each at a small angle $\theta$ to the straight line. The parts of the tensions along the line cancel, and sideways $2T\sin\theta = F$, so $T = F/(2\sin\theta)$. When the rope is nearly straight $\theta$ is small, $\sin\theta$ is much less than $\tfrac12$ and $T$ is much greater than $F$. If the car moves a small distance, the middle of the rope moves a much greater distance sideways, so the work done by $F$ is at least as great as the work done on the car: a small force over a long distance becomes a large force over a short one.
+Q: [4] A uniform ladder stands on a rough floor, with coefficient of friction $\mu$, against a smooth wall. By considering the point where the lines of the forces meet, or by taking moments, show that it can stand only if $\tan\theta \ge 1/2\mu$, where $\theta$ is its angle to the floor.
++ wall pushes horizontally at the top, because it is smooth :: horizontal|level|normal to the wall|perpendicular to the wall
++ weight acts vertically through the middle of the ladder :: middle|centre|half
++ the total push of the floor passes through the point where these two lines meet, or moments about the foot :: meet|concurrent|same point|moments|one point
++ lean of the floor's push has tangent 1/(2 tan θ), which is f/N and cannot exceed μ :: 2 tan θ|2tanθ|2tan θ|≤ μ|not exceed|at most
+A: Three forces act on the ladder. The smooth wall pushes horizontally at the top. The weight acts vertically through the middle. The floor pushes at the foot with a total force made of $N$ and friction $f$. Three forces in equilibrium that are not parallel act through one point. The first two lines meet at height $L\sin\theta$ above the floor and a horizontal distance $\tfrac12L\cos\theta$ from the foot. So the floor's push leans from the vertical by an angle whose tangent is $\dfrac{\tfrac12L\cos\theta}{L\sin\theta} = \dfrac{1}{2\tan\theta}$. That tangent is also $f/N$, which is at most $\mu$. Hence $\dfrac{1}{2\tan\theta} \le \mu$, or $\tan\theta \ge \dfrac{1}{2\mu}$.
+Q: [4] A uniform rope of mass $\rho$ per unit length hangs between two supports. At its lowest point the tension is $H$. Show that at a point a height $y$ above the lowest point the tension is $T = H + \rho  gy$. (Hint: imagine the rope moved a tiny distance along its own curve.)
++ consider the part of the rope between the lowest point and the point at height y, moved a small distance δ along itself :: part|section|between|small distance|δ
++ work done by the tensions is (T − H)δ :: (T − H)|(T - H)|T − H|T - H|work
++ the shape is the same, so the effect is to move a length δ from the bottom to height y :: same shape|shape|from the bottom|length δ
++ gain in potential energy ρδgy, equal to the work done :: ρδgy|ρ δ g y|potential energy|ρgy|ρ g y
+A: Take the part of the rope between the lowest point and the point at height $y$, and imagine it moved a tiny distance $\delta$ along its own curve, with no friction. The tension at the upper end does work $T\delta$ and the tension at the lower end does work $-H\delta$. Afterwards the rope lies along the same curve, except that a length $\delta$ has gone from the lowest point and a length $\delta$ has appeared at height $y$. So the gain in potential energy is $\rho \delta\,gy$. In equilibrium the total work in a tiny allowed displacement is zero, so $(T-H)\delta = \rho \delta\,gy$, and $T = H + \rho  gy$.
+Q: [5] A ladder of length $L$ whose weight can be ignored stands at angle $\theta$ on a floor with coefficient of friction $\mu_1$ against a wall with coefficient $\mu_2$. A climber of weight $W$ stands a distance $kL$ along it from the foot. (a) Explain why the four contact forces can be found only when the ladder is about to slip. (b) Show that it is about to slip when $\tan\theta = \dfrac{k(1+\mu_1\mu_2)}{\mu_1} - \mu_2$. (c) Show that the condition for reaching the top does not depend on $\mu_2$, and give a reason in words. (d) With $\mu_1 = 0.45$, what is the least safe angle for a climb to the top?
++ four unknowns but three equations; about to slip gives friction = μN at both ends :: four unknown|4 unknown|three equations|3 equations|indeterminate
++ N₂ = μ₁N₁ and N₁ + μ₂N₂ = W :: μ₁N₁|μ1N1|μ₂N₂|μ2N2|N₁ +
++ moments about the foot: N₂ sin θ + μ₂N₂ cos θ = kW cos θ :: moments|about the foot
++ with k = 1 the condition becomes tan θ = 1/μ₁ :: 1/μ₁|1/μ1|k = 1
++ the weight then passes through the top contact, so the floor's push must act along the ladder :: along the ladder|through the top|same point|passes through
++ least angle 65.8° :: 65.8|66
+A: (a) There is a normal force and a friction at each end: four unknowns. Equilibrium in a plane gives three independent equations. When the ladder is about to slip, friction equals $\mu N$ at both ends, which supplies the missing information. (b) Horizontally $N_2 = \mu_1N_1$. Vertically $N_1 + \mu_2N_2 = W$, so $W = N_2\left(\dfrac1{\mu_1}+\mu_2\right)$. Moments about the foot, divided by $L$: $N_2\sin\theta + \mu_2N_2\cos\theta = kW\cos\theta$. Divide by $N_2\cos\theta$: $\tan\theta = \dfrac{kW}{N_2} - \mu_2 = \dfrac{k(1+\mu_1\mu_2)}{\mu_1} - \mu_2$. (c) With $k = 1$, $\tan\theta = \dfrac1{\mu_1} + \mu_2 - \mu_2 = \dfrac{1}{\mu_1}$. In words: the climber's weight now passes through the point where the ladder touches the wall, and so does the wall's push in whatever direction it acts, so the floor's push must pass through that point too, along the ladder. Only the floor's friction decides whether that is possible. (d) $\tan\theta = 1/0.45 = 2.22$, so $\theta = 65.8^\circ$.

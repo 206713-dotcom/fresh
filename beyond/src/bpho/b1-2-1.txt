@@ -1,0 +1,202 @@
+== b1-2-1
+S: The equations $v = u+at$ and $v^2 = u^2+2as$ need a constant acceleration, and almost nothing real has one. An engine at full power pulls less the faster it goes. Air pushes back more. Drivers react before they brake. This lesson gives you one new form of the acceleration, $v\,dv/dx$, and a way of reading areas on unusual graphs, then uses them on engines, falling bodies, stopping cars and the strange mathematics of a traffic jam.
+<<<
+## When the old equations stop working
+The constant-acceleration equations are one line on a graph: $v$ against $t$, dead straight. As soon as the force changes with speed or with position, that line bends and all five of them are wrong. Using $v^2 = u^2+2as$ with an "average" acceleration is the commonest way to lose a whole question.
+Go back to what acceleration means. There are two useful ways to write it:
+$$a = \frac{dv}{dt}\qquad\text{and}\qquad a = v\,\frac{dv}{dx}$$
+### Derivation: where $v\,dv/dx$ comes from
+In a short time $\delta t$ the body moves $\delta x$ and its speed changes by $\delta v$.
+Then $a = \dfrac{\delta v}{\delta t} = \dfrac{\delta v}{\delta x}\times\dfrac{\delta x}{\delta t}$.
+The last fraction is just $v$. So $a = v\,\dfrac{dv}{dx}$, for any motion along a line.
+It is an old friend in disguise. The derivative of $\tfrac12v^2$ with respect to $x$ is $v\,dv/dx$, so $ma = \dfrac{d}{dx}\left(\tfrac12mv^2\right)$: force is the rate at which kinetic energy is gained per metre.
+!key Ask what the question gives you and what it wants. Time in it: use $dv/dt$. Distance in it: use $v\,dv/dx$.
+## Areas on unusual graphs
+Every one of these is a sum of thin strips, so each is an area under a graph. You do not need to know a formula for the curve. Counting squares is allowed.
+| plot | area gives | because |
+| $a$ against $t$ | change in $v$ | $a\,dt = dv$ |
+| $a$ against $x$ | change in $\tfrac12v^2$ | $a\,dx = v\,dv$ |
+| $1/a$ against $v$ | time | $dv/a = dt$ |
+| $v/a$ against $v$ | distance | $v\,dv/a = dx$ |
+| $1/v$ against $x$ | time | $dx/v = dt$ |
+If you forget which is which, multiply the units of the two axes. An area on a graph of $1/a$ against $v$ has units $\text{m}^{-1}\,\text{s}^2\times\text{m s}^{-1} = \text{s}$. It can only be a time.
+### Worked example 1: a magnetic launcher
+A trolley starts from rest. Its acceleration is $30\ \text{m s}^{-2}$ at the start and falls steadily **with distance** to zero after $60\ \text{m}$. How fast is it going then?
+!fig {"t":"chart","x":[0,70],"y":[0,36],"lx":"x / m","ly":"a / m s⁻²","h":260,"xt":[[20,"20"],[40,"40"],[60,"60"]],"yt":[[10,"10"],[20,"20"],[30,"30"]],"fill":[{"f":"30-x/2","from":0,"to":60,"col":"t"}],"c":[{"f":"30-x/2","from":0,"to":60,"col":"t","lab":"area = ½v²","at":18,"dx":-4,"dy":58}]} | The area is a triangle: half of 60 × 30, which is 900 m² s⁻².
+Distance is given, so use $a$ against $x$. The area is $\tfrac12\times60\times30 = 900\ \text{m}^2\,\text{s}^{-2}$.
+That area is $\tfrac12v^2$, so $v^2 = 1800$ and $v = 42\ \text{m s}^{-1}$.
+The tempting answer uses the average acceleration, $15\ \text{m s}^{-2}$, in $v^2 = 2as$. Here it gives the same number, because the average is taken over **distance**. Had the acceleration fallen steadily with **time**, the same sum would be wrong.
+### Worked example 2: time from a table
+A car's best acceleration $a$ was measured at different speeds. Estimate its time from rest to $30\ \text{m s}^{-1}$.
+| $v$ / m s⁻¹ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+| $a$ / m s⁻² | 5.0 | 5.0 | 5.0 | 4.0 | 2.5 | 1.6 | 1.0 |
+| $1/a$ / s² m⁻¹ | 0.20 | 0.20 | 0.20 | 0.25 | 0.40 | 0.625 | 1.00 |
+!fig {"t":"chart","x":[0,33],"y":[0,1.15],"lx":"v / m s⁻¹","ly":"1/a / s² m⁻¹","h":270,"xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[0.5,"0.5"],[1,"1.0"]],"fill":[{"f":"0.2","from":0,"to":10,"col":"t"},{"f":"0.2+0.01*(x-10)","from":10,"to":15,"col":"t"},{"f":"0.25+0.03*(x-15)","from":15,"to":20,"col":"t"},{"f":"0.4+0.045*(x-20)","from":20,"to":25,"col":"t"},{"f":"0.625+0.075*(x-25)","from":25,"to":30,"col":"t"}],"c":[{"p":[[0,0.2],[5,0.2],[10,0.2],[15,0.25],[20,0.4],[25,0.625],[30,1]],"col":"t"}],"pts":[{"x":0,"y":0.2},{"x":5,"y":0.2},{"x":10,"y":0.2},{"x":15,"y":0.25},{"x":20,"y":0.4},{"x":25,"y":0.625},{"x":30,"y":1}]} | The shaded area is the time. Half of it is used in getting from about 22 to 30 m s⁻¹.
+Six strips, each $5\ \text{m s}^{-1}$ wide, joined by straight lines (the trapezium rule).
+$t\approx5\times\left(\tfrac12(0.20)+0.20+0.20+0.25+0.40+0.625+\tfrac12(1.00)\right) = 5\times2.275 = 11\ \text{s}$.
+Averaging the accelerations first gives a smaller answer, and it is wrong, because the car spends most of its time in the slow part at the end.
+## Constant power
+An engine flat out gives a power $P$, not a force. Since $P = Fv$, the driving force is $F = P/v$. Twice the speed, half the pull.
+!fig {"t":"chart","x":[0,9],"y":[0,3.3],"lx":"time","ly":"speed","h":270,"c":[{"f":"x/3","to":8.5,"col":"gold","lab":"constant force","at":5.6,"dx":44,"dy":26},{"f":"sqrt(x)","to":8.5,"col":"t","lab":"constant power","at":3.2,"dx":-26,"dy":-22}]} | Constant power wins at first and then flattens, as the square root of the time. With a constant force the line never bends.
+With no drag, all the power becomes kinetic energy. After a time $t$ from rest:
+$$Pt = \tfrac12mv^2\qquad\Rightarrow\qquad v = \sqrt{\frac{2Pt}{m}}$$
+For the distance, put $F = P/v$ into $a = v\,dv/dx$: $\dfrac{P}{mv} = v\,\dfrac{dv}{dx}$, so $v^2\,dv = \dfrac Pm\,dx$, and
+$$x = \frac{mv^3}{3P}$$
+Eight times the distance for twice the speed. This is why quick cars need such a long straight to reach a really high speed.
+!warn At $v = 0$ the formula $F = P/v$ gives an infinite force. Nothing can do that. At low speed the limit is the grip of the tyres, $F\le\mu mg$, and constant power takes over only when $P/v$ has dropped below the grip.
+### Worked example 3: a train leaves the station
+A train of mass $4.0\times10^5\ \text{kg}$ has engines giving $2.0\ \text{MW}$. Ignoring drag, find the time and the distance to reach $20\ \text{m s}^{-1}$ from rest.
+Time: $t = \dfrac{mv^2}{2P} = \dfrac{4.0\times10^5\times400}{4.0\times10^6} = 40\ \text{s}$.
+Distance: $x = \dfrac{mv^3}{3P} = \dfrac{4.0\times10^5\times8000}{6.0\times10^6} = 530\ \text{m}$.
+Check: the average speed is $533/40 = 13.3\ \text{m s}^{-1}$, which is two thirds of $20$. With constant force it would be one half. It should be more here, since the train gained most of its speed early.
+## Drag and top speed
+For a car, a cyclist or a falling person, the drag is close to $D = kv^2$. The constant $k$ depends on size, shape and the density of the air. (For something tiny and slow, such as a grain of sand in syrup, drag goes as $v$ instead.)
+A body falls until the drag equals its weight: $kV^2 = mg$, so the terminal speed is $V = \sqrt{mg/k}$. It is easier to use $V$ than $k$. The drag at speed $v$ is then $mg\,(v/V)^2$, and
+$$a = g\left(1-\frac{v^2}{V^2}\right)$$
+At half the terminal speed the drag is only a quarter of the weight, and the body still accelerates at $\tfrac34g$.
+An engine reaches its top speed when the drive equals the drag: $P/V = kV^2$, so $P = kV^3$.
+!key Falling: weight against $kV^2$. Driving at full power: power against $kV^3$. Ten per cent more speed costs thirty-three per cent more power.
+### Worked example 4: how much engine for a little more speed?
+A car with $45\ \text{kW}$ has a top speed of $45\ \text{m s}^{-1}$ on a level road. What power would take it to $54\ \text{m s}^{-1}$? If instead the power were doubled, what would the new top speed be?
+$P\propto V^3$ and the speed goes up by the factor $54/45 = 1.20$.
+Power: $45\times1.20^3 = 45\times1.728 = 78\ \text{kW}$.
+Doubled power: $V = 45\times2^{1/3} = 57\ \text{m s}^{-1}$, up by only a quarter.
+### Derivation: speed against distance in a fall
+Distance is wanted, so $v\,\dfrac{dv}{dx} = g\left(1-\dfrac{v^2}{V^2}\right)$.
+Let $E = v^2$. Then $v\,dv = \tfrac12dE$, and $\dfrac{dE}{dx} = 2g\left(1-\dfrac{E}{V^2}\right)$.
+This has the shape of a capacitor charging up: the rate is proportional to what is still missing. So
+$$v^2 = V^2\left(1-e^{-2gx/V^2}\right)$$
+!fig {"t":"chart","x":[0,430],"y":[0,58],"lx":"distance fallen / m","ly":"v / m s⁻¹","h":280,"xt":[[100,"100"],[200,"200"],[300,"300"],[400,"400"]],"yt":[[25,"25"],[50,"50"]],"c":[{"f":"50","to":420,"col":"dim","dash":1},{"f":"sqrt(19.62*x)","to":170,"col":"gold","lab":"no air","at":165,"dx":38,"dy":6},{"f":"50*sqrt(1-exp(-2*9.81*x/2500))","to":420,"col":"t","lab":"with air","at":230,"dx":24,"dy":30}],"pts":[{"x":212,"y":45,"lab":""}]} | A skydiver with a terminal speed of 50 m s⁻¹. The dot marks 90% of it, after 212 m.
+Check the limits. For small $x$, $e^{-s}\approx1-s$ gives $v^2 = 2gx$, which is free fall. For large $x$, $v = V$.
+### Worked example 5: how far to get going?
+A skydiver has a terminal speed of $50\ \text{m s}^{-1}$. How far does she fall before reaching 90% of it?
+$1-e^{-2gx/V^2} = 0.90^2 = 0.81$, so $e^{-2gx/V^2} = 0.19$.
+$x = \dfrac{V^2}{2g}\ln\dfrac1{0.19} = \dfrac{2500}{19.62}\times1.661 = 212\ \text{m}$.
+With no air she would have needed $45^2/19.62 = 103\ \text{m}$. So you may ignore the air for the first few tens of metres, and certainly not for two hundred.
+### Worked example 6: coasting, where the boat never quite stops
+A boat of mass $500\ \text{kg}$ moves at $8.0\ \text{m s}^{-1}$ when its engine fails. The drag is $kv^2$ with $k = 25\ \text{kg m}^{-1}$. How far does it go while its speed halves, and how long does that take?
+Distance first: $mv\,\dfrac{dv}{dx} = -kv^2$, so $\dfrac{dv}{dx} = -\dfrac km\,v$.
+The speed decays with **distance** like a radioactive source with time: $v = u\,e^{-kx/m}$.
+Half speed: $x = \dfrac mk\ln2 = 20\times0.693 = 14\ \text{m}$.
+Time: $m\,\dfrac{dv}{dt} = -kv^2$, so $\dfrac1v-\dfrac1u = \dfrac{kt}m$. At half speed the left side is $\dfrac1u = 0.125\ \text{s m}^{-1}$.
+$t = 20\times0.125 = 2.5\ \text{s}$.
+Check: $14\ \text{m}$ in $2.5\ \text{s}$ is $5.5\ \text{m s}^{-1}$ on average, between $4$ and $8$. Good.
+Every further $14\ \text{m}$ halves the speed again, and each halving takes twice as long as the one before. On paper the boat never stops. In the water it does, because at very low speeds the drag no longer goes as $v^2$. Saying so is the kind of remark that earns a mark.
+## Stopping
+A driver does nothing useful for a reaction time $T$, then brakes at $a$. The stopping distance has two parts:
+$$d = uT+\frac{u^2}{2a}$$
+The first goes as $u$, the second as $u^2$. Above about $10\ \text{m s}^{-1}$ the braking part is the larger one.
+### Worked example 7: only five metres per second faster
+A driver at $15\ \text{m s}^{-1}$ sees a fallen tree, reacts in $0.80\ \text{s}$, brakes at $7.5\ \text{m s}^{-2}$ and stops with the bumper just touching it. A second driver has the same reactions and brakes, and sees it from the same place, but is doing $20\ \text{m s}^{-1}$. How fast does he hit the tree?
+Distance to the tree: $15\times0.80+\dfrac{15^2}{2\times7.5} = 12+15 = 27\ \text{m}$.
+The faster driver uses $20\times0.80 = 16\ \text{m}$ before he touches the brake. He has $11\ \text{m}$ left.
+$v^2 = 20^2-2\times7.5\times11 = 235$, so $v = 15\ \text{m s}^{-1}$.
+He hits it at the speed the first car was doing to begin with. Being a third faster does not mean a slightly later stop: it means a crash at nearly full speed.
+### Worked example 8: how close may you follow?
+Two cars travel at $25\ \text{m s}^{-1}$. The one in front can brake at $9.0\ \text{m s}^{-2}$. You can manage $6.0\ \text{m s}^{-2}$ and need $0.70\ \text{s}$ to react. What gap makes you safe?
+If both cars braked equally, the braking distances would cancel, and you would need only $uT = 17.5\ \text{m}$. Your brakes are weaker, so there is more.
+Your distance: $17.5+\dfrac{25^2}{12} = 17.5+52.1 = 69.6\ \text{m}$. The other car's: $\dfrac{25^2}{18} = 34.7\ \text{m}$.
+Gap: $69.6-34.7 = 35\ \text{m}$.
+(The closest moment is when both have stopped, since your car is the faster one all the way through the braking.)
+!exam "State any assumption" is worth a mark and is easy to forget. Here: a level dry road, the same conditions for both cars, and constant braking once it starts.
+## Traffic: how many cars can one lane carry?
+Stand by the road and count. The number of cars passing per second is the **flow** $q$. If each car with its gap takes up a length $s$ of road, then a car passes every $s/v$ seconds, so
+$$q = \frac vs$$
+Let each driver leave the full stopping distance, plus the length $L$ of a car: $s = L+vT+\dfrac{v^2}{2a}$.
+Crawl, and few cars pass because they are slow. Race, and few pass because the gaps are huge. There must be a best speed in between.
+### Worked example 9: the best speed for a road
+Find the speed that gives the largest flow, and the flow, for $L = 4.5\ \text{m}$, $T = 1.0\ \text{s}$ and $a = 6.5\ \text{m s}^{-2}$.
+It is easier to make $1/q$ as small as possible: $\dfrac1q = \dfrac Lv+T+\dfrac{v}{2a}$.
+Differentiate: $-\dfrac{L}{v^2}+\dfrac1{2a} = 0$, so $v = \sqrt{2aL}$.
+Numbers: $v = \sqrt{2\times6.5\times4.5} = 7.6\ \text{m s}^{-1}$, which is about $28\ \text{km h}^{-1}$.
+Flow: $s = 4.5+7.65+4.5 = 16.65\ \text{m}$, so $q = 7.65/16.65 = 0.46$ cars per second, or about $1650$ an hour.
+!fig {"t":"chart","x":[0,33],"y":[0,2000],"lx":"speed / m s⁻¹","ly":"cars per hour","h":280,"xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[500,"500"],[1000,"1000"],[1500,"1500"]],"c":[{"f":"3600*x/(4.5+x+x*x/13)","to":32,"col":"t"}],"pts":[{"x":7.65,"y":1654,"lab":"best: 7.6 m s⁻¹","dx":8,"dy":-16}]} | Flow in one lane if every driver keeps the full stopping distance. At 30 m s⁻¹ it is down to 1040 an hour.
+Two things deserve a second look. The reaction time has dropped out of the best speed, though it does lower the flow. And at the best speed the braking distance $v^2/2a$ is exactly one car's length.
+Real drivers keep a shorter gap than this model says, so real roads carry more cars at a higher best speed. The model is honest about **safe** flow.
+## Setting out a changing-motion question
+In Round 1 these questions come as stories, and most of the marks are for turning the story into one equation. A routine that works:
+- Draw the forces at some general moment, when the speed is $v$. Not at the start, and not at the end.
+- Write the resultant force in terms of $v$ or $x$, and put it equal to $ma$.
+- Look at the limits before you solve. Where is $a = 0$? That gives a top speed for free. What is $a$ when $v$ is tiny? That gives the early motion for free.
+- Choose $dv/dt$ or $v\,dv/dx$ from what is wanted. If it will not integrate, or you have only a table, plot the graph whose area you need.
+- Check the result against the two limits.
+Often the third step is all the question wants. A surprising number of marks can be had from "what is the greatest speed?" and "what is the acceleration when...?" without solving any equation at all.
+### Olympiad corner
+#### The jam that travels backwards
+Cars arrive at $30\ \text{m s}^{-1}$, one every $60\ \text{m}$. Something stops the first. The rest stop behind it, one every $7.5\ \text{m}$. How fast does the back of the queue move?
+!fig {"t":"draw","h":190,"e":["line 20 120 460 120 dim","box 400 92 26 20 red","box 366 92 26 20 red","box 332 92 26 20 red","box 298 92 26 20 red","box 190 92 26 20 t","box 66 92 26 20 t","arrow 92 76 140 76 t |v","arrow 216 76 264 76 t |v","arrow 298 46 236 46 gold |w","dash 298 30 298 120 gold","both 312 146 346 146 red","text 330 168 red |7.5 m","both 80 146 204 146 t","text 142 168 t |60 m"]} | Cars go right, and the back of the queue goes left. Nothing is pushing it: it moves because cars keep joining.
+Count the cars that join in a time $t$. The back of the queue moves towards them at $w$, so it meets cars that approach at $v+w$ and are $60\ \text{m}$ apart: $\dfrac{(v+w)t}{60}$ of them.
+Each one fills $7.5\ \text{m}$ of queue, so the queue grows by $wt = 7.5\times\dfrac{(v+w)t}{60}$.
+So $60w = 7.5(30+w)$, which gives $w = \dfrac{225}{52.5} = 4.3\ \text{m s}^{-1}$, **backwards**.
+In general, with $q$ the flow and $n$ the number of cars per metre, the edge between two kinds of traffic moves at
+$$w = \frac{q_2-q_1}{n_2-n_1}.$$
+Here $q$ drops from $0.50$ to $0$ while $n$ rises from $1/60$ to $1/7.5$, and $w = -0.50/0.117 = -4.3\ \text{m s}^{-1}$. The same rule works for anything that is neither made nor lost on the way: a wave running back along a river, or the edge of the air squashed in front of a piston.
+!key The forming jam moves backwards although every car in it moves forwards or not at all. Nothing in the jam travels with the jam.
+>>>
+F: $a = v\,\dfrac{dv}{dx} = \dfrac{d}{dx}\left(\tfrac12v^2\right)$ :: when distance is given or wanted
+F: $t = \displaystyle\int\frac{dv}{a}$ :: time is the area under $1/a$ against $v$
+F: $v = \sqrt{2Pt/m},\quad x = \dfrac{mv^3}{3P}$ :: constant power from rest, no drag
+F: $mg = kV^2$ (falling), $P = kV^3$ (driving) :: terminal speed and top speed
+F: $v^2 = V^2\left(1-e^{-2gx/V^2}\right)$ :: falling from rest with drag $\propto v^2$
+F: $d = uT+\dfrac{u^2}{2a}$ :: stopping distance
+F: $q = \dfrac vs,\quad v_{\text{best}} = \sqrt{2aL}$ :: traffic flow, with full stopping distances
+W: Using $v^2 = u^2+2as$ when the force depends on speed or position.
+W: Saying that an engine at constant power gives a constant force. The force is $P/v$.
+W: Taking twice the power to mean twice the top speed. With drag $kv^2$ it is $2^{1/3}$ times.
+W: Averaging accelerations to get a time. Average $1/a$ over the speeds instead.
+W: Forgetting the reaction distance of the **faster** car, which is longer, in a two-car problem.
+C: [1] A body starts from rest and its acceleration $a$ is plotted against the distance $x$ it has moved. The area under the graph is | its speed $v$ | the time taken | *$\tfrac12v^2$ | its momentum | $a\,dx = v\,dv$, and adding up $v\,dv$ gives $\tfrac12v^2$. Under a graph against time it would be $v$.
+C: [1] A car runs at full, constant power on a level road with no drag. As it speeds up, its acceleration | *falls, in proportion to $1/v$ | stays constant | falls, in proportion to $1/v^2$ | rises, in proportion to $v$ | The driving force is $P/v$, and $a = P/(mv)$. Constant power is not constant force.
+C: [2] A train starts from rest and its engines give a constant power. Drag can be ignored. After $10$ s its speed is $v$. After $40$ s its speed is about | $1.4v$ | *$2v$ | $4v$ | $8v$ | $Pt = \tfrac12mv^2$, so $v\propto\sqrt t$, and four times the time gives twice the speed. $4v$ would need a constant force.
+N: [2] A body starts from rest at $x = 0$ with acceleration $a = 12-0.50x$, where $a$ is in m s⁻² and $x$ is in m. Find its speed when $x = 20$ m. Give your answer in m s⁻¹ to 3 s.f. = 16.7 ~ 0.1
+N: [2] A train of mass $2.0\times10^5$ kg starts from rest with its engines giving a constant $1.5$ MW. Ignoring drag, how long does it take to reach $30$ m s⁻¹? Give your answer in s to 2 s.f. = 60 ~ 0.5
+C: [2] A cyclist's drag is proportional to the square of her speed. To raise her top speed on a level road by 10% she must raise her power by about | 10% | 21% | 46% | *33% | $P = kV^3$ and $1.10^3 = 1.33$. 21% is the rise in the drag force, and 46% would be a fourth power.
+X: [2] A body of mass $m$ falls through air that pushes back with a force $kv^2$. Find its terminal speed. (in m,g,k) = sqrt(m*g/k)
+C: [2] The drag on a falling ball is proportional to the square of its speed. When it moves at half its terminal speed its acceleration is | $\tfrac14g$ | $\tfrac12g$ | *$\tfrac34g$ | $g$ | The drag is $(\tfrac12)^2 = \tfrac14$ of the weight, so three quarters of the weight is left over. $\tfrac12g$ would be for drag proportional to $v$.
+C: [2] A skydiver is falling at her terminal speed when her parachute opens at once and makes $k$ in the drag $kv^2$ twenty-five times as large. At that moment her acceleration is | *$24g$ upwards | $25g$ upwards | $4g$ upwards | $5g$ upwards | The drag jumps from $mg$ to $25mg$, and the weight still pulls down, so the net force is $24mg$ upwards. That is why real parachutes open slowly.
+N: [2] A car travels at $30$ m s⁻¹. The driver reacts in $0.70$ s and then brakes at $7.0$ m s⁻². Find the total stopping distance. Give your answer in m to 3 s.f. = 85.3 ~ 0.2
+C: [3] Two cars brake equally hard, starting at the same line. One was doing $30$ m s⁻¹ and it stops just short of a wall. The other was doing $40$ m s⁻¹. It hits the wall at about | $10$ m s⁻¹ | *$26$ m s⁻¹ | $30$ m s⁻¹ | $14$ m s⁻¹ | Both lose the same $v^2$, which is $900$. So $v = \sqrt{1600-900} = 26$ m s⁻¹. Subtracting the speeds themselves gives the tempting 10.
+N: [3] Every driver in a lane leaves the full stopping distance in front of them. Each car is $5.0$ m long, the braking is $7.2$ m s⁻² and the reaction time is $0.90$ s. Find the speed at which the most cars pass each minute. Give your answer in m s⁻¹ to 3 s.f. = 8.49 ~ 0.03
+N: [3] For the lane in the last question ($L = 5.0$ m, $a = 7.2$ m s⁻², $T = 0.90$ s), find the greatest number of cars that can pass in one hour. Give your answer to 3 s.f. = 1730 ~ 12
+X: [3] A body of mass $m$ starts from rest and is driven at constant power $P$ with no drag. How far has it gone when its speed is $v$? (in m,v,P) = m*v^3/(3*P)
+C: [3] For a car at full throttle, $1/a$ is plotted against its speed $v$, where $a$ is its acceleration. The area under the graph between two speeds is | the distance covered | the work done per kilogram | the average speed | *the time taken | $a = dv/dt$ gives $dt = dv/a$. The units agree: $\text{s}^2\,\text{m}^{-1}\times\text{m s}^{-1} = \text{s}$.
+N: [3] A boat of mass $400$ kg is moving at $12$ m s⁻¹ when its engine is cut. The only force on it along its path is a drag $kv^2$ with $k = 20$ kg m⁻¹. How far does it go while its speed falls to $3.0$ m s⁻¹? Give your answer in m to 3 s.f. = 27.7 ~ 0.1
+X: [4] A ball is dropped from rest in air, with drag proportional to the square of its speed and a terminal speed $w$. Find its speed after falling a distance $h$. (in w,g,h) = w*sqrt(1-exp(-2*g*h/w^2))
+C: [4] Cars come along a lane at $20$ m s⁻¹, one every $40$ m, measured front to front. At a blockage they stop, one every $8.0$ m. The back of the queue moves backwards at | $2.5$ m s⁻¹ | $4.0$ m s⁻¹ | *$5.0$ m s⁻¹ | $20$ m s⁻¹ | $40w = 8(20+w)$ gives $w = 160/32 = 5.0$. The answer 4.0 takes half a car per second at 8 m each and forgets that the back of the queue goes to meet them.
+C: [4] A car driven at constant power has a drag proportional to $v^2$. At half its top speed, the driving force divided by the drag is | 4 | *8 | 2 | 16 | The drive is $P/v$, so it is twice its top-speed value. The drag is a quarter of its top-speed value. They were equal at top speed, so the ratio is $2\times4 = 8$.
+N: [4] Two cars drive at $30$ m s⁻¹, one behind the other. The one in front can brake at $8.0$ m s⁻². The one behind brakes at $6.0$ m s⁻², after a reaction time of $0.60$ s. What is the smallest safe gap between them? Give your answer in m to 3 s.f. = 36.8 ~ 0.1
+N: [4] A car of mass $1000$ kg has an engine that gives at most $80$ kW, and tyres that allow at most $5.0$ m s⁻². Ignoring drag, find its least time from rest to $30$ m s⁻¹. Give your answer in s to 3 s.f. = 7.23 ~ 0.02
+Q: [4] Show that $a = v\,\dfrac{dv}{dx}$, and use it to explain what the area under a graph of resultant force against distance tells you.
++ writes a = dv/dt as dv/dx times dx/dt :: dv/dx|chain rule|dx/dt|δx
++ dx/dt is v, so a = v dv/dx :: = v|is v|v dv/dx
++ F dx = m v dv :: mv dv|m v dv|F dx|mv\,dv
++ area is the change in kinetic energy, ½mv² :: kinetic energy|½mv²|work done|1/2 m v^2
+A: Acceleration is $\dfrac{dv}{dt}$. By the chain rule $\dfrac{dv}{dt} = \dfrac{dv}{dx}\,\dfrac{dx}{dt}$, and $\dfrac{dx}{dt}$ is $v$, so $a = v\,\dfrac{dv}{dx}$. With $F = ma$ this gives $F\,dx = mv\,dv$. Adding up over a distance, the left side is the area under the graph of $F$ against $x$, and the right side is the change in $\tfrac12mv^2$. So the area is the gain in kinetic energy, which is the work done by the resultant force.
+Q: [6] In one lane, every car has length $L$ and every driver leaves the full stopping distance for reaction time $T$ and braking $a$. Derive the speed for the greatest flow of cars. Explain why it does not depend on $T$, and what would change if all drivers reacted faster.
++ length of road per car s = L + vT + v²/2a :: L + vT|L+vT|v²/2a|v^2/(2a)|v²/(2a)|stopping distance
++ flow q = v/s :: v/s|v / s|q = v|speed divided by|cars per second
++ 1/q = L/v + T + v/2a :: L/v|1/q|time between cars|divide by v
++ differentiates and gets v = √(2aL) :: √(2aL)|sqrt(2aL)|2aL
++ T adds the same time for every car at every speed, so it does not move the best speed :: same time|constant|same at every speed|does not depend on v|independent of v|disappears
++ faster reactions raise the flow but not the best speed :: raise the flow|greater flow|more cars|larger flow|flow increases|flow goes up|increases the flow
+A: Each car takes up $s = L+vT+\dfrac{v^2}{2a}$ of the road, so the flow is $q = v/s$ and the time between cars is $\dfrac1q = \dfrac Lv+T+\dfrac v{2a}$. The flow is greatest when this time is least: $-\dfrac L{v^2}+\dfrac1{2a} = 0$, which gives $v = \sqrt{2aL}$. (The second derivative, $2L/v^3$, is positive, so it is a minimum of the time.) The reaction time adds the same $T$ to the time between cars at every speed. It lifts the whole curve of $1/q$ without moving its lowest point, so the best speed is the same. If everyone reacted faster, the time between cars would be shorter, so the greatest flow would be larger, at the same speed.
+Q: [6] A ball is thrown straight up with a speed equal to its own terminal speed $V$. The drag is proportional to the square of its speed. Show that it comes back to the hand with speed $V/\sqrt2$.
++ going up, v dv/dx = -g(1 + v²/V²) :: 1 + v²/V²|1+v²/V²|1+v^2/V^2|both act downwards|same direction|weight and drag both
++ integrates to H = (V²/2g) ln 2 :: ln 2|ln2|ln(1 +|ln(1+
++ coming down, v dv/dx = g(1 - v²/V²) :: 1 - v²/V²|1-v²/V²|1-v^2/V^2|1 − v²/V²|drag upwards|drag is upwards
++ v² = V²(1 - e^(-2gH/V²)) :: e^|exp|ln(1 -|ln(1-|ln(1 −
++ puts in H to get e^(-ln 2) = ½ :: ½|1/2|\tfrac12|half
++ v = V/√2 :: V/√2|V/sqrt|V/\sqrt2|0.71V|0.707
+A: Going up, the weight and the drag both act downwards, so $v\,\dfrac{dv}{dx} = -g\left(1+\dfrac{v^2}{V^2}\right)$. Put $E = v^2$: $\dfrac{dE}{dx} = -2g\left(1+\dfrac E{V^2}\right)$. Separate and integrate from $E = V^2$ to $0$: $H = \dfrac{V^2}{2g}\ln(1+1) = \dfrac{V^2}{2g}\ln2$. Coming down, the drag is upwards, so $v\,\dfrac{dv}{dx} = g\left(1-\dfrac{v^2}{V^2}\right)$, which gives $v^2 = V^2\left(1-e^{-2gH/V^2}\right)$. Now $2gH/V^2 = \ln2$, so $e^{-\ln2} = \tfrac12$ and $v^2 = \tfrac12V^2$. The ball returns at $V/\sqrt2$, about $0.71V$. It must come back more slowly than it left, because drag took energy both ways.
+Q: [10] A car of mass $1200$ kg has an engine giving a constant $60$ kW at the wheels. The drag on it is $kv^2$ with $k = 0.45$ kg m⁻¹. The road is level. (a) Find its top speed. (b) Find its acceleration at $20$, $25$ and $30$ m s⁻¹. (c) Use these to estimate the time it takes to go from $20$ to $30$ m s⁻¹. (d) Find the time it would take with no drag, and comment. (e) Say whether your estimate in (c) is a little too large or a little too small, with a reason.
++ top speed: P/v = kv², so v³ = P/k :: P/k|kv³|kv^3|v³|v^3|P/v
++ 51 m s^-1 :: 51
++ a = (P/v - kv²)/m :: P/v|(P/v|3000|2400
++ a = 2.35, 1.77, 1.33 m s^-2 :: 2.35|1.77|1.33
++ time is the area under 1/a against v :: 1/a|area
++ 1/a = 0.426, 0.566, 0.752 :: 0.426|0.43|0.566|0.57|0.752|0.75
++ t ≈ 5.8 s :: 5.8|5.78
++ no drag: t = m(v² - u²)/2P = 5.0 s :: 5.0 s|5 s|5.0
++ drag makes it only a little slower, as it is well below the drive at these speeds :: small|a little|less than the drive|well below|15%|16%|0.8 s
++ the graph of 1/a curves upwards, so straight tops lie above it and the estimate is a little too large :: too large|overestimate|too big|above the curve|curves upwards|concave up|convex
+A: (a) At top speed the drive equals the drag: $P/v = kv^2$, so $v = (60\,000/0.45)^{1/3} = 51$ m s⁻¹. (b) $a = \dfrac{P/v-kv^2}{m}$. At $20$: $(3000-180)/1200 = 2.35$ m s⁻². At $25$: $(2400-281)/1200 = 1.77$ m s⁻². At $30$: $(2000-405)/1200 = 1.33$ m s⁻². (c) The time is the area under $1/a$ against $v$. The values of $1/a$ are $0.426$, $0.566$ and $0.752$ s² m⁻¹. With two strips of $5$ m s⁻¹, $t\approx5\left(\tfrac12(0.426)+0.566+\tfrac12(0.752)\right) = 5.8$ s. (d) With no drag $t = \dfrac{m(v^2-u^2)}{2P} = \dfrac{1200\times500}{120\,000} = 5.0$ s. Drag costs less than a second here, because it is still well below the drive at these speeds. (e) The graph of $1/a$ curves upwards, so the straight tops of the strips lie a little above it. The estimate is a little too large. (A finer sum gives $5.74$ s.)

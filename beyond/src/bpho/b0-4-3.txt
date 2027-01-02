@@ -1,0 +1,164 @@
+== b0-4-3
+S: Anything that goes round a corner is accelerating towards the inside of the bend, even at a steady speed. The size of that acceleration is $v^2/r$, or $\omega^2r$, and some real force or mixture of forces has to supply it: a string, friction, a tilted road, your own weight. Nearly every Round 0 question on circles is the same two steps. Find the real forces, then set what is left over, pointing inwards, equal to $mv^2/r$.
+<<<
+## The water is falling
+Swing a bucket of water over your head fast enough and you stay dry. Most people say the water is thrown outwards and pinned to the bottom of the bucket. Look at the forces instead. At the top of the swing two things can act on the water: its weight, which points down, and the push of the bucket's base, which also points down. Nothing points up. So the water must accelerate downwards, and it does. It is falling. It stays in the bucket because the bucket is falling at least as fast.
+That is the habit this lesson builds. Ask which real forces act, add them, and look at where the total points. For steady motion in a circle it points to the centre.
+In this lesson $g = 10\ \text{m s}^{-2}$, as is usual when there is no calculator.
+## Describing the turning
+!def Angular speed | The angle turned through each second, $\omega = \dfrac{\theta}{t}$, measured in radians per second ($\text{rad s}^{-1}$). One full turn is $2\pi$ radians, so $\omega = \dfrac{2\pi}{T} = 2\pi f$, where $T$ is the time for one turn and $f$ the number of turns each second.
+In one turn a point at distance $r$ from the axis covers $2\pi r$ in a time $T$. Divide, and
+$$v = \frac{2\pi r}{T} = \omega r.$$
+Two kinds of question come from this one line, and they are opposites.
+- **Same solid object, same $\omega$.** Two points on one spinning disc turn through the same angle each second. The point twice as far out moves twice as fast.
+- **Same belt or meshed teeth, same $v$.** Two wheels joined by a belt that does not slip have rims moving at the same speed. The smaller wheel has the larger $\omega$.
+Decide which of the two is shared before you write anything else. Half the wrong options come from sharing the other one.
+## The acceleration points inwards
+The speed is steady, so how can there be an acceleration? Velocity has a direction, and the direction is changing. In a short time $\Delta t$ the radius turns through a small angle $\omega\Delta t$, and the velocity, always at right angles to the radius, turns through the same angle. An arrow of length $v$ that turns through a small angle $\omega\Delta t$ has its tip moved by $v\,\omega\Delta t$. That shift, divided by the time, is the acceleration:
+$$a = v\omega = \frac{v^2}{r} = \omega^2r.$$
+It is at right angles to the velocity, on the inside of the bend, so it points to the centre.
+!fig {"t":"draw","h":285,"e":["ring 150 140 95 dim","disc 150 140 4 ink","disc 245 140 8 t","arrow 245 130 245 50 gold |v","arrow 236 140 180 140 red","text 205 124 red |a","text 150 160 dim |centre","ring 365 190 55 dim","disc 365 190 4 ink","dash 365 190 420 190 dim","disc 420 190 8 t","arrow 420 180 420 50 gold","text 365 262 dim |string cut here","text 345 75 gold |it leaves along v"]} | Left: velocity along the tangent, acceleration towards the centre. Right: cut the string and the ball carries on along the tangent. It does not fly out along the radius.
+!key $a = v^2/r$ and $a = \omega^2r$ are the same fact. Use $v^2/r$ when the speed is given or shared, and $\omega^2r$ when the time for a turn is given or shared. At fixed $v$ a tighter circle needs more acceleration. At fixed $\omega$ a wider circle does.
+### Worked example 1: two wheels and a belt
+A belt joins a wheel of radius $10\ \text{cm}$ to one of radius $30\ \text{cm}$ without slipping. The large wheel turns twice each second. How often does the small one turn, and how do the accelerations of the two rims compare?
+The belt is shared, so $v$ is the same at both rims.
+$v = 2\pi r f$, so $f$ is inversely proportional to $r$: a third of the radius means three times the rate, $6$ turns each second.
+For the accelerations use the version with $v$ in it: $a = v^2/r$, so $a$ is also three times larger on the small wheel.
+Check with the other version: $\omega^2r$ gives $3^2\times\tfrac13 = 3$. The same.
+## Who supplies the force?
+Newton's second law along the line to the centre reads
+$$(\text{real forces inwards}) - (\text{real forces outwards}) = \frac{mv^2}{r} = m\omega^2r.$$
+The right-hand side is called the centripetal force. It is a total. It never appears as an arrow of its own on a diagram.
+| Moving thing | What points inwards |
+| Stone on a string, smooth table | tension |
+| Coin on a turntable, car on a flat bend | friction |
+| Rider against the wall of a spinning drum | push of the wall |
+| Car on a tilted track | sideways part of the road's push |
+| Car at the top of a hump | weight minus the road's push |
+| Ball at the bottom of a swing | tension minus weight |
+!warn A label "centripetal force" or "centrifugal force" on a free-body diagram is always a mistake at this level. If you find one in an option, that option is dead.
+### Worked example 2: how fast can a turntable go?
+A coin sits $10\ \text{cm}$ from the centre of a turntable. Friction can be at most $0.40$ times the normal force. At what rate of turning does the coin slide?
+Vertically the coin is in balance, so $N = mg$ and friction is at most $0.40mg$.
+Friction is the only horizontal force, so at the limit $0.40mg = m\omega^2r$. The mass cancels.
+$\omega^2 = \dfrac{0.40\times10}{0.10} = 40$, so $\omega$ is a little over $6\ \text{rad s}^{-1}$.
+One turn is $2\pi \approx 6.3$ radians, so the coin slides at about one turn each second.
+Now look at $\omega^2 = \mu g/r$ again. A coin further out slides at a *lower* rate, because it needs more force to keep up. A heavier coin slides at the same rate as a light one.
+### Worked example 3: two balls on one string
+On a smooth table a ball of mass $m$ is tied to a fixed pin by a string of length $r$, and a second ball of mass $m$ is tied to the first by another string of length $r$. The whole line turns at angular speed $\omega$. Compare the two tensions.
+Both balls share $\omega$, so use $m\omega^2\times(\text{distance from the pin})$.
+Outer ball, at $2r$: the outer string is the only thing pulling it in, so $T_2 = 2m\omega^2r$.
+Inner ball, at $r$: the inner string pulls it in and the outer string pulls it *out*. $T_1 - T_2 = m\omega^2r$, so $T_1 = 3m\omega^2r$.
+The ratio $T_1:T_2$ is $3:2$. If you speed the line up, the inner string breaks first.
+You can also see this without any algebra: the inner string has to turn both balls, and the outer string only one.
+## The conical pendulum
+Set a ball on a string moving in a horizontal circle, so that the string sweeps out a cone. Two forces act: tension $T$ along the string and weight $mg$. The ball stays at one height, so the vertical forces balance. The horizontal part of $T$ is left over and turns the ball.
+!fig {"t":"draw","h":300,"e":["line 90 30 230 30 ink","line 160 30 265 200 t","dash 160 30 160 200 dim","dash 160 200 255 200 dim","disc 265 200 9 t","text 205 217 dim |r","text 146 115 dim |h","text 226 105 t |L","text 174 75 ink |θ","disc 385 170 8 t","arrow 385 170 332 84 gold |T","arrow 385 170 385 256 red |mg","dash 385 170 332 170 dim","text 350 186 dim |T sin θ","dash 332 170 332 90 dim","text 303 128 dim |T cos θ"]} | A conical pendulum and the two forces on the ball. The depth h is measured straight down from the support to the level of the ball.
+Vertical: $T\cos\theta = mg$.
+Horizontal: $T\sin\theta = m\omega^2r$.
+Divide the second by the first: $\tan\theta = \dfrac{\omega^2r}{g}$. From the triangle, $\tan\theta = \dfrac rh$. Put them together and $r$ cancels:
+$$\omega^2 = \frac gh, \qquad T_{\text{turn}} = 2\pi\sqrt{\frac hg}.$$
+Only the depth matters. Hang two balls from one hook on strings of different lengths, set them circling at the same level, and they go round in step for ever.
+### Worked example 4: a 3, 4, 5 pendulum
+A $0.20\ \text{kg}$ ball on a $50\ \text{cm}$ string moves in a horizontal circle of radius $30\ \text{cm}$. Find its angular speed and the tension.
+The triangle is $30, 40, 50$, so the depth is $h = 40\ \text{cm}$.
+$\omega^2 = g/h = 10/0.40 = 25$, so $\omega = 5.0\ \text{rad s}^{-1}$.
+The force triangle has the same shape as the string's triangle, so $T : mg = 50 : 40$.
+$mg = 2.0\ \text{N}$, which gives $T = 2.5\ \text{N}$.
+No sine, no cosine. In a paper without a calculator, look for the right-angled triangle with whole-number sides.
+### How to choose between the options here
+Suppose four options offer $\sqrt{g/L}$, $\sqrt{g/h}$, $\sqrt{g/r}$ and $\sqrt{h/g}$ for $\omega$. The last has units of seconds, so it is a time and is dead. Now let the ball hang almost straight down. It becomes an ordinary small swing and $\omega$ must stay finite, but $\sqrt{g/r}$ grows without limit as $r$ shrinks, so that one is dead too. Two are left after ten seconds, and the vertical balance tells you which.
+## Flat bends and tilted tracks
+On a flat bend friction does all the turning. It is at most $\mu mg$, so $\dfrac{mv^2}{r} \le \mu mg$ and the fastest safe speed has $v^2 = \mu gr$. Double the speed and you need four times the grip, which is why braking before a bend matters so much.
+Tilt the road and its push $N$ leans inwards. At one special speed the lean does the whole job and no sideways friction is needed. The forces are those of the conical pendulum with $N$ in place of $T$:
+$$N\cos\theta = mg,\quad N\sin\theta = \frac{mv^2}{r} \quad\Rightarrow\quad \tan\theta = \frac{v^2}{gr}.$$
+!fig {"t":"draw","h":260,"e":["poly 60 215 340 215 340 75 ink","arc 60 215 62 0 27 ink |θ","poly 190 138 236 115 245 133 199 156 t","arrow 217 135 169 39 gold |N","arrow 217 135 217 228 red |mg","dash 217 135 217 39 dim","dash 169 39 217 39 dim","arrow 400 120 345 120 green","text 400 142 green |centre this way","text 420 205 dim |road seen end on"]} | A car on a tilted track with no sideways friction. N is at right angles to the road. Its vertical part holds the car up and its sideways part turns it.
+!note The vertical equation is $N\cos\theta = mg$, so $N$ is *bigger* than the weight. Do not write $N = mg\cos\theta$ here. That belongs to a block that slides down a slope, where the acceleration is along the slope. This car's acceleration is horizontal.
+### Worked example 5: a tilted bend by ratio
+A track has radius $120\ \text{m}$ and rises $3\ \text{m}$ for every $4\ \text{m}$ across. At what speed does a car need no sideways friction? What does the driver feel?
+$\tan\theta = 3/4$, so $v^2 = gr\tan\theta = 10\times120\times0.75 = 900$ and $v = 30\ \text{m s}^{-1}$.
+In the force triangle the vertical side is $4$ and the long side is $5$, so $N = \tfrac54mg$.
+The driver feels a quarter heavier than usual, and is pressed straight down into the seat with no sideways push at all.
+## Over humps and through dips
+At the top of a hump the centre of the circle is *below* the car. Weight points towards it, and the push of the road points away.
+$$mg - N = \frac{mv^2}{r} \quad\Rightarrow\quad N = mg - \frac{mv^2}{r}.$$
+In a dip the centre is above, so $N - mg = \dfrac{mv^2}{r}$ and the road pushes harder than the weight. You feel heavy in a dip and light on a hump, because what you feel is $N$.
+!fig {"t":"draw","h":252,"e":["curve 20 190 130 20 240 190 ink","box 107 78 46 22 t","arrow 120 78 120 30 gold |N","arrow 140 100 140 178 red |mg","text 130 218 dim |centre below: N smaller than mg","curve 260 60 365 230 470 60 ink","box 342 118 46 22 t","arrow 355 118 355 36 gold |N","arrow 375 140 375 192 red |mg","text 365 236 dim |centre above: N bigger than mg"]} | A hump and a dip. The longer arrow is always the one that points to the centre of the curve.
+A road can push but it cannot pull. Once $N$ has dropped to zero the car has reached its limit: $mg = mv^2/r$, so $v^2 = gr$. Any faster and the wheels leave the road. Mass has cancelled again.
+!fig {"t":"chart","h":260,"x":[0,35],"y":[0,1.15],"lx":"speed / m s^{−1}","ly":"N ÷ weight","xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"f":"1-x^2/900","col":"t","from":0,"to":30}],"pts":[{"x":15,"y":0.75,"lab":"half the speed: N = ¾ of the weight","dx":8,"dy":-12},{"x":30,"y":0,"lab":"","col":"red"}]} | The push of the road at the top of a hump of radius 90 m. It falls as the square of the speed and reaches zero at 30 m/s, where the car leaves the road.
+### Worked example 6: the light car
+A hump has radius $90\ \text{m}$. At what speed does a car lose contact at the top, and what is $N$ at half that speed?
+At the limit $v^2 = gr = 900$, so $v = 30\ \text{m s}^{-1}$.
+At half the speed, $v^2$ is a quarter as big, so $mv^2/r$ is a quarter of $mg$.
+That leaves $N = \tfrac34mg$.
+No second sum was needed. Once you know the limit, every other speed is a fraction of it, squared.
+## Vertical circles
+Now the speed changes on the way round, because weight does work. Use two tools: $mv^2/r$ at one point, and energy to get from point to point. Tension is always at right angles to the motion, so it does no work and never enters the energy sum.
+- **Bottom:** $T - mg = mv^2/r$. The tension beats the weight.
+- **Top:** $T + mg = mv^2/r$. Both point to the centre. The least speed has $T = 0$, so $v^2 = gr$ again, for a string, a bucket or the inside of a loop.
+- **Side, string level:** weight is along the circle there, so $T = mv^2/r$ alone.
+### Worked example 7: let go from level
+A ball on a string is held with the string level and let go from rest. What is the tension as it passes the bottom?
+It falls a height $r$: $\tfrac12mv^2 = mgr$, so $mv^2/r = 2mg$.
+At the bottom $T = mg + 2mg = 3mg$.
+The length has cancelled. A long string and a short one feel the same $3mg$. So a string that can hold only twice the weight will always break in this swing, however short you make it.
+!exam Round 0 gives you one hour for 25 questions, so about two minutes each, with no calculator. In circle questions, first circle the shared quantity ($v$ or $\omega$) in the question. Then test the options at an extreme. At $v = 0$ a car on a hump must have $N = mg$, so any option that gives something else at $v = 0$ is dead. If mass is missing from the question, it will cancel. Nothing is taken off for a wrong answer, so never leave a blank.
+### Olympiad corner
+**A string that meets a peg.** A ball on a string of length $L$ is let go from level. Straight below the support, at depth $d$, a peg catches the string, so the ball swings up round the peg in a small circle of radius $a = L - d$. How low must the peg be for the ball to go right round it?
+The top of the small circle is $2a$ above the lowest point, and the ball started $L$ above it. So by the top it has fallen $L - 2a$ in all, and $v^2 = 2g(L - 2a)$.
+To keep the string tight there, $v^2 \ge ga$.
+So $2(L - 2a) \ge a$, which gives $a \le \tfrac25L$, that is $d \ge \tfrac35L$.
+**A hump bridge the size of the Earth.** The Earth's surface is a hump of radius $6.4\times10^6\ \text{m}$. How fast would a car have to go to lose contact? The same equation answers it: $v^2 = gr = 10\times6.4\times10^6 = 64\times10^6$, so $v = 8\times10^3\ \text{m s}^{-1}$, eight kilometres each second. At that speed the road could be taken away and the car would carry on round. You have just worked out the speed of a satellite in a low orbit, with nothing but the hump bridge.
+!exam For Round 1, which this leads to, the working is what earns the marks. Start by naming the real forces and saying which way is inwards, and only then write $mv^2/r$.
+>>>
+F: $\omega = \dfrac{2\pi}{T} = 2\pi f,\quad v = \omega r$ :: turning and speed
+F: $a = \dfrac{v^2}{r} = \omega^2r$ :: acceleration, towards the centre
+F: $v^2 = \mu gr$ :: fastest speed on a flat bend
+F: $\tan\theta = \dfrac{v^2}{gr}$ :: tilted track with no sideways friction
+F: $\omega^2 = \dfrac gh$ :: conical pendulum at depth $h$ below its support
+F: $N = mg - \dfrac{mv^2}{r}$ :: top of a hump, contact lost at $v^2 = gr$
+F: $T = mg + \dfrac{mv^2}{r}$ :: bottom of a vertical circle
+W: Drawing "centripetal force" as an extra arrow. It is the total of the real forces along the line to the centre.
+W: Saying a ball flies outwards when its string is cut. It goes straight on along the tangent.
+W: Mixing up what is shared: points on one disc share $\omega$, rims joined by a belt share $v$.
+W: Writing $N = mg\cos\theta$ on a tilted track. The acceleration is horizontal, so it is $N\cos\theta = mg$.
+W: Putting the string length into $\omega^2 = g/h$. It is the depth of the circle below the support.
+C: [1] The minute hand of a clock turns at an angular speed which, compared with that of the hour hand, is greater by a factor of | *$12$ | $24$ | $60$ | $720$ | The minute hand turns once in $1$ hour and the hour hand once in $12$ hours, so the ratio is $12$. The factor $60$ is second hand to minute hand, and $720$ is second hand to hour hand.
+C: [1] A puck on smooth ice moves in a circle at the end of a string. The string snaps. Seen from above, the puck then moves | straight out along the radius | along a curve that spirals outwards | *in a straight line along the tangent | on round the circle for a moment, then outwards | With no horizontal force left, the velocity it has at that moment stays the same, and that velocity is along the tangent.
+C: [1] A car takes a bend, and then takes another bend of twice the radius at twice the speed. Its acceleration on the second bend is | the same | *twice as big | four times as big | eight times as big | $a = v^2/r$: the top goes up by $4$ and the bottom by $2$, so $a$ doubles. Four forgets the change of radius.
+C: [1] A bicycle with wheels of radius $0.50\ \text{m}$ travels at $10\ \text{m s}^{-1}$ without slipping. The angular speed of a wheel is | $5.0\ \text{rad s}^{-1}$ | $3.2\ \text{rad s}^{-1}$ | $40\ \text{rad s}^{-1}$ | *$20\ \text{rad s}^{-1}$ | $\omega = v/r = 10/0.50 = 20\ \text{rad s}^{-1}$. Multiplying gives $5.0$, and $3.2$ is the number of turns each second.
+N: [1] A motor turns at $300$ revolutions per minute. How long does one revolution take? Give your answer in s. = 0.2 ~ 0.001
+C: [2] Two coins lie on a turntable. A $5\ \text{g}$ coin is near the edge and a $10\ \text{g}$ coin of the same metal is near the centre. The turntable slowly speeds up. Which coin slides first? | the $10\ \text{g}$ coin, because it is heavier | *the $5\ \text{g}$ coin, because it is further out | both at the same moment | it cannot be known without the coefficient of friction | Sliding starts when $\omega^2r = \mu g$, whatever the mass. The coin with the larger $r$ gets there at a lower $\omega$.
+C: [2] A belt joins two wheels of radii $10\ \text{cm}$ and $30\ \text{cm}$ and does not slip. Divide the acceleration of a point on the small wheel's rim by that of a point on the large wheel's rim. The result is | $\tfrac13$ | $1$ | *$3$ | $9$ | The rims share $v$, so $a = v^2/r$ is three times larger for the smaller radius. The option $\tfrac13$ treats $\omega$ as shared.
+C: [2] A car crosses the top of a hump of radius $10\ \text{m}$ at $5.0\ \text{m s}^{-1}$. Take $g = 10\ \text{m s}^{-2}$. The push of the road on the car, as a fraction of its weight, is | *$\tfrac34$ | $\tfrac14$ | $\tfrac54$ | $1$ | $v^2/r = 2.5\ \text{m s}^{-2}$, a quarter of $g$. Weight points to the centre, so $N = mg - \tfrac14mg = \tfrac34mg$. The option $\tfrac54$ is for a dip.
+C: [2] A $60\ \text{kg}$ passenger goes through the bottom of a dip of radius $20\ \text{m}$ at $10\ \text{m s}^{-1}$. Take $g = 10\ \text{m s}^{-2}$. The push of the seat on the passenger is | $300\ \text{N}$ | $600\ \text{N}$ | $1200\ \text{N}$ | *$900\ \text{N}$ | $mv^2/r = 60\times100/20 = 300\ \text{N}$ is the force left over upwards, so $N = 600 + 300 = 900\ \text{N}$. The option $300\ \text{N}$ is the resultant, not the push.
+C: [2] A ball on a $50\ \text{cm}$ string moves in a horizontal circle of radius $30\ \text{cm}$ as a conical pendulum. Take $g = 10\ \text{m s}^{-2}$. Its angular speed is | $4.5\ \text{rad s}^{-1}$ | *$5.0\ \text{rad s}^{-1}$ | $5.8\ \text{rad s}^{-1}$ | $7.1\ \text{rad s}^{-1}$ | The circle is $40\ \text{cm}$ below the support, so $\omega^2 = g/h = 25$. Using the string length gives $4.5$, and using the radius gives $5.8$.
+C: [2] The ball of a conical pendulum weighs $2.0\ \text{N}$. Its string is $50\ \text{cm}$ long and its circle has radius $30\ \text{cm}$. The tension in the string is | $1.5\ \text{N}$ | $2.0\ \text{N}$ | *$2.5\ \text{N}$ | $3.5\ \text{N}$ | The force triangle has the shape $30, 40, 50$ with the weight along the $40$ side, so $T = 2.0\times\tfrac54 = 2.5\ \text{N}$. The horizontal part is $1.5\ \text{N}$.
+C: [2] A bend of radius $160\ \text{m}$ is tilted at an angle whose tangent is $\tfrac14$. Take $g = 10\ \text{m s}^{-2}$. The speed at which a car needs no sideways friction is | *$20\ \text{m s}^{-1}$ | $40\ \text{m s}^{-1}$ | $80\ \text{m s}^{-1}$ | $10\ \text{m s}^{-1}$ | $v^2 = gr\tan\theta = 10\times160\times\tfrac14 = 400$, so $v = 20\ \text{m s}^{-1}$. Forgetting the tangent gives $40$, and turning it upside down gives $80$.
+N: [2] The greatest friction on a car is $0.80$ times its weight. Take $g = 10\ \text{m s}^{-2}$. Find the fastest speed at which it can take a flat bend of radius $50\ \text{m}$. Give your answer in m s⁻¹. = 20 ~ 0.1
+C: [2] A ball on a string is held with the string level and let go from rest. The tension as the ball passes the lowest point is | $mg$ | $2mg$ | $5mg$ | *$3mg$ | Energy gives $mv^2/r = 2mg$, and $T = mg + mv^2/r = 3mg$. The option $2mg$ is the resultant force only.
+C: [2] A bucket of water is swung in a vertical circle so that the water moves in a circle of radius $0.90\ \text{m}$. Take $g = 10\ \text{m s}^{-2}$. The least speed at the top that keeps the water in is | *$3.0\ \text{m s}^{-1}$ | $9.0\ \text{m s}^{-1}$ | $4.2\ \text{m s}^{-1}$ | $6.7\ \text{m s}^{-1}$ | At the limit weight alone supplies $mv^2/r$, so $v^2 = gr = 9$. Forgetting the square root gives $9.0$, and $4.2$ uses the diameter.
+X: [2] A ball of mass $m$ on a string of length $L$ has speed $v$ when the string makes an angle $\theta$ with the downward vertical. Find the tension. (in m,g,v,L,θ) = m*g*cos(θ) + m*v^2/L
+C: [3] Two balls, each of mass $m$, are tied in line to a fixed pin on a smooth table, at distances $r$ and $2r$ from it. The line turns steadily about the pin. The ratio of the tension in the inner string to that in the outer string is | $1:1$ | $2:1$ | $1:2$ | *$3:2$ | The outer string supplies $2m\omega^2r$. The inner string has to turn both balls, $m\omega^2r + 2m\omega^2r = 3m\omega^2r$.
+C: [3] A car crosses the top of a hump at steady speed $v$. A graph of the push $N$ of the road against $v$, up to the speed at which contact is lost, is | a straight line falling from $mg$ to zero | a curve rising from $mg$, steeper and steeper | *a curve falling from $mg$ to zero, steeper and steeper | a curve falling from $mg$ towards zero that never gets there | $N = mg - mv^2/r$ is an upside-down parabola: flat at first, steep at the end, and zero at $v^2 = gr$.
+C: [3] Riders stand against the wall of a spinning drum of radius $2.5\ \text{m}$, and the floor drops away. The greatest friction is $0.25$ times the push of the wall. Take $g = 10\ \text{m s}^{-2}$. The least angular speed that holds them up is | $2.5\ \text{rad s}^{-1}$ | *$4.0\ \text{rad s}^{-1}$ | $16\ \text{rad s}^{-1}$ | $2.0\ \text{rad s}^{-1}$ | The wall gives $N = m\omega^2r$ and friction must hold the weight, $0.25m\omega^2r = mg$. So $\omega^2 = 10/(0.25\times2.5) = 16$. The option $2.0$ leaves friction out.
+C: [3] An aeroplane flies in a level circle with its wings tilted at $60^\circ$ to the horizontal. The lift is at right angles to the wings. The lift is equal to | $\tfrac12mg$ | $mg$ | $\sqrt3\,mg$ | *$2mg$ | The height is steady, so $L\cos60^\circ = mg$ and $L = 2mg$. Writing $mg\cos60^\circ$ gives $\tfrac12mg$, and $\sqrt3\,mg$ is only the sideways part.
+N: [3] A puck of mass $0.50\ \text{kg}$ moves in a circle of radius $0.50\ \text{m}$ on a smooth table. Its string passes through a hole at the centre and holds up a $0.90\ \text{kg}$ load at rest. Take $g = 10\ \text{m s}^{-2}$. Find the speed of the puck. Give your answer in m s⁻¹. = 3 ~ 0.02
+C: [3] A pendulum of length $L$ is let go with its string level. A peg straight below the support catches the string when it is vertical. What is the least depth of the peg below the support for which the ball goes right round the peg with the string tight? | $\tfrac12L$ | $\tfrac25L$ | *$\tfrac35L$ | $\tfrac45L$ | With small radius $a$, $2g(L - 2a) \ge ga$ gives $a \le \tfrac25L$, so the depth is at least $\tfrac35L$. The option $\tfrac12L$ only lets the ball reach the top with no speed, and $\tfrac25L$ is the radius, not the depth.
+C: [3] A string breaks at a certain tension. It is used to whirl a stone in a circle on a smooth table. With twice the length of the same string, the greatest possible speed of the stone is multiplied by | $\tfrac12$ | *$\sqrt2$ | $\tfrac{1}{\sqrt2}$ | $2$ | $T = mv^2/r$ with $T$ and $m$ fixed means $v^2 \propto r$, so $v$ goes up by $\sqrt2$. The *angular* speed goes down by $\sqrt2$, which is the trap.
+N: [3] A small lamp hangs on a cord inside a bus. As the bus takes a flat bend at $15\ \text{m s}^{-1}$ the lamp settles $3\ \text{cm}$ sideways for every $4\ \text{cm}$ down. Take $g = 10\ \text{m s}^{-2}$. Find the radius of the bend. Give your answer in m. = 30 ~ 0.1
+C: [3] A small mass on a light stiff rod just gets over the top of a vertical circle, with almost no speed there. The pull of the rod on it at the lowest point is then | *$5mg$ | $3mg$ | $4mg$ | $6mg$ | It falls $2r$, so $mv^2/r = 4mg$ and $T = 4mg + mg = 5mg$. The option $6mg$ is for a string, which needs $v^2 = gr$ at the top, and $4mg$ is only the resultant.
+X: [3] A conical pendulum moves in a circle at a depth $h$ below its support. Find the time for one turn. (in h,g) = 2*pi*sqrt(h/g)
+Q: [4] A bucket of water is swung in a vertical circle and no water falls out. Name the real forces on the water at the top, explain why it stays in, and find the least speed at the top if the water moves in a circle of radius $0.40\ \text{m}$. Take $g = 10\ \text{m s}^{-2}$.
++ the forces are the weight and the push of the bucket, both downwards :: weight and|push of the bucket|normal|both down|both point down
++ together they give the acceleration towards the centre, so the water is accelerating downwards :: towards the centre|accelerating down|centripetal|falling|inwards
++ at the least speed the push is zero and mg = mv^2/r :: mg = mv^2/r|mg = mv²/r|push is zero|v^2 = gr|v² = gr|N = 0
++ v = 2.0 m/s :: 2.0|2 m|v = 2
+A: Two real forces act on the water at the top: its weight and the push of the base of the bucket. Both point down, towards the centre, and together they supply $mv^2/r$. So the water is accelerating downwards, at least as strongly as free fall, and the bucket curves down with it. If the speed falls, $mv^2/r$ falls, and the push of the bucket shrinks. The least speed is where the push is zero: $mg = mv^2/r$, so $v^2 = gr = 10\times0.40 = 4.0$ and $v = 2.0\ \text{m s}^{-1}$. Any slower and the weight is more than the circle needs, so the water falls away from the bucket.
+Q: [5] A ball of mass $m$ on a string of length $L$ is held at rest with the string at $60^\circ$ to the vertical, and let go. Find the tension just after it is let go and the tension at the lowest point. Comment on the ratio.
++ at release the speed is zero so there is no acceleration along the string :: speed is zero|at rest|v = 0|no acceleration along
++ T = mg cos 60 = mg/2 at release :: mg cos 60|mg/2|half the weight|0.5mg|½mg
++ the ball falls L(1 - cos 60) = L/2 :: L/2|L(1|falls half|0.5L|½L
++ v^2 = gL so mv^2/L = mg :: v^2 = gL|v² = gL|mv^2/L = mg|mv²/L = mg
++ T = 2mg at the bottom, four times the first, whatever the length :: 2mg|four times|4 times|twice the weight
+A: Just after release the speed is zero, so $mv^2/L = 0$ and the forces along the string balance: $T = mg\cos60^\circ = \tfrac12mg$. To the lowest point the ball falls $L - L\cos60^\circ = \tfrac12L$, so $\tfrac12mv^2 = \tfrac12mgL$ and $mv^2/L = mg$. At the bottom $T - mg = mv^2/L$, so $T = 2mg$. The tension grows four times during the swing, and the answer does not depend on $L$ or $g$.

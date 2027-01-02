@@ -1,0 +1,112 @@
+{
+ "course": "bp0",
+ "part": "bp0-b",
+ "files": [
+  "src/bpho/b0-5-1.txt",
+  "src/bpho/b0-5-2.txt",
+  "src/bpho/b0-6-1.txt",
+  "src/bpho/b0-6-2.txt",
+  "src/bpho/b0-6-3.txt",
+  "src/bpho/b0-7-1.txt",
+  "src/bpho/b0-7-2.txt",
+  "src/bpho/b0-7-3.txt",
+  "src/bpho/b0-8-1.txt",
+  "src/bpho/b0-8-2.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Matter",
+   "lectures": [
+    {
+     "id": "b0-5-1",
+     "code": "5.1",
+     "title": "Density, pressure and floating",
+     "blurb": "Why ships float, what a barometer weighs, and the rock in the boat.",
+     "mins": 60
+    },
+    {
+     "id": "b0-5-2",
+     "code": "5.2",
+     "title": "Springs, wires and stretching",
+     "blurb": "Hooke's law, springs in teams, the Young modulus and stored energy.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Electricity",
+   "lectures": [
+    {
+     "id": "b0-6-1",
+     "code": "6.1",
+     "title": "Circuits by eye",
+     "blurb": "Charge, current, voltage and resistance, and networks you can solve by looking.",
+     "mins": 60
+    },
+    {
+     "id": "b0-6-2",
+     "code": "6.2",
+     "title": "Real batteries and dividers",
+     "blurb": "Internal resistance, potential dividers, meters that interfere, and Kirchhoff's two laws.",
+     "mins": 60
+    },
+    {
+     "id": "b0-6-3",
+     "code": "6.3",
+     "title": "Capacitors",
+     "blurb": "Charge in storage: Q = CV, energy, teams of capacitors, and the shape of a discharge.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Waves and light",
+   "lectures": [
+    {
+     "id": "b0-7-1",
+     "code": "7.1",
+     "title": "Waves and standing waves",
+     "blurb": "Speed, phase, and why a string will only play certain notes.",
+     "mins": 60
+    },
+    {
+     "id": "b0-7-2",
+     "code": "7.2",
+     "title": "Refraction, mirrors and trapped light",
+     "blurb": "How light bends, and when it cannot get out.",
+     "mins": 60
+    },
+    {
+     "id": "b0-7-3",
+     "code": "7.3",
+     "title": "Interference and diffraction",
+     "blurb": "Two slits, many slits, one slit: where the light goes and where it does not.",
+     "mins": 60
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Quanta and nuclei",
+   "lectures": [
+    {
+     "id": "b0-8-1",
+     "code": "8.1",
+     "title": "Photons, electrons and energy levels",
+     "blurb": "Light in packets, the photoelectric effect, and the lines atoms paint.",
+     "mins": 60
+    },
+    {
+     "id": "b0-8-2",
+     "code": "8.2",
+     "title": "Nuclei and decay",
+     "blurb": "Counting protons and neutrons, balancing decays, and half-lives in your head.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

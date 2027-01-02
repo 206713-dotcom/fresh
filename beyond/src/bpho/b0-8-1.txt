@@ -1,0 +1,182 @@
+== b0-8-1
+S: Light gives up its energy in packets, and one packet goes to one electron. That single rule explains why weak violet light can do what bright red light never will, why metals have a threshold frequency, and why each gas shines in its own set of colours. Then the surprise runs backwards: electrons, which we thought were particles, have a wavelength.
+<<<
+## The star that ignores red
+Take one of those plastic stars that glow in the dark on a bedroom ceiling. Put it under a bright red lamp for an hour, then switch off. It stays black. Now take a tiny violet torch, the kind on a key ring, and shine it for one second. The star glows green for minutes.
+The red lamp delivered far more energy in total, and the star took no notice. So the total energy is not what matters. What is?
+Round 0 likes this topic, as most of it needs ideas and very little arithmetic. Where there is a sum, one number does nearly all the work, and it is $1240$.
+## Packets
+!def Photon | A packet of light. Light of frequency $f$ is given out and taken in only in packets of energy $E = hf = \dfrac{hc}{\lambda}$, where $h = 6.6\times10^{-34}\ \text{J s}$ is the Planck constant.
+A higher frequency means a bigger packet. A shorter wavelength means a bigger packet. A *brighter* light of the same colour means more packets, each the same size as before.
+One photon of visible light has about $4\times10^{-19}\ \text{J}$. That is an awkward number, so we use a unit made for the job.
+!def Electronvolt | The energy an electron gains when it goes through a potential difference of $1\ \text{V}$. $1\ \text{eV} = 1.6\times10^{-19}\ \text{J}$.
+Work out $hc$ in these units once and you never need it again:
+$$E\,(\text{in eV}) = \frac{1240}{\lambda\,(\text{in nm})}.$$
+!key Learn $1240$. Then $620\ \text{nm}$ is $2.0\ \text{eV}$, $400\ \text{nm}$ is $3.1\ \text{eV}$, $310\ \text{nm}$ is $4.0\ \text{eV}$, $248\ \text{nm}$ is $5.0\ \text{eV}$. Visible light runs from about $1.8$ to $3.1\ \text{eV}$.
+### Worked example 1: how many photons?
+A red laser pointer gives out $1.0\ \text{mW}$ at $620\ \text{nm}$. How many photons leave it each second?
+One photon: $\dfrac{1240}{620} = 2.0\ \text{eV}$.
+In joules: $2.0\times1.6\times10^{-19} = 3.2\times10^{-19}\ \text{J}$.
+Number each second: $\dfrac{1.0\times10^{-3}}{3.2\times10^{-19}}\approx3\times10^{15}$.
+Three thousand million million a second. No wonder you never see the grains.
+## Electrons from metal
+Shine light on a clean metal in a vacuum and electrons can come out. This is the photoelectric effect. The facts are strange if you think of light as a wave:
+- Below a certain frequency, called the threshold frequency, no electrons come out. However bright, however long you wait.
+- Above it they come out at once, even in very weak light.
+- Brighter light brings more electrons each second. It does *not* make them faster.
+- A higher frequency makes the fastest ones faster.
+A wave would spread its energy over the whole surface. An electron could save up, and a bright red lamp would get there in the end. It never does.
+With packets the facts are easy. One photon gives all its energy to one electron. There is no saving up. Think of a machine that takes one coin and then resets. A hundred small coins, one at a time, buy nothing. One coin of the right size works at once.
+!def Work function | $\phi$, the least energy needed to take an electron out of the surface of a given metal. Usually $2$ to $6\ \text{eV}$.
+Some electrons are held more tightly than others. The easiest ones to remove leave with the most kinetic energy:
+$$hf = \phi + E_{\max}.$$
+!fig {"t":"draw","h":285,"e":["box 60 150 250 110 dim","text 120 245 dim |inside the metal","line 60 150 420 150 ink","text 372 166 ink |outside, at rest","disc 185 215 7 blue","arrow 185 208 185 40 gold","both 215 215 215 152 red","text 238 184 red |φ","both 215 148 215 42 green","text 262 95 green |E_{max}","text 158 125 gold |hf","dash 185 215 290 215 dim","dash 185 40 290 40 dim","text 372 130 dim |(energy goes up)"]} | The energy budget of one electron. The photon pays hf. The metal takes φ and the electron keeps what is left.
+At the threshold nothing is left over: $hf_0 = \phi$. So the longest wavelength that works is $1240/\phi$.
+### Worked example 2: a budget
+Ultraviolet light of $310\ \text{nm}$ falls on a metal with $\phi = 2.5\ \text{eV}$. Find the greatest kinetic energy of the electrons, and the longest wavelength that gets any out.
+Photon: $\dfrac{1240}{310} = 4.0\ \text{eV}$.
+Kinetic energy: $4.0 - 2.5 = 1.5\ \text{eV}$.
+Longest wavelength: the photon must bring $2.5\ \text{eV}$, so $\lambda = \dfrac{1240}{2.5} = 496\ \text{nm}$.
+Red light at $620\ \text{nm}$ brings $2.0\ \text{eV}$. Half an electronvolt short, and no amount of it will help.
+!warn "Brighter light gives faster electrons" is the most popular wrong option in this topic. Brightness sets how many. Frequency sets how fast.
+## The graph with $h$ in it
+Plot the greatest kinetic energy upwards and the frequency along. From $E_{\max} = hf - \phi$ it is a straight line.
+!fig {"t":"chart","x":[0,13],"y":[-4,3.4],"h":300,"lx":"frequency / 10^{14} Hz","ly":"E_{max} / eV","xt":[[5,"5"],[8,"8"]],"yt":[[-3.28,"−3.3"],[-2.05,"−2.1"],[2,"2"]],"c":[{"f":"0.41*x-2.05","from":5,"to":12.6,"col":"t","lab":"metal A","at":10,"dx":-38,"dy":-16},{"f":"0.41*x-2.05","from":0,"to":5,"col":"t","dash":1},{"f":"0.41*x-3.28","from":8,"to":12.9,"col":"red","lab":"metal B","at":11.4,"dx":34,"dy":22},{"f":"0.41*x-3.28","from":0,"to":8,"col":"red","dash":1}]} | The gradient is h for every metal, so the lines are parallel. Each meets the frequency axis at its threshold, and the other axis at minus the work function.
+Three things to read from it:
+- The gradient is $h$. It is the same for every metal, so two metals give parallel lines.
+- It meets the frequency axis at the threshold $f_0$.
+- Drawn back to $f = 0$, it meets the energy axis at $-\phi$.
+If an option shows two metals with different gradients, cross it out.
+### Worked example 3: two points
+For one metal, $E_{\max}$ is $0.4\ \text{eV}$ at $6.0\times10^{14}\ \text{Hz}$ and $2.0\ \text{eV}$ at $10\times10^{14}\ \text{Hz}$. Find $h$ and $\phi$.
+Gradient: $\dfrac{2.0 - 0.4}{(10-6)\times10^{14}} = 4.0\times10^{-15}\ \text{eV s}$.
+In joules: $4.0\times10^{-15}\times1.6\times10^{-19} = 6.4\times10^{-34}\ \text{J s}$, near the true value.
+Work function: $\phi = hf - E_{\max} = 4.0\times10^{-15}\times6.0\times10^{14} - 0.4 = 2.0\ \text{eV}$.
+### Worked example 4: double the frequency
+Light of frequency $f$ gives electrons of at most $1.0\ \text{eV}$ from a metal with $\phi = 2.0\ \text{eV}$. What does light of frequency $2f$ give?
+The first photon has $1.0 + 2.0 = 3.0\ \text{eV}$.
+The second has $6.0\ \text{eV}$, so $E_{\max} = 6.0 - 2.0 = 4.0\ \text{eV}$.
+Four times as much, not twice. It is the photon that doubles. The price of leaving the metal is paid only once, so what remains always *more* than doubles.
+## Measuring it: the stopping voltage
+How do you measure the energy of electrons you cannot see? Make them climb. Put a second plate opposite the metal and connect a battery so that the second plate is negative. Each volt costs an electron $1\ \text{eV}$.
+Turn the voltage up until the current just reaches zero. Even the fastest electrons now turn back. That is the stopping voltage $V_s$:
+$$eV_s = E_{\max}.$$
+In electronvolts it is no sum at all. Electrons of at most $1.5\ \text{eV}$ are stopped by $1.5\ \text{V}$.
+!fig {"t":"chart","x":[-2.6,4],"y":[0,2.5],"h":270,"lx":"voltage","ly":"current","xt":[[-1.5,"−V_s"],[0,"0"]],"c":[{"f":"2*(1-exp(-1.1*(x+1.5)))","from":-1.5,"col":"t","lab":"bright","at":3.2,"dy":-14},{"f":"1*(1-exp(-1.1*(x+1.5)))","from":-1.5,"col":"blue","lab":"half as bright","at":2.7,"dy":18}]} | The same colour at two brightnesses. Twice the light, twice the steady current. But both curves start at the same stopping voltage.
+The flat part of the curve tells you how many electrons come out each second. The point where it starts tells you how fast the best of them are.
+### Worked example 5: same power, new colour
+Light of $400\ \text{nm}$ falls on a metal and electrons come out. It is replaced by $200\ \text{nm}$ light of the *same power*. Each photon is as likely as before to free an electron. What happens?
+Each photon now has twice the energy. So the same power contains half as many photons each second.
+Half as many electrons come out, and the greatest current is halved.
+Each of the fastest ones has more energy than before, more than twice as much by worked example 4.
+When a question says "intensity", check which one is fixed: the power, or the number of photons.
+## The ladder
+The electrons in an atom can have only certain energies. The energies are negative, as you have to pay to take the electron out. Zero means just free.
+To go up, the atom must be given exactly the difference between two levels. When it drops down, it sends out one photon with exactly the difference:
+$$hf = E_{\text{upper}} - E_{\text{lower}}.$$
+!fig {"t":"draw","h":332,"e":["line 90 30 440 30 dim","line 90 58 440 58 ink","line 90 114 440 114 ink","line 90 198 440 198 ink","line 90 314 440 314 ink","text 52 28 dim |0 eV","text 52 58 ink |−1 eV","text 52 114 ink |−3 eV","text 52 198 ink |−6 eV","text 48 314 ink |−10 eV","arrow 140 60 140 312 blue","arrow 190 60 190 196 t","arrow 240 60 240 112 red","arrow 300 116 300 312 t","arrow 350 116 350 196 t","arrow 405 200 405 312 t","text 158 150 blue |9","text 206 150 t |5","text 256 86 red |2","text 316 242 t |7","text 366 160 t |3","text 421 242 t |4"]} | A made-up atom. Four levels give six jumps, with the energy of each in eV. The longest arrow gives the shortest wavelength.
+How many lines can there be? Every pair of levels gives one jump. With $n$ levels there are
+$$\frac{n(n-1)}{2}$$
+pairs, like the handshakes between $n$ people. Four levels give $6$, five give $10$.
+### Worked example 6: the made-up atom
+Use the atom in the picture, with levels at $-10$, $-6$, $-3$ and $-1\ \text{eV}$. Find the shortest and the longest wavelengths it can send out. Which of its lines can you see?
+Shortest wavelength, biggest energy: from $-1$ to $-10$, $9\ \text{eV}$, so $\lambda = \dfrac{1240}{9}\approx138\ \text{nm}$.
+Longest wavelength, smallest energy: from $-1$ to $-3$, $2\ \text{eV}$, so $\lambda = 620\ \text{nm}$.
+The six energies are $2, 3, 4, 5, 7$ and $9\ \text{eV}$. Visible light runs from $1.8$ to $3.1$. So you see two lines: red at $620\ \text{nm}$ and violet near $413\ \text{nm}$.
+Now send white light *through* the cold gas. In a cold gas the atoms are all in the lowest level, so they can only take $4$, $7$ or $9\ \text{eV}$. A cold gas has fewer dark lines than a hot one has bright lines.
+## Photons pay exactly, electrons give change
+There are two ways to lift an atom. Hit it with a photon or hit it with an electron. Questions love the difference.
+A photon is all or nothing. Its energy must match a gap exactly, or it goes straight past. (If it has more than enough to take the electron right out of the atom, it can do that, and the electron carries away the rest.)
+A moving electron can hand over a part of its kinetic energy and keep what is left. It needs only to have *enough*.
+### Worked example 7: eight electronvolts, twice
+The atom above is in its lowest level, at $-10\ \text{eV}$. What can happen if it is hit by (a) a photon of $8\ \text{eV}$, (b) an electron of $8\ \text{eV}$, (c) a photon of $12\ \text{eV}$?
+(a) The gaps from the bottom are $4$, $7$ and $9$. None is $8$. The photon goes on as if the atom were not there.
+(b) The electron can give $4$ and leave with $4\ \text{eV}$, or give $7$ and leave with $1\ \text{eV}$. Or it can bounce off and keep all $8$.
+(c) $10\ \text{eV}$ is enough to free the electron. It leaves with the other $2\ \text{eV}$.
+!exam Round 0 style: read whether it is a photon or an electron that hits the atom before you read the number. The same $8\ \text{eV}$ gives two different answers, and both will be among the options.
+## Back to the star
+In the plastic there are tiny crystals with a ladder of their own. Violet light brings $3.1\ \text{eV}$ a packet, enough for the climb. Then a little energy goes as heat, and the electron is stuck on a ledge. After some seconds or minutes it gets free and drops, and out comes green light of about $2.4\ \text{eV}$.
+!fig {"t":"draw","h":262,"e":["line 60 230 420 230 ink","line 60 56 250 56 ink","line 250 95 420 95 ink","arrow 110 228 110 58 blue","arrow 180 228 180 124 red","dash 150 122 212 122 dim","curl 205 52 245 40 272 92 dim","arrow 350 97 350 228 green","text 76 150 blue |3.1","text 198 172 red |1.9","text 378 165 green |2.4","text 330 40 dim |a little goes as heat","text 345 78 ink |stuck for a while","text 110 248 blue |violet in","text 200 248 red |red: too small","text 352 248 green |green out"]} | The ladder in the star, in eV. Violet reaches the top, red does not reach any level, and the green photon that comes out is smaller than the violet one that went in.
+Red packets have only $1.9\ \text{eV}$. None of them can do it, and they cannot club together.
+The glow has a longer wavelength than the light that started it. Energy is lost on the way, so less is left for the photon that comes out. Highlighter pens and washing powder work on the same idea.
+## Electrons are waves too
+If light waves come in packets, might packets of matter be waves? De Broglie said that anything with momentum $p$ has a wavelength
+$$\lambda = \frac hp = \frac{h}{mv}.$$
+Fire electrons through a very thin layer of graphite, and the screen shows rings. That is a diffraction pattern, and only waves do that.
+Why do you not diffract when you walk through a door? A tennis ball with a momentum of $0.66\ \text{kg m s}^{-1}$ has $\lambda = \dfrac{6.6\times10^{-34}}{0.66} = 10^{-33}\ \text{m}$. There is no gap on that scale.
+An electron that goes through a voltage $V$ has kinetic energy $eV = \dfrac{p^2}{2m}$. So $p = \sqrt{2meV}$ and
+$$\lambda = \frac{h}{\sqrt{2meV}}\propto\frac{1}{\sqrt V}.$$
+### Worked example 8: smaller rings
+Electrons that have gone through $150\ \text{V}$ have a wavelength of about $0.10\ \text{nm}$, the size of an atom. What voltage gives $0.05\ \text{nm}$, and what happens to the rings?
+Half the wavelength needs twice the momentum.
+Kinetic energy goes as momentum squared, so it is four times as large: $4\times150 = 600\ \text{V}$.
+A shorter wavelength is diffracted less, so the rings are smaller. That is why electron microscopes use high voltages: a short wavelength shows fine detail.
+## In under a minute
+Most of the options in this topic die before you calculate. Go through these in order.
+- Which quantity is the question about: how *many* electrons, or how *fast*? Brightness answers the first and frequency the second. That alone settles half of the word questions.
+- Put both energies in electronvolts. Turn a wavelength into an energy with $1240$, and compare it with $\phi$ or with the gaps. Never carry $10^{-19}$ through a sum that can be done with $3.1$ and $2.5$.
+- Is the answer a wavelength? Then turn the order round. The biggest energy has the shortest wavelength.
+- For electrons as waves, use ratios. Four times the voltage, half the wavelength. Nine times, one third. You need no constant at all.
+And check the size. An answer of $300\ \text{eV}$ for visible light, or a work function of $0.05\ \text{eV}$, is a slip with a power of ten.
+### Olympiad corner
+#### A metal ball in the light
+A metal ball with $\phi = 2.5\ \text{eV}$ floats alone in empty space. Light of $4.0\ \text{eV}$ shines on it. Electrons leave, carrying negative charge away. Does this go on for ever?
+Each electron that leaves makes the ball more positive, and a positive ball pulls electrons back. To get away, an electron must now pay $1\ \text{eV}$ for each volt of the ball.
+The fastest have $1.5\ \text{eV}$ to spend. So when the ball has reached $+1.5\ \text{V}$, every electron falls back. The ball stays at $+1.5\ \text{V}$, whatever its size and however bright the light. Brighter light only gets it there sooner. It has become its own stopping voltage. Spacecraft in sunlight charge up in just this way.
+#### How hard does light push?
+De Broglie's rule works for light as well: a photon has momentum $p = \dfrac h\lambda = \dfrac{hf}{c} = \dfrac Ec$. Add up all the photons in a beam of power $P$ that is absorbed. The momentum given each second is the force, so
+$$F = \frac Pc.$$
+A torch with a $3\ \text{W}$ beam pushes back on your hand with $\dfrac{3}{3\times10^8} = 10^{-8}\ \text{N}$. If the light is reflected straight back the force on the mirror is twice that, for the same reason that a ball that bounces pushes harder than one that sticks. The number of photons and the value of $h$ have both gone from the answer.
+>>>
+F: $E = hf = \dfrac{hc}{\lambda}$ :: energy of one photon
+F: $E\,(\text{eV}) = \dfrac{1240}{\lambda\,(\text{nm})}$ :: the same, ready for the head
+F: $hf = \phi + E_{\max},\quad hf_0 = \phi$ :: photoelectric effect and the threshold
+F: $eV_s = E_{\max}$ :: stopping voltage; in eV and volts the numbers are equal
+F: $hf = E_{\text{upper}} - E_{\text{lower}}$ :: photon from a jump between two levels
+F: number of lines $= \dfrac{n(n-1)}{2}$ :: all jumps among $n$ levels
+F: $\lambda = \dfrac hp = \dfrac{h}{\sqrt{2meV}}$ :: de Broglie wavelength; electron through a voltage $V$
+W: Saying that brighter light gives faster electrons. It gives more of them.
+W: Doubling $E_{\max}$ when the frequency is doubled. Double the photon, then take $\phi$ away.
+W: Letting a photon that does not match a gap lift an atom a part of the way. It must match exactly.
+W: Taking the longest arrow for the longest wavelength. Big energy means short wavelength.
+W: Drawing steeper lines for other metals. The gradient is $h$ for all of them.
+W: Counting lines as $n$ or $n-1$. Every pair of levels gives one.
+C: [1] A photon of light with wavelength $496\ \text{nm}$ has an energy of (take $hc = 1240\ \text{eV nm}$) | $0.40\ \text{eV}$ | $4.0\ \text{eV}$ | *$2.5\ \text{eV}$ | $6.2\ \text{eV}$ | $1240/496 = 2.5$. The option $0.40$ is the fraction upside down.
+C: [1] Red light shines on a metal and no electrons come out. The red light is made ten times as bright. Now | *still none come out | ten times as many come out | a few come out, slowly | they come out after a delay | Each photon is as small as before, and one electron takes only one photon.
+C: [1] One electronvolt is | the charge of one electron | *the energy an electron gains from $1\ \text{V}$ | the voltage that frees an electron from a metal | the energy of one photon of visible light | It is an energy, $e\times1\ \text{V} = 1.6\times10^{-19}\ \text{J}$. A visible photon has two or three of them.
+N: [1] Photons of $5.0\ \text{eV}$ fall on a metal with work function $3.2\ \text{eV}$. Find the greatest kinetic energy of the electrons. Give your answer in eV. = 1.8 ~ 0.02
+C: [1] The brightness of ultraviolet light on a metal is doubled, with the same wavelength. Electrons were already coming out. Now there are | as many as before, twice as fast | twice as many, twice as fast | as many as before, just as fast | *twice as many, just as fast | Twice as many photons arrive, so twice as many electrons leave. Each photon is unchanged, so each electron's budget is too.
+C: [2] On a graph of $E_{\max}$ (upwards) against the frequency of the light, the gradient is | *the Planck constant | the work function | the threshold frequency | the charge of the electron | $E_{\max} = hf - \phi$, so the gradient is $h$ for every metal. The work function is the intercept, with a minus sign.
+C: [2] The same graph is drawn for a metal with a larger work function. The new line is | steeper, from the same threshold | less steep, from a higher threshold | parallel, with a lower threshold | *parallel, with a higher threshold | The gradient is $h$ in both cases. A larger $\phi$ needs a higher frequency before anything comes out.
+C: [2] Electrons leave a metal with a greatest kinetic energy of $2.4\times10^{-19}\ \text{J}$. What voltage just stops them all? ($e = 1.6\times10^{-19}\ \text{C}$) | $0.67\ \text{V}$ | $2.4\ \text{V}$ | *$1.5\ \text{V}$ | $3.8\ \text{V}$ | $V_s = E_{\max}/e = 2.4/1.6$. The option $3.8$ multiplies and $0.67$ is upside down.
+N: [2] What is the longest wavelength that frees electrons from a metal with work function $3.1\ \text{eV}$? Take $hc = 1240\ \text{eV nm}$. Give your answer in nm. = 400 ~ 2
+C: [2] A violet laser gives $3.1\ \text{mW}$ at $400\ \text{nm}$. About how many photons leave it each second? ($hc = 1240\ \text{eV nm}$, $1\ \text{eV} = 1.6\times10^{-19}\ \text{J}$) | $2\times10^{15}$ | *$6\times10^{15}$ | $2\times10^{16}$ | $6\times10^{18}$ | One photon has $3.1\ \text{eV}$, so the $3.1$ cancels: $\dfrac{10^{-3}}{1.6\times10^{-19}} = 6\times10^{15}$. The option $10^{18}$ forgets the milli.
+C: [2] Atoms of a gas are lifted to the fifth level. How many different lines can they send out as they fall back to the first, by all routes? | $4$ | $5$ | *$10$ | $20$ | Each pair of the five levels gives one line: $\dfrac{5\times4}{2}$. The option $20$ counts every pair twice.
+C: [2] An atom has levels at $-10$, $-6$, $-3$ and $-1\ \text{eV}$. Which jump gives the longest wavelength? | $-1$ to $-10$ | *$-1$ to $-3$ | $-6$ to $-10$ | $-3$ to $-6$ | The longest wavelength has the smallest energy, and $2\ \text{eV}$ is the smallest gap. The first option gives the shortest.
+C: [2] The atom with levels at $-10$, $-6$, $-3$ and $-1\ \text{eV}$ is in its lowest level. An electron of $8.0\ \text{eV}$ hits it and lifts it to a higher level. The electron can leave with | *$1.0\ \text{eV}$ | $2.0\ \text{eV}$ | $3.0\ \text{eV}$ | $7.0\ \text{eV}$ | The atom takes $4$ or $7\ \text{eV}$, so $4$ or $1$ is left. It cannot take $9$, as the electron does not have it.
+C: [2] The same atom, in its lowest level at $-10\ \text{eV}$, is hit by a *photon* of $8.0\ \text{eV}$. What happens? | it goes up to $-3$, and $1\ \text{eV}$ is left over | it goes up to $-6$, and $4\ \text{eV}$ is left over | its electron is set free | *nothing, as the photon is not absorbed | The gaps from the bottom are $4$, $7$ and $9\ \text{eV}$. A photon cannot give a part of its energy, and $8$ is too little to free the electron.
+C: [2] The voltage that speeds up a beam of electrons is made four times as large. Their de Broglie wavelength becomes | a quarter | *a half | double | four times as long | Four times the kinetic energy means twice the momentum, as $E = p^2/2m$. The option "a quarter" forgets the square root.
+C: [2] An electron and a proton have the same de Broglie wavelength. They must also have the same | speed | kinetic energy | *momentum | mass | $\lambda = h/p$, and nothing else comes in. With equal momentum the light electron is much faster and has more kinetic energy.
+C: [3] Light of frequency $f$ frees electrons of at most $1.0\ \text{eV}$ from a metal. Light of frequency $2f$ frees electrons of at most $3.5\ \text{eV}$. The work function is | *$1.5\ \text{eV}$ | $2.5\ \text{eV}$ | $0.5\ \text{eV}$ | $4.5\ \text{eV}$ | Subtract: the extra $hf$ is $3.5 - 1.0 = 2.5\ \text{eV}$. So $\phi = 2.5 - 1.0$. The option $2.5$ is the photon.
+C: [3] Light of $400\ \text{nm}$ on a metal is replaced by light of $200\ \text{nm}$ with the same power. Every photon is as likely as before to free an electron. The number of electrons each second is | doubled | the same | *halved | four times as large | Each photon now carries twice the energy, so the same power has half as many of them.
+C: [3] White light passes through a cold gas whose atoms have four levels. All the atoms start in the lowest. How many dark lines are there because of these levels? | $1$ | $4$ | $6$ | *$3$ | Only jumps that start from the lowest level can happen, and there are three levels to reach. The option $6$ is for a hot gas that gives out light.
+N: [3] An atom has levels at $-12$, $-8$, $-5$ and $-2\ \text{eV}$ and is in the lowest. Electrons of $9.0\ \text{eV}$ pass through the gas. Each atom is hit once at most before it gives out light. How many different lines can the gas send out? = 3 ~ 0.1
+C: [3] A metal ball with work function $3.5\ \text{eV}$ hangs by a thin insulating thread in a vacuum. Light of photon energy $5.0\ \text{eV}$ shines on it for a long time. Its potential settles at | $+3.5\ \text{V}$ | *$+1.5\ \text{V}$ | $-1.5\ \text{V}$ | $+5.0\ \text{V}$ | It loses electrons, so it becomes positive. It stops when the fastest, with $5.0 - 3.5 = 1.5\ \text{eV}$, are pulled back.
+N: [3] For a metal, $E_{\max}$ is $0.5\ \text{eV}$ at $6.0\times10^{14}\ \text{Hz}$ and $2.1\ \text{eV}$ at $10.0\times10^{14}\ \text{Hz}$. Find the threshold frequency. Give your answer in units of $10^{14}$ Hz. = 4.75 ~ 0.03
+C: [3] Electrons pass through a thin layer of graphite and make rings on a screen. Which change makes the rings larger? | more electrons each second | a higher voltage | *a lower voltage | replacing the electrons by faster ones | Wider rings need a longer wavelength, so a smaller momentum. The second and the last change shorten it, and the first only makes the rings brighter.
+C: [3] The levels of hydrogen are at $-13.6$, $-3.4$, $-1.5\ \text{eV}$ and on towards $0$. Which photon can be absorbed by a hydrogen atom in its lowest level? | $3.4\ \text{eV}$ | $1.9\ \text{eV}$ | $11.0\ \text{eV}$ | *$10.2\ \text{eV}$ | It must match a gap from the bottom: $13.6 - 3.4 = 10.2$. The option $1.9$ is the gap from the second level to the third.
+X: [2] Light with three times the threshold frequency falls on a metal with work function $W$. What is the greatest kinetic energy of the electrons? (in W) = 2*W
+X: [3] A particle of mass $m$ and charge $q$ starts from rest and goes through a potential difference $V$. Write its de Broglie wavelength. (in h,m,q,V) = h/sqrt(2*m*q*V)
+Q: [4] A plastic star glows in the dark after one second of weak violet light. An hour of bright red light does not make it glow. Explain why, in terms of photons.
++ light arrives in photons, each with energy hf :: photon|packet|hf
++ violet light has a higher frequency, so each violet photon has more energy than a red one :: higher frequency|shorter wavelength|more energy
++ one photon gives its energy to one electron, and electrons cannot save up energy from several photons :: one photon|one electron|one to one|save|add up|club together
++ a red photon has less than the energy needed, and brighter red light only means more photons of the same energy :: less than|not enough|too little|more photons|number of photons
+A: Light delivers its energy in photons of energy $hf$. Violet light has a higher frequency than red, so each violet photon carries more energy. In the plastic, an electron needs a certain least energy to be lifted to a higher level, and it takes that energy from a single photon. It cannot save up the energy of several. One violet photon is enough. One red photon is not. Brighter red light, or a longer time, only brings more photons, each of them still too small.
+Q: [5] An atom has levels at $-9.0$, $-5.0$ and $-2.5\ \text{eV}$. Take $hc = 1240\ \text{eV nm}$. (a) How many lines can it send out? (b) Find the energies of these photons. (c) Find the wavelength of the one line that can be seen, and explain how you know that the others cannot.
++ (a) three lines, one for each pair of levels :: three|3
++ (b) 4.0 eV and 6.5 eV, from the jumps to the lowest level :: 4.0|6.5
++ (b) 2.5 eV, from the top level to the middle one :: 2.5
++ (c) the 2.5 eV line has wavelength 1240/2.5 = 496 nm :: 496|500 nm
++ (c) the others have more than about 3.1 eV, or wavelengths shorter than 400 nm, so they are ultraviolet :: ultraviolet|UV|shorter than 400|more than 3.1|310|191
+A: (a) Three levels have three pairs, so there are three lines. (b) The jumps give $-2.5 - (-9.0) = 6.5\ \text{eV}$, $-5.0 - (-9.0) = 4.0\ \text{eV}$ and $-2.5 - (-5.0) = 2.5\ \text{eV}$. (c) $\lambda = \dfrac{1240}{2.5} = 496\ \text{nm}$, which is blue-green. The other two are at $\dfrac{1240}{4.0} = 310\ \text{nm}$ and $\dfrac{1240}{6.5} = 191\ \text{nm}$. Both are shorter than $400\ \text{nm}$, so they are ultraviolet and cannot be seen.
