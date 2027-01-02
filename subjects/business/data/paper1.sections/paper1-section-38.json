@@ -561,7 +561,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Coral Bay Resorts Ltd's profit growth and profit per hotel are calculated.",
-        "model_answer": "Percentage change in profit compares the rise with the original profit figure [k]. Coral Bay's profit rose from £900,000 to £1,080,000 [app]. That is a 20% rise, giving 20% more profit to reinvest or reward owners [an].\n\nProfit per hotel shows the average annual profit earned by each property [k]. The company runs two hotels in Mombasa [app]. Each hotel earns about £540,000, so one weak property could drag group profit down [an].",
+        "model_answer": "Percentage change in profit compares the rise with the original profit figure [k]. Coral Bay's profit rose from £900,000 to £1,080,000 [app]. That is a 20% rise, giving 20% more profit to reinvest or reward owners [an].\n\nProfit per hotel shows the average annual profit earned by each property [k]. Coral Bay's £1,080,000 profit spread across its two Mombasa hotels gives about £540,000 per hotel, so one weak property could drag group profit down [app]. Each hotel earns about £540,000, so one weak property could drag group profit down [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Percentage change in profit compares the rise with the original profit figure",
@@ -660,10 +660,10 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two benefits of specialisation for Redclay Roof Tiles.",
-        "model_answer": "Point one: [k] Repeated tasks build skill. [app] Workers who only mould tiles make fewer faults, protecting £52,000 of sales.\n\nPoint two: [k] No time is lost switching jobs. [app] With 20 workers, eight moulding and twelve firing and packing, output and the £37,000 added value could rise.",
+        "model_answer": "Point one: [k] Specialisation raises workers' skill and productivity on their one task. [app] Workers who only mould tiles make fewer faults, protecting £52,000 of sales.\n\nPoint two: [k] No time is lost switching jobs. [app] With 20 workers, eight moulding and twelve firing and packing, output and the £37,000 added value could rise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repeated tasks build skill",
+            "Specialisation raises workers' skill and productivity on their one task",
             "No time is lost switching jobs"
           ],
           "application_max_2": [
@@ -1215,7 +1215,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Gilded Threads Fashion Ltd should prioritise market-share growth over stakeholder demands. Do you think managers should focus on growth? Justify your answer.",
-        "model_answer": "For: [k] Growth can raise revenue and jobs. [app] Moving from 8% to 12% could lift the £2.5 million revenue and secure 80 jobs. [an] A bigger share supports long-term stability.\n\nAgainst: [k] Ignoring stakeholders damages quality. [app] Suppliers want faster payment and workers want training in Porto. [an] Poor supply and skills could harm clothing quality.\n\nConclusion: [eval] Grow without squeezing suppliers. [eval] A bigger share is worthless if quality and supply collapse.",
+        "model_answer": "For: [k] Growth can raise revenue and jobs. [app] Moving from 8% to 12% could lift the £2.5 million revenue and secure 80 jobs. [an] A bigger share supports long-term stability.\n\nAgainst: [k] Ignoring stakeholders damages quality. [app] At Gilded Threads, suppliers are already asking for faster payment and workers want more training, so ignoring them while chasing 12% market share could disrupt clothing quality. [an] Poor supply and skills could harm clothing quality.\n\nConclusion: [eval] Grow without squeezing suppliers. [eval] A bigger share is worthless if quality and supply collapse.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Growth can raise revenue and jobs",
@@ -1943,7 +1943,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the single glazer could limit Cinder and Clay Pottery's output.",
-        "model_answer": "A bottleneck occurs when one stage limits total production [k]. Nine potters shape bowls, but one worker glazes all of them [app]. However fast shaping happens, output cannot exceed what the single glazer finishes, leaving potters' work waiting [an].\n\nDependence on one worker creates risk if they are ill or leave [k]. The workshop sells £22,000 of bowls a month and buys clay and glaze for £6,000 [app]. A day's absence would halt finishing and cut that month's sales, so training backup glazers protects revenue [an].",
+        "model_answer": "A bottleneck occurs when one stage limits total production [k]. At Cinder and Clay, nine potters shape bowls but only one glazes them all, so the glazing stage caps output no matter how fast shaping goes [app]. However fast shaping happens, output cannot exceed what the single glazer finishes, leaving potters' work waiting [an].\n\nDependence on one worker creates risk if they are ill or leave [k]. If the single glazer is ill, Cinder and Clay's £22,000 monthly bowl sales could stop because no one else can finish the glazing [app]. A day's absence would halt finishing and cut that month's sales, so training backup glazers protects revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A bottleneck limits total production",
@@ -2068,7 +2068,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why selling raw wool may leave Highland Wool Growers' 60 farmers exposed to price swings.",
-        "model_answer": "Primary producers sell commodities whose world prices fluctuate [k]. It is owned by 60 sheep farmers selling raw wool worth £2,200,000 a year [app]. When wool prices fall, farmer incomes drop directly because there is no processing margin to cushion them [an].\n\nUnprocessed goods carry little added value, leaving thin margins [k]. Members are considering a spinning mill that would turn wool into yarn [app]. Spinning could reduce price exposure, though borrowing for a mill adds fixed costs that must be covered even in poor seasons [an].",
+        "model_answer": "Primary producers sell commodities whose world prices fluctuate [k]. Highland Wool Growers' 60 farmers depend on selling raw wool worth £2,200,000 a year, so a fall in the world wool price hits their incomes directly [app]. When wool prices fall, farmer incomes drop directly because there is no processing margin to cushion them [an].\n\nUnprocessed goods carry little added value, leaving thin margins [k]. Building the proposed spinning mill would turn the farmers' raw wool into yarn, adding processing value that could cushion them against raw wool price swings [app]. Spinning could reduce price exposure, though borrowing for a mill adds fixed costs that must be covered even in poor seasons [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Primary commodity prices fluctuate on world markets",
@@ -4635,7 +4635,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why turnover and staff numbers may give different views of Rosewood Paper Ltd's size.",
-        "model_answer": "[k] Business size can be measured by revenue, staff or assets. [app] Rosewood has 60 staff and £4,600,000 turnover. [an] Turnover suggests a substantial business while 60 staff suggests a small firm, so the measure matters.\n\n[k] Capital-intensive firms generate high sales with relatively few employees. [app] Rosewood uses two machines and 60 staff to earn £4,600,000, and plans to add a third machine to supply schools in nearby countries next year. [an] Paper-making relies on machinery, so employee count understates its scale against a labour-intensive firm with similar sales.",
+        "model_answer": "[k] Business size can be measured by revenue, staff or assets. [app] Rosewood's £4,600,000 turnover from only 60 staff gives conflicting views of its scale, since the revenue suggests a much larger firm than the headcount does. [an] Turnover suggests a substantial business while 60 staff suggests a small firm, so the measure matters.\n\n[k] Capital-intensive firms generate high sales with relatively few employees. [app] Rosewood uses two machines and 60 staff to earn £4,600,000, so each employee supports high sales through capital equipment, and a third machine to supply schools in nearby countries would raise output without needing many extra staff. [an] Paper-making relies on machinery, so employee count understates its scale against a labour-intensive firm with similar sales.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Business size can be measured several ways",
@@ -4758,7 +4758,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why a competitor might want to buy Crestline Security.",
-        "model_answer": "Acquisitions give immediate access to contracts and trained staff [k]. Crestline has 40 guards and £2,400,000 of annual revenue in Birmingham [app]. The buyer would instantly gain a workforce and customer base, avoiding the cost of recruiting and building its own [an].\n\nEstablished service firms carry reputation and local knowledge that are hard to copy [k]. The owner has unlimited liability and wants to form a private limited company [app]. Guards loyal to the original owner may leave after a sale, so the buyer must work to retain them [an].",
+        "model_answer": "Acquisitions give immediate access to contracts and trained staff [k]. Buying Crestline would give the competitor its 40 trained guards and £2,400,000 of Birmingham revenue immediately, avoiding the cost of building a comparable workforce and customer base [app]. The buyer would instantly gain a workforce and customer base, avoiding the cost of recruiting and building its own [an].\n\nEstablished service firms carry reputation and local knowledge that are hard to copy [k]. Crestline's reputation and local knowledge in Birmingham come from its existing owner and 40 guards, so a buyer would need to keep them to preserve the £2,400,000 revenue [app]. Guards loyal to the original owner may leave after a sale, so the buyer must work to retain them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Acquisitions buy contracts and trained staff",
@@ -6102,7 +6102,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how increasing student numbers could affect the quality of Crestview College's vocational courses.",
-        "model_answer": "Growing enrolment raises the workload on existing lecturers [k]. Crestview has 1,200 students, 70 lecturers and revenue of £3,400,000 [app]. Enrolling more students without extra staff raises the student-to-lecturer ratio, making it harder to give each learner feedback [an].\n\nResources such as equipment and classrooms limit course quality [k]. Its objective is to grow student numbers while parents want lower fees [app]. Trying to expand on tight fees may starve workshops of resources, weakening the practical quality of vocational training [an].",
+        "model_answer": "Growing enrolment raises the workload on existing lecturers [k]. Crestview already teaches 1,200 students with 70 lecturers, so adding more students would increase each lecturer's workload without extra staff [app]. Enrolling more students without extra staff raises the student-to-lecturer ratio, making it harder to give each learner feedback [an].\n\nResources such as equipment and classrooms limit course quality [k]. Crestview's plan to grow student numbers while parents want lower fees could force it to expand without enough equipment or classroom resources [app]. Trying to expand on tight fees may starve workshops of resources, weakening the practical quality of vocational training [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Enrolment growth raises lecturer workload",
@@ -6711,7 +6711,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Silver Sands' 90 staff may value training opportunities.",
-        "model_answer": "Training develops skills and improves career prospects [k]. Ninety staff want training at a firm seeking profit maximisation from two seaside hotels [app]. Training could raise service quality and reduce turnover, helping the £1,600,000 profit target [an].\n\nLack of training can cause frustration and lower productivity [k]. The local community wants more jobs at the resorts [app]. If training is withheld to keep costs low, staff motivation and guest satisfaction may fall, hurting repeat bookings [an].",
+        "model_answer": "Training develops skills and improves career prospects [k]. Silver Sands' 90 staff want training, and developing their skills could improve service at its two seaside hotels and support the £1,600,000 profit target [app]. Training could raise service quality and reduce turnover, helping the £1,600,000 profit target [an].\n\nLack of training can cause frustration and lower productivity [k]. If Silver Sands withholds training to keep costs low, its 90 staff may become frustrated and less productive, harming guest service at the two resorts [app]. If training is withheld to keep costs low, staff motivation and guest satisfaction may fall, hurting repeat bookings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Training develops skills and motivation",
@@ -7938,7 +7938,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Cedarview Golf Club could raise revenue without increasing membership fees.",
-        "model_answer": "Businesses can earn non-fee income from shop sales, events, and sponsorship [k]. It has 800 members and £4,400,000 of revenue with a profit maximisation objective [app]. Selling equipment, food, or event tickets on site could add income without raising the fee that members oppose [an].\n\nAttracting visitors or new members can spread fixed costs [k]. The council wants less water use while members want lower fees [app]. Growing visitor play could fund drought-resistant grass, though overcrowding may upset members and raise maintenance costs [an].",
+        "model_answer": "Businesses can earn non-fee income from shop sales, events, and sponsorship [k]. Cedarview has 800 members and £4,400,000 of revenue, so selling golf equipment, food or event tickets to those members could add income without raising their fees [app]. Selling equipment, food, or event tickets on site could add income without raising the fee that members oppose [an].\n\nAttracting visitors or new members can spread fixed costs [k]. With the council wanting less water use and members opposing higher fees, attracting visitor play could pay for drought-resistant grass without raising member fees [app]. Growing visitor play could fund drought-resistant grass, though overcrowding may upset members and raise maintenance costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Non-fee income diversifies revenue",
@@ -8434,7 +8434,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the 6% franchise fee affects Sunseeker Travel's finances.",
-        "model_answer": "A royalty fee is a sales-based expense that reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales, equal to £108,000 [app]. That leaves less income after 20 staff and costs, reducing reinvestment funds [an].\n\nBecause the fee is a percentage of sales, it falls when sales fall [k]. The 6% fee takes £6 from every £100 of sales during the four years left [app]. A weaker season lowers the fee bill but cuts revenue much more, so the owner still bears most lost income [an].",
+        "model_answer": "A royalty fee is a sales-based expense that reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales, equal to £108,000 [app]. That leaves less income after 20 staff and costs, reducing reinvestment funds [an].\n\nBecause the fee is a percentage of sales, it falls automatically when demand falls [k]. The 6% fee takes £6 from every £100 of sales during the four years left [app]. A weaker season lowers the fee in proportion to lost sales, so it cushions rather than amplifies the fall in profit, although the owner still bears most of each lost sale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A royalty fee is a regular expense based on sales, reducing retained profit",
@@ -8446,7 +8446,7 @@
           ],
           "analysis_max_2": [
             "The payment leaves less income after 20 staff and costs for reinvestment",
-            "A weaker season lowers the fee bill but cuts revenue much more"
+            "A weaker season lowers the fee in proportion to lost sales, cushioning rather than amplifying the fall in profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8560,19 +8560,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems Lumen Cinema Group Ltd might face from offering cheaper tickets to customers.",
-        "model_answer": "Cutting ticket prices lowers the revenue earned from each cinema admission [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Unless many more seats are sold, lower prices reduce total ticket income [an].\n\nDiscounting can also put pressure on staffing budgets and worsen relations with employees [k]. Lumen employs 70 staff who want steadier hours while managers pursue growth [app]. Managers may cut shifts or offer less predictable rotas to protect profit, making it harder to retain and motivate staff [an].",
+        "model_answer": "Cutting ticket prices lowers the revenue earned from each cinema admission [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Unless many more seats are sold, lower prices reduce total ticket income [an].\n\nDiscounting can damage the cinemas' image and make full-price tickets harder to sell later [k]. Lumen's three cinemas rely on £5.6 million of revenue, and once customers expect cheaper tickets they may resist paying the normal price [app]. This could reduce revenue long after the discount ends and work against the growth objective [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Cutting ticket prices lowers revenue per cinema admission",
-            "Discounting can put pressure on staffing budgets and employee relations"
+            "Discounting can damage the cinemas' image and make full-price tickets harder to sell"
           ],
           "application_max_2": [
             "Three cinemas with £5.6 million revenue while customers want cheaper tickets",
-            "70 staff who want steadier hours while managers pursue growth"
+            "Three cinemas rely on £5.6 million of revenue from ticket sales"
           ],
           "analysis_max_2": [
             "Unless many more seats are sold, lower prices reduce total ticket income",
-            "Managers may cut shifts or rotas, making it harder to retain and motivate staff"
+            "Customers who expect cheaper tickets may resist full prices, reducing revenue against the growth objective"
           ]
         },
         "qwen_marking_keys": {
@@ -9404,7 +9404,7 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two benefits of opening a city shop for Highland Woollen Mills Ltd.",
-        "model_answer": "Point one: Direct selling captures the retail margin [k]. A shop in Edinburgh would sell tweed goods directly to visitors and residents [app].\n\nPoint two: New customers give steadier demand [k]. City shoppers would add to the £5.8 million sales and use the 45 staff more fully [app].",
+        "model_answer": "Point one: Direct selling captures the retail margin [k]. Opening a shop in Edinburgh would let Highland Woollen Mills sell tweed directly to visitors and residents and keep the retail margin that clothing makers currently capture [app].\n\nPoint two: New customers give steadier demand [k]. City shoppers would add to the £5.8 million sales and use the 45 staff more fully [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Direct selling captures the retail margin",
@@ -9808,7 +9808,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how marketing could support Orchard Valley Juices' product quality objective.",
-        "model_answer": "Marketing communicates quality features to buyers [k]. Orchard Valley bottles 800,000 bottles of natural fruit juice a year and earns £6,400,000 [app]. Promoting natural ingredients and quality could raise repeat purchases and allow a higher price per bottle [an].\n\nQuality claims must be matched by the product or reputation suffers [k]. Suppliers want higher prices for fruit while shareholders want lower costs [app]. Cutting fruit quality to save money would clash with the quality message, so marketing spend must support genuine product standards [an].",
+        "model_answer": "Marketing communicates quality features to buyers [k]. Promoting the natural ingredients in Orchard Valley's 800,000 bottles could support its £6,400,000 revenue by raising repeat purchases and supporting a higher price [app]. Promoting natural ingredients and quality could raise repeat purchases and allow a higher price per bottle [an].\n\nQuality claims must be matched by the product or reputation suffers [k]. At Orchard Valley, suppliers want higher fruit prices while shareholders want lower costs, so any quality claim must be backed by real fruit rather than cheaper concentrate [app]. Cutting fruit quality to save money would clash with the quality message, so marketing spend must support genuine product standards [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Marketing communicates quality features to buyers",
@@ -9838,7 +9838,7 @@
         "part": "d",
         "mark_value": 8,
         "question_text": "Consider whether Orchard Valley Juices Ltd should pay more for fruit. Do you think managers should go ahead? Justify your answer.",
-        "model_answer": "For: Better fruit supports the quality objective [k]. At £8 per bottle, fairer prices could protect the 800,000 bottles and the natural juice image [app]. Quality keeps customers loyal to the £6.4 million brand [an].\n\nAgainst: Higher fruit prices raise costs [k]. Shareholders in Valencia want lower costs, and concentrate is cheaper [app]. Extra costs would reduce profit from the 800,000 bottles [an].\n\nConclusion: Managers should pay more for fruit [eval]. The stated objective is product quality, so protecting natural juice matters more than short-term cost savings [eval].",
+        "model_answer": "For: Better fruit supports the quality objective [k]. At £8 per bottle, fairer prices could protect the 800,000 bottles and the natural juice image [app]. Quality keeps customers loyal to the £6.4 million brand [an].\n\nAgainst: Higher fruit prices raise costs [k]. Orchard Valley's shareholders want lower costs and concentrate is cheaper, so paying more for fruit would reduce the profit left from its 800,000 bottles [app]. Extra costs would reduce profit from the 800,000 bottles [an].\n\nConclusion: Managers should pay more for fruit [eval]. The stated objective is product quality, so protecting natural juice matters more than short-term cost savings [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Better fruit supports the quality objective",
@@ -10181,7 +10181,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how selling online complements Larkspur Garden Centres' physical stores.",
-        "model_answer": "Multichannel retail reaches customers beyond store locations [k]. Larkspur runs three centres with 70 staff and earns £7,400,000 [app]. Selling online across the province lets customers outside Ottawa buy plants, using existing stock and staff more fully [an].\n\nOnline orders bring delivery and handling costs that stores do not face [k]. It sells online to customers across the province while considering a fourth centre [app]. Delivery expenses and damaged plants can erode margins, so online growth must be managed alongside store service [an].",
+        "model_answer": "Multichannel retail reaches customers beyond store locations [k]. Larkspur already has three garden centres and 70 staff, so selling online lets customers outside Ottawa buy from that existing stock and team [app]. Selling online across the province lets customers outside Ottawa buy plants, using existing stock and staff more fully [an].\n\nOnline orders bring delivery and handling costs that stores do not face [k]. Selling online across the province brings delivery and damage costs that Larkspur's three stores do not face, so online growth must be priced to protect margins [app]. Delivery expenses and damaged plants can erode margins, so online growth must be managed alongside store service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Multichannel retail reaches beyond store locations",
@@ -10803,7 +10803,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how buying a second assembly line could affect Porto Bicycle Works' 95 staff.",
-        "model_answer": "New machinery can raise output per employee by speeding repetitive assembly work [k]. Porto employs 95 staff and revenue rose from £4,000,000 to £5,000,000 [app]. With the same team producing more bicycles, unit labour costs fall and the firm can meet demand without hiring many more workers [an].\n\nAutomation also changes skill requirements and can threaten job security [k]. Directors want the second assembly line to meet demand [app]. Some assembly roles may shrink while maintenance and quality jobs grow, so staff need retraining to avoid displacement [an].",
+        "model_answer": "New machinery can raise output per employee by speeding repetitive assembly work [k]. Porto's 95 staff already raised revenue from £4,000,000 to £5,000,000, so a second assembly line could lift output per employee without hiring many more workers [app]. With the same team producing more bicycles, unit labour costs fall and the firm can meet demand without hiring many more workers [an].\n\nAutomation also changes skill requirements and can threaten job security [k]. Buying the second line to meet demand would change some of Porto's 95 assembly roles, so retraining staff for maintenance and quality jobs would help avoid displacement [app]. Some assembly roles may shrink while maintenance and quality jobs grow, so staff need retraining to avoid displacement [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Machinery raises output per employee",
@@ -11675,7 +11675,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why prompt payment to suppliers matters to Danube Foods Ltd.",
-        "model_answer": "Suppliers may refuse credit or prioritise buyers who pay on time [k]. Danube Foods makes packaged meals and its suppliers want prompt payment [app]. Late payment could delay ingredient deliveries and interrupt production [an].\n\nPrompt payment can secure reliable supply and better terms for a food producer [k]. Danube's suppliers want prompt payment while 80 workers want higher pay [app]. Paying on time helps ingredients arrive consistently so customer satisfaction is maintained [an].",
+        "model_answer": "Suppliers may refuse credit or prioritise buyers who pay on time [k]. Danube Foods relies on ingredient suppliers for its packaged meals, and those suppliers are asking for prompt payment, so late payment could delay deliveries and interrupt production [app]. Late payment could delay ingredient deliveries and interrupt production [an].\n\nPrompt payment can secure reliable supply and better terms for a food producer [k]. Paying Danube's suppliers promptly could secure reliable ingredients for its packaged meals while the firm balances 80 workers' pay demands and shareholder dividends [app]. Paying on time helps ingredients arrive consistently so customer satisfaction is maintained [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Suppliers may refuse credit or prioritise buyers who pay on time",
@@ -12047,7 +12047,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Rift Valley Dairy could assess demand before investing in a third plant.",
-        "model_answer": "Market research and sales data reduce investment risk [k]. Rift Valley runs two plants with 180 staff and £13,000,000 of revenue [app]. If current plants run near full capacity and shops keep reordering, demand likely justifies extra space [an].\n\nForecasting cash flows helps test whether an investment pays back [k]. Directors want a third plant to serve more shops [app]. Written orders or firm contracts from those shops would justify borrowing or spending, whereas vague interest risks an underused plant [an].",
+        "model_answer": "Market research and sales data reduce investment risk [k]. Rift Valley's two plants and 180 staff already generate £13,000,000 of revenue, so checking whether they are near full capacity would show if a third plant is needed [app]. If current plants run near full capacity and shops keep reordering, demand likely justifies extra space [an].\n\nForecasting cash flows helps test whether an investment pays back [k]. The directors want a third plant to serve more shops, so written orders or firm contracts from those shops would show whether the £13,000,000 business can justify the investment [app]. Written orders or firm contracts from those shops would justify borrowing or spending, whereas vague interest risks an underused plant [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Market research and capacity data reduce investment risk",

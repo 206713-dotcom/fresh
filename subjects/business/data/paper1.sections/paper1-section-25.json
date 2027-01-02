@@ -1320,7 +1320,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why quality assurance matters to Peveril Toys Ltd's independent toy shop customers.",
-        "model_answer": "Quality assurance prevents defective goods reaching customers by checking every stage [k]. Peveril Toys Ltd had a batch fail a safety test because its paint contained too much lead [app]. Catching such faults earlier would stop toys reaching shops and protect orders [an].\n\nConsistent quality builds retailer trust and repeat orders [k]. One retailer is threatening to cancel orders after the failed safety test [app]. Losing that shop would cut sales across the 29,500 toys made each year [an].",
+        "model_answer": "Quality assurance prevents defective goods reaching customers by checking every stage [k]. Peveril's wooden toys failed a safety test because of lead in the paint, showing that without quality assurance defective toys could reach its independent shop customers [app]. Catching such faults earlier would stop toys reaching shops and protect orders [an].\n\nConsistent quality builds retailer trust and repeat orders [k]. Because one retailer is threatening to cancel orders after the lead-paint failure, Peveril risks losing a shop and cutting sales across its 29,500 toys [app]. Losing that shop would cut sales across the 29,500 toys made each year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Quality assurance prevents defective goods reaching customers by checking every stage",
@@ -6249,7 +6249,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Pellow Marine Ltd's fixed costs affect its annual profit.",
-        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nFixed costs are paid even when output falls, and a CAD system would raise them further [k]. Pellow makes 620 hulls a year while the proposed system costs £150,000 [app]. Unless it cuts hand-drawing errors or raises output, the extra cost will cut the £420,000 profit [an].",
+        "model_answer": "Pellow's annual profit is what remains after the £3,500 contribution from each of its 620 glass-fibre hulls covers the £1,750,000 fixed cost base [k]. Its £9,600 selling price less £6,100 variable cost leaves £3,500 per hull, giving £2,170,000 total contribution [app]. Deducting £1,750,000 of fixed costs leaves £420,000 annual profit [an].\n\nBecause the £1,750,000 fixed costs do not change with output, every lost hull cuts profit by the full £3,500 contribution [k]. At 620 hulls a year, Pellow is earning £420,000 above its fixed costs, while the proposed CAD system would add £150,000 to that fixed cost base [app]. Any fall in yacht orders would remove £3,500 per hull and could quickly erase the £420,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Profit depends on the contribution from each hull covering the fixed cost base",

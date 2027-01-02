@@ -6408,7 +6408,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Velvet Vinyl Records connects businesses in different economic sectors.",
-        "model_answer": "The secondary sector manufactures goods, while the tertiary sector sells services to final customers [k]. Velvet Vinyl presses 30,000 vinyl records a year at £18 each for £540,000 revenue [app]. Its pressing plant converts recycled PVC into records that shops and collectors buy [an].\n\nA supplier in an earlier sector provides the raw material that the secondary producer transforms [k]. Velvet Vinyl buys recycled PVC from a processing firm before pressing records in Berlin [app]. Any interruption to that supply would limit record output and reduce £540,000 revenue [an].",
+        "model_answer": "The secondary sector manufactures goods, while the tertiary sector sells services to final customers [k]. Velvet Vinyl's pressing plant manufactures 30,000 vinyl records a year in the secondary sector, while the shops and collectors that buy them at £18 operate in the tertiary sector [app]. Its pressing plant converts recycled PVC into records that shops and collectors buy [an].\n\nA supplier in an earlier sector provides the raw material that the secondary producer transforms [k]. Velvet Vinyl's recycled PVC comes from a processing firm, so any interruption at that supplier would limit the Berlin plant's output of 30,000 records and its £540,000 revenue [app]. Any interruption to that supply would limit record output and reduce £540,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "The secondary sector manufactures goods while the tertiary sector sells services to customers",

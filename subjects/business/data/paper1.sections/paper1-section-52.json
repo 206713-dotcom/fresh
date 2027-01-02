@@ -1210,19 +1210,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
-        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nThe £640,000 fixed costs stay unchanged whatever number of pairs is made [k]. Across 20,000 pairs, those fixed costs add £32 to the cost of each pair [app]. A fall in output would leave the same fixed costs on fewer pairs, cutting the £160,000 profit sharply [an].",
+        "model_answer": "Porto's 20,000 pairs each earn £40 contribution, giving £800,000 [k]. The £85 price less £45 variable cost leaves £40 per pair [app]. After the £640,000 fixed costs, current annual profit is £160,000 [an].\n\nThe £640,000 fixed cost base means Porto must sell 16,000 pairs at £40 contribution to break even [k]. Current output of 20,000 pairs is only 4,000 above that level [app]. A fall of 4,000 pairs would remove £160,000 contribution and take annual profit to nil [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Porto earns £40 contribution from each of its 20,000 pairs, giving £800,000 before fixed costs",
-            "The £640,000 fixed costs stay unchanged whatever number of pairs is made"
+            "The £640,000 fixed costs require 16,000 pairs at £40 contribution to break even"
           ],
           "application_max_2": [
             "20,000 pairs at £85 with £45 variable cost and £640,000 fixed costs",
-            "Across 20,000 pairs, fixed costs add £32 to the cost of each pair"
+            "20,000 pairs sit 4,000 above the 16,000-pair break-even"
           ],
           "analysis_max_2": [
             "The remaining annual profit is £160,000",
-            "A fall in output would leave the same fixed costs on fewer pairs and cut the £160,000 profit"
+            "A fall of 4,000 pairs would remove £160,000 contribution and take annual profit to nil"
           ]
         },
         "qwen_marking_keys": {
@@ -1340,7 +1340,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Surabaya Seafood Ltd's temperature failures threaten its European contract.",
-        "model_answer": "Cold-chain control keeps frozen prawns safe and within buyer standards [k]. Surabaya packs 30,000 boxes a month, yet 4% exceed the safe temperature limit [app]. That is 1,200 boxes monthly at risk of spoilage, rejection and wasted export value [an].\n\nOverseas buyers impose strict quality conditions on food exporters [k]. Surabaya's European buyer has threatened to cancel its contract unless quality improves [app]. Losing that buyer would reduce export orders sharply and damage the firm's reputation with other importers [an].",
+        "model_answer": "Cold-chain control keeps frozen prawns safe and within buyer standards [k]. Surabaya packs 30,000 boxes a month and 4% exceed the safe temperature limit, so the European buyer's cold-chain standards are being breached [app]. That is 1,200 boxes monthly at risk of spoilage, rejection and wasted export value [an].\n\nOverseas buyers impose strict quality conditions on food exporters [k]. Surabaya's European buyer has threatened to cancel its contract unless quality improves, so losing it would sharply cut export orders and damage reputation with other importers [app]. Losing that buyer would reduce export orders sharply and damage the firm's reputation with other importers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Cold-chain control keeps frozen prawns safe and within buyer standards",

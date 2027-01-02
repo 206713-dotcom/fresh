@@ -7237,7 +7237,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Fairlop Hardware Ltd's acid test ratio is lower than its current ratio.",
-        "model_answer": "The current ratio includes stock, while the acid test excludes it [k]. Fairlop Hardware Ltd holds £96,000 of current assets, including £58,000 of stock, against £64,000 owed [app]. The current ratio is 1.5 but the acid test falls to 0.59 [an].\n\nStock cannot always be turned into cash quickly, so the acid test leaves it out [k]. The two DIY shops hold little cash because customers pay by card [app]. Short-term debts therefore depend on selling hardware, not on cash on hand [an].",
+        "model_answer": "The current ratio includes stock, while the acid test excludes it [k]. Fairlop Hardware Ltd holds £96,000 of current assets, including £58,000 of stock, against £64,000 owed [app]. The current ratio is 1.5 but the acid test falls to 0.59 [an].\n\nStock cannot always be turned into cash quickly, so the acid test leaves it out [k]. Fairlop's two DIY shops hold little cash because customers pay by card, so its acid test ratio of 0.59 falls below its current ratio of 1.5 once £58,000 of stock is excluded [app]. Short-term debts therefore depend on selling hardware, not on cash on hand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "The current ratio includes stock, while the acid test excludes it",
@@ -9370,15 +9370,15 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Outline two advantages for Sablefern Interiors of using hire purchase rather than paying £36,000 cash.",
-        "model_answer": "Point one: Only a £9,000 deposit is needed at the start [k], so cash is kept while customers take 30 days to pay [app].\n\nPoint two: The machine can be used immediately [k], so the 24 payments of £1,250 can be met from income from office fitting jobs [app].",
+        "model_answer": "Point one: Only a £9,000 deposit is needed at the start [k], so cash is kept while customers take 30 days to pay [app].\n\nPoint two: Hire purchase gives immediate use of the cutting machine [k], so Sablefern can complete more office fitting work and generate revenue from day one instead of waiting to save £36,000 [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Hire purchase requires only a deposit initially, preserving cash.",
-            "The asset can be used while its cost is spread over instalments."
+            "Hire purchase gives immediate use of the machine without waiting to save the full cash price."
           ],
           "application_max_2": [
             "Sablefern Interiors pays £9,000 upfront instead of the £36,000 cash price.",
-            "Customers pay 30 days after installation, but the machine earns revenue from day one."
+            "The cutting machine earns revenue from day one instead of waiting to save £36,000."
           ]
         },
         "qwen_marking_keys": {
