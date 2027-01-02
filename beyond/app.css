@@ -530,7 +530,7 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .vt-tip h3 { font: 400 2.2em/1.15 var(--display); margin: 0 0 .5em; color: var(--text); }
 .vt-wrong { margin: 0 0 .6em; font-size: 1.45em; color: var(--text); }
 .vt-wrong span { transition: color .3s; text-decoration-line: none; text-decoration-color: #ff8a7a; text-decoration-thickness: .14em; }
-.vt-wrong span.is-struck { text-decoration-line: line-through; color: var(--text-3); }
+.vt-wrong span.is-struck { text-decoration-line: line-through; color: var(--text-3); } .vt-wrong .is-struck .katex { background: linear-gradient(#ff8a7a, #ff8a7a) center / 100% .12em no-repeat; }
 .vt-tipp { margin: 0; font-size: 1.5em; line-height: 1.45; color: var(--text); max-width: 34em; }
 .vt-tbl table { border-collapse: collapse; font-size: 1.25em; width: 100%; }
 .vt-tbl th, .vt-tbl td { text-align: left; padding: .38em .7em; border-bottom: 1px solid rgba(228, 238, 178, .16); vertical-align: top; }
@@ -587,6 +587,7 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .vl-side button small { color: var(--text-3); font-variant-numeric: tabular-nums; } .vl-side button:hover, .vl-side button.is-on { background: var(--line-2); color: var(--lime); }
 .vl-meta { font: 500 14px var(--ui) !important; color: var(--text-3) !important; letter-spacing: .02em; }
 .vl-th { margin: 18px 0 10px; font: 400 20px var(--display); color: var(--text-2); }
+.vt-tbl th .katex { text-transform: none; }
 .vl-card { grid-template-columns: 44px 1fr; }
 .vl-course { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; } .vl-course summary { display: flex; align-items: baseline; gap: 14px; cursor: pointer; min-height: 44px; list-style: none; } .vl-course summary::-webkit-details-marker { display: none; } .vl-course summary h2 { margin: 0; font-size: 26px; } .vl-course summary small { color: var(--text-3); } .vl-course summary::after { content: "+"; margin-left: auto; font-size: 24px; color: var(--lime); } .vl-course[open] summary::after { content: "–"; } .vl-course .film-list { margin: 10px 0 14px; }
 .vl-play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--ink-0); font-size: 15px; padding-left: 3px; flex: none; }

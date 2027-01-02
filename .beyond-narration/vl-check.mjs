@@ -23,10 +23,11 @@ const LAI = new Set(Object.keys(win.LA.ITEMS).filter(k => !ITEMS[k]));
 const PARTS = new Set(['wire', 'cell', 'battery', 'res', 'var', 'lamp', 'cap', 'switch', 'A', 'V', 'G', 'ind', 'ac', 'diode', 'fuse', 'node']);
 const WPS = 2.75;   // the recorded voice reads about 165 words a minute
 
+const ctxDrawn = { n: 0 };
 // a canvas that checks every number it is given
 function mockCanvas(errs, where) {
   const state = {};
-  const fn = name => (...a) => { if (name === 'measureText') return { width: String(a[0]).length * 9 }; if (/Gradient$/.test(name)) return { addColorStop() { } }; if (a.some(x => typeof x === 'number' && !isFinite(x)) && name !== 'arc' && name !== 'ellipse') errs.push(`${where}: ${name}(${a.map(x => typeof x === 'number' ? +x.toFixed(1) : typeof x).join(', ')})`); if ((name === 'arc' || name === 'ellipse') && a.slice(0, 5).some(x => !isFinite(x))) errs.push(`${where}: ${name} with a non-number`); };
+  const fn = name => (...a) => { if (/^(stroke|fill|fillText|fillRect|strokeRect|drawImage|putImageData)$/.test(name)) ctxDrawn.n++; if (name === 'measureText') return { width: String(a[0]).length * 9 }; if (/Gradient$/.test(name)) return { addColorStop() { } }; if (a.some(x => typeof x === 'number' && !isFinite(x)) && name !== 'arc' && name !== 'ellipse') errs.push(`${where}: ${name}(${a.map(x => typeof x === 'number' ? +x.toFixed(1) : typeof x).join(', ')})`); if ((name === 'arc' || name === 'ellipse') && a.slice(0, 5).some(x => !isFinite(x))) errs.push(`${where}: ${name} with a non-number`); };
   return new Proxy({}, { get: (o, p) => p in state ? state[p] : typeof p === 'string' && /^[a-z]/.test(p) && !['globalAlpha', 'lineWidth', 'fillStyle', 'strokeStyle', 'font', 'textAlign', 'textBaseline', 'lineCap', 'lineJoin'].includes(p) ? fn(p) : undefined, set: (o, p, v) => { state[p] = v; return true; } });
 }
 const texOk = (s, display, errs, where) => { try { katex.renderToString(s, { displayMode: !!display, throwOnError: true, strict: false }); } catch (e) { errs.push(`${where}: KaTeX: ${e.message.slice(0, 120)}`); } };
@@ -111,7 +112,7 @@ for (const id of ids) {
       if (w > 95 && !(s.k === 'xq' && !s.phase)) warn.push(`scene ${i + 1} (${s.k}): ${w} words in one scene (aim for 15 to 80; split it)`);
       if (s.k !== 'title' && w < 5) warn.push(`scene ${i + 1} (${s.k}): only ${w} words of narration`);
       const items = s.k === 'draw' || s.k === 'fx' ? s.items : s.fig;
-      if (items) { const g = mockCanvas(errs, `scene ${i + 1} (${s.k})`); items.forEach((it, j) => { it._t0 = s.k === 'draw' ? Core.uAt(s, it.at != null ? it.at : j * s.sen.length / items.length) * s.d : 0; it._t1 = it.until != null ? Core.uAt(s, it.until) * s.d : null; BVL.time(s, it); }); for (let t = 0; t <= s.d + 0.01; t += 0.37) { win.BVL_DEBUG.length = 0; BVL._paint(g, s, items, t); win.BVL_DEBUG.forEach(e => errs.push(`scene ${i + 1}: ${e[0]} failed: ${e[1]}`)); } }
+      if (items) { const g = mockCanvas(errs, `scene ${i + 1} (${s.k})`); items.forEach((it, j) => { it._t0 = s.k === 'draw' ? Core.uAt(s, it.at != null ? it.at : j * s.sen.length / items.length) * s.d : 0; it._t1 = it.until != null ? Core.uAt(s, it.until) * s.d : null; BVL.time(s, it); }); items.forEach((it, j) => { if (it.t === 'text' || it.t === 'tex' || it._t0 > s.d) return; ctxDrawn.n = 0; for (const t of [it._t0 + 1.3, s.d]) BVL._paint(g, s, [it], t); if (!ctxDrawn.n && !(it._t1 < s.d)) errs.push(`scene ${i + 1} item ${j} (${it.t}): draws nothing`); }); for (let t = 0; t <= s.d + 0.01; t += 0.37) { win.BVL_DEBUG.length = 0; BVL._paint(g, s, items, t); win.BVL_DEBUG.forEach(e => errs.push(`scene ${i + 1}: ${e[0]} failed: ${e[1]}`)); } }
     });
     const mins = secs / 60;
     if (mins < 10.5) errs.push(`about ${mins.toFixed(1)} minutes: it must run 10.5 minutes or more (add teaching, not padding)`);

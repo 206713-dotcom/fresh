@@ -8,7 +8,7 @@ S: A problem hands you two hundred thousand numbers, each below a million, and a
 Each prime $p$ crosses out about $\frac np$ numbers. Add that up for $n=10^7$.
 Step 1. The total is $n\sum_{p\le n}\frac1p$, and Mertens showed $\sum_{p\le n}\frac1p\approx\ln\ln n+0.261$.
 Step 2. $\ln 10^7=16.1$, and $\ln$ of that is $2.78$, so the sum is about $3.04$.
-Step 3. So about $30.4$ million marks: a few hundredths of a second. A double loop over all pairs would have been $10^{14}$. And $\ln\ln n$ grows so slowly that sieving to $10^9$ costs only a fifth more per number than sieving to $10^7$.
+Step 3. So about $30.4$ million marks: a few hundredths of a second. A double loop over all pairs would have been $10^{14}$. And $\ln\ln n$ grows so slowly that sieving to $10^9$ costs only about 8% more per number than sieving to $10^7$.
 !note Below $10^7$ there are 664 579 primes, one number in fifteen. A bit array of $10^7$ bits is 1.25 MB, a byte array 10 MB, an array of 4-byte smallest prime factors 40 MB. Read the memory limit before you choose.
 ### Worked example 2: factorise two hundred thousand numbers
 With the smallest prime factor table, how long does the whole job take?
@@ -121,8 +121,8 @@ Step 3. Good paths: $70-56=14$, which is the Catalan number $C_4=\frac1{n+1}\bin
 !fig {"t":"draw","h":250,"e":["dash 100 200 100 88 dim","dash 128 200 128 88 dim","dash 156 200 156 88 dim","dash 184 200 184 88 dim","dash 212 200 212 88 dim","dash 100 200 212 200 dim","dash 100 172 212 172 dim","dash 100 144 212 144 dim","dash 100 116 212 116 dim","dash 100 88 212 88 dim","line 100 200 212 88 ink","path 100 200 128 200 128 172 156 172 156 144 184 144 184 116 212 116 212 88 green","path 100 200 100 172 128 172 128 144 156 144 156 116 184 116 184 88 212 88 red","text 345 56 ink |70 paths, 14 of them good","text 330 108 green |never above the line","text 330 140 red |steps over the line","text 156 232 dim |four steps right, four steps up"]} | Two of the seventy paths across a four by four grid. The reflection trick turns every bad path into a free path starting one square away, so the bad ones can be counted and taken off.
 ### Worked example 3: stars and bars, with a ceiling
 How many solutions has $x_1+x_2+x_3+x_4=20$ with every $x_i$ between 0 and 8?
-Step 1. Without the ceiling: put 20 stars in a row and choose 3 of the 23 places for bars, $\binom{23}3=1770$.
-Step 2. If $x_1\ge9$, set $x_1'=x_1-9$ and the sum becomes 11: $\binom{14}3=364$, and there are 4 choices of which one is big, so $4\cdot364=1460$.
+Step 1. Without the ceiling: put 20 stars in a row and choose 3 of the 23 places for bars, $\binom{23}3=1771$.
+Step 2. If $x_1\ge9$, set $x_1'=x_1-9$ and the sum becomes 11: $\binom{14}3=364$, and there are 4 choices of which one is big, so $4\cdot364=1456$.
 Step 3. If two of them are at least 9 the sum left to share is $20-18=2$, giving $\binom53=10$ each, and there are $\binom42=6$ such pairs: $60$. Three big ones would need 27, so no term. Answer $1771-1456+60=375$.
 ## Take away, put back
 !thm Inclusion and exclusion | $\left|A_1\cup\dots\cup A_m\right|=\sum|A_i|-\sum|A_i\cap A_j|+\sum|A_i\cap A_j\cap A_k|-\dots$ With $m$ conditions there are $2^m$ terms, so it is a tool for $m\le20$ or for conditions that collapse.

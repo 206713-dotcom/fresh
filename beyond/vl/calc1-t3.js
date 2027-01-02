@@ -1,0 +1,302 @@
+// Calculus 1, topic 3 — Derivatives. One lesson for the whole topic (format: beyond/FORMAT.md §7).
+// Colours: the curve or the function gold, its slope lime, the thing being nudged blue, what it costs or what moves rose.
+(function () {
+  const upTo = (T, a) => `((${a || 't'}+${T}-abs(${a || 't'}-${T}))/2)`;            // time that stops at T
+  const LINE = 0.01;                                                                  // an arrow with no head: a line that can move
+  // the ladder: 5 m long, 76 px to the metre, foot at 0.6 m/s from 1.4 m to 5 m, in real time, then again
+  const LU = '(t-8*floor(t/8))', FOOT = `(1.4+0.6*${upTo(6, LU)})`, LY = y => 505 - 76 * y;
+  const TOPS = [0, 1, 2, 3, 4, 5, 6].map(s => { const x = 1.4 + 0.6 * s; return [s, Math.sqrt(Math.max(0, 25 - x * x))]; });
+  // the sliding second point on y = x^2
+  const H = '(1.6*exp(-0.3*t))', px = e => `90+143.333*(${e})`, py = e => `500-47.5*(${e})`;
+  // a cog with n teeth of pitch radius r, a hole to watch it turn by
+  const cog = (n, r) => { const o = [], a = r + 5.4, b = r - 6.4, p = Math.PI * 2 / n; for (let i = 0; i < n; i++) [[-0.31, b], [-0.17, a], [0.17, a], [0.31, b]].forEach(([k, q]) => { const th = (i + k) * p; o.push(`${(q * Math.cos(th)).toFixed(2)} ${(q * Math.sin(th)).toFixed(2)}`); }); return 'M' + o.join('L') + 'Z'; };
+  const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+  // sine above, its slope below
+  const U = `(6.2832*${upTo(14)}/14)`, SX = `(130+111.41*${U})`;
+  const ANG = '(0.3+0.55*t)', EA = '(0.3+1.4*sin(0.55*t))', CF = '(1.55+1.2*sin(0.45*t))', RA = '(0.45+0.75*sin(0.6*t))';
+  const ex = e => `90+111.905*(${e}+2.2)`, ey = e => `490-50*(${e})`;
+  const rx = e => `70+66.154*(${e}+2)`, ry = e => `510-66.1*(${e}+1.9)`;
+  const tile = (x, y, xr, yr, f, col, at) => [{ t: 'rect', x, y, w: 210, h: 140, col: 'dim', lw: 1.4, at }, { t: 'graph', x: x + 4, y: y + 4, w: 202, h: 132, xr, yr, acol: 'rgba(0,0,0,0)', fns: [{ f, col }], at: at + 0.1 }];
+  const chain = Array.from({ length: 41 }, (_, i) => { const u = -1.25 + i / 16; return [770 + 104 * u, 262 - 84 * (Math.cosh(u) - 1)]; });
+
+  BVL.add('calc1-t3', {
+    title: 'Derivatives',
+    intro: 'What a slope at one point means, and every rule for finding it, each from a picture: squares that grow, cogs that turn, mirrors and circles. It ends with a sliding ladder that, on paper, breaks the sound barrier.',
+    chapters: [
+      { t: 'The ladder that breaks the sound barrier', sub: 'A steady pull and a very unsteady fall', s: [
+        { k: 'draw', h: 'Pull the foot at a steady 0.6 m/s',
+          n: 'A five metre ladder leans on a wall. You pull its foot away at zero point six metres a second, and you never speed up. Now watch the top. Mark it once a second, and the gaps grow. On paper, in the last nine millimetres, it passes the speed of sound. So is the sum wrong, or the ladder?',
+          items: [
+            { t: 'line', x1: 230, y1: 108, x2: 230, y2: 505, col: 'ink', w: 4, at: 0 },
+            { t: 'line', x1: 230, y1: 505, x2: 900, y2: 505, col: 'ink', w: 4, at: 0 },
+            { t: 'line', x1: 336.4, y1: 502, x2: 234, y2: 137.2, col: 'gold', w: 8, at: 0, until: 1 }, { t: 'circle', x: 336.4, y: 502, r: 8, fill: 'blue', col: 'blue', at: 0.6, until: 1 },
+            { t: 'arrow', x1: `230+76*${FOOT}`, y1: 502, x2: 234, y2: `502-76*sqrt(abs(25-${FOOT}^2))`, col: 'gold', w: 8, hs: LINE, at: 1, dur: 0.05 },
+            { t: 'mover', x: `230+76*${FOOT}`, y: 502, r: 8, col: 'blue', at: 1 },
+            { t: 'mover', x: 234, y: `502-76*sqrt(abs(25-${FOOT}^2))`, r: 8, col: 'rose', at: 1 },
+            ...TOPS.map(([s, y]) => ({ t: 'line', x1: 208, y1: LY(y), x2: 228, y2: LY(y), col: 'rose', w: 3, at: 3, dur: 0.5 })),
+            ...[0, 1, 2, 3, 4, 5, 6].map(s => ({ t: 'text', x: 198, y: LY(TOPS[s][1]) - (s === 6 ? 6 : 0), s: s + ' s', al: 'r', px: 17, col: 'rose', at: 3 })),
+            { t: 'text', x: 610, y: 180, s: 'ladder: $5$ m', col: 'gold', px: 22, at: 0 },
+            { t: 'text', x: 610, y: 228, s: 'foot: steady $0.6$ m/s', col: 'blue', px: 22, at: 1 },
+            { t: 'text', x: 610, y: 276, s: 'top: speeding up', col: 'rose', px: 22, at: 3 },
+            { t: 'text', x: 610, y: 350, s: 'last 9 mm:', col: 'rose', px: 25, at: 4 }, { t: 'text', x: 610, y: 393, s: 'faster than sound?', col: 'rose', px: 24, at: 4.4 } ] },
+        { k: 'pts', h: 'By the end of this lesson you can',
+          p: ['Say what a slope at one point means, and when there isn\'t one', 'Use the power, product, quotient and chain rules, and see why they work', 'Differentiate sine, $e^x$, logs and inverses', 'Find slopes when $y$ is tangled up in an equation', 'Link rates that change together, and settle the ladder'],
+          n: "You'll settle that at the end. First: what is a speed at one instant? Then a handful of rules, each from one picture." },
+      ] },
+
+      { t: 'A slope at one point', sub: 'The limit behind every derivative', s: [
+        { k: 'draw', h: 'Slide the second point in',
+          n: "Speed is distance over time, so it needs two moments. At one instant, it's zero over zero. So cheat. Here's y equals x squared, and a point. Take a second point, h further along, and join them. That line has a slope. Now slide the second point in. At h equals one, the slope is three. At a tenth, two point one. At a hundredth, two point zero one. It's closing in on two.",
+          items: [
+            { t: 'graph', x: 90, y: 120, w: 430, h: 380, xr: [0, 3], yr: [0, 8], xt: [1, 2, 3], yt: [2, 4, 6, 8], fns: [{ f: 'x^2', col: 'gold' }], at: 3 },
+            { t: 'text', x: 538, y: 516, s: '$x$', col: 'dim', at: 3 }, { t: 'text', x: 395, y: 180, s: '$y = x^2$', al: 'r', col: 'gold', at: 3 },
+            { t: 'arrow', x1: px(0.72), y1: py('1-0.28*3.6'), x2: px(2.95), y2: py('1+1.95*3.6'), col: 'blue', w: 3, hs: LINE, at: 4, until: 6 },
+            { t: 'circle', x: px(2.6), y: py(6.76), r: 7, fill: 'blue', col: 'blue', at: 4, until: 6 },
+            { t: 'arrow', x1: px(0.72), y1: py(`1-0.28*(2+${H})`), x2: px(2.95), y2: py(`1+1.95*(2+${H})`), col: 'blue', w: 3, hs: LINE, at: 6, dur: 0.1 },
+            { t: 'circle', x: px(`1+${H}`), y: py(`(1+${H})^2`), r: 7, fill: 'blue', col: 'blue', at: 6, dur: 0.1 },
+            { t: 'circle', x: px(1), y: py(1), r: 7, fill: 'rose', col: 'rose', at: 3.5 },
+            { t: 'text', x: 610, y: 165, s: 'slope $= \\dfrac{(1+h)^2-1}{h}$', px: 23, at: 5 },
+            { t: 'text', x: 620, y: 255, s: '$h = 1$', col: 'blue', px: 23, at: 7 }, { t: 'text', x: 780, y: 255, s: 'slope $3$', px: 23, at: 7.3 },
+            { t: 'text', x: 620, y: 305, s: '$h = 0.1$', col: 'blue', px: 23, at: 8 }, { t: 'text', x: 780, y: 305, s: 'slope $2.1$', px: 23, at: 8.3 },
+            { t: 'text', x: 620, y: 355, s: '$h = 0.01$', col: 'blue', px: 23, at: 9 }, { t: 'text', x: 780, y: 355, s: 'slope $2.01$', px: 23, at: 9.3 },
+            { t: 'text', x: 620, y: 425, s: '$h \\to 0$', col: 'lime', px: 25, at: 10 }, { t: 'text', x: 780, y: 425, s: 'slope $\\to 2$', col: 'lime', px: 25, at: 10 } ] },
+        { k: 'eq', h: 'The derivative of $x^2$, from scratch',
+          lines: ["f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}", '\\frac{(x+h)^2-x^2}{h} = \\frac{2xh+h^2}{h}', '= 2x+h', "f'(x) = 2x"], box: 3, at: [0, 2, 3, 4],
+          note: 'Cancel the $h$ while it is still not zero. Then let it go.',
+          n: "What it closes in on is the derivative. Do it at any x. The top is two x h, plus h squared. Divide by h: two x plus h. Only now let h go to nothing: two x. Do it too early, and you're back at zero over zero." },
+        { k: 'draw', h: 'Zoom in: smooth means straight',
+          n: "So what is that two? Zoom in on our point. Ten times closer, the curve is nearly straight. A hundred times closer, you'd swear it was a line, of slope two. Now the graph of the size of x, at its corner. Zoom in. Still a corner. It's minus one on the left and plus one on the right, for ever, so there's no derivative. And a graph with a jump hasn't a hope.",
+          items: [
+            { t: 'text', x: 265, y: 116, s: 'as it is', al: 'c', col: 'dim', px: 18, at: 0 }, { t: 'text', x: 535, y: 116, s: '$\\times 10$', al: 'c', col: 'dim', px: 18, at: 2 }, { t: 'text', x: 805, y: 116, s: '$\\times 100$', al: 'c', col: 'dim', px: 18, at: 3 },
+            { t: 'text', x: 84, y: 205, s: '$y = x^2$', al: 'c', col: 'gold', at: 0 }, { t: 'text', x: 84, y: 237, s: 'at $x = 1$', al: 'c', col: 'dim', px: 17, at: 0 },
+            ...tile(160, 135, [0, 2], [-1, 3], 'x^2', 'gold', 0), ...tile(430, 135, [0.9, 1.1], [0.8, 1.2], 'x^2', 'gold', 2), ...tile(700, 135, [0.99, 1.01], [0.98, 1.02], 'x^2', 'gold', 3),
+            { t: 'circle', x: 265, y: 205, r: 5, fill: 'rose', col: 'rose', at: 1 }, { t: 'circle', x: 535, y: 205, r: 5, fill: 'rose', col: 'rose', at: 2 }, { t: 'circle', x: 805, y: 205, r: 5, fill: 'rose', col: 'rose', at: 3 },
+            { t: 'text', x: 805, y: 296, s: 'slope $2$', al: 'c', col: 'lime', px: 20, at: 3.5 },
+            { t: 'text', x: 84, y: 395, s: '$y = |x|$', al: 'c', col: 'blue', at: 4 }, { t: 'text', x: 84, y: 427, s: 'at $x = 0$', al: 'c', col: 'dim', px: 17, at: 4 },
+            ...tile(160, 325, [-1, 1], [-0.25, 1.1], 'abs(x)', 'blue', 4), ...tile(430, 325, [-0.1, 0.1], [-0.025, 0.11], 'abs(x)', 'blue', 5), ...tile(700, 325, [-0.01, 0.01], [-0.0025, 0.011], 'abs(x)', 'blue', 6),
+            { t: 'text', x: 750, y: 496, s: 'slopes $-1$ and $+1$', al: 'c', col: 'rose', px: 20, at: 7 },
+            { t: 'text', x: 320, y: 496, s: 'no corners, no jumps', al: 'c', px: 20, at: 8 } ] },
+        { k: 'q', q: '$f(x) = x^2$ for $x \\le 1$, and $f(x) = ax+b$ for $x > 1$. Which $a$ and $b$ make $f$ differentiable at $x = 1$?',
+          qn: 'f is x squared up to x equals one, then the straight line a x plus b. Which a and b make it differentiable at one?',
+          o: ['$a = 1,\\; b = 0$', '$a = 2,\\; b = 0$', '$a = 2,\\; b = -1$', '$a = 2$, any $b$'], c: 2, a: '$a = 2,\\; b = -1$',
+          w: ['Slopes must match: $2x = 2$ at $x = 1$, so $a = 2$', 'The pieces must meet: $a+b = 1$, so $b = -1$', '$a = 1, b = 0$ meets, with a corner. $a = 2, b = 0$ has the right slope, one unit too high: a jump'],
+          an: "a is two, b is minus one. The slopes must match, and the pieces must meet. The first choice leaves a corner. The second starts one unit too high. And any b at all forgets that a jump kills the derivative." },
+      ] },
+
+      { t: 'Rules you can draw', sub: 'Powers, products and quotients', s: [
+        { k: 'draw', h: 'Grow a square',
+          n: 'Nobody does that limit every day. We draw each rule once. Take a square of side x. Its area is x squared. Now let the side grow by h. You gain a strip along the top, x by h. Another down the side. And a crumb in the corner, h by h. Divide by h and shrink it. The crumb dies, and two strips are left: two x. A cube gains three slabs: three x squared. Bring the power down, then take one off it.',
+          items: [
+            { t: 'rect', x: 120, y: 240, w: 250, h: 250, col: 'gold', fill: 'rgba(232,189,98,.16)', at: 2 },
+            { t: 'text', x: 245, y: 365, s: '$x^2$', al: 'c', col: 'gold', px: 30, at: 3 }, { t: 'text', x: 245, y: 512, s: '$x$', al: 'c', at: 2 }, { t: 'text', x: 100, y: 365, s: '$x$', al: 'r', at: 2 },
+            { t: 'art', x: 120, y: 490, s: `1+0.24*${upTo(3)}/3`, paths: [{ d: 'M0 0L250 0L250 -250L0 -250Z', col: 'blue', w: 2.6, len: 1000 }], at: 4, dur: 0.3 },
+            { t: 'text', x: 400, y: 512, s: '$h$', al: 'c', col: 'blue', at: 4.4 },
+            { t: 'rect', x: 120, y: 180, w: 250, h: 60, col: 'lime', fill: 'rgba(170,220,120,.24)', at: 5 }, { t: 'text', x: 245, y: 210, s: '$xh$', al: 'c', col: 'lime', px: 24, at: 5 },
+            { t: 'rect', x: 370, y: 240, w: 60, h: 250, col: 'lime', fill: 'rgba(170,220,120,.24)', at: 6 }, { t: 'text', x: 400, y: 365, s: '$xh$', al: 'c', col: 'lime', px: 24, at: 6 },
+            { t: 'rect', x: 370, y: 180, w: 60, h: 60, col: 'rose', fill: 'rgba(240,140,130,.26)', at: 7 }, { t: 'text', x: 400, y: 210, s: '$h^2$', al: 'c', col: 'rose', px: 22, at: 7 },
+            { t: 'text', x: 530, y: 165, s: '$\\dfrac{\\text{gain}}{h} = \\dfrac{2xh+h^2}{h}$', px: 24, at: 8 }, { t: 'text', x: 530, y: 240, s: '$= 2x + h \\;\\to\\; 2x$', px: 24, col: 'lime', at: 9 },
+            { t: 'text', x: 530, y: 310, s: 'cube, three slabs: $3x^2$', px: 23, at: 10 },
+            { t: 'text', x: 715, y: 410, s: '$\\dfrac{d}{dx}\\,x^n = n\\,x^{n-1}$', al: 'c', px: 28, col: 'gold', at: 11 }, { t: 'hl', x: 550, y: 355, w: 330, h: 110, at: 11.5 },
+            { t: 'text', x: 715, y: 490, s: 'any power: $\\sqrt x$ and $1/x$ too', al: 'c', px: 18, col: 'dim', at: 11.2 } ] },
+        { k: 'draw', h: 'Now let the sides differ: $f$ times $g$',
+          n: "Now let the sides be f and g, both growing with x. The area is f times g. The right edge moves out, and the top moves up. One new strip is g tall: that's f prime times g. The other is f long: f times g prime. The corner is small times small, so it dies again. Each takes a turn at changing, while the other keeps still.",
+          items: [
+            { t: 'rect', x: 120, y: 260, w: 320, h: 220, col: 'gold', fill: 'rgba(232,189,98,.16)', at: 0 },
+            { t: 'text', x: 280, y: 505, s: '$f$', al: 'c', px: 24, at: 0 }, { t: 'text', x: 102, y: 370, s: '$g$', al: 'r', px: 24, at: 0 }, { t: 'text', x: 280, y: 370, s: '$f\\,g$', al: 'c', px: 30, col: 'gold', at: 1 },
+            { t: 'arrow', x1: `440+70*${upTo(2.4)}/2.4`, y1: 480, x2: `440+70*${upTo(2.4)}/2.4`, y2: `260-54*${upTo(2.4)}/2.4`, col: 'blue', w: 3, hs: LINE, at: 2, dur: 0.1 },
+            { t: 'arrow', x1: 120, y1: `260-54*${upTo(2.4)}/2.4`, x2: `440+70*${upTo(2.4)}/2.4`, y2: `260-54*${upTo(2.4)}/2.4`, col: 'blue', w: 3, hs: LINE, at: 2, dur: 0.1 },
+            { t: 'rect', x: 440, y: 260, w: 70, h: 220, col: 'lime', fill: 'rgba(170,220,120,.24)', at: 3 }, { t: 'text', x: 475, y: 370, s: '$g\\,\\Delta f$', al: 'c', px: 21, col: 'lime', at: 3 },
+            { t: 'rect', x: 120, y: 206, w: 320, h: 54, col: 'lime', fill: 'rgba(170,220,120,.24)', at: 4 }, { t: 'text', x: 280, y: 233, s: '$f\\,\\Delta g$', al: 'c', px: 21, col: 'lime', at: 4 },
+            { t: 'rect', x: 440, y: 206, w: 70, h: 54, col: 'rose', fill: 'rgba(240,140,130,.26)', at: 5 }, { t: 'text', x: 475, y: 182, s: '$\\Delta f\\,\\Delta g \\to 0$', al: 'c', px: 19, col: 'rose', at: 5 },
+            { t: 'text', x: 745, y: 270, s: "$(fg)' = f'g + f\\,g'$", al: 'c', px: 26, col: 'gold', at: 5.5 }, { t: 'hl', x: 575, y: 222, w: 340, h: 96, at: 5.7 },
+            { t: 'text', x: 745, y: 370, s: "$f$ changes: $f'g$", al: 'c', px: 20, at: 6 }, { t: 'text', x: 745, y: 418, s: "$g$ changes: $f\\,g'$", al: 'c', px: 20, at: 6.4 } ] },
+        { k: 'tip', warn: true, h: 'The product of the slopes', wrong: "The slope of $fg$ is $f'g'$",
+          p: "Test it on $x\\cdot x$. The true answer is $2x$. This gives $1\\cdot1 = 1$.",
+          n: "It's tempting to multiply the two slopes. Test it on x times x. The true answer is two x, and this says one. Leibniz tried it too, in his notes.", strikeAt: 1 },
+        { k: 'eq', h: 'Quotients come free',
+          lines: ['q = \\frac fg \\;\\Rightarrow\\; f = q\\,g', "f' = q'g + q\\,g'", "q' = \\frac{f' - \\frac fg\\,g'}{g}", "\\left(\\frac fg\\right)' = \\frac{f'g - f\\,g'}{g^2}"], box: 3, at: [1, 2, 3, 4],
+          note: '$g \\ne 0$. The one being divided goes first, and the order matters.',
+          n: "For a quotient, no new picture. Call it q, so f is q times g. Use the product rule. Solve for q prime. Tidy up: f prime g, minus f g prime, over g squared. Swap those two, and your sign is wrong." },
+        { k: 'q', q: "At $x = 1$: $f = 6$, $f' = 2$, $g = 3$, $g' = -1$. What is $\\left(\\dfrac fg\\right)'$ there?",
+          qn: 'At x equals one, f is six with slope two, and g is three with slope minus one. What is the slope of f over g?',
+          o: ['$-2$', '$0$', '$\\tfrac43$', '$-\\tfrac43$'], c: 2, a: "$\\dfrac{2\\cdot3-6\\cdot(-1)}{3^2} = \\dfrac{12}{9} = \\dfrac43$",
+          w: ["Minus a minus: $f'g - fg' = 6+6 = 12$, over $g^2 = 9$", "$-2$ is $f'/g'$: the slopes divided", '$0$ has a plus in the middle; $-\\tfrac43$ has the top the wrong way round'],
+          an: 'Four thirds. Six, minus minus six, is twelve, over nine. Minus two divides the slopes. Zero put a plus in the middle. Minus four thirds has the top back to front.' },
+      ] },
+
+      { t: 'Sine, and the number e', sub: 'Functions that give back themselves', s: [
+        { k: 'draw', h: 'Roll a tangent along the sine curve',
+          n: 'Roll a tangent along the sine curve, and plot its slope underneath. It sets off uphill, at slope one. At the crest it lies flat: zero. Down through pi: minus one. In the trough, zero again, and then back up to one. Look what the slopes have drawn. That is the cosine. So sine has derivative cosine, and by the same walk, cosine has derivative minus sine.',
+          items: [
+            { t: 'graph', x: 130, y: 122, w: 700, h: 160, xr: [0, 6.2832], yr: [-1.2, 1.2], xt: [[1.5708, 'π/2'], [3.1416, 'π'], [4.7124, '3π/2'], [6.2832, '2π']], yt: [[1, '1'], [-1, '-1']], fns: [{ f: 'sin(x)', col: 'gold' }], at: 0, dur: 0.9 },
+            { t: 'graph', x: 130, y: 345, w: 700, h: 150, xr: [0, 6.2832], yr: [-1.2, 1.2], yt: [[1, '1'], [-1, '-1']], fns: [], at: 0, dur: 0.9 },
+            { t: 'text', x: 862, y: 202, s: '$\\sin x$', col: 'gold', px: 22, at: 0 }, { t: 'text', x: 862, y: 420, s: 'its slope', col: 'lime', px: 20, at: 0.5, until: 6 },
+            { t: 'arrow', x1: `${SX}-62`, y1: `202-66.67*sin${U}+37.1*cos${U}`, x2: `${SX}+62`, y2: `202-66.67*sin${U}-37.1*cos${U}`, col: 'lime', w: 4, hs: LINE, at: 1, dur: 0.1 },
+            { t: 'mover', x: SX, y: `202-66.67*sin${U}`, r: 6, col: 'rose', at: 1 },
+            { t: 'mover', x: SX, y: `420-62.5*cos${U}`, r: 7, col: 'lime', trail: 15, at: 1 },
+            { t: 'graph', x: 130, y: 345, w: 700, h: 150, xr: [0, 6.2832], yr: [-1.2, 1.2], acol: 'rgba(0,0,0,0)', fns: [{ f: 'cos(x)', col: 'lime' }], at: 6 },
+            { t: 'text', x: 862, y: 420, s: '$\\cos x$', col: 'lime', px: 22, at: 6 },
+            { t: 'text', x: 480, y: 318, s: "$(\\sin x)' = \\cos x \\qquad (\\cos x)' = -\\sin x$", al: 'c', px: 22, col: 'ink', at: 7 } ] },
+        { k: 'draw', h: 'Why it had to be the cosine',
+          n: "Why the cosine? Send a point round a circle of radius one, at speed one. After a time t its height is sine t. Its velocity has length one, a quarter turn ahead of the radius. So the upward part of that is cosine t. There's your slope. It needs the angle to equal the distance travelled, and that's what radians are.",
+          items: [
+            { t: 'line', x1: 70, y1: 315, x2: 560, y2: 315, col: 'dim', w: 1.6, at: 1 }, { t: 'line', x1: 300, y1: 110, x2: 300, y2: 520, col: 'dim', w: 1.6, at: 1 },
+            { t: 'circle', x: 300, y: 315, r: 165, col: 'gold', w: 2.6, at: 1 },
+            { t: 'arrow', x1: 300, y1: 315, x2: `300+165*cos${ANG}`, y2: `315-165*sin${ANG}`, col: 'dim', w: 2.4, hs: LINE, at: 1, dur: 0.1 },
+            { t: 'arrow', x1: `300+165*cos${ANG}`, y1: 315, x2: `300+165*cos${ANG}`, y2: `315-165*sin${ANG}`, col: 'gold', w: 5, hs: LINE, at: 1, dur: 0.1 },
+            { t: 'arrow', x1: `300+165*cos${ANG}`, y1: `315-165*sin${ANG}`, x2: `300+165*cos${ANG}-120*sin${ANG}`, y2: `315-165*sin${ANG}-120*cos${ANG}`, col: 'blue', w: 3.4, at: 1, dur: 0.1 },
+            { t: 'arrow', x1: `300+165*cos${ANG}`, y1: `315-165*sin${ANG}`, x2: `300+165*cos${ANG}`, y2: `315-165*sin${ANG}-120*cos${ANG}`, col: 'lime', w: 4, at: 1, dur: 0.1 },
+            { t: 'mover', x: `300+165*cos${ANG}`, y: `315-165*sin${ANG}`, r: 8, col: 'rose', at: 1 },
+            { t: 'text', x: 600, y: 175, s: 'height: $\\sin t$', col: 'gold', px: 25, at: 2 }, { t: 'text', x: 600, y: 238, s: 'velocity: length $1$', col: 'blue', px: 25, at: 3 },
+            { t: 'text', x: 600, y: 301, s: 'upward part: $\\cos t$', col: 'lime', px: 25, at: 4 }, { t: 'text', x: 600, y: 385, s: "$(\\sin t)' = \\cos t$", px: 29, at: 5 }, { t: 'text', x: 600, y: 450, s: 'angles in radians', col: 'dim', px: 20, at: 6 } ] },
+        { k: 'draw', h: 'The curve whose slope is its height',
+          n: "Is there a function that is its own slope? Try two to the x. Where it crosses the axis, its slope is zero point six nine. Three to the x: one point one. Between them is a base with slope exactly one. That's e, about two point seven one eight. And then slope equals height, all the way along. Watch the tangent: it always hits the ground exactly one step behind. Any other base a costs you a factor, the natural log of a.",
+          items: [
+            { t: 'graph', x: 90, y: 120, w: 470, h: 370, xr: [-2.2, 2], yr: [0, 7.4], fns: [{ f: '2^x', col: 'blue' }], at: 1, until: 5 },
+            { t: 'graph', x: 90, y: 120, w: 470, h: 370, xr: [-2.2, 2], yr: [0, 7.4], fns: [{ f: '3^x', col: 'violet' }], at: 3, until: 5 },
+            { t: 'text', x: 572, y: 292, s: '$2^x$', col: 'blue', at: 1, until: 5 }, { t: 'text', x: 500, y: 125, s: '$3^x$', col: 'violet', al: 'r', at: 3, until: 5 },
+            { t: 'text', x: 620, y: 125, s: 'slope at $x = 0$:', col: 'dim', px: 19, at: 1.5 }, { t: 'text', x: 620, y: 172, s: '$2^x$: slope $0.69$', col: 'blue', px: 22, at: 2 }, { t: 'text', x: 620, y: 217, s: '$3^x$: slope $1.10$', col: 'violet', px: 22, at: 3.4 },
+            { t: 'text', x: 620, y: 262, s: '$e \\approx 2.718$: slope $1$', col: 'gold', px: 22, at: 5 },
+            { t: 'graph', x: 90, y: 120, w: 470, h: 370, xr: [-2.2, 2], yr: [0, 7.4], yt: [[1, '1']], fns: [{ f: 'exp(x)', col: 'gold' }], at: 4 }, { t: 'text', x: 572, y: 128, s: '$e^x$', col: 'gold', at: 5 },
+            { t: 'arrow', x1: ex(`${EA}-1`), y1: 490, x2: ex(`${EA}+0.25`), y2: ey(`1.25*exp(${EA})`), col: 'lime', w: 3.4, hs: LINE, at: 6, dur: 0.1 },
+            { t: 'arrow', x1: ex(EA), y1: 490, x2: ex(EA), y2: ey(`exp(${EA})`), col: 'dim', w: 2, hs: LINE, at: 6, dur: 0.1 },
+            { t: 'mover', x: ex(EA), y: ey(`exp(${EA})`), r: 7, col: 'rose', at: 6 },
+            { t: 'arrow', x1: ex(EA), y1: 508, x2: ex(`${EA}-1`), y2: 508, col: 'rose', w: 4, at: 6, dur: 0.3 },
+            { t: 'text', x: 620, y: 335, s: "$(e^x)' = e^x$", col: 'lime', px: 30, at: 6 }, { t: 'text', x: 620, y: 395, s: 'step back: always $1$', col: 'rose', px: 21, at: 7 }, { t: 'text', x: 620, y: 460, s: "$(a^x)' = a^x \\ln a$", px: 26, at: 8 } ] },
+        { k: 'q', q: 'What is the derivative of $3^x$?', qn: 'What is the derivative of three to the x?',
+          o: ['$x\\,3^{x-1}$', '$3^x$', '$3^x\\ln 3$', '$3^x\\log_3 e$'], c: 2, a: '$3^x\\ln 3$',
+          w: ['$3^x = e^{x\\ln3}$, and its slope at $0$ is $\\ln 3 \\approx 1.10$', '$x\\,3^{x-1}$ is the power rule, but here the power moves', '$3^x$ alone would make $3$ equal to $e$'],
+          an: 'Three to the x, times log three: the one point one from before. The first is the power rule, but here it is the power that moves. The second is only true for e.' },
+      ] },
+
+      { t: 'The chain rule', sub: 'Rates multiply', s: [
+        { k: 'draw', h: 'Three cogs',
+          n: "Here are three cogs. While the big one turns once, the middle one, with a third of the teeth, turns three times. And the small one turns twice for each of those. So six. In a chain, rates multiply. Functions inside functions do the same. Nudge x. The inside stretches the nudge by g prime. The outside stretches that by f prime, taken at g of x, because that's what it was fed. Multiply.",
+          items: [
+            { t: 'art', x: 200, y: 280, rot: '20*t', paths: [{ d: cog(48, 153.6) + disc(0, -105, 15) + disc(0, 0, 12), fill: 'rgba(232,189,98,.22)', col: 'gold', w: 2.4, len: 2400 }], at: 0 },
+            { t: 'art', x: 404.8, y: 280, rot: '11.25-60*t', paths: [{ d: cog(16, 51.2) + disc(0, -27, 8) + disc(0, 0, 6), fill: 'rgba(140,200,255,.22)', col: 'blue', w: 2.4, len: 900 }], at: 0 },
+            { t: 'art', x: 481.6, y: 280, rot: '120*t', paths: [{ d: cog(8, 25.6) + disc(0, -10, 4), fill: 'rgba(170,220,120,.25)', col: 'lime', w: 2.4, len: 600 }], at: 0 },
+            { t: 'text', x: 200, y: 472, s: '$1$ turn', al: 'c', col: 'gold', px: 21, at: 1 }, { t: 'text', x: 404, y: 368, s: '$3$ turns', al: 'c', col: 'blue', px: 21, at: 1.5 }, { t: 'text', x: 500, y: 226, s: '$3\\times2 = 6$', al: 'c', col: 'lime', px: 21, at: 3 },
+            { t: 'boxes', px: 22, list: [{ x: 750, y: 150, w: 236, h: 56, s: 'nudge x', col: 'gold', at: 5 }, { x: 750, y: 290, w: 236, h: 56, s: 'inside: u = g(x)', col: 'blue', at: 6 }, { x: 750, y: 430, w: 236, h: 56, s: 'outside: f(u)', col: 'lime', at: 7 }], links: [{ a: 0, b: 1, col: 'blue', at: 6 }, { a: 1, b: 2, col: 'lime', at: 7 }], at: 5 },
+            { t: 'text', x: 772, y: 220, s: "$\\times\\; g'(x)$", col: 'blue', px: 22, at: 6.3 }, { t: 'text', x: 772, y: 360, s: "$\\times\\; f'(g(x))$", col: 'lime', px: 22, at: 7.3 },
+            { t: 'text', x: 480, y: 510, s: "$\\big(f(g(x))\\big)' = f'(g(x))\\cdot g'(x)$", al: 'c', px: 25, at: 8 } ] },
+        { k: 'calc', h: 'Peel it from the outside', q: 'Find the slope of $y = \\cos^2(3x)$ at $x = \\dfrac{\\pi}{12}$.',
+          qn: 'Find the slope of y equals cosine squared of three x, at x equals pi over twelve.',
+          fig: [
+            { t: 'graph', x: 610, y: 170, w: 300, h: 230, xr: [0, 1.0472], yr: [0, 1.15], xt: [[0.2618, 'π/12'], [1.0472, 'π/3']], yt: [[1, '1']], fns: [{ f: 'cos(3*x)^2', col: 'gold' }] },
+            { t: 'text', x: 800, y: 145, s: '$y = \\cos^2 3x$', col: 'gold', al: 'c' }, { t: 'text', x: 930, y: 400, s: '$x$', col: 'dim' },
+            { t: 'line', x1: 642, y1: 210, x2: 728, y2: 390, col: 'lime', w: 3, step: 3 }, { t: 'circle', x: 685, y: 300, r: 6, fill: 'rose', col: 'rose' } ],
+          steps: [
+            { s: 'The last thing done is the squaring: $2\\cos(3x)\\times\\dots$', why: 'outer slope, with the inside left alone', n: 'What happens last? The squaring. So do that first: two cosine three x, with the inside left alone.' },
+            { s: 'Next layer, cosine: $2\\cos(3x)\\cdot(-\\sin 3x)\\times\\dots$', why: 'one factor for each layer', n: 'Next layer in: the cosine. That gives minus sine three x.' },
+            { s: 'Innermost: $3x$ gives $3$. So $\\;y\' = -6\\cos 3x\\,\\sin 3x$', why: 'the factor people forget', n: 'Inside that, three x gives three, the one people forget. So y prime is minus six cosine three x, sine three x.' },
+            { s: '$x = \\dfrac{\\pi}{12}$: $\\;y\' = -6\\cdot\\dfrac{1}{\\sqrt2}\\cdot\\dfrac{1}{\\sqrt2} = -3$', why: '$3x = \\pi/4$', n: 'At pi over twelve, three x is pi over four. Sine times cosine is a half. So the slope is minus three.' } ] },
+        { k: 'q', q: "$g(2) = 5$, $g'(2) = 3$, $f'(2) = 4$, $f'(5) = -2$. If $h(x) = f(g(x))$, then $h'(2) =$",
+          qn: 'g of two is five, and g prime of two is three. f prime of two is four, and f prime of five is minus two. If h is f of g of x, what is h prime of two?',
+          o: ['$12$', '$-6$', '$-2$', '$1$'], c: 1, a: "$h'(2) = f'(5)\\cdot g'(2) = (-2)(3) = -6$",
+          w: ["$f$ is fed $g(2) = 5$, so its slope is $f'(5) = -2$", "$12$ uses $f'(2)$: but $f$ never sees the $2$", "$-2$ forgets $g'$; $1$ adds the rates"],
+          an: 'Minus six. The outside is fed five, so its slope is minus two, times three. Twelve uses f prime of two, but f never sees the two. Minus two forgets the inside. And one adds the rates.' },
+      ] },
+
+      { t: 'When y is tangled up', sub: 'Circles, mirrors and logs', s: [
+        { k: 'draw', h: 'Differentiate the whole equation',
+          n: "Here's a circle of radius five. There's no single formula for y, since each x has two. Don't untangle it. Differentiate the equation as it stands. The x squared gives two x. The y squared is a chain: two y, times y prime. Twenty five gives nothing. So y prime is minus x over y. Walk round and check: the tangent is always square to the radius. At three, four, its slope is minus three quarters.",
+          items: [
+            { t: 'line', x1: 60, y1: 315, x2: 520, y2: 315, col: 'dim', w: 1.6, at: 0 }, { t: 'line', x1: 280, y1: 108, x2: 280, y2: 522, col: 'dim', w: 1.6, at: 0 }, { t: 'text', x: 528, y: 315, s: '$x$', col: 'dim', at: 0 }, { t: 'text', x: 290, y: 116, s: '$y$', col: 'dim', at: 0 },
+            { t: 'circle', x: 280, y: 315, r: 180, col: 'gold', w: 3, at: 0 }, { t: 'text', x: 600, y: 150, s: '$x^2+y^2 = 25$', col: 'gold', px: 28, at: 0.5 },
+            { t: 'line', x1: 172, y1: 120, x2: 172, y2: 510, col: 'blue', w: 2, dash: [6, 6], at: 1, until: 3 }, { t: 'circle', x: 172, y: 171, r: 6, fill: 'blue', col: 'blue', at: 1, until: 3 }, { t: 'circle', x: 172, y: 459, r: 6, fill: 'blue', col: 'blue', at: 1, until: 3 },
+            { t: 'text', x: 600, y: 215, s: '$2x$', px: 28, at: 4 }, { t: 'text', x: 655, y: 215, s: "$+\\;2y\\,y'$", px: 28, col: 'lime', at: 5 }, { t: 'text', x: 800, y: 215, s: '$= 0$', px: 28, at: 6 },
+            { t: 'text', x: 600, y: 295, s: "$y' = -\\dfrac xy$", px: 31, col: 'lime', at: 7 },
+            { t: 'arrow', x1: 280, y1: 315, x2: `280+180*cos${CF}`, y2: `315-180*sin${CF}`, col: 'blue', w: 3, hs: LINE, at: 8, dur: 0.1, until: 9 },
+            { t: 'arrow', x1: `280+180*cos${CF}-100*sin${CF}`, y1: `315-180*sin${CF}-100*cos${CF}`, x2: `280+180*cos${CF}+100*sin${CF}`, y2: `315-180*sin${CF}+100*cos${CF}`, col: 'lime', w: 4, hs: LINE, at: 8, dur: 0.1, until: 9 },
+            { t: 'mover', x: `280+180*cos${CF}`, y: `315-180*sin${CF}`, r: 7, col: 'rose', at: 8, until: 9 },
+            { t: 'line', x1: 280, y1: 315, x2: 388, y2: 171, col: 'blue', w: 3, at: 9 }, { t: 'line', x1: 308, y1: 111, x2: 468, y2: 231, col: 'lime', w: 4, at: 9 }, { t: 'circle', x: 388, y: 171, r: 7, fill: 'rose', col: 'rose', at: 9 }, { t: 'text', x: 404, y: 160, s: '$(3, 4)$', col: 'rose', px: 19, at: 9 },
+            { t: 'text', x: 600, y: 380, s: 'radius: slope $\\tfrac43$', col: 'blue', px: 23, at: 9 }, { t: 'text', x: 600, y: 425, s: 'tangent: slope $-\\tfrac34$', col: 'lime', px: 23, at: 9.3 } ] },
+        { k: 'draw', h: 'Inverses live in a mirror',
+          n: "An inverse swaps x and y, so its graph is a mirror image in the line y equals x. Rise becomes run, and run becomes rise. So a slope of m turns into one over m. Here's e to the x, with slope equal to its height. In the mirror is the natural log. So the slope of log x is one over x. The same trick gives arcsine and arctan, and there's no trig left in their slopes at all.",
+          items: [
+            { t: 'graph', x: 70, y: 120, w: 430, h: 390, xr: [-2, 4.5], yr: [-1.9, 4], fns: [{ f: 'x', a: -1.9, b: 4, col: 'dim', dash: [7, 7], w: 2 }], at: 0 }, { t: 'text', x: 470, y: 108, s: '$y = x$', col: 'dim', px: 18, at: 0 },
+            { t: 'graph', x: 70, y: 120, w: 430, h: 390, xr: [-2, 4.5], yr: [-1.9, 4], acol: 'rgba(0,0,0,0)', fns: [{ f: 'exp(x)', col: 'gold', b: 1.386 }], at: 3 }, { t: 'text', x: 285, y: 108, s: '$e^x$', col: 'gold', al: 'r', at: 3 },
+            { t: 'graph', x: 70, y: 120, w: 430, h: 390, xr: [-2, 4.5], yr: [-1.9, 4], acol: 'rgba(0,0,0,0)', fns: [{ f: 'ln(x)', col: 'blue', a: 0.155 }], at: 4 }, { t: 'text', x: 508, y: 282, s: '$\\ln x$', col: 'blue', at: 4 },
+            { t: 'arrow', x1: rx(`${RA}-0.9/sqrt(1+exp(2*${RA}))`), y1: ry(`exp(${RA})-0.9*exp(${RA})/sqrt(1+exp(2*${RA}))`), x2: rx(`${RA}+0.9/sqrt(1+exp(2*${RA}))`), y2: ry(`exp(${RA})+0.9*exp(${RA})/sqrt(1+exp(2*${RA}))`), col: 'lime', w: 4, hs: LINE, at: 4, dur: 0.1 },
+            { t: 'arrow', y1: ry(`${RA}-0.9/sqrt(1+exp(2*${RA}))`), x1: rx(`exp(${RA})-0.9*exp(${RA})/sqrt(1+exp(2*${RA}))`), y2: ry(`${RA}+0.9/sqrt(1+exp(2*${RA}))`), x2: rx(`exp(${RA})+0.9*exp(${RA})/sqrt(1+exp(2*${RA}))`), col: 'lime', w: 4, hs: LINE, at: 4, dur: 0.1 },
+            { t: 'arrow', x1: rx(RA), y1: ry(`exp(${RA})`), x2: rx(`exp(${RA})`), y2: ry(RA), col: 'dim', w: 1.6, hs: LINE, at: 4, dur: 0.1 },
+            { t: 'mover', x: rx(RA), y: ry(`exp(${RA})`), r: 7, col: 'rose', at: 4 }, { t: 'mover', x: rx(`exp(${RA})`), y: ry(RA), r: 7, col: 'rose', at: 4 },
+            { t: 'text', x: 600, y: 160, s: 'slopes: $m \\leftrightarrow \\dfrac1m$', col: 'lime', px: 24, at: 2 },
+            { t: 'text', x: 600, y: 255, s: "$(\\ln x)' = \\dfrac1x$", px: 31, col: 'blue', at: 5 }, { t: 'text', x: 600, y: 355, s: "$(\\arcsin x)' = \\dfrac{1}{\\sqrt{1-x^2}}$", px: 21, at: 6 }, { t: 'text', x: 600, y: 455, s: "$(\\arctan x)' = \\dfrac{1}{1+x^2}$", px: 21, at: 6.4 } ] },
+        { k: 'calc', h: 'The one no rule fits', q: 'Differentiate $y = x^x$ for $x > 0$, and find where its graph is level.',
+          qn: 'Differentiate y equals x to the power x, for positive x, and find where its graph is level.',
+          fig: [
+            { t: 'graph', x: 610, y: 120.0, w: 290, h: 290, xr: [0, 1.6], yr: [0, 2], xt: [[0.3679, '1/e'], [1, '1']], yt: [[1, '1'], [2, '2']], fns: [{ f: 'x^x', col: 'gold', a: 0.001 }] },
+            { t: 'text', x: 866, y: 105.0, s: '$x^x$', col: 'gold', al: 'r' }, { t: 'text', x: 925, y: 410.0, s: '$x$', col: 'dim' },
+            { t: 'line', x1: 622, y1: 309.6, x2: 752, y2: 309.6, col: 'lime', w: 4, step: 3 }, { t: 'circle', x: 676.7, y: 309.6, r: 6, fill: 'rose', col: 'rose', step: 3 } ],
+          steps: [
+            { s: 'Take logs: $\\ln y = x\\ln x$', why: 'the power rule needs a fixed power, $a^x$ a fixed base', n: "The power rule wants a fixed power. The exponential rule wants a fixed base. We have neither. So take logs: log y is x log x." },
+            { s: "$\\dfrac{y'}{y} = \\ln x + x\\cdot\\dfrac1x = \\ln x + 1$", why: 'chain rule on the left, product rule on the right', n: 'Differentiate both sides. On the left, a chain: y prime over y. On the right, the product rule: log x, plus one.' },
+            { s: "$y' = x^x(\\ln x + 1)$", why: 'multiply by $y$, then put $x^x$ back', n: 'Multiply up by y. So y prime is x to the x, times log x plus one.' },
+            { s: '$\\ln x = -1$, so $x = \\dfrac1e \\approx 0.368$, $\\;y \\approx 0.692$', why: '$x^x$ is never zero', n: 'It is level when log x is minus one. That is x equals one over e, about zero point three seven.' } ] },
+        { k: 'draw', h: 'And again, and again',
+          n: "A slope is a function too, so differentiate again. Position gives velocity, then acceleration. Sine goes round in a ring of four. Two steps give minus itself, and that's every spring. Now take e to the x plus e to the minus x, and halve it. That's cosh, the curve of a hanging chain. Two steps give plus itself. So it never swings back. It just grows.",
+          items: [
+            { t: 'text', x: 480, y: 124, s: "position $s \\;\\to\\;$ velocity $s' \\;\\to\\;$ acceleration $s''$", al: 'c', px: 22, at: 1 },
+            { t: 'boxes', px: 24, list: [{ x: 260, y: 195, w: 120, h: 54, s: 'sin x', col: 'gold' }, { x: 410, y: 320, w: 120, h: 54, s: 'cos x', col: 'blue' }, { x: 260, y: 445, w: 120, h: 54, s: '−sin x', col: 'rose' }, { x: 110, y: 320, w: 120, h: 54, s: '−cos x', col: 'violet' }], links: [{ a: 0, b: 1, at: 2.2 }, { a: 1, b: 2, at: 2.4 }, { a: 2, b: 3, at: 2.6 }, { a: 3, b: 0, at: 2.8 }], at: 2 },
+            { t: 'text', x: 260, y: 320, s: "$y'' = -y$", al: 'c', px: 24, col: 'lime', at: 3 }, { t: 'text', x: 260, y: 505, s: 'swings for ever', al: 'c', px: 19, col: 'dim', at: 3.5 },
+            { t: 'path', pts: chain, col: 'gold', w: 4, at: 5 }, { t: 'line', x1: 640, y1: 182, x2: 640, y2: 300, col: 'ink', w: 4, at: 5 }, { t: 'line', x1: 900, y1: 182, x2: 900, y2: 300, col: 'ink', w: 4, at: 5 },
+            { t: 'text', x: 770, y: 205, s: '$\\cosh x = \\dfrac{e^x+e^{-x}}{2}$', al: 'c', px: 17, at: 4 },
+            { t: 'boxes', px: 24, list: [{ x: 670, y: 370, w: 120, h: 54, s: 'cosh x', col: 'gold' }, { x: 870, y: 370, w: 120, h: 54, s: 'sinh x', col: 'blue' }], at: 6 },
+            { t: 'arrow', x1: 736, y1: 360, x2: 804, y2: 360, col: 'dim', w: 2.4, at: 6.2 }, { t: 'arrow', x1: 804, y1: 380, x2: 736, y2: 380, col: 'dim', w: 2.4, at: 6.6 },
+            { t: 'text', x: 770, y: 445, s: "$y'' = +y$", al: 'c', px: 24, col: 'lime', at: 7 }, { t: 'text', x: 770, y: 505, s: 'runs away', al: 'c', px: 19, col: 'dim', at: 8 } ] },
+      ] },
+
+      { t: 'Back to the ladder', sub: 'Rates that are tied together', s: [
+        { k: 'calc', h: 'How fast is the top falling?', q: 'The foot of a $5\\,$m ladder slides out at $0.6\\,$m/s. How fast is the top moving when the foot is $3\\,$m from the wall?',
+          qn: 'The foot of a five metre ladder slides out at zero point six metres a second. How fast is the top moving when the foot is three metres from the wall?',
+          fig: [
+            { t: 'line', x1: 640, y1: 110, x2: 640, y2: 410, col: 'ink', w: 4 }, { t: 'line', x1: 640, y1: 410, x2: 920, y2: 410, col: 'ink', w: 4 }, { t: 'line', x1: 640, y1: 170, x2: 820, y2: 410, col: 'gold', w: 7 },
+            { t: 'text', x: 742, y: 272, s: '$5$', col: 'gold', px: 24 }, { t: 'text', x: 730, y: 434, s: '$x$', col: 'blue', al: 'c', px: 24 }, { t: 'text', x: 622, y: 290, s: '$y$', col: 'rose', al: 'r', px: 24 },
+            { t: 'arrow', x1: 830, y1: 390, x2: 905, y2: 390, col: 'blue' }, { t: 'text', x: 868, y: 366, s: '$0.6$', col: 'blue', al: 'c' }, { t: 'arrow', x1: 612, y1: 165, x2: 612, y2: 235, col: 'rose', step: 2 } ],
+          steps: [
+            { s: '$x^2+y^2 = 25$ at every moment', why: 'write down what is always true', n: 'Start with what is true at every moment. Pythagoras: x squared plus y squared is twenty five.' },
+            { s: '$2x\\,\\dfrac{dx}{dt} + 2y\\,\\dfrac{dy}{dt} = 0$', why: 'both lengths change with time, so both are chains', n: 'Differentiate by time. Both lengths are changing, so each one brings its own rate.' },
+            { s: '$x = 3,\\; y = 4$: $\\;\\dfrac{dy}{dt} = -\\dfrac34(0.6) = -0.45\\,$m/s', why: 'numbers go in last', n: 'Now the numbers. With x three, y is four. The top moves at minus zero point four five metres a second. The minus means down.' },
+            { s: 'Always: $\\;\\dfrac{dy}{dt} = -0.6\\,\\dfrac{x}{y}$', why: 'and $y$ is heading for zero', n: "And at any moment, it is minus zero point six, times x over y. Look at the bottom of that fraction. It's heading for zero." } ] },
+        { k: 'draw', h: 'So who is lying, the sum or the ladder?',
+          n: "Here's the speed of the top against how far out the foot is. At three metres, zero point four five. At four metres, zero point eight. Then up it goes, with no limit. Nine millimetres from the floor, it says three hundred and thirty three metres a second. No ladder does that. So something we called always true has stopped being true. Pythagoras needs the top to touch the wall, and a real one comes away before it lands. The calculus was honest. The picture wasn't.",
+          items: [
+            { t: 'graph', x: 110, y: 125, w: 420, h: 360, xr: [0, 5], yr: [0, 5], xt: [1, 2, 3, 4, 5], yt: [1, 2, 3, 4, 5], fns: [{ f: '0.6*x/sqrt(25-x^2)', col: 'rose', b: 4.985 }], guides: [{ x: 5, y1: 5 }], trace: { f: 0, x: `4.96*${upTo(14)}/14` }, at: 0 },
+            { t: 'text', x: 320, y: 518, s: 'foot to wall (m)', al: 'c', col: 'blue', px: 18, at: 0 }, { t: 'text', x: 126, y: 110, s: 'speed of the top (m/s)', col: 'rose', px: 18, at: 0 },
+            { t: 'circle', x: 362, y: 452.6, r: 6, fill: 'gold', col: 'gold', at: 1 }, { t: 'text', x: 350, y: 430, s: '$0.45$', al: 'r', col: 'gold', px: 19, at: 1 }, { t: 'circle', x: 446, y: 427.4, r: 6, fill: 'gold', col: 'gold', at: 2 }, { t: 'text', x: 434, y: 402, s: '$0.8$', al: 'r', col: 'gold', px: 19, at: 2 },
+            { t: 'text', x: 600, y: 140, s: '$9$ mm from the floor:', px: 20, at: 4 }, { t: 'text', x: 600, y: 200, s: '$0.6\\times\\dfrac{5}{0.009} \\approx 333$', px: 22, col: 'rose', at: 4.4 },
+            { t: 'line', x1: 640, y1: 270, x2: 640, y2: 470, col: 'ink', w: 4, at: 7 }, { t: 'line', x1: 640, y1: 470, x2: 920, y2: 470, col: 'ink', w: 4, at: 7 }, { t: 'line', x1: 672, y1: 390, x2: 890, y2: 466, col: 'gold', w: 7, at: 7 },
+            { t: 'arrow', x1: 712, y1: 345, x2: 660, y2: 382, col: 'rose', w: 2.6, at: 7.4 }, { t: 'text', x: 718, y: 335, s: 'not touching', col: 'rose', px: 22, at: 7.4 } ] },
+        { k: 'tip', warn: true, h: 'Numbers in too soon', wrong: 'Put $x = 3$ first: $9+y^2 = 25$, so $\\dfrac{dy}{dt} = 0$',
+          p: '$x$ is $3$ for an instant only. Differentiate what is true always. Then put in what is true now.',
+          n: 'The classic way to lose every mark is to put x equals three in first. Then nothing moves, and the top stands still. Differentiate what is always true. Then put in what is true now.', strikeAt: 1 },
+        { k: 'q', q: 'Air goes into a round balloon at a steady rate. When its radius has doubled, the radius is growing',
+          qn: 'Air goes into a round balloon at a steady rate. When its radius has doubled, how fast is the radius growing, compared with before?',
+          o: ['at the same rate', 'half as fast', 'a quarter as fast', 'an eighth as fast'], c: 2, a: 'A quarter as fast',
+          w: ['$V = \\tfrac43\\pi r^3$, so $\\dfrac{dV}{dt} = 4\\pi r^2\\,\\dfrac{dr}{dt}$', 'The air is spread over the surface, $4\\pi r^2$, which is $4$ times as big', 'An eighth compares volumes; half forgets the square'],
+          an: "A quarter as fast. New air spreads over the surface like paint, and the surface is four pi r squared. Twice the radius, four times the surface. An eighth compares volumes." },
+        { k: 'xq', ctx: 'A tank is an upside-down cone, $2\\,$m in radius at the top and $4\\,$m deep. Water runs in at $0.3\\,\\text{m}^3$ per minute. The water is $h$ metres deep.',
+          ctxn: 'A tank is an upside down cone, two metres in radius at the top and four metres deep. Water runs in at zero point three cubic metres a minute. The water is h metres deep.',
+          fig: [
+            { t: 'path', pts: [[660, 170], [780, 430], [900, 170]], col: 'ink', w: 4 }, { t: 'line', x1: 660, y1: 170, x2: 900, y2: 170, col: 'ink', w: 2 },
+            { t: 'path', pts: [[720, 300], [780, 430], [840, 300]], close: true, col: 'blue', fill: 'rgba(140,200,255,.25)' },
+            { t: 'line', x1: 780, y1: 300, x2: 780, y2: 430, col: 'blue', w: 1.6, dash: [5, 5] }, { t: 'text', x: 787, y: 338, s: '$h$', col: 'blue' }, { t: 'text', x: 810, y: 280, s: '$r$', col: 'blue', al: 'c' }, { t: 'text', x: 840, y: 148, s: '$2$ m', al: 'c' }, { t: 'line', x1: 780, y1: 170, x2: 780, y2: 290, col: 'dim', w: 1.4, dash: [5, 5] }, { t: 'brace', x1: 926, y1: 170, x2: 926, y2: 430 }, { t: 'text', x: 916, y: 330, s: '$4$ m', al: 'r' } ],
+          parts: [
+            { q: 'Show that the volume of water is $V = \\dfrac{\\pi h^3}{12}$.', qn: 'Show that the volume of water is pi h cubed over twelve.', m: 2,
+              a: ['M1 Similar triangles: $\\dfrac rh = \\dfrac24$, so $r = \\dfrac h2$', 'A1 $V = \\tfrac13\\pi r^2h = \\tfrac13\\pi\\cdot\\dfrac{h^2}{4}\\cdot h = \\dfrac{\\pi h^3}{12}$'],
+              an: 'Method: similar triangles make r half of h. Answer: a third pi r squared h becomes pi h cubed over twelve.' },
+            { q: 'How fast is the water rising when it is $2\\,$m deep?', qn: 'How fast is the water rising when it is two metres deep?', m: 3,
+              a: ['M1 $\\dfrac{dV}{dt} = \\dfrac{\\pi h^2}{4}\\,\\dfrac{dh}{dt}$', 'M1 $0.3 = \\dfrac{\\pi(2)^2}{4}\\,\\dfrac{dh}{dt} = \\pi\\,\\dfrac{dh}{dt}$', 'A1 $\\dfrac{dh}{dt} = \\dfrac{0.3}{\\pi} = 0.0955\\,$m per minute'],
+              w: 'Check: $\\tfrac{\\pi h^2}{4}$ is the area of the water surface.',
+              an: 'Differentiate, with the chain rule on h. Put in h equals two, and the bracket is just pi. So it rises at zero point three over pi: zero point zero nine five five metres a minute.' }, ] },
+        { k: 'tip', oly: true, h: 'A slope in your head',
+          p: "$p(x) = (x-1)(x-2)\\cdots(x-10)$. Find $p'(1)$. Product rule: ten terms, one factor differentiated in each. At $x = 1$, every term that keeps $(x-1)$ is zero. One is left: $(-1)(-2)\\cdots(-9) = -9! = -362\\,880$.",
+          n: 'One for the olympiad. Multiply x minus one, x minus two, and so on up to x minus ten. What is the slope at one? The product rule gives ten terms. Nine of them still hold x minus one, and vanish. The last is minus nine factorial.' },
+        { k: 'sum', p: ['Derivative: what the slope settles on as $h \\to 0$. No corners, no jumps', "$(x^n)' = nx^{n-1}$, $\\;(fg)' = f'g+fg'$, $\\;\\left(\\tfrac fg\\right)' = \\tfrac{f'g-fg'}{g^2}$", "$(\\sin x)' = \\cos x$, $\\;(e^x)' = e^x$, $\\;(\\ln x)' = \\tfrac1x$", "Chain: $f'(g(x))\\cdot g'(x)$. Inverse: slope $\\tfrac1m$", 'Tangled $y$, or rates in time: differentiate what is always true, then put the numbers in'],
+          n: "So: a derivative is what the slope settles on when you zoom right in. Strips give you powers and products. Cogs give you the chain rule, and a mirror gives you inverses. When things are tied together, differentiate what's always true, then put the numbers in. And if the answer's absurd, check the ladder before you blame the calculus." },
+      ] },
+    ],
+  });
+})();

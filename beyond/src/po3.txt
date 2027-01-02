@@ -36,7 +36,7 @@ Step 3. The replies are good ones. The fans did not consent to the whole resulti
 Four people have 1, 2, 3 and 10.
 Step 1. The six differences between pairs: 1, 2, 9, 1, 8, 7, which add to 28. Counting both orders doubles it to 56.
 Step 2. Mean 4, so the bottom is $2\cdot4^2\cdot4=128$.
-Step 3. $G=\frac{56}{128}=0.438$. Take one pound from the richest and give it to the poorest and recompute: the Gini falls, as it must. But it falls by the same amount whether that pound comes from the top or the middle, and that is the Gini's weakness: it has no opinion about **where** in the distribution a change happens.
+Step 3. $G=\frac{56}{128}=0.438$. Take one pound from the richest and give it to the poorest and recompute: the Gini falls, as it must. But how far it falls depends only on how many people stand between the giver and the receiver, not on how rich or poor they are, and that is the Gini's weakness: most people stand in the middle, so it listens most to changes there and least to the very bottom.
 ### Worked example 6: the lottery of birth
 About 1.2 thousand million of the world's 8.0 thousand million people live in countries the World Bank calls high income.
 Step 1. $\frac{1.2}{8.0}=15$ per cent. That is your chance of drawing that ticket.
@@ -93,7 +93,7 @@ S: In December 1942 people queued in the rain outside the government bookshop in
 <<<
 ## What a welfare state actually is
 !def Public social spending | Pensions, health, disability, unemployment, family support and housing paid for publicly. Across rich countries it is around a fifth of everything produced: about 31 per cent of national income in France, about 22 in the United Kingdom and in the United States, about 15 in Korea.
-!key Most of it is not Robin Hood but a piggy bank. The biggest item everywhere is pensions, and most of what people receive over a lifetime is their own money moved from the years when they earn to the years when they do not.
+!key Most of it is not Robin Hood but a piggy bank. In most rich countries the biggest item is pensions, and most of what people receive over a lifetime is their own money moved from the years when they earn to the years when they do not.
 ### Worked example 1: where the money goes
 Take a country spending 21 per cent of national income on social purposes: 8 on pensions, 6 on health, 7 on everything else.
 Step 1. Pensions are $\frac{8}{21}=38.1$ per cent of the total.

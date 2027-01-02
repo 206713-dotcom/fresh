@@ -206,7 +206,7 @@ Step 2. Total $5$. Out of $s$: $3+2=5$, so nothing more can leave: it is best.
 Step 3. The cut $\{s\}$ against the rest has capacity 5. Any cut is an upper bound on any flow, so a flow equal to a cut proves both are best. That is the whole theory in one line.
 !thm Max-flow min-cut | The largest flow equals the smallest total capacity of edges whose removal separates $s$ from $t$.
 ### Worked example 2: why the residual graph
-A greedy choice sends 1 along $s\,a\,b\,t$ first and then gets stuck at 2.
+Five pipes of capacity 1: $s\to a$, $s\to b$, $a\to b$, $a\to t$, $b\to t$. The most is 2. A greedy choice sends 1 along $s\,a\,b\,t$ first and is stuck at 1.
 Step 1. Keep a **reverse** edge of capacity equal to what was sent. Later a path may use it, which means "undo part of that".
 Step 2. With reverse edges, greedy can always repair itself, and when no path remains the flow is maximum.
 Step 3. Finding the shortest augmenting path each time (Edmonds–Karp) gives $O(VE^2)$; Dinic's method groups them by level and is $O(V^2E)$, and on unit capacities $O(E\sqrt E)$. For contest sizes Dinic is nearly always enough.

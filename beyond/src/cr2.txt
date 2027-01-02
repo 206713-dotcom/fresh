@@ -183,7 +183,7 @@ Step 3. That is why paper is good: in the booth no one can look, and what you ta
 $g=2$, $p=29$, secret key $x=5$, $h=2^5=32\bmod29=3$. Encrypt 1 with $r=4$, and 0 with $r=3$. Add.
 Step 1. $(2^4,3^4\cdot2^1)=(16,162\bmod29)=(16,17)$; $(2^3,3^3\cdot2^0)=(8,27)$.
 Step 2. Multiply by parts: $(16\cdot8,17\cdot27)=(128,459)\bmod29=(12,24)$.
-Step 3. Decrypt: $c_2/c_1^x$: $14\cdot11^{-5}$. $11^5\bmod29$: $11^2=5$, $11^4=25$, $11^5=275\bmod29=14$. Inverse of 14 is 27 ($14\cdot27=378=13\cdot29+1$): $14\cdot27=1$… the result is $2^1$, that is $m=1$: one yes. Nobody has seen a single vote.
+Step 3. Decrypt: $c_2/c_1^x$: $24\cdot12^{-5}$. $12^5\bmod29$: $12^2=144=-1$, $12^4=1$, so $12^5=12$. Inverse of 12 is 17 ($12\cdot17=204=7\cdot29+1$): $24\cdot17=408=14\cdot29+2$. The result is $2^1$, that is $m=1$: one yes. Nobody has seen a single vote.
 ### Worked example 3: who holds the key?
 The key is split so that any 3 of 5 trustees can open it, but 2 cannot (Shamir).
 Step 1. A polynomial of degree 2, $f(0)=$ the secret; each gets $f(1),\dots,f(5)$.
@@ -278,7 +278,7 @@ Step 3. So nothing is ever quite final, only ever less likely. For a cup of coff
 ### Worked example 4: electricity
 A block pays 3.125 coins at 60 000 dollars. Electricity costs 5 cents per kWh, a machine does $2\cdot10^{14}$ hashes per second for 3.5 kW.
 Step 1. Per block: 187 500 dollars, 144 blocks a day: 27 million a day.
-Step 2. In a market in balance the cost eats nearly all of it: $\frac{27\cdot10^6}{0.05}=22.5$ million kWh a day: 22 GW. About half of Malaysia.
+Step 2. In a market in balance the cost eats nearly all of it: $\frac{27\cdot10^6}{0.05}=540$ million kWh a day: 22.5 GW. About as much as all of Malaysia uses.
 Step 3. That is not a flaw, it is the mechanism: the security **is** the cost. Whoever wants to rewrite history must beat all of that. Proof of stake does the same with money locked up instead of electricity: 99.9% less power, and other dangers.
 ### Worked example 5: how much fits in?
 Blocks of 1 MB every 10 minutes, a payment of 250 bytes.
