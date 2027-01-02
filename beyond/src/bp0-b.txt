@@ -340,6 +340,187 @@ Q: [5] A climber of mass $m$ is tied to an elastic rope of length $L$, cross-sec
 + a long fall on a long rope gives the same greatest force as a short fall on a short rope :: same force|longer rope|long rope|as a short
 A: The rope is a spring of constant $k = EA/L$. At the lowest point the climber is at rest for an instant, so the energy lost is stored in the rope. The stretch is small beside $h$, so the energy lost is about $mgh$, and $\dfrac{F^2}{2k} = mgh$. Hence $F = \sqrt{2mghk} = \sqrt{2mgEA\,\dfrac hL}$. Only the ratio $h/L$ appears. Doubling the fall on a rope twice as long gives the same greatest force: the long rope has more energy to take in but it is softer, so it stretches further while stopping the climber. A short rope and a fall of the same height is the dangerous case.
 
+== b0-5-3
+S: Every heat question is a budget: the energy one thing gives out is the energy another takes in. Warming costs $mc$ for each degree and melting costs $mL$ with no change of temperature at all. The quick way to do it in your head is to count everything in grams of water and degrees. Then mixing is a weighted average, and melting one gram of ice costs the same as warming a gram of water by $80$ degrees.
+<<<
+## Hot water, ice, and a surprise
+Take a kilogram of ice at $0\ ^\circ\text{C}$ and pour over it a kilogram of water at $80\ ^\circ\text{C}$. Wait until nothing more happens. What is the temperature?
+Most people say about $40\ ^\circ\text{C}$. The answer is $0\ ^\circ\text{C}$. All the ice has melted, and you have two kilograms of water that is as cold as the ice was. Every bit of the energy in that hot water went into taking ice apart.
+Two kinds of cost are hiding in that story: the cost of changing temperature and the cost of changing state. This lesson puts numbers on both, and then finds ways to do the sums without a pen.
+We use rounded values that divide well, which is what you should expect when there is no calculator:
+| Quantity | Value used here |
+| Specific heat capacity of water, $c$ | $4200\ \text{J kg}^{-1}\,\text{K}^{-1}$ |
+| Specific heat capacity of ice | $2100\ \text{J kg}^{-1}\,\text{K}^{-1}$, half as much |
+| Latent heat of melting ice | $3.36\times10^5\ \text{J kg}^{-1} = 80\times4200$ |
+| Latent heat of boiling water | about $2.27\times10^6\ \text{J kg}^{-1} = 540\times4200$ |
+| $g$ | $10\ \text{m s}^{-2}$ |
+Measured values are close to these. In a paper, use whatever the question gives you.
+## Warming: how fast does it go up?
+!def Specific heat capacity | The energy that warms one kilogram of a substance by one degree, $c$, so $Q = mc\,\Delta T$. The product $mc$ for a whole object is its **heat capacity**, the energy for each degree.
+A change of one kelvin is a change of one degree Celsius, so for $\Delta T$ you may use either.
+Divide both sides by the time. If a heater of power $P$ gives all its energy to the object,
+$$\frac{\Delta T}{\Delta t} = \frac{P}{mc}.$$
+This is the version to carry in your head. It is the gradient of the temperature-time graph. Twice the power, twice as steep. Twice the mass, half as steep. And if two equal masses are warmed by equal heaters, the one with the *steeper* line has the *smaller* $c$.
+### Worked example 1: a kettle in ten seconds
+A $2.0\ \text{kW}$ kettle holds $1.0\ \text{kg}$ of water at $20\ ^\circ\text{C}$. How long does it take to reach boiling point?
+Rate: $\dfrac{2000}{1.0\times4200}$, which is a little under $0.5$ degrees each second.
+It has $80$ degrees to climb, so it needs a little over $160\ \text{s}$.
+The exact sum is $\dfrac{4200\times80}{2000} = 168\ \text{s}$, nearly three minutes. A real kettle takes longer, because it warms itself and the kitchen too.
+## Mixing: a weighted average
+Mix hot and cold water. What the hot water loses, the cold water gains:
+$$m_1c(T_1 - T) = m_2c(T - T_2) \quad\Rightarrow\quad T = \frac{m_1T_1 + m_2T_2}{m_1 + m_2}.$$
+The $c$ cancels, and the answer is an average weighted by mass. This assumes that no heat escapes, to the cup or to the room. Celsius is fine, because only differences matter.
+Picture it as a see-saw. Put each temperature on a line and hang its mass there. The final temperature is the balance point, and it divides the gap in the *inverse* ratio of the masses.
+!fig {"t":"draw","h":235,"e":["line 60 110 420 110 ink","line 60 103 60 117 ink","line 420 103 420 117 ink","text 60 88 blue |20 °C","text 420 88 red |80 °C","box 30 122 60 56 blue |300 g","box 404 122 32 32 red","text 420 170 red |100 g","poly 150 112 138 134 162 134 gold","text 150 88 gold |35 °C","both 60 60 150 60 dim","text 105 44 dim |1 part","both 150 60 420 60 dim","text 285 44 dim |3 parts","text 240 212 dim |distances are in the inverse ratio of the masses"]} | Mixing as a see-saw. Three times the mass sits at a third of the distance from the balance point.
+So $300\ \text{g}$ at $20\ ^\circ\text{C}$ with $100\ \text{g}$ at $80\ ^\circ\text{C}$: the gap is $60$ degrees, in four equal parts of $15$. The result is one part up from the bigger mass, $35\ ^\circ\text{C}$.
+!warn The answer always lies between the two starting temperatures, and nearer to the one with more heat capacity. Any option outside the gap, or on the wrong side of the middle, is dead at once.
+### Different materials: turn everything into water
+When the substances differ, each is weighted by its own $mc$. The quick trick is to ask how much *water* would do the same job. Copper has $c \approx 400\ \text{J kg}^{-1}\,\text{K}^{-1}$, roughly a tenth of water's, so a kilogram of copper counts as about $100\ \text{g}$ of water.
+### Worked example 2: a hot block in cold water
+A $500\ \text{g}$ metal block with $c = 420\ \text{J kg}^{-1}\,\text{K}^{-1}$ is taken out of hot oil at $120\ ^\circ\text{C}$ and is dropped into $200\ \text{g}$ of water at $20\ ^\circ\text{C}$. Find the final temperature. No steam escapes.
+The metal's $c$ is a tenth of water's, so the block counts as $50\ \text{g}$ of water.
+Masses $50$ and $200$ are in the ratio $1:4$, so the gap of $100$ degrees has five parts of $20$.
+The result is one part up from the water: $40\ ^\circ\text{C}$.
+Notice how little a heavy block of metal does. Water is very hard to warm, which is why it is used in radiators and why the sea changes temperature so slowly.
+## Changing state: energy with no change of temperature
+!def Specific latent heat | The energy that changes the state of one kilogram with no change of temperature, $L$, so $Q = mL$. Melting and boiling take it in. Freezing and condensing give the same amount out.
+While ice melts, the energy goes into pulling molecules out of their places. It raises their potential energy and not their mean kinetic energy, and temperature measures the kinetic part. So the temperature waits until the last of the ice has gone.
+!fig {"t":"chart","h":300,"x":[0,225],"y":[-32,128],"lx":"time / s","ly":"temperature / °C","xt":[[10,"10"],[90,"90"],[190,"190"]],"yt":[[-20,"−20"],[50,"50"],[100,"100"]],"c":[{"p":[[0,-20],[10,0],[90,0],[190,100],[218,100]],"col":"t"}],"pts":[{"x":50,"y":0,"lab":"melting, 80 s","col":"red","dx":-34,"dy":-16},{"x":140,"y":50,"lab":"water warming, 100 s","col":"blue","dx":-160,"dy":-12},{"x":204,"y":100,"lab":"boiling","col":"gold","dx":-34,"dy":-16}]} | One kilogram of ice from −20 °C, heated at 4.2 kW with no losses. Boiling it all away would take another 540 s, far off the page.
+Read three things from such a graph.
+- **The steepness of a slope** is $P/mc$. The ice line is twice as steep as the water line, because ice has half the $c$.
+- **The length of a flat part** is $mL/P$.
+- **Flat part and slope together** give $L$ without the power. Multiply the gradient by the time of the flat part: $\dfrac{P}{mc}\times\dfrac{mL}{P} = \dfrac Lc$. Both $P$ and $m$ have gone.
+!key $L/c$ is a temperature. It tells you how many degrees you could have warmed the same mass with the energy that changed its state. For melting ice it is $80$ degrees of water, and for boiling water about $540$.
+### Worked example 3: wax with an unknown heater
+Solid wax warms at $6.0$ degrees each minute, then stays at one temperature for $12$ minutes while it melts, with the same heater. Its specific heat capacity as a solid is $2500\ \text{J kg}^{-1}\,\text{K}^{-1}$. Find its latent heat.
+In $12$ minutes the heater could have warmed the solid by $6.0\times12 = 72$ degrees.
+So $L = 72\times2500 = 1.8\times10^5\ \text{J kg}^{-1}$.
+Nobody told you the mass or the power. That was the hint that they cancel.
+## The ice budget
+Now the questions where you do not know in advance what is left at the end. Does all the ice melt? Do not guess. Work out two amounts of energy and compare them.
+- What the warm water can **give** in cooling all the way to $0\ ^\circ\text{C}$.
+- What the ice **needs** to warm to $0\ ^\circ\text{C}$ and then melt completely.
+If it can give less than is needed, some ice is left and the whole lot ends at $0\ ^\circ\text{C}$. If it can give more, all the ice melts, and what remains warms everything.
+To do this in your head, count energy in **gram-degrees**: the energy that warms one gram of water by one degree, which is $4.2\ \text{J}$. In that unit, warming water costs grams times degrees, warming ice costs half of that, and melting costs $80$ for each gram.
+### Worked example 4: not enough heat
+$100\ \text{g}$ of ice at $0\ ^\circ\text{C}$ is dropped into $300\ \text{g}$ of water at $20\ ^\circ\text{C}$. What is left at the end?
+The water can give $300\times20 = 6000$ gram-degrees.
+Melting all the ice needs $100\times80 = 8000$.
+It is not enough. The ice that melts is $\dfrac{6000}{80} = 75\ \text{g}$, and $25\ \text{g}$ is left floating at $0\ ^\circ\text{C}$.
+!fig {"t":"draw","h":220,"e":["text 84 62 blue |water","text 84 80 blue |can give","box 130 50 240 42 blue |6000","text 84 132 red |melting","text 84 150 red |needs","box 130 120 320 42 red |8000","dash 370 40 370 176 dim","both 373 182 448 182 dim","text 410 202 dim |2000 short","text 245 20 dim |gram-degrees"]} | The budget of worked example 4. The bars do not match, so a quarter of the ice stays as ice and the temperature stays at zero.
+If you had blindly used the mixing formula with the melting put in, you would have got a final temperature of $-5\ ^\circ\text{C}$. Water colder than ice, made by adding warm water. An answer like that means you chose the wrong ending.
+### Worked example 5: ice from the freezer
+$50\ \text{g}$ of ice at $-20\ ^\circ\text{C}$ goes into $250\ \text{g}$ of water at $30\ ^\circ\text{C}$. Find the final temperature.
+The water can give $250\times30 = 7500$.
+The ice needs $50\times20\times\tfrac12 = 500$ to reach $0\ ^\circ\text{C}$, and $50\times80 = 4000$ to melt. Total $4500$.
+That is less than $7500$, so it all melts, and $3000$ gram-degrees remain.
+They are shared by $300\ \text{g}$ of water: $3000/300 = 10\ ^\circ\text{C}$.
+Look at the sizes. The cold of the freezer cost $500$ and the melting cost $4000$. Ice cools a drink by melting, hardly at all by being cold.
+!exam In a Round 0 ice question, do the budget first and look at the options second. If the water cannot pay for the melting, the temperature is $0\ ^\circ\text{C}$ and most of the options die without any more work.
+## Heat from motion
+When something stops, its energy has to go somewhere, and usually it ends as heat. Set $\tfrac12mv^2$ or $mgh$ equal to $mc\,\Delta T$. If the thing heats itself, its mass cancels.
+Water falls a height $h$ and stops in the pool below: $mgh = mc\,\Delta T$, so $\Delta T = gh/c$. For a $42\ \text{m}$ fall that is $\dfrac{420}{4200} = 0.1$ degrees. That is all. Motion we can see is a small amount of energy beside heat.
+### Worked example 6: brakes and lead shot
+(a) A $1200\ \text{kg}$ car stops from $30\ \text{m s}^{-1}$. Its energy goes into four steel brake discs of $6.0\ \text{kg}$ each, with $c = 450\ \text{J kg}^{-1}\,\text{K}^{-1}$. By how much do they warm?
+Kinetic energy: $\tfrac12\times1200\times900 = 5.4\times10^5\ \text{J}$.
+Heat capacity of the discs: $24\times450 = 10\,800\ \text{J}$ for each degree.
+$\Delta T = \dfrac{540\,000}{10\,800} = 50$ degrees. From twice the speed it would be $200$.
+Here the mass did *not* cancel, because the car moves and the discs warm up.
+(b) Lead shot sits in a closed tube $1.0\ \text{m}$ long. You turn the tube over $50$ times, and each time the shot falls the whole length. Lead has $c = 125\ \text{J kg}^{-1}\,\text{K}^{-1}$. How much warmer does it get?
+Each fall gives $gh/c = \dfrac{10}{125} = 0.08$ degrees. Fifty of them give $4$ degrees, if no heat leaks out.
+You never needed to know how much lead there was.
+## When heat leaks away
+Real heating lines bend. The hotter the object is than the room, the faster it loses energy, so less of the heater's power is left to warm it.
+!fig {"t":"chart","h":290,"x":[0,26],"y":[0,88],"lx":"time / min","ly":"temperature / °C","xt":[[12,"switch off"]],"yt":[[20,"20"],[56,"56"]],"c":[{"f":"20+80*(1-exp(-x/20))","col":"t","from":0,"to":12},{"f":"20+36.1*exp(-(x-12)/20)","col":"blue","from":12,"to":25},{"f":"20+4*x","col":"dim","dash":1,"from":0,"to":15.5,"lab":"no losses","at":9.2,"dx":-34,"dy":-14}],"pts":[{"x":12,"y":56.1,"lab":"same temperature, same loss","col":"red","dx":14,"dy":-14}]} | A block is heated in a room at 20 °C and then left. At the top the heater is on just before and off just after, but the loss is the same, because the temperature is.
+Three facts are enough for any short question.
+- At the start the object is at room temperature and loses nothing. The *first* gradient is the true $P/mc$.
+- When the temperature stops rising, the power lost equals the power put in.
+- Just before and just after switching off, the temperature is the same, so the loss is the same. The true rate of warming is the rate going up *plus* the rate going down.
+### Worked example 7: putting the loss back
+A heated block passes $50\ ^\circ\text{C}$ rising at $2.0$ degrees each minute. Later, with the heater off, it passes $50\ ^\circ\text{C}$ falling at $0.5$ degrees each minute. What fraction of the heater's power was being lost at $50\ ^\circ\text{C}$? By how much is a value of $c$ wrong if the loss is ignored?
+Without loss it would have risen at $2.0 + 0.5 = 2.5$ degrees each minute.
+Fraction lost: $\dfrac{0.5}{2.5} = \tfrac15$.
+Since $c = \dfrac{P}{m\times\text{rate}}$, using $2.0$ in place of $2.5$ gives a $c$ that is $\tfrac54$ of the true one: $25\%$ too big.
+There is a neat way to avoid the sum. Start as far below room temperature as you will finish above it. The heat that leaks in during the first half roughly pays for what leaks out in the second.
+## Reading a scale that is wrong
+A thermometer turns some property into a number: the length of a liquid thread, a resistance, a voltage. Fix two points, usually melting ice and boiling water, and divide the space between them evenly. If the property has values $X_0$ and $X_{100}$ at those two points, a value $X$ means
+$$\theta = \frac{X - X_0}{X_{100} - X_0}\times100.$$
+It is a question of what fraction of the way you have gone. Forgetting to take away $X_0$ is the usual slip.
+### Worked example 8: a badly marked thermometer
+A thermometer reads $4$ in melting ice and $94$ in boiling water at normal pressure. What is the true temperature when it reads $31$? At what temperature is it right?
+!fig {"t":"draw","h":210,"e":["line 50 70 430 70 blue","line 50 62 50 78 blue","line 430 62 430 78 blue","text 50 46 blue |0","text 430 46 blue |100","text 300 20 blue |true temperature / °C","line 50 140 430 140 red","line 50 132 50 148 red","line 430 132 430 148 red","text 50 164 red |4","text 430 164 red |94","text 240 186 red |what it says","dash 164 70 164 140 dim","text 164 46 ink |30","text 164 164 ink |31","dash 202 70 202 140 gold","text 202 46 gold |40","text 202 164 gold |40"]} | The two scales laid side by side. Equal fractions of the way along mean the same temperature. They agree at one place only.
+From ice to steam it climbs $90$ marks, one for each $\tfrac{100}{90}$ of a degree.
+At $31$ it has climbed $27$ of them: $\dfrac{27}{90}\times100 = 30\ ^\circ\text{C}$.
+It is right where $4 + 0.9\theta = \theta$, so $\theta = 40\ ^\circ\text{C}$.
+Two perfect thermometers built on different properties agree at the two fixed points, since they were made to. In between they can differ a little, because nothing says that a resistance and the length of a liquid thread must grow in step.
+## Sizes worth knowing
+Estimates come quickly once you own a few sizes. Fill in the numbers you can picture, and round hard.
+| Job | Rough sum | Energy |
+| Boil a mug of water, $0.25\ \text{kg}$ | $0.25\times4200\times80$ | about $0.1\ \text{MJ}$ |
+| Boil a full kettle, $1.7\ \text{kg}$ | $1.7\times4200\times80$ | about $0.6\ \text{MJ}$ |
+| Warm a bath, $150\ \text{kg}$ by $30$ degrees | $150\times4200\times30$ | about $20\ \text{MJ}$ |
+Flowing water uses the same law each second: $P = (\text{mass each second})\times c\,\Delta T$. An electric shower of $8.4\ \text{kW}$ that warms water by $25$ degrees can manage $\dfrac{8400}{4200\times25} = 0.08\ \text{kg}$ each second, about $5$ litres a minute. In winter the cold water comes in colder, and you have to turn the flow down. Now you know why.
+### Olympiad corner
+**Can hot water make cold water hotter than itself?** You have $1\ \text{kg}$ of water at $80\ ^\circ\text{C}$ and $1\ \text{kg}$ at $20\ ^\circ\text{C}$. Mixed, they give $50\ ^\circ\text{C}$. Suppose you may not mix them, but you may let them exchange heat through thin metal walls, in parts if you like. Can the cold water end up warmer than $50\ ^\circ\text{C}$?
+Split the cold water into two halves and use them one after the other.
+First half: $1\ \text{kg}$ at $80$ meets $0.5\ \text{kg}$ at $20$. The gap of $60$ has three parts of $20$, so both end at $60\ ^\circ\text{C}$.
+Second half: $1\ \text{kg}$ at $60$ meets $0.5\ \text{kg}$ at $20$. The gap of $40$ has three parts, so both end at about $46.7\ ^\circ\text{C}$.
+Put the two cold halves together: the average of $60$ and $46.7$ is about $53.3\ ^\circ\text{C}$. The hot water has ended at $46.7\ ^\circ\text{C}$.
+The water that began cold is now the hotter of the two. No law is broken: at every step heat went from hot to cold, and the energy adds up. With more and thinner slices, and both waters cut up and passed one against the other, you can come as close as you like to a full swap. That is how a heat exchanger works, and how a duck keeps its feet cold and its body warm: warm blood going down the leg passes next to cold blood coming back.
+!exam In Round 1 and after it, heat questions give marks for the energy equation in words first: "energy lost by the water = energy gained by the ice + energy to melt it". Write that line, with what you are neglecting, before any numbers.
+>>>
+F: $Q = mc\,\Delta T$ :: warming or cooling
+F: $\dfrac{\Delta T}{\Delta t} = \dfrac{P}{mc}$ :: gradient of a heating graph with no losses
+F: $Q = mL$ :: change of state at a steady temperature
+F: $T = \dfrac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2}$ :: mixing, no change of state, no losses
+F: $\dfrac Lc = (\text{gradient})\times(\text{time of the flat part})$ :: from a heating graph, same heater
+F: $\Delta T = \dfrac{gh}{c}$ :: something that falls and keeps all the heat
+F: $P = \dfrac{\Delta m}{\Delta t}\,c\,\Delta T$ :: warming a flow
+F: $\theta = \dfrac{X - X_0}{X_{100} - X_0}\times100$ :: a scale from two fixed points
+W: Averaging the temperatures without weighting them by mass, or by $mc$ when the materials differ.
+W: Putting melting into the mixing formula without checking that the ice can all melt. Do the budget first.
+W: Forgetting that melted ice, or condensed steam, is now water that must still be warmed or cooled to the final temperature.
+W: Using $X/X_{100}$ on a thermometer scale that does not start at zero. Take away $X_0$ first.
+W: Saying the steeper heating line has the larger $c$. Steeper means less energy for each degree.
+C: [1] A heater warms $0.40\ \text{kg}$ of a liquid at $3.0$ degrees each minute. The same heater is used on $0.80\ \text{kg}$ of the same liquid, with no losses. It warms at | $3.0$ degrees each minute | $6.0$ degrees each minute | $0.75$ degrees each minute | *$1.5$ degrees each minute | The rate is $P/mc$, so twice the mass means half the rate.
+C: [1] Ice at $0\ ^\circ\text{C}$ is heated and melts. While it melts the temperature stays the same because the energy | is given straight back to the surroundings | makes the molecules vibrate faster and faster | *pulls molecules apart without speeding them up | is used up in making a new kind of molecule | Temperature follows the mean kinetic energy of the molecules. In melting, the energy raises their potential energy.
+C: [1] A $2.1\ \text{kW}$ kettle holds $1.5\ \text{kg}$ of water at $20\ ^\circ\text{C}$. Take $c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$ and ignore losses. It reaches $100\ ^\circ\text{C}$ after | *$4$ minutes | $5$ minutes | $1$ minute | $8$ minutes | The rate is $2100/6300 = \tfrac13$ of a degree each second, and $80$ degrees take $240\ \text{s}$. Using $100$ degrees gives five minutes.
+C: [1] Equal masses of liquids P and Q are warmed by identical heaters with no losses. P's temperature-time line is twice as steep as Q's. The specific heat capacity of P is | twice that of Q | *half that of Q | the same as that of Q | four times that of Q | The gradient is $P/mc$, so it is inversely proportional to $c$. The steeper line needs less energy for each degree.
+C: [2] $200\ \text{g}$ of water at $90\ ^\circ\text{C}$ is mixed with $400\ \text{g}$ of water at $30\ ^\circ\text{C}$. The final temperature is | *$50\ ^\circ\text{C}$ | $60\ ^\circ\text{C}$ | $70\ ^\circ\text{C}$ | $45\ ^\circ\text{C}$ | The gap of $60$ degrees has three equal parts of $20$. The result is one part from the larger mass, so $30 + 20$. The plain average gives $60$, and weighting the wrong way round gives $70$.
+C: [2] A $400\ \text{g}$ metal block has one eighth of the specific heat capacity of water. At $100\ ^\circ\text{C}$ it is put into $150\ \text{g}$ of water at $20\ ^\circ\text{C}$. With no losses the final temperature is | $78\ ^\circ\text{C}$ | *$40\ ^\circ\text{C}$ | $60\ ^\circ\text{C}$ | $30\ ^\circ\text{C}$ | The block counts as $50\ \text{g}$ of water. The ratio $50:150$ cuts the $80$ degrees into four parts of $20$, so $20 + 20 = 40$. Treating the metal as water gives about $78$.
+C: [2] $200\ \text{g}$ of ice at $0\ ^\circ\text{C}$ is put into $200\ \text{g}$ of water at $60\ ^\circ\text{C}$. Melting ice takes as much energy as warming the same mass of water by $80$ degrees. At the end, with no losses, there is | only water at $0\ ^\circ\text{C}$ | only water at $30\ ^\circ\text{C}$ | *ice and water at $0\ ^\circ\text{C}$ | only ice at $0\ ^\circ\text{C}$ | The water can give $200\times60 = 12\,000$ gram-degrees and melting needs $16\,000$. So $150\ \text{g}$ melts and $50\ \text{g}$ stays as ice.
+N: [2] $500\ \text{g}$ of water at $16\ ^\circ\text{C}$ is poured on a very large block of ice at $0\ ^\circ\text{C}$. Melting ice takes as much energy as warming the same mass of water by $80$ degrees. What mass of ice melts? Give your answer in g. = 100 ~ 0.5
+C: [2] $10\ \text{g}$ of steam at $100\ ^\circ\text{C}$ condenses in $190\ \text{g}$ of water at $20\ ^\circ\text{C}$. Condensing gives out as much energy as cooling the same mass of water by $540$ degrees. The final temperature is | $24\ ^\circ\text{C}$ | $46\ ^\circ\text{C}$ | $78\ ^\circ\text{C}$ | *$51\ ^\circ\text{C}$ | Counting from zero in gram-degrees: $5400 + 1000 + 3800 = 10\,200$, shared by $200\ \text{g}$. The option $24$ leaves out the condensing, and $46$ forgets that the condensed steam is hot water.
+N: [2] A solid warms at $5.0$ degrees each minute and then stays at its melting point for $16$ minutes, with the same heater and no losses. Its specific heat capacity as a solid is $1000\ \text{J kg}^{-1}\,\text{K}^{-1}$. Find its latent heat of melting. Give your answer in kJ kg⁻¹. = 80 ~ 0.5
+C: [2] Water falls $84\ \text{m}$ into a pool and comes to rest. Take $g = 10\ \text{m s}^{-2}$ and $c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$. If all the energy stays in the water it warms by | $2.0$ degrees | *$0.20$ degrees | $5.0$ degrees | $0.020$ degrees | $\Delta T = gh/c = 840/4200 = 0.20$. The mass cancels. The option $5.0$ is the fraction upside down.
+C: [2] A car brakes to rest from a speed $v$ and its brake discs warm by $20$ degrees. From a speed $3v$, with the same share of the energy, they would warm by | $60$ degrees | $120$ degrees | *$180$ degrees | $540$ degrees | The kinetic energy goes as $v^2$, so it is nine times as big and so is the rise. The option $60$ uses $v$ and not its square.
+C: [2] An electric shower of power $10.5\ \text{kW}$ passes $0.10\ \text{kg}$ of water each second. The water comes in at $15\ ^\circ\text{C}$. Take $c = 4200\ \text{J kg}^{-1}\,\text{K}^{-1}$. It leaves at | *$40\ ^\circ\text{C}$ | $25\ ^\circ\text{C}$ | $55\ ^\circ\text{C}$ | $28\ ^\circ\text{C}$ | The rise is $10\,500/(0.10\times4200) = 25$ degrees, so the water leaves at $40\ ^\circ\text{C}$. The option $25$ is only the rise.
+C: [2] A thermometer reads $5$ in melting ice and $95$ in boiling water at normal pressure. Its marks are evenly spaced. When it reads $32$ the true temperature is | $27\ ^\circ\text{C}$ | $34\ ^\circ\text{C}$ | $37\ ^\circ\text{C}$ | *$30\ ^\circ\text{C}$ | It has climbed $27$ of its $90$ marks, which is three tenths of the way. The option $27$ forgets that only $90$ marks cover $100$ degrees.
+C: [2] With its heater on, a block passes $60\ ^\circ\text{C}$ rising at $3.0$ degrees each minute. With the heater off, it passes $60\ ^\circ\text{C}$ falling at $1.0$ degree each minute. At $60\ ^\circ\text{C}$ the fraction of the heater's power that is lost is | $\tfrac13$ | *$\tfrac14$ | $\tfrac23$ | $\tfrac34$ | Without loss it would rise at $3.0 + 1.0 = 4.0$ degrees each minute, and the loss takes $1.0$ of that. Comparing $1.0$ with $3.0$ gives $\tfrac13$.
+C: [2] The energy needed to warm a bath from cold, compared with the energy needed to boil one litre of water from cold, is bigger by a factor of about | $5$ | $500$ | $5000$ | *$50$ | A bath is about $150\ \text{kg}$ warmed by about $30$ degrees, $4500$ kilogram-degrees. The litre needs about $80$. The ratio is between $50$ and $60$.
+X: [2] A lump of putty falls from rest through a height $h$ and sticks to the floor. A fraction $f$ of its energy stays in the putty as heat. Its specific heat capacity is $c$. Find its rise in temperature. (in f,g,h,c) = f*g*h/c
+N: [2] Lead shot falls $1.0\ \text{m}$ each time a tube is turned over. Take $g = 10\ \text{m s}^{-2}$ and $c = 125\ \text{J kg}^{-1}\,\text{K}^{-1}$. By how many degrees does the shot warm in $40$ turns, if it keeps all the heat? Give your answer in °C. = 3.2 ~ 0.02
+C: [3] One kilogram of ice at $-10\ ^\circ\text{C}$ is heated at constant power until it is water at $30\ ^\circ\text{C}$. Ice has half the specific heat capacity of water. On the temperature-time graph | *the ice line is steeper than the water line | the ice line is less steep than the water line | the two sloping lines are equally steep | there is no flat part, because there is so little ice | The gradient is $P/mc$, and ice has the smaller $c$. Between the two slopes there is a flat part at $0\ ^\circ\text{C}$, and it is the longest of the three.
+X: [2] A mass $m$ of water at a temperature $T$ in degrees Celsius is poured on a large block of ice at $0\ ^\circ\text{C}$. Water has specific heat capacity $c$, and ice has latent heat of melting $L$. Find the mass of ice that melts. (in m,c,T,L) = m*c*T/L
+C: [3] A small heater of power $P$ keeps a tank at a steady $50\ ^\circ\text{C}$ in a room at $20\ ^\circ\text{C}$. The rate of loss is proportional to the difference in temperature between tank and room. A heater of power $2P$ would keep it at | $100\ ^\circ\text{C}$ | $70\ ^\circ\text{C}$ | *$80\ ^\circ\text{C}$ | $65\ ^\circ\text{C}$ | At a steady temperature the loss equals the power. Twice the power needs twice the difference, $60$ degrees above the room. Doubling $50$ itself gives $100$.
+C: [3] A $0.84\ \text{kg}$ copper block at $-40\ ^\circ\text{C}$ is dropped into a lot of water at $0\ ^\circ\text{C}$. Take $c = 400\ \text{J kg}^{-1}\,\text{K}^{-1}$ for copper and $L = 3.36\times10^5\ \text{J kg}^{-1}$ for ice. The mass of ice that forms on it is | $4.0\ \text{g}$ | $25\ \text{g}$ | *$40\ \text{g}$ | $400\ \text{g}$ | Warming the block to $0\ ^\circ\text{C}$ takes $0.84\times400\times40 = 13\,440\ \text{J}$, and freezing water supplies it: $13\,440/336\,000 = 0.040\ \text{kg}$. The water around it stays at zero.
+N: [3] A thermometer with evenly spaced marks reads $-1$ in melting ice and $104$ in boiling water at normal pressure. At what temperature is its reading correct? Give your answer in °C. = 20 ~ 0.1
+C: [3] A hot block has the same heat capacity as $1\ \text{kg}$ of water. It is $90$ degrees hotter than some cold water. It is dipped in $0.5\ \text{kg}$ of the cold water until they agree, then moved to another $0.5\ \text{kg}$ of the cold water. It ends up hotter than the cold water was by | *$40$ degrees | $45$ degrees | $30$ degrees | $22.5$ degrees | Each dip leaves the block with $\dfrac{1}{1 + 0.5} = \tfrac23$ of its excess: $90$, $60$, $40$. One dip in the whole kilogram would leave $45$.
+C: [3] Equal masses of liquids A, B and C are at $10$, $20$ and $40\ ^\circ\text{C}$. A mixed with B gives $16\ ^\circ\text{C}$. B mixed with C gives $25\ ^\circ\text{C}$. What does A mixed with C give? | $25\ ^\circ\text{C}$ | *$20\ ^\circ\text{C}$ | $22\ ^\circ\text{C}$ | $18\ ^\circ\text{C}$ | From the first, $6c_A = 4c_B$. From the second, $5c_B = 15c_C$. So $c_A:c_B:c_C = 2:3:1$, and A with C divides the $30$ degrees as $1:2$, giving $10 + 10 = 20$.
+Q: [4] Steam at $100\ ^\circ\text{C}$ causes a far worse burn than the same mass of water at $100\ ^\circ\text{C}$. Explain why, and estimate how many times more energy one gram of steam gives to skin at $40\ ^\circ\text{C}$. Condensing one gram of steam gives out as much energy as cooling one gram of water by $540$ degrees.
++ steam condenses on the skin and gives out latent heat :: condense|latent
++ the condensed water then cools from 100 to 40, as the hot water does :: then cools|cools from|100 to 40|60 degrees
++ 540 + 60 = 600 against 60 :: 600|540 + 60|540+60
++ about ten times as much :: ten times|10 times|factor of 10|factor of ten
+A: Hot water only cools, from $100$ to about $40\ ^\circ\text{C}$, and gives out $60$ gram-degrees for each gram. Steam must first condense on the skin, which gives out its latent heat, $540$ gram-degrees for each gram, while it is still at $100\ ^\circ\text{C}$. It is then a gram of hot water, and it gives the same $60$ as before. The total is $600$ against $60$, so steam gives about ten times as much energy.
+Q: [5] A $0.50\ \text{kg}$ metal block is heated at $48\ \text{W}$. As it passes $40\ ^\circ\text{C}$ it is warming at $0.10$ degrees each second. When the heater is off it passes $40\ ^\circ\text{C}$ again, cooling at $0.020$ degrees each second. Find its specific heat capacity, first ignoring the loss of heat and then allowing for it. Explain why both rates are taken at the same temperature.
++ ignoring loss: c = P/(m x rate) = 48/(0.50 x 0.10) = 960 :: 960
++ the loss depends on how much hotter the block is than the room :: depends on|hotter than the room|difference in temperature|temperature difference|above room
++ so at the same temperature the loss is the same with the heater on or off :: same loss|loss is the same|lose the same|same rate of loss|same power
++ true rate without loss 0.10 + 0.020 = 0.12 degrees each second :: 0.12
++ c = 48/(0.50 x 0.12) = 800 J/(kg K) :: 800
+A: Ignoring the loss, $c = \dfrac{P}{m\times\text{rate}} = \dfrac{48}{0.50\times0.10} = 960\ \text{J kg}^{-1}\,\text{K}^{-1}$. This is too big, because some of the $48\ \text{W}$ went to the room. The power lost depends on how much hotter the block is than the room. At $40\ ^\circ\text{C}$ it is therefore the same whether the heater is on or off, and it alone would make the block cool at $0.020$ degrees each second. Without it the block would have warmed at $0.10 + 0.020 = 0.12$ degrees each second. So $c = \dfrac{48}{0.50\times0.12} = 800\ \text{J kg}^{-1}\,\text{K}^{-1}$.
+
 == b0-6-1
 S: Most circuit questions in Round 0 can be answered by looking, if you know what to look for. The skill is to see which points are really the same point, redraw the tangle, and then use ratios for current, voltage and power. This lesson covers what current and voltage are, what a wire's shape does to its resistance, how to unpick a strange network, and why a dim lamp is not always the one you expect. All the batteries here are ideal; real ones come next.
 <<<
@@ -851,6 +1032,336 @@ Q: [4] Explain, without any equation for the curve, why the voltage of a capacit
 + a smaller voltage gives a smaller current, so charge leaves more slowly :: smaller current|current falls|more slowly|slower
 + with double the resistance it starts at the same voltage and takes twice as long to reach each value :: twice as long|double the time|same voltage|stretched|half the current
 A: The voltage of the capacitor drives the current through the resistor, $I = V/R$, so the current is largest at the start. The current carries charge off the plates, and since $V = Q/C$ the voltage falls. A smaller voltage drives a smaller current, so the charge leaves more slowly, and the voltage falls more slowly still. With twice the resistance the curve starts at the same voltage, but every current is half as big, so it takes twice as long to reach each voltage: the same curve stretched sideways by two.
+
+== b0-6-4
+S: Sometimes you cannot see the circuit. It is sealed in a box, buried under a road, or hidden in a string of lights where one lamp has died. All you have is the ends and a meter. This lesson shows how a few readings, added and subtracted, give away what is inside, how to build a wanted resistance from the pieces you have, and how to decide which diodes in a box are awake.
+<<<
+## Three readings open a locked box
+A sealed box has three terminals, A, B and C. Inside, each terminal is joined through one resistor to a common point that you cannot reach. An ohmmeter tells you
+$$AB = 5\ \Omega,\qquad BC = 8\ \Omega,\qquad CA = 7\ \Omega.$$
+What are the three resistors? Each reading goes in along one arm and out along another. The third arm is a dead end, carries no current and does not count. Call the arms $a$, $b$, $c$:
+$$a + b = 5,\qquad b + c = 8,\qquad c + a = 7.$$
+You could substitute. There is a faster way. Add all three readings: every arm has been counted twice, so the total $20$ is twice $a + b + c$. The three arms together are $10\ \Omega$. Now take away the reading that misses out the arm you want: $a = 10 - 8 = 2\ \Omega$, $b = 10 - 7 = 3\ \Omega$, $c = 10 - 5 = 5\ \Omega$.
+!fig {"t":"draw","h":280,"e":["box 110 30 260 220 dim","line 60 210 150 210 ink","line 330 210 420 210 ink","line 240 60 240 15 ink","line 150 210 176 182 ink","line 214 142 240 114 ink","line 240 114 266 142 ink","line 304 182 330 210 ink","line 240 60 240 52 ink","box 226 52 28 44 t","line 240 96 240 114 ink","poly 167 173 205 133 223 151 185 191 t","poly 313 173 275 133 257 151 295 191 t","disc 240 114 5 ink","disc 60 210 6 red","disc 420 210 6 red","disc 240 12 6 red","text 42 210 red |A","text 438 210 red |B","text 262 12 red |C","text 195 162 ink |a","text 285 162 ink |b","text 240 74 ink |c","text 240 226 dim |sealed box"]} | A star of three. A meter between A and B sees a and b in series. Arm c carries no current, so it might as well be a bare lead.
+!key Half the sum of the three readings is the whole star. Take away the reading that leaves an arm out, and that arm is what remains.
+This is a habit worth having for any hidden circuit. Ask which parts each reading goes through, then combine readings so that the unwanted parts cancel.
+### Worked example 1: a reading that cannot be true
+A student reports $AB = 3\ \Omega$, $BC = 4\ \Omega$, $CA = 9\ \Omega$ for a box of ordinary resistors. What do you say?
+Half the sum is $8\ \Omega$.
+The arm at B would be $8 - 9 = -1\ \Omega$. No resistor is negative, so one reading is wrong.
+There is a rule behind it. Going from C to A by way of B is one possible route, so the true resistance from C to A can never be more than $CB + BA$. Here $9 > 4 + 3$.
+The rule holds for every network of resistors, star or not. In an options list it kills a set of readings in five seconds: the largest must not be more than the sum of the other two.
+### Worked example 2: an arm used as a lead
+The same box, with arms $2\ \Omega$, $3\ \Omega$ and $5\ \Omega$ at A, B and C. An ideal $10\ \text{V}$ battery is connected from A to B. What does an ideal voltmeter between C and B read?
+The voltmeter takes no current, so no current flows in the arm at C. No current means no drop along it: terminal C is at the same potential as the hidden centre.
+So the meter reads the p.d. across arm $b$ alone.
+Arms $a$ and $b$ share $10\ \text{V}$ in the ratio $2:3$. The reading is $6\ \text{V}$.
+The $5\ \Omega$ never mattered. With an ammeter as well, $I = 10/5 = 2\ \text{A}$, and $b = 6/2 = 3\ \Omega$ comes straight out. This is how you get at the middle of a box that has no terminal there.
+## What a meter cannot see
+Two kinds of resistor are invisible from outside.
+- **A dead arm.** No current in it, so its size never enters the reading.
+- **The middle of a balanced bridge.** If $P:Q = R:S$ along two side-by-side paths, the two midpoints are at the same potential. Whatever joins them carries nothing. It could be $1\ \Omega$ or $1000\ \Omega$ and the reading from end to end would be the same.
+There is a third limit. The same readings can come from different circuits. Put $2\ \Omega$ in each arm of a star and every pair of terminals reads $4\ \Omega$. Now build a triangle with $6\ \Omega$ along each side. Between two corners you have $6\ \Omega$ beside $12\ \Omega$, which is also $4\ \Omega$. Seal the two boxes and no ohmmeter on earth will tell them apart.
+!fig {"t":"draw","h":250,"e":["line 50 200 82 168 ink","line 98 152 120 130 ink","line 120 130 142 152 ink","line 158 168 190 200 ink","line 120 30 120 60 ink","line 120 100 120 130 ink","box 104 60 32 40 t |2","box 74 144 32 32 t |2","box 134 144 32 32 t |2","disc 120 130 4 ink","disc 120 26 5 red","disc 46 204 5 red","disc 194 204 5 red","line 360 26 334 76 ink","line 308 126 268 204 ink","line 360 26 386 76 ink","line 412 126 452 204 ink","line 268 204 336 204 ink","line 384 204 452 204 ink","box 298 76 46 50 t |6","box 376 76 46 50 t |6","box 336 188 48 32 t |6","disc 360 26 5 red","disc 268 204 5 red","disc 452 204 5 red","text 120 236 dim |2 + 2 = 4","text 360 238 dim |6 beside 12 = 4","text 240 110 ink |same","text 240 130 ink |readings"]} | A star of 2 Ω arms and a triangle of 6 Ω sides, all values in ohms. Every pair of terminals reads 4 Ω in both.
+!note For equal resistors the rule is easy to keep: a triangle with sides $3r$ behaves exactly like a star with arms $r$.
+## The fault under the road
+A telephone line or a power cable is two wires side by side, called cores, kept apart by insulation. Somewhere along ten kilometres water has got in and current can leak from one core to the other. You do not want to dig up ten kilometres.
+Model it. Let $k$ be the resistance of each kilometre of cable, counting both cores, out and back. Let the leak have resistance $F$ and be $x$ kilometres from the left end. With the right end left open, an ohmmeter at the left end sees the cores as far as the leak, then the leak:
+$$M_1 = kx + F.$$
+Walk to the right end, leave the left end open and measure again:
+$$M_2 = k(L - x) + F.$$
+You do not know $F$, and it changes with the weather. Subtract and it is gone.
+### Worked example 3: where to dig
+A $10\ \text{km}$ cable has $0.50\ \Omega$ per kilometre in each core. The readings are $23\ \Omega$ from the left and $27\ \Omega$ from the right. Where is the leak?
+Two cores, so $k = 1.0\ \Omega$ per kilometre.
+$x + F = 23$ and $(10 - x) + F = 27$.
+Subtract: $10 - 2x = 4$, so $x = 3\ \text{km}$ from the left.
+Then $F = 20\ \Omega$. Check from the right: $7 + 20 = 27$.
+See it without algebra: equal readings would put the fault in the middle. The right reading is $4\ \Omega$ bigger, which is $4\ \text{km}$ of cable. Moving the leak by one kilometre takes $1\ \Omega$ from one side and gives it to the other, so the leak sits $2\ \text{km}$ from the middle, on the left.
+!warn The current goes out along one core and comes back along the other. Forgetting the return doubles every distance you find.
+If the cores are touching, $F = 0$ and one reading is enough: $x = M_1/k$.
+### With a voltmeter at the far end
+Put a battery on the left end and read the p.d. between the cores all along the cable. Up to the leak a current flows and the p.d. falls steadily. Beyond the leak no current flows, so nothing more is lost and the p.d. stays level. The voltmeter at the far end therefore reads the p.d. across the leak itself, kilometres away.
+!fig {"t":"chart","h":270,"x":[0,11],"y":[0,14],"lx":"distance from the battery / km","ly":"p.d. between the cores / V","xt":[[4,"4"],[10,"10"]],"yt":[[8,"8"],[12,"12"]],"c":[{"p":[[0,12],[4,8],[10,8]],"col":"t"},{"p":[[2,10],[2.001,10]],"lab":"current flows","at":2,"dx":66,"dy":-12},{"p":[[7,8],[7.001,8]],"lab":"no current, no drop","at":7,"dx":0,"dy":18}],"v":[{"x":4,"y0":0,"y1":8,"col":"red"}],"pts":[{"x":4,"y":8,"lab":"the leak","dx":8,"dy":-14,"col":"red"}]} | A 12 V battery on a cable with a leak 4 km away. The far end, 10 km off, shows the p.d. at the leak.
+### Worked example 4: reading the graph
+In that picture the battery supplies $2.0\ \text{A}$. Find the resistance of each kilometre of cable (both cores) and of the leak.
+The drop up to the leak is $12 - 8 = 4\ \text{V}$ over $4\ \text{km}$, at $2.0\ \text{A}$.
+That is $2\ \Omega$ in $4\ \text{km}$, so $k = 0.5\ \Omega$ per kilometre.
+The leak has $8\ \text{V}$ across it at $2.0\ \text{A}$: $F = 4\ \Omega$.
+## The dead lamp in the chain
+Twenty identical lamps are in series across $240\ \text{V}$. Each has $12\ \text{V}$. One filament breaks, and the whole string goes dark. Which lamp is it?
+There is no current now, so each good lamp has no voltage across it: $V = IR$ with $I = 0$. The voltages round the loop must still add to $240\ \text{V}$. So all $240\ \text{V}$ is across the broken lamp.
+!key In a broken series circuit a good lamp reads zero and the gap reads the full supply. It feels backwards, because we are used to voltage meaning light.
+!fig {"t":"draw","h":205,"e":["line 40 60 40 150 ink","line 40 60 92 60 ink","ring 110 60 18 ink","line 128 60 192 60 ink","ring 210 60 18 ink","line 228 60 292 60 ink","ring 310 60 18 red","line 328 60 392 60 ink","ring 410 60 18 ink","line 428 60 446 60 ink","line 446 60 446 150 ink","line 446 150 262 150 ink","line 218 150 40 150 ink","line 234 132 234 168 ink","line 246 140 246 160 ink","line 218 150 234 150 ink","line 246 150 262 150 ink","text 110 24 dim |0 V","text 210 24 dim |0 V","text 310 24 red |240 V","text 410 24 dim |0 V","text 310 60 red |×","text 240 188 ink |240 V supply"]} | One filament is broken. No current flows anywhere, so the full supply voltage stands across the gap. Only four of the lamps are drawn.
+You do not have to test every lamp. Use a safe low-voltage battery in place of the mains. Put one voltmeter lead on the negative end of the string and the other in the middle. If the break lies between the leads the meter shows the full battery voltage. If not, it shows zero. Either way half the lamps are cleared by one test. Then test the middle of what is left. Each test halves the suspects, so $32$ lamps need five tests, because $2^5 = 32$.
+### Worked example 5: a wire across the gap
+Someone cures the string by joining a wire across the broken lamp. By what factor does the power of each other lamp change? Treat the lamps as fixed resistors.
+The supply is shared by $19$ lamps and not $20$, so each p.d. is $\tfrac{20}{19}$ of what it was.
+Power goes as $V^2$: a factor $\left(\tfrac{20}{19}\right)^2$.
+For a small change double the percentage. One part in $19$ is about $5\%$, so the power rises about $11\%$. The lamps are brighter and will not last as long, and the next failure comes sooner. Many fairy lights do this by themselves, with a tiny shunt inside each bulb that turns into a wire when the filament goes.
+## Building what you need
+Now run it backwards. You know what you want and must find a circuit.
+**How many values are there?** Take four equal resistors $R$ and use all four. The possible totals, in units of $R$, are
+$$4,\ \tfrac52,\ \tfrac53,\ \tfrac43,\ 1,\ \tfrac34,\ \tfrac35,\ \tfrac25,\ \tfrac14.$$
+Look at the pattern: turn any one upside down and you get another on the list. That is no accident. Change every series join to parallel and every parallel join to series, and the answer turns over, because the rule for parallel is the rule for series written for $1/R$. So you need only find the big half of the list. For one, two, three and four equal resistors the counts are $1, 2, 4, 9$.
+If three resistors are all different and you use all of them, count circuits: all in series, $1$; all in parallel, $1$; one in series with a pair side by side, $3$ choices of the odd one out; one beside a pair in series, $3$ more. That makes $8$.
+### Worked example 6: the cheapest eight ohms
+A shop sells $3\ \Omega$ for $5$p, $8\ \Omega$ for $12$p, $12\ \Omega$ for $2$p and $24\ \Omega$ for $3$p. What is the least you can pay to make exactly $8\ \Omega$?
+Look first for pairs side by side, since cheap ones are large. $12$ beside $24$: count in $24$s. The $12$ is two of them, so there are three in all, and $24/3 = 8\ \Omega$. Cost $5$p.
+Can it be done for less? Under $5$p you can buy only these: one or two $12\ \Omega$, or one $24\ \Omega$. They give $12$, $24$ and $6$. None is $8$.
+So $5$p is the least. The second half of that argument is the part people leave out. A cheap answer is a guess until you have ruled out everything cheaper.
+!note Four equal resistors in a two-by-two square (two rows in parallel, two in series in each row) have the same resistance as one of them, and share the heat four ways. If you need $10\ \Omega$ that can take $4\ \text{W}$ and have a drawer of $10\ \Omega$, $1\ \text{W}$ resistors, that is the circuit.
+## Diodes in the box
+!def Ideal diode | A one-way component. Switched on, it is a plain wire carrying current the way its arrow points. Switched off, it is a gap with the voltage across it pushing the wrong way.
+You do not know at first which it is, so guess and check.
+- Guess a state for each diode, on or off.
+- Redraw with wires and gaps, and solve.
+- Check. A diode you called on must carry current **along** its arrow. A diode you called off must have the blunt end of its arrow at the lower (or equal) potential.
+- If a check fails, change that guess.
+Apart from ties, only one set of states passes, so as soon as everything checks you are finished.
+### Worked example 7: one way and the other
+A box has two terminals. An ohmmeter reads $2\ \Omega$ with its leads one way round and $6\ \Omega$ with them swapped. Inside are two resistors and one ideal diode. Suggest a circuit.
+With the diode off one path is missing, so that is the larger reading: a $6\ \Omega$ resistor joins the terminals directly.
+With it on, a second path $R$ sits beside the $6\ \Omega$ and the pair makes $2\ \Omega$.
+Three sixes side by side make $2$, so $R$ is worth two of them: $3\ \Omega$, in series with the diode.
+It is not the only answer. A $2\ \Omega$ resistor in series with a $4\ \Omega$ one that has the diode across it gives $2$ and $6$ as well. The meter cannot tell you which.
+!fig {"t":"draw","h":220,"e":["line 30 80 70 80 ink","line 70 40 70 120 ink","line 70 40 110 40 ink","box 110 26 50 28 t |6","line 160 40 200 40 ink","line 70 120 84 120 ink","box 84 106 46 28 t |3","line 130 120 150 120 ink","poly 150 108 150 132 170 120 gold","line 170 108 170 132 gold","line 170 120 200 120 ink","line 200 40 200 120 ink","line 200 80 232 80 ink","line 262 80 282 80 ink","box 282 66 46 28 t |2","line 328 80 350 80 ink","line 350 40 350 120 ink","line 350 40 375 40 ink","box 375 26 46 28 t |4","line 421 40 446 40 ink","line 350 120 388 120 ink","poly 388 108 388 132 408 120 gold","line 408 108 408 132 gold","line 408 120 446 120 ink","line 446 40 446 120 ink","line 446 80 470 80 ink","text 130 168 ink |6 beside 3 is 2; 6 alone","text 372 168 ink |2 alone; 2 + 4 is 6","text 240 200 dim |left to right, then right to left"]} | Two boxes that give the same pair of readings, values in ohms. The diode passes current from left to right only.
+### Worked example 8: the back-up battery
+A $9\ \text{V}$ supply and a $6\ \text{V}$ battery, both ideal, each feed the same $3\ \Omega$ load through an ideal diode of their own, with the negative sides joined. What current does each give?
+Guess: both on. Then the top of the load is at $9\ \text{V}$ and at $6\ \text{V}$ together. Impossible.
+Guess: $9\ \text{V}$ on, $6\ \text{V}$ off. The load has $9\ \text{V}$ and takes $3\ \text{A}$. The second diode has $6\ \text{V}$ on its blunt end and $9\ \text{V}$ on its point, so it is $3\ \text{V}$ the wrong way. It is off. Everything checks.
+The supply gives $3\ \text{A}$ and the battery nothing. When the supply fails, the battery's diode switches on by itself and the load gets $2\ \text{A}$. Nobody has to throw a switch. Of several diodes feeding one point, the one from the highest potential wins.
+### LEDs in a row
+A lit LED is nearly a fixed voltage, perhaps $3\ \text{V}$ for a white one. Take the LEDs' voltages off first, and what is left goes across the resistor. From $12\ \text{V}$ at $20\ \text{mA}$, one LED leaves $9\ \text{V}$ and needs $450\ \Omega$. Three in series leave $3\ \text{V}$ and need $150\ \Omega$. The battery current is the same, so three LEDs cost no more to run than one. Four would leave nothing for the resistor, and then nothing controls the current.
+!exam Hidden-circuit questions in Round 0 look long and are short. Write one line for each reading, listing only the parts that carry current. Then add or subtract. Most wrong options are an honest sum with a dead arm left in or the return wire left out.
+!exam Nearly two and a half minutes each is what 25 questions in an hour allows. In a diode question, do not write algebra before you have guessed a state. With one diode there are only two cases, and one often dies at a glance.
+### Olympiad corner
+#### Three wires and one walk
+Three identical wires run through a long underground pipe. At each end three bare ends stick out, with no marks. You have a battery, a lamp and some labels, and you would like to match the ends with as little walking as possible. One trip there and one back is enough. Here is how.
+At the near end, call the wires 1, 2 and 3, and twist 1 and 2 together. Walk to the far end. Test the pairs with the battery and lamp: only one pair lights it. So that pair is 1 and 2 in some order, and the one left over is 3. Label it. Now twist 3 to **one** of the pair, and mark that one $X$. Walk back. Untwist 1 and 2, and test each of them with 3. The one that lights the lamp is $X$. The other is its partner. All three are known.
+The trick is the same as for the cable. You cannot be at both ends at once, so you change the circuit at one end and let the other end tell you.
+#### From a triangle to its star
+Take a triangle with $AB = 2\ \Omega$, $BC = 3\ \Omega$, $CA = 5\ \Omega$. The sides add to $10\ \Omega$. Between A and B the meter sees $2$ beside $8$: $\tfrac{16}{10} = 1.6\ \Omega$. In the same way $BC$ reads $\tfrac{3\times7}{10} = 2.1\ \Omega$ and $CA$ reads $\tfrac{5\times5}{10} = 2.5\ \Omega$.
+Pretend it is a star. Half the sum is $3.1$, so the arms are $a = 1.0$, $b = 0.6$ and $c = 1.5$.
+Now look at those: $1.0 = \tfrac{2\times5}{10}$, $0.6 = \tfrac{2\times3}{10}$, $1.5 = \tfrac{3\times5}{10}$. Each arm is the product of the two sides that meet there, divided by the sum of all three. You have found a general rule with three meter readings. It turns awkward bridges into simple series and parallel, and you will want it in Round 1.
+>>>
+F: $a = \tfrac12(AB + CA - BC)$ :: arm at A of a hidden star, from three readings
+F: $a = \dfrac{AB\times CA}{AB + BC + CA}$ :: arm at A of the star that matches a triangle with those sides
+F: $M = kx + F$ :: meter at one end of a leaking cable, far end open, $k$ counts both cores
+F: $x = \dfrac L2 + \dfrac{M_1 - M_2}{2k}$ :: distance to the leak from end 1
+F: $\text{triangle side} = 3\times\text{star arm}$ :: three equal resistors, same readings
+F: $R = \dfrac{V_{\text{supply}} - nV_{\text{LED}}}{I}$ :: resistor for $n$ LEDs in series
+W: Counting a dead arm. If no current flows in a resistor, it does not enter the reading.
+W: Leaving out the return core of a cable, which puts the fault twice as far away.
+W: Saying a broken lamp has zero volts across it. With no current it is the good lamps that read zero.
+W: Stopping at the first circuit that works. A cheapest or smallest answer needs every cheaper one ruled out.
+W: Calling a diode on without checking the current in it. It must flow along the arrow.
+C: [1] Three equal resistors join terminals A, B and C to a hidden common point. A meter reads $12\ \Omega$ between any two terminals. Each resistor is | $4\ \Omega$ | *$6\ \Omega$ | $12\ \Omega$ | $18\ \Omega$ | Two arms in series make $12\ \Omega$, and the third is a dead end. The option $18\ \Omega$ would be right for a triangle, and $4\ \Omega$ counts all three arms.
+C: [1] Thirty identical lamps are in series across $240\ \text{V}$ and all are lit. One filament breaks. An ideal voltmeter across the broken lamp then reads | $0$ | $8\ \text{V}$ | $232\ \text{V}$ | *$240\ \text{V}$ | No current flows, so the good lamps have no p.d. and the whole supply is across the gap. The option $8\ \text{V}$ is its share while it was working.
+C: [1] An ideal diode, a $4\ \Omega$ resistor and a $12\ \text{V}$ ideal battery are in one loop, with the battery trying to push current against the diode's arrow. The p.d. across the diode is | *$12\ \text{V}$ | $4\ \text{V}$ | $8\ \text{V}$ | $0$ | The diode is off, so there is no current and no drop across the resistor. The diode has all $12\ \text{V}$. Zero is for a diode that is on.
+C: [1] The two cores of a cable are touching at a fault. Each core has $2\ \Omega$ per kilometre, and an ohmmeter at one end reads $12\ \Omega$. How far away is the fault? | $12\ \text{km}$ | $6\ \text{km}$ | *$3\ \text{km}$ | $24\ \text{km}$ | Out and back is $4\ \Omega$ for each kilometre, and $12/4 = 3$. The option $6\ \text{km}$ forgets the return core.
+C: [1] You have one $2\ \Omega$ and one $3\ \Omega$ resistor and may use either or both. How many different resistances can you make? | $2$ | $3$ | *$4$ | $6$ | Each alone gives $2$ and $3$, in series they give $5$, and in parallel $1.2\ \Omega$. The option $2$ forgets that one may be left out.
+C: [2] A sealed star of three resistors reads $AB = 9\ \Omega$, $BC = 11\ \Omega$ and $CA = 14\ \Omega$. The resistor at C is | *$8\ \Omega$ | $6\ \Omega$ | $7\ \Omega$ | $3\ \Omega$ | Half the sum is $17\ \Omega$. Take away $AB$, the reading that misses C: $17 - 9 = 8\ \Omega$. The others are B ($3$) and A ($6$), and $7$ is just half of $14$.
+C: [2] A box holds only ordinary resistors. Which set of readings between its three terminals is impossible? | $4, 5, 6\ \Omega$ | $3, 3, 5\ \Omega$ | $2, 5, 7\ \Omega$ | *$3, 4, 9\ \Omega$ | The largest can never be more than the sum of the other two, and $9 > 3 + 4$. The set $2, 5, 7$ is just possible: the arm at the shared terminal is a plain wire.
+C: [2] A $10\ \Omega$ resistor on an ideal battery is replaced by four $10\ \Omega$ resistors: two rows in parallel, each of two in series. What is true now? | the battery current is halved and each of them takes as much power as the old one did | *the battery current is the same and each takes a quarter of the old power | the battery current is doubled and each takes half the old power | the battery current is the same and each takes half of the old power | Each row is $20\ \Omega$ and two rows make $10\ \Omega$, so the total power is unchanged and four equal resistors share it.
+C: [2] An ohmmeter on a two-terminal box reads $2\ \Omega$ one way round and $6\ \Omega$ the other. Which could be inside? | *$6\ \Omega$ in parallel with a diode and $3\ \Omega$ in series | $2\ \Omega$ in series with $6\ \Omega$ and a diode | $6\ \Omega$ in parallel with a diode and $2\ \Omega$ in series | $3\ \Omega$ in series with a diode that has $6\ \Omega$ across it | With the diode on, $6$ beside $3$ is $2\ \Omega$. With it off, $6\ \Omega$ is left. The $2\ \Omega$ version gives $1.5$ and $6$, and the last gives $3$ and $9$.
+C: [2] An ideal $12\ \text{V}$ battery and an ideal $8\ \text{V}$ battery each feed one $4\ \Omega$ resistor through an ideal diode of their own, with the negative terminals joined. The current from the $8\ \text{V}$ battery is | $1\ \text{A}$ | *$0$ | $2\ \text{A}$ | $3\ \text{A}$ | The top of the resistor sits at $12\ \text{V}$, so the second diode is $4\ \text{V}$ the wrong way and off. The $12\ \text{V}$ battery gives $3\ \text{A}$. The $8\ \text{V}$ battery would give $2\ \text{A}$ if it were alone.
+C: [2] Four white LEDs, each with $3\ \text{V}$ across it when lit, are in series with a resistor on a $15\ \text{V}$ supply. The current must be $20\ \text{mA}$. The resistor is | $37.5\ \Omega$ | $600\ \Omega$ | *$150\ \Omega$ | $750\ \Omega$ | The LEDs take $12\ \text{V}$ and leave $3\ \text{V}$: $3/0.020 = 150\ \Omega$. Taking off only one LED gives $600$, and none gives $750$.
+C: [2] A string of $64$ lamps in series has one broken filament. Each test with a voltmeter tells you which half of the suspects holds the break. How many tests are enough to be sure of finding it? | $63$ | $8$ | $32$ | *$6$ | Each test halves the number of suspects, and $64 = 2^6$. The option $8$ is the square root of $64$, and $63$ is testing them one by one.
+C: [2] A $20\ \text{km}$ cable has $1\ \Omega$ per kilometre, both cores counted together. A leak joins the cores. With the far end open, a meter reads $37\ \Omega$ from the left end and $45\ \Omega$ from the right end. How far is the leak from the left end? | $14\ \text{km}$ | $8\ \text{km}$ | $9\ \text{km}$ | *$6\ \text{km}$ | $x + F = 37$ and $20 - x + F = 45$. Subtract: $20 - 2x = 8$, so $x = 6$. The option $8$ is the bare difference, and $14$ is the distance from the right.
+C: [2] A star has arms $4\ \Omega$, $6\ \Omega$ and $3\ \Omega$ at A, B and C. Terminals B and C are joined by a wire. The resistance from A to that wire is | $13\ \Omega$ | $10\ \Omega$ | *$6\ \Omega$ | $7\ \Omega$ | The wire puts $6\ \Omega$ and $3\ \Omega$ side by side, which is $2\ \Omega$, in series with $4\ \Omega$. The option $7$ is A to C with B left open.
+C: [3] A star has arms $2\ \Omega$, $4\ \Omega$ and $9\ \Omega$ at A, B and C. An ideal $12\ \text{V}$ battery is connected from A to B. An ideal voltmeter between B and C reads | $3.2\ \text{V}$ | *$8\ \text{V}$ | $4\ \text{V}$ | $12\ \text{V}$ | No current flows at C, so the $9\ \Omega$ is only a lead. The meter reads the p.d. across $4\ \Omega$, which is $\tfrac46$ of $12\ \text{V}$. Counting the $9\ \Omega$ gives $3.2\ \text{V}$.
+C: [3] You have resistors of $1\ \Omega$, $10\ \Omega$ and $100\ \Omega$. How many different resistances can you make if you must use all three? | *$8$ | $6$ | $4$ | $17$ | One all in series, one all in parallel, three with one in series with a pair, three with one beside a series pair. The option $4$ is for equal resistors, and $17$ allows some to be left out.
+C: [3] A shop sells $5\ \Omega$ for $8$p, $10\ \Omega$ for $4$p and $15\ \Omega$ for $2$p. What is the least cost of making exactly $5\ \Omega$? | $4$p | *$6$p | $8$p | $10$p | Three $15\ \Omega$ side by side make $5\ \Omega$ for $6$p. For $4$p you can have one $10\ \Omega$, or two $15\ \Omega$, which make $30$ or $7.5\ \Omega$. A single $5\ \Omega$ costs $8$p.
+C: [3] Ten identical lamps, treated as fixed resistors, are in series on an ideal supply. One fails and is replaced by a piece of wire. The power of each of the other lamps is multiplied by | $\tfrac{9}{10}$ | $\tfrac{10}{9}$ | $\tfrac{81}{100}$ | *$\tfrac{100}{81}$ | Nine lamps now share the supply, so each p.d. goes up by $\tfrac{10}{9}$ and the power by its square. The option $\tfrac{10}{9}$ is the factor for the current.
+C: [3] An ideal $12\ \text{V}$ battery is joined to one end of a cable whose cores are linked by a $30\ \Omega$ leak. Both cores together have $2\ \Omega$ per kilometre. An ideal voltmeter at the open far end reads $9\ \text{V}$. How far is the leak from the battery? | *$5\ \text{km}$ | $10\ \text{km}$ | $15\ \text{km}$ | $20\ \text{km}$ | The leak has $9\ \text{V}$ and the cable before it $3\ \text{V}$, a third as much, so that cable is $10\ \Omega$, which is $5\ \text{km}$. The option $20$ uses the whole $40\ \Omega$, and $10$ forgets to divide by $2$.
+C: [3] A $12\ \text{V}$ ideal supply feeds a point P through $3\ \Omega$. From P, $6\ \Omega$ goes to the negative side. An ideal diode points from P to the positive terminal of an ideal $5\ \text{V}$ battery, whose negative terminal is also on the negative side. The current in the diode is | $0$ | $1\ \text{A}$ | *$1.5\ \text{A}$ | $\tfrac73\ \text{A}$ | Without the diode P would be at $8\ \text{V}$, so the diode is on and holds P at $5\ \text{V}$. Then $\tfrac73\ \text{A}$ arrives and $\tfrac56\ \text{A}$ leaves through $6\ \Omega$, so $\tfrac96 = 1.5\ \text{A}$ goes into the diode.
+C: [3] You must use all four of four $12\ \Omega$ resistors. Which resistance **cannot** be made? | $9\ \Omega$ | $16\ \Omega$ | *$24\ \Omega$ | $20\ \Omega$ | The list in units of $12\ \Omega$ is $4, \tfrac52, \tfrac53, \tfrac43, 1, \tfrac34, \tfrac35, \tfrac25, \tfrac14$. Two is not on it, though two resistors alone would make it. The others are $\tfrac34$, $\tfrac43$ and $\tfrac53$.
+C: [4] Box 1 holds a star of three equal resistors $r$. Box 2 holds a triangle of three equal resistors $s$. Every reading on both boxes is the same. The ratio $r:s$ is | *$1:3$ | $1:2$ | $1:1$ | $2:3$ | The star reads $2r$. The triangle reads $s$ beside $2s$, which is $\tfrac23s$. So $2r = \tfrac23s$ and $s = 3r$. The option $2:3$ stops at the triangle's reading.
+N: [2] A sealed star of three resistors reads $AB = 7\ \Omega$, $BC = 10\ \Omega$ and $CA = 13\ \Omega$. Find the resistor at B. Give your answer in Ω. = 2 ~ 0.01
+N: [2] Three LEDs in series, each with $2.0\ \text{V}$ across it when lit, run from a $9.0\ \text{V}$ supply at $30\ \text{mA}$. Find the series resistor. Give your answer in Ω. = 100 ~ 0.5
+N: [3] A $12\ \text{km}$ cable has $1.5\ \Omega$ per kilometre, both cores together. With the far end open, a meter reads $40\ \Omega$ from the left end and $46\ \Omega$ from the right end because of a leak between the cores. How far is the leak from the left end? Give your answer in km. = 4 ~ 0.02
+N: [3] A sealed star reads $AB = 8\ \Omega$, $BC = 9\ \Omega$ and $CA = 5\ \Omega$. Terminals B and C are then joined by a wire. Find the resistance between A and that wire. Give your answer in Ω. = 4 ~ 0.02
+X: [2] A hidden star of three resistors gives readings $p$ between A and B, $q$ between B and C, and $r$ between C and A. Find the resistor at A. (in p,q,r) = (p + r - q)/2
+X: [3] A cable of length $L$ has resistance $k$ per unit length, both cores together, and a leak between its cores. With the far end open, a meter reads $p$ from the left end and $q$ from the right end. Find the distance of the leak from the left end. (in L,k,p,q) = L/2 + (p - q)/(2*k)
+Q: [4] A string of $16$ identical lamps in series on a battery has gone dark because one filament is broken. State the p.d. across a good lamp and across the broken lamp, with reasons, and explain how to find the broken one with a voltmeter in only four tests.
++ no current flows anywhere in the string :: no current|current is zero|I = 0|zero current
++ so each good lamp has zero p.d. :: good lamp|zero p.d.|V = IR|0 V|no voltage
++ the broken lamp has the full battery voltage, since the p.d.s must add to it :: full|whole|all the voltage|battery voltage|supply voltage
++ join one lead to an end and the other to the middle: full reading if the break is between the leads, zero if not, which halves the suspects each time, 16 to 8 to 4 to 2 to 1 :: middle|half|halves|halving|2^4|8
+A: The broken filament stops the current everywhere in the series string. A good lamp obeys $V = IR$, and with $I = 0$ its p.d. is zero. The p.d.s round the loop must still add up to the battery's, so the full battery voltage is across the broken lamp. Put one voltmeter lead on the negative end of the string and the other between lamps $8$ and $9$. If the meter shows the full voltage the break is between the leads; if it shows zero the break is in the other half. Repeat with the middle of the half that is left. The suspects go $16\to8\to4\to2\to1$, which is four tests.
+Q: [5] Two cores of a cable of length $L$ are joined by a leak of unknown resistance $F$ at distance $x$ from the left end. The cable has resistance $k$ per unit length, counting both cores. Show how two ohmmeter readings, one from each end, give $x$ without knowing $F$. What would equal readings mean, and what changes if it rains and $F$ falls between the readings?
++ from the left with the right end open, M1 = kx + F :: kx + F|M1 =|kx+F
++ from the right with the left end open, M2 = k(L - x) + F :: k(L - x) + F|k(L-x)+F|L - x
++ subtracting removes F: M1 - M2 = k(2x - L), so x = L/2 + (M1 - M2)/2k :: subtract|2x - L|L/2
++ equal readings mean the leak is at the middle :: middle|halfway|half way|L/2
++ if F changes between the readings it no longer cancels and the position is wrong :: no longer cancel|does not cancel|wrong|error|doesn't cancel|do not cancel|further from the left
+A: With the right end open, the current goes along one core to the leak, through it, and back along the other: $M_1 = kx + F$. From the right end with the left end open, $M_2 = k(L - x) + F$. Subtract: $M_1 - M_2 = k(2x - L)$, so $x = \dfrac L2 + \dfrac{M_1 - M_2}{2k}$ and $F$ has gone. Equal readings give $x = L/2$, a leak at the middle. If $F$ falls before the second reading, $M_2$ comes out too small, the two values of $F$ do not cancel, and the leak seems to be further from the left end than it really is. Take the readings close together in time.
+
+== b0-6-5
+S: In many real circuits the current changes the resistor, and the changed resistor changes the current. A cold lamp takes ten times its normal current for an instant. A thermistor can heat itself to death. A relay can switch a lamp on and off for ever with nobody touching it. This lesson is about circuits that answer back, and about two small devices, the moving-coil meter and the voltage regulator, that you can work out from a sentence of explanation.
+<<<
+## Why lamps die at the switch
+A filament lamp that burned happily all evening often fails the moment you switch it on the next day. At that moment the filament is cold, and cold tungsten has far less resistance than hot tungsten, roughly a tenth. The supply voltage is the same as ever. So for a few hundredths of a second the current is about ten times its working value, and so is the power. The thinnest part of the wire heats fastest, and that is where it breaks.
+!fig {"t":"chart","h":265,"x":[0,200],"y":[0,11.5],"lx":"time since switching on / ms","ly":"current ÷ working current","xt":[[50,"50"],[100,"100"],[150,"150"]],"yt":[[1,"1"],[5,"5"],[10,"10"]],"c":[{"f":"1+9*exp(-x/22)","col":"t"},{"f":"1","col":"dim","dash":1,"from":70,"to":200}],"pts":[{"x":0,"y":10,"lab":"cold: a tenth of the resistance","dx":12,"dy":-2,"col":"red"},{"x":110,"y":1.06,"lab":"hot and steady","dx":-20,"dy":-18}]} | The switch-on surge of a filament lamp. The shape is typical; the exact times depend on the lamp.
+!key At the instant of switching on, use the cold resistance. A while later, use the hot one. In between the resistance is changing, and $V = IR$ is true at every moment with the $R$ of that moment.
+### Worked example 1: a hundred milliseconds of glory
+A lamp is marked $240\ \text{V}, 60\ \text{W}$. Cold, its resistance is $\tfrac1{12}$ of the working value. Find the current and the power at switch-on.
+Working current: $60/240 = 0.25\ \text{A}$. Same voltage, a twelfth of the resistance, so $12\times0.25 = 3\ \text{A}$.
+Power goes the same way at fixed voltage: $12\times60 = 720\ \text{W}$.
+The hot resistance is $240/0.25 = 960\ \Omega$ and the cold one $80\ \Omega$, but you never needed either.
+## What heat does to resistance
+| Material | Hotter means | Because |
+| Metal wire | more resistance | the ions shake more and get in the electrons' way |
+| NTC thermistor, a semiconductor | less resistance, often much less | more electrons are shaken free to carry current |
+| LDR | less resistance in brighter light | light frees the electrons |
+For a metal over a modest range the rise is nearly a straight line. You would be given the formula:
+$$R = R_0(1 + \alpha\theta),$$
+where $R_0$ is the resistance at $0\ ^\circ\text{C}$, $\theta$ is the temperature in $^\circ\text{C}$ and $\alpha$ is about $0.004$ for each degree for copper. Keep the small number as a percentage: $0.4\%$ of $R_0$ for each degree.
+### Worked example 2: a coil that is a thermometer
+A copper coil has resistance $50\ \Omega$ at $0\ ^\circ\text{C}$. In a running motor it is $62\ \Omega$. How hot is it?
+The rise is $12\ \Omega$ on $50\ \Omega$, which is $24\%$.
+At $0.4\%$ for each degree, $24/0.4 = 60\ ^\circ\text{C}$.
+The percentage is of $50$, the value at zero, and not of $62$.
+### Does a warming wire take more power or less?
+It depends on what the supply holds steady. At fixed voltage use $P = V^2/R$: a metal heater takes **less** power as it warms. At fixed current use $P = I^2R$: it takes **more**. Keep this pair of lines in mind. The whole story of burning out is in them.
+## Devices with a power law
+Some components obey neither Ohm's law nor anything you have met, and the question tells you the rule, for example $I = kV^3$. Treat it as a ratio question.
+- Current: double $V$ and $I$ goes up by $2^3 = 8$.
+- Power: $P = VI = kV^4$, so it goes up by $16$. Always one power more than the current.
+- Resistance: $V/I = \dfrac{1}{kV^2}$, so it falls to a quarter.
+On a log-log graph the line has gradient $3$. A device of this kind is useful across delicate equipment: at normal voltage it hardly conducts, and when a spike comes it takes nearly all the current.
+A filament lamp is a power law the other way. Near its working point the current goes very roughly as $\sqrt V$, so four times the voltage gives only twice the current.
+### Worked example 3: two in series
+One device with $I = kV^3$ on a supply takes $800\ \text{mA}$. Two of them are put in series on the same supply. What is the current, and how does the total power change?
+They are identical and carry the same current, so each has half the voltage.
+$I$ falls to $\left(\tfrac12\right)^3 = \tfrac18$: $100\ \text{mA}$. Ohm's law would have said $400$.
+The supply voltage is unchanged, so the total power $VI$ also falls to $\tfrac18$.
+### Worked example 4: let the options do the algebra
+A device with $I = 0.5V^2$ ($I$ in amps, $V$ in volts) is in series with $2\ \Omega$ on an ideal $12\ \text{V}$ supply. What is its p.d.? (A) $2\ \text{V}$ (B) $3\ \text{V}$ (C) $4\ \text{V}$ (D) $6\ \text{V}$
+Try (B): $I = 0.5\times9 = 4.5\ \text{A}$. The resistor has $9\ \text{V}$, and $3 + 9 = 12$. It fits.
+If you had started with (C), $I = 8\ \text{A}$ and the resistor needs $16\ \text{V}$. Too much, so the answer is smaller. Start from a middle option and you never need more than two tries.
+## Sensors in a divider
+You know from the last lessons that a thermistor or an LDR in series with a fixed resistor turns temperature or light into a voltage. Here is the question that comes next. Which fixed resistor is best?
+Suppose the sensor goes from $T_1$ to $T_2$, and we read the p.d. across the fixed $R$. If $R$ is tiny it never has any voltage. If $R$ is huge it always has nearly all of it. Either way the reading hardly moves. The best is somewhere between.
+### Derivation: the largest swing
+As a fraction of the supply, the change in the reading is
+$$\frac{R}{R+T_2} - \frac{R}{R+T_1} = \frac{R(T_1-T_2)}{(R+T_1)(R+T_2)} = \frac{T_1-T_2}{R + \dfrac{T_1T_2}{R} + T_1 + T_2}.$$
+Only $R + \dfrac{T_1T_2}{R}$ depends on $R$. The product of its two parts is fixed, so their sum is least when they are equal:
+$$R = \sqrt{T_1T_2}.$$
+It is the middle value in the sense of ratios: as many times bigger than one as it is smaller than the other.
+### Worked example 5: choosing the partner
+A thermistor is $4\ \text{k}\Omega$ in a fridge and $1\ \text{k}\Omega$ on a hot day. Which resistor gives the biggest change of output on a $6\ \text{V}$ supply, and how big is it?
+$\sqrt{4\times1} = 2\ \text{k}\Omega$.
+Cold: the resistor has $\tfrac26$ of $6\ \text{V}$, which is $2\ \text{V}$. Hot: $\tfrac23$, which is $4\ \text{V}$. The swing is $2\ \text{V}$.
+Compare $1\ \text{k}\Omega$: from $1.2$ to $3\ \text{V}$, a swing of $1.8\ \text{V}$. The average, $2.5\ \text{k}\Omega$, also falls a little short of $2$. Nearly as good, and still not the answer.
+## When a circuit feeds on itself
+Connect an NTC thermistor straight across a battery. Current warms it. Warmer means less resistance. The voltage is fixed, so less resistance means more power, $V^2/R$. More power means warmer still. Nothing in that loop says stop.
+!def Thermal runaway | A rise in temperature makes the component produce heat faster, and the extra heat production grows faster than the extra loss. The temperature climbs until something breaks.
+It does not always happen. A hot object also loses heat faster. Draw both against temperature: the heat made, and the heat lost to the room.
+!fig {"t":"chart","h":300,"x":[0,11],"y":[0,13],"lx":"temperature above the room","ly":"heat per second","c":[{"f":"x","col":"blue","lab":"lost","at":10,"dx":24,"dy":8},{"f":"0.8*exp(0.28*x)","col":"gold","lab":"made","at":9.2,"dx":-26,"dy":-14},{"f":"1.6*exp(0.28*x)","col":"red","lab":"made, higher voltage","at":5.2,"dx":-88,"dy":-26}],"pts":[{"x":1.08,"y":1.08,"lab":"settles here","dx":14,"dy":8},{"x":8.4,"y":8.4,"lab":"unstable here","dx":4,"dy":24}]} | An NTC thermistor on a fixed voltage. Where the lines cross, heat made equals heat lost. At the higher voltage they never cross, and it runs away at once.
+At the lower crossing, a small rise in temperature makes the loss bigger than the supply, so it cools back. That is stable. At the upper crossing a small rise makes the supply win. And if the voltage is too high there is no crossing at all.
+!key Ask what a small rise in temperature does. If the heat made grows by less than the heat lost, it settles. If by more, it runs away.
+| Component | fixed voltage, $P = V^2/R$ | fixed current, $P = I^2R$ |
+| Metal wire ($R$ rises) | power falls: safe | power rises: can run away |
+| NTC thermistor ($R$ falls) | power rises: can run away | power falls: safe |
+### Worked example 6: the resistor that saves it
+A thermistor is in series with a $90\ \Omega$ resistor on an ideal $12\ \text{V}$ supply. What is the most power it can ever take, at any temperature? It is rated at $0.5\ \text{W}$. Is it safe?
+Think of the resistor as the internal resistance of a battery. The load takes most power when it equals it: $90\ \Omega$.
+Then each has $6\ \text{V}$: $P = 36/90 = 0.4\ \text{W}$.
+That is below $0.5\ \text{W}$, so it is safe whatever happens.
+Once the thermistor has dropped below $90\ \Omega$, getting hotter makes its power *smaller*. The loop that fed itself now holds itself back.
+!warn The dangerous moment is not when the thermistor's resistance is least. With a resistor in series it is when the two are equal.
+## A relay that will not make up its mind
+!def Relay | A switch worked by an electromagnet. When the current in its coil is big enough, the magnet pulls a contact over. When the current falls low enough, a spring pulls it back.
+A small current in the coil can switch a large current in another circuit, and the two never touch. One detail matters. Once the contact is over, it is closer to the magnet and easier to hold. So a relay pulls in at one current and lets go only at a *smaller* one. Between the two it stays as it was.
+!fig {"t":"draw","h":255,"e":["line 40 50 40 112 ink","line 24 112 56 112 ink","line 32 122 48 122 ink","line 40 122 40 200 ink","line 40 50 80 50 ink","box 80 34 66 32 t |LDR","line 146 50 200 50 ink","line 200 50 200 90 ink","box 178 90 44 64 gold |coil","line 200 154 200 200 ink","line 40 200 200 200 ink","arrow 113 4 113 30 gold","dash 226 122 286 122 dim","line 300 50 300 98 ink","disc 300 98 4 ink","line 300 98 300 146 red","disc 300 146 4 ink","line 300 146 300 200 ink","line 300 50 350 50 ink","ring 370 50 18 gold","line 388 50 440 50 ink","line 440 50 440 120 ink","line 424 120 456 120 ink","line 432 130 448 130 ink","line 440 130 440 200 ink","line 300 200 440 200 ink","text 370 86 ink |lamp","text 350 114 red |opens when","text 350 134 red |coil is on","text 142 14 dim |light","text 250 232 ink |lamp lit: coil on: contact opens: lamp out: coil off …"]} | A relay whose contact opens when the coil is energised. If the lamp shines on the LDR, the circuit can find no rest.
+Use a contact that is closed at rest and **opens** when the coil pulls. Put the lamp where it shines on the LDR. In the dark the lamp comes on. Its light lowers the LDR's resistance, the coil current rises, and the contact opens. The lamp goes out. The LDR's resistance climbs, the coil lets go, the contact closes, and the lamp comes on again. It flashes for ever. Point the lamp away, and you have an ordinary street lamp. This is why real street lamps do not face their own sensors. An old electric doorbell is the same idea without the light: the coil pulls open the switch that feeds it.
+!note The test for any such loop: follow one small change all the way round. If it comes back helping itself, the circuit snaps to one side. If it comes back opposing itself, it settles, or, when there is a gap or a delay, it swings to and fro.
+### Worked example 7: two thresholds
+A relay coil of $200\ \Omega$ is in series with an LDR on $12\ \text{V}$. It pulls in at $40\ \text{mA}$ and lets go at $15\ \text{mA}$. At what LDR resistances does it switch? What does it do at $300\ \Omega$?
+Pull in: total $12/0.040 = 300\ \Omega$, so the LDR is $100\ \Omega$.
+Let go: total $12/0.015 = 800\ \Omega$, so the LDR is $600\ \Omega$.
+At $300\ \Omega$ the current is $24\ \text{mA}$, between the two. The relay stays in whichever state it had. You need its history to answer. This gap is useful: a cloud passing at dusk does not make the lamps chatter.
+## One meter, many ranges
+A moving-coil meter is a coil with a pointer. It has a resistance, say $100\ \Omega$, and its pointer reaches the end of the scale at a small current, say $1\ \text{mA}$. At full scale the p.d. across it is $0.1\ \text{V}$. Those two numbers, and $V = IR$, tell you how to make it measure anything.
+**To read bigger currents**, give most of the current another road. A small resistor in parallel, called a shunt, has the same p.d. as the coil and takes the rest.
+**To read voltages**, put a large resistor in series, called a multiplier. It takes up the voltage that the coil cannot bear.
+!fig {"t":"draw","h":215,"e":["line 15 70 60 70 ink","line 60 70 60 130 ink","line 60 70 110 70 ink","ring 130 70 20 t |G","line 150 70 200 70 ink","line 200 70 200 130 ink","line 60 130 102 130 ink","box 102 116 56 28 gold |S","line 158 130 200 130 ink","line 200 70 236 70 ink","text 130 34 ink |1 mA","text 130 164 ink |the other 9 mA","text 34 52 dim |10 mA","text 130 196 dim |ammeter","line 262 90 290 90 ink","ring 310 90 20 t |G","line 330 90 356 90 ink","box 356 76 66 28 gold |M","line 422 90 462 90 ink","text 310 54 ink |0.1 V","text 389 54 ink |9.9 V","text 362 132 ink |1 mA through both","text 362 196 dim |voltmeter"]} | The same meter G, which needs 1 mA and 0.1 V for full scale. Left, a shunt makes it read 10 mA. Right, a multiplier makes it read 10 V.
+### Worked example 8: both ways
+A meter of resistance $90\ \Omega$ has a full scale of $1\ \text{mA}$. Make it into (a) an ammeter reading to $10\ \text{mA}$, (b) a voltmeter reading to $9\ \text{V}$.
+(a) $1\ \text{mA}$ goes through the coil and $9\ \text{mA}$ must go round it. Same p.d., nine times the current, so a ninth of the resistance: $S = 10\ \Omega$.
+(b) At full scale the whole chain must take $1\ \text{mA}$ from $9\ \text{V}$: $9000\ \Omega$ in all. The coil is $90\ \Omega$ of it, so $M = 8910\ \Omega$.
+Check the sense. A good ammeter has a tiny resistance ($90$ beside $10$ is $9\ \Omega$) and a good voltmeter a large one.
+!warn The shunt takes the current that is *left over*. To read $10$ times the current you divide by $9$ and not by $10$.
+## A device that holds the voltage still
+Supplies sag and loads change, but a chip needs its $5\ \text{V}$. Here is a device you may not know, explained as an exam would. *A regulator diode, connected the right way round, keeps the p.d. across itself at a fixed value as long as some current flows in it. It lets through whatever current is needed to do that.*
+Put it in parallel with the load, and a resistor $R$ between them and the supply. Then $R$ has a fixed p.d., so its current is fixed. That current splits between load and regulator. If the load takes more, the regulator takes less.
+!fig {"t":"draw","h":235,"e":["line 50 50 50 105 ink","line 34 105 66 105 ink","line 42 115 58 115 ink","line 50 115 50 200 ink","line 50 50 130 50 ink","box 130 35 76 30 gold |100 Ω","line 206 50 400 50 ink","line 280 50 280 100 ink","poly 264 134 296 134 280 106 t","line 262 106 298 106 t","line 262 106 262 114 t","line 280 134 280 200 ink","line 400 50 400 100 ink","box 376 100 48 60 ink |load","line 400 160 400 200 ink","line 50 200 400 200 ink","text 92 110 ink |9 V","text 168 84 dim |4 V","arrow 212 36 256 36 red","text 234 20 red |40 mA","text 238 128 t |5 V","text 444 130 ink |5 V","text 334 90 dim |40 mA in all","text 334 172 dim |shared"]} | A simple regulator. The resistor always has 4 V across it, so it always passes 40 mA, whatever the load does.
+In the picture the resistor has $9 - 5 = 4\ \text{V}$ and passes $40\ \text{mA}$. A $250\ \Omega$ load at $5\ \text{V}$ takes $20\ \text{mA}$, so the regulator takes the other $20$. The load can go down to $5/0.040 = 125\ \Omega$. Below that the regulator has nothing left, it switches off, and the output sinks like any divider. With no load at all, the regulator must take the whole $40\ \text{mA}$ and turn $0.2\ \text{W}$ into heat.
+!exam Round 0 likes devices you have not met. Underline what the device holds fixed (voltage, current, or a power law). Write that number on the circuit first. The rest is $V = IR$ for an ordinary resistor.
+!exam For a circuit that changes as it runs, options often describe only the start or only the end. Ask which moment the question means. With $25$ questions in an hour there is no time to solve the middle, and you are never asked to.
+### Olympiad corner
+#### Tame the surge
+How do you protect a lamp at switch-on? Put an NTC thermistor in series. Take a lamp on $12\ \text{V}$ that is $0.5\ \Omega$ cold and $5\ \Omega$ hot, with a thermistor that is $5.5\ \Omega$ cold and $1\ \Omega$ hot. Without it the surge is $24\ \text{A}$. With it, $12/(0.5 + 5.5) = 2\ \text{A}$ at the start and $12/(5 + 1) = 2\ \text{A}$ at the end. One goes up as the other comes down. The price is a little voltage lost in the thermistor for ever after, and if you switch off and on again quickly the thermistor is still hot and protects nothing.
+#### A fuse that mends itself
+Some materials do the opposite of both. Below a certain temperature their resistance is low, and a few degrees above it jumps up a thousandfold. Put a piece in series with a circuit on a fixed voltage. In normal use it is cool, and its small $I^2R$ cannot warm it to the jump. In a short circuit the current is large, it heats past the jump, and its resistance becomes enormous. Now it has nearly all the voltage and a small current flows. That current is still enough to keep it hot.
+So with the same battery there are two steady states, cool and hot, and which one you get depends on the past, as with the relay. It stays tripped after the fault has been mended. To reset it you switch off and let it cool. The USB ports of many computers are protected this way.
+In both stories you can find the steady states with one drawing: heat made and heat lost against temperature. Every crossing is a state, and the steeper line decides whether it lasts.
+>>>
+F: $R = R_0(1 + \alpha\theta)$ :: metal wire over a modest range, $R_0$ at $0\ ^\circ\text{C}$
+F: $I = kV^n \Rightarrow P = kV^{n+1}$ :: power-law device
+F: $R = \sqrt{T_1T_2}$ :: fixed resistor that gives a sensor divider its largest swing
+F: $P_{\max} = \dfrac{V^2}{4R}$ :: most power a thermistor can take with $R$ in series
+F: $S = \dfrac{I_gG}{I - I_g}$ :: shunt for an ammeter of range $I$
+F: $M = \dfrac{V}{I_g} - G$ :: multiplier for a voltmeter of range $V$
+F: $I_{\text{reg}} = \dfrac{V_s - V_z}{R} - I_{\text{load}}$ :: current left for a regulator that holds $V_z$
+W: Using the working resistance of a lamp at the moment it is switched on. Cold, it is about ten times less.
+W: Choosing $I^2R$ or $V^2/R$ without asking which of $I$ and $V$ the supply holds fixed.
+W: Dividing the coil resistance by $10$ for a range ten times bigger. The shunt takes the other nine tenths, so divide by $9$.
+W: Thinking a relay has one switching current. It lets go at a smaller current than the one that pulled it in.
+W: Taking the average of two sensor values for the best partner. It is the square root of their product.
+C: [1] A $240\ \text{V}, 60\ \text{W}$ lamp has a cold resistance that is $\tfrac1{10}$ of its working resistance. The current at the instant of switching on is | $0.025\ \text{A}$ | *$2.5\ \text{A}$ | $0.25\ \text{A}$ | $4\ \text{A}$ | The working current is $60/240 = 0.25\ \text{A}$, and a tenth of the resistance at the same voltage gives ten times that. The option $4$ comes from $240/60$.
+C: [1] The resistance of a metal wire rises when it is heated. The best reason is that | the free electrons themselves move more slowly when they are hot | the metal has fewer free electrons when it is hot | the wire expands, so its cross-section becomes smaller | *the ions vibrate more and scatter the electrons more often | In a metal the number of free electrons hardly changes. Bigger vibrations of the ions scatter them more often. The wire gets fatter as well as longer, which is a tiny effect.
+C: [1] A metal heating element is switched on across a fixed voltage. As it warms up, the power it takes | *falls | rises | stays the same | rises and then falls | $V$ is fixed, so $P = V^2/R$, and $R$ rises. With a fixed current the power would rise.
+C: [1] A moving-coil meter has resistance $200\ \Omega$ and a full-scale current of $0.5\ \text{mA}$. The p.d. across it at full scale is | $2.5\ \text{V}$ | $0.4\ \text{V}$ | *$0.1\ \text{V}$ | $100\ \text{V}$ | $V = IR = 0.5\times10^{-3}\times200 = 0.1\ \text{V}$. The option $100$ forgets the milli.
+C: [2] A meter of resistance $180\ \Omega$ with a full-scale current of $1\ \text{mA}$ is to read up to $10\ \text{mA}$. The shunt must be | $18\ \Omega$ | $1620\ \Omega$ | *$20\ \Omega$ | $1800\ \Omega$ | The shunt carries $9\ \text{mA}$ at the same p.d., so it is a ninth of $180\ \Omega$. Dividing by $10$ gives $18$, and multiplying by $9$ gives $1620$.
+C: [2] A meter of resistance $100\ \Omega$ with a full-scale current of $1\ \text{mA}$ is to become a voltmeter reading up to $5\ \text{V}$. The resistor to put in series is | *$4900\ \Omega$ | $500\ \Omega$ | $5000\ \Omega$ | $5100\ \Omega$ | The whole chain must be $5/0.001 = 5000\ \Omega$, and the coil is $100\ \Omega$ of it.
+C: [2] An ammeter is made from a delicate meter and a shunt. While it is measuring a large current, the shunt comes loose at one end. What happens? | the pointer drops to zero | the pointer shows the same current | the pointer shows a much smaller current than before, and nothing is damaged | *nearly all the current goes through the coil and may burn it out | The coil is now the only path, so it gets the current the shunt was taking away.
+C: [2] An NTC thermistor is joined straight across a strong battery whose voltage stays fixed. It warms itself. What happens next? | its resistance rises and the current settles | *its resistance falls, the power rises and it may burn out | its resistance falls, and the power it takes falls with it | nothing, as the battery fixes the current | At fixed $V$, $P = V^2/R$, so a falling $R$ means more heat and a lower $R$ again. The battery fixes the voltage and not the current.
+C: [2] A sensor has resistance $8\ \text{k}\Omega$ in the cold and $2\ \text{k}\Omega$ in the warm. It is in series with a fixed resistor on a battery. Which fixed resistor gives the largest change in output? | *$4\ \text{k}\Omega$ | $2\ \text{k}\Omega$ | $5\ \text{k}\Omega$ | $8\ \text{k}\Omega$ | $\sqrt{8\times2} = 4\ \text{k}\Omega$. Its share goes from $\tfrac13$ to $\tfrac23$. With $2$ or $8\ \text{k}\Omega$ the change is only $0.3$, and the average, $5$, is just below the best.
+C: [2] A device obeys $I = kV^3$. The voltage across it is doubled. The power it takes is multiplied by | $4$ | *$16$ | $8$ | $32$ | $P = VI = kV^4$, and $2^4 = 16$. The option $8$ is the factor for the current, and $4$ is for an ordinary resistor.
+C: [2] A device obeys $I = kV^2$. Two identical ones are connected in series across a supply that used to feed just one. The current is now multiplied by | $\tfrac12$ | $\tfrac1{\sqrt2}$ | *$\tfrac14$ | $\tfrac18$ | Each has half the voltage, so the current is $\left(\tfrac12\right)^2$ of what it was. The option $\tfrac12$ is for ordinary resistors.
+C: [2] Near its working point the current in a lamp is proportional to $\sqrt V$. It takes $2.0\ \text{A}$ at $12\ \text{V}$. At $3\ \text{V}$ it takes | $0.50\ \text{A}$ | $4.0\ \text{A}$ | $1.5\ \text{A}$ | *$1.0\ \text{A}$ | A quarter of the voltage gives half the current. The option $0.50$ treats the lamp as a fixed resistor.
+C: [2] A copper coil is $40\ \Omega$ at $0\ ^\circ\text{C}$. Its resistance rises by $0.4\%$ of this value for each degree. When it is $48\ \Omega$ its temperature is about | $20\ ^\circ\text{C}$ | $42\ ^\circ\text{C}$ | $120\ ^\circ\text{C}$ | *$50\ ^\circ\text{C}$ | The rise is $8$ on $40$, which is $20\%$, and $20/0.4 = 50$. Working out the percentage of $48$ gives $42$.
+C: [2] A thermistor is in series with a $100\ \Omega$ resistor on an ideal $20\ \text{V}$ supply. Whatever its temperature, the thermistor can never take more than | $0.5\ \text{W}$ | $2\ \text{W}$ | *$1\ \text{W}$ | $4\ \text{W}$ | The most is when it too is $100\ \Omega$. Each then has $10\ \text{V}$, and $100/100 = 1\ \text{W}$. The option $4$ puts all $20\ \text{V}$ on it, and $2$ is for both parts together.
+C: [2] A regulator holds $6\ \text{V}$ across itself and across a $300\ \Omega$ load in parallel with it. A $200\ \Omega$ resistor joins them to a $12\ \text{V}$ supply. The current in the regulator is | $20\ \text{mA}$ | *$10\ \text{mA}$ | $30\ \text{mA}$ | $50\ \text{mA}$ | The resistor has $6\ \text{V}$ and passes $30\ \text{mA}$. The load takes $6/300 = 20\ \text{mA}$, which leaves $10$. Adding the two currents gives $50$.
+C: [2] A relay's contact is closed at rest and opens when its coil pulls. The coil is in series with an LDR and a battery. The contact feeds a lamp that shines on the LDR. In a dark room the lamp | *goes on and off again and again | stays off all the time | stays on all the time | comes on once, and then stays off | Light lowers the LDR's resistance, so the coil pulls and the lamp goes out. In the dark the coil lets go and the lamp comes back. No state can last.
+C: [3] A relay coil of $100\ \Omega$ is in series with an LDR on $10\ \text{V}$. It pulls in at $50\ \text{mA}$ and lets go at $20\ \text{mA}$. The LDR is now $200\ \Omega$. The relay is | certainly pulled in, as the LDR is lit | *in the state it was in before | certainly let go, as the LDR is dark | switching to and fro | The current is $10/300 = 33\ \text{mA}$, between the two values. It pulls in when the LDR falls to $100\ \Omega$ and lets go when it rises to $400\ \Omega$.
+C: [3] Which of these could run away and overheat? | a metal wire on a fixed voltage | a resistor whose resistance does not change, on a fixed voltage | an NTC thermistor on a fixed current | *a metal wire on a fixed current | A metal's resistance rises with temperature, so at fixed current $I^2R$ rises and feeds itself. At fixed voltage $V^2/R$ falls. For an NTC thermistor it is the other way round.
+C: [3] A graph shows the heat a component makes each second, and the heat it loses each second, against its temperature. The curves cross at a point. The component stays steadily at that temperature if, at the crossing, | *the line for heat lost is the steeper | the line for heat made is the steeper | both lines are level | both lines have the same slope | After a small rise the loss must be larger than the supply, so that it cools back. If the line for heat made is steeper, a small rise grows.
+C: [3] A $15\ \text{V}$ supply feeds a $250\ \Omega$ resistor, followed by a regulator that holds $5\ \text{V}$ across itself and the load. What is the smallest load resistance for which the output stays at $5\ \text{V}$? | $83\ \Omega$ | $250\ \Omega$ | *$125\ \Omega$ | $375\ \Omega$ | The resistor passes $10/250 = 40\ \text{mA}$. At the limit the load takes all of it: $5/0.040 = 125\ \Omega$. Using $15\ \text{V}$ for the resistor gives $60\ \text{mA}$ and $83\ \Omega$.
+C: [3] A device with $I = V^2$ ($I$ in amps, $V$ in volts) is in series with a $3\ \Omega$ resistor on an ideal $14\ \text{V}$ supply. The p.d. across the device is | $1\ \text{V}$ | $3.5\ \text{V}$ | *$2\ \text{V}$ | $7\ \text{V}$ | Try $2\ \text{V}$: $I = 4\ \text{A}$, the resistor has $12\ \text{V}$ and the total is $14\ \text{V}$. At $3.5\ \text{V}$ the resistor would need far more than $14\ \text{V}$.
+C: [4] An NTC thermistor, now at $300\ \Omega$, is in series with a fixed resistor $R$ on an ideal battery. Which $R$ makes sure that, if the thermistor warms up at all, the power it takes goes down? | *$400\ \Omega$ | $30\ \Omega$ | $100\ \Omega$ | no resistor at all | The thermistor's power is greatest when it equals $R$, and falls as it drops below. To be already past that peak it must be less than $R$, so $R$ must be at least $300\ \Omega$.
+N: [2] A meter of resistance $45\ \Omega$ has a full-scale current of $2\ \text{mA}$. What shunt makes it read up to $20\ \text{mA}$? Give your answer in Ω. = 5 ~ 0.02
+N: [2] A $12\ \text{V}, 24\ \text{W}$ lamp has a cold resistance one tenth of its working value. Find the current at the instant it is switched on to an ideal $12\ \text{V}$ battery. Give your answer in A. = 20 ~ 0.1
+N: [3] A meter of resistance $50\ \Omega$ has a full-scale current of $1\ \text{mA}$. What resistor in series makes it a voltmeter that reads up to $10\ \text{V}$? Give your answer in Ω. = 9950 ~ 5
+N: [3] A $10\ \text{V}$ supply feeds a $150\ \Omega$ resistor, followed by a regulator that holds $4\ \text{V}$ across itself and a $160\ \Omega$ load in parallel with it. Find the current in the regulator. Give your answer in mA. = 15 ~ 0.1
+X: [2] A meter's coil has resistance $g$. Find the shunt that makes its range $n$ times larger. (in g,n) = g/(n - 1)
+X: [3] A thermistor is in series with a resistor $R$ on an ideal supply of voltage $V$. Find the greatest power the thermistor can take at any temperature. (in V,R) = V^2/(4*R)
+Q: [4] Explain why a filament lamp on a fixed voltage usually fails at the moment it is switched on, and why a thermistor in series helps.
++ a cold filament has a much smaller resistance than a hot one :: cold|low resistance|lower resistance|smaller resistance|less resistance
++ so at fixed voltage the current and the power are many times larger at first :: surge|larger current|large current|bigger current|ten times|more current
++ a thin part of the filament heats fastest and melts or breaks :: thin|melt|breaks|weak
++ an NTC thermistor has a large resistance when cold, which limits the current, and a small one once it has warmed :: thermistor|NTC|limits|large resistance|high resistance
+A: The ions of a cold filament vibrate little, so its resistance is only about a tenth of the working value. The voltage is fixed, so at switch-on the current $V/R$ and the power $V^2/R$ are about ten times too big for a short time. A thin part of the filament has the most resistance and the least metal to warm, so it gets hottest and breaks. An NTC thermistor is cold at that moment as well, and when cold its resistance is large, so it keeps the current down. As the current warms it, its resistance falls and the lamp, now hot, gets nearly the full voltage.
+Q: [5] An NTC thermistor is connected across a fixed voltage. (a) Explain how it may destroy itself. (b) Explain why this need not happen if the voltage is small. (c) Show that a series resistor $R$ on a supply $V$ keeps its power at or below $V^2/4R$.
++ current heats it, its resistance falls, and at fixed voltage V^2/R rises, so it heats more :: resistance falls|resistance decreases|V^2/R|V²/R|lower resistance
++ this repeats until it burns out: runaway :: runaway|burn|repeats|feeds itself|hotter still
++ a hotter thermistor also loses heat faster, so at a small voltage it reaches a temperature where heat lost equals heat made :: loses heat|heat lost|heat loss|balance|equilibrium
++ with R in series its power is greatest when its resistance equals R :: equals R|equal to R|same resistance|= R
++ each then has V/2, so the power is (V/2)^2/R = V^2/4R :: V/2|half the voltage|V^2/4R|V²/4R|half of the supply
+A: (a) The current warms the thermistor and its resistance falls. The voltage is fixed, so its power $V^2/R$ rises and it gets hotter still. Each round makes the next one bigger, and it can burn out. (b) A hot object loses heat faster. If the voltage is small, a modest rise in temperature is enough for the heat lost to equal the heat made, and for a further small rise the loss grows faster than the heat made, so the temperature settles. (c) With $R$ in series the supply and $R$ act as a battery with internal resistance $R$. The thermistor takes most power when its own resistance equals $R$. Each then has $V/2$, and the power is $(V/2)^2/R = V^2/4R$. At any other resistance it is less.
 
 == b0-7-1
 S: A wave carries a pattern along while the stuff it runs through stays at home. Four small ideas do nearly all the work in Round 0: the pattern moves one wavelength each period, a fraction of a wavelength is the same fraction of a turn, intensity goes with the square of the amplitude, and where two waves meet you add the displacements. The last one gives standing waves, and with them every string and every pipe.
@@ -1383,6 +1894,168 @@ Q: [5] Light of wavelength $500\ \text{nm}$ falls straight on a grating with $40
 + (b) four on each side and the middle one make 9 :: 9|nine
 A: (a) $d = \dfrac{1}{400}\ \text{mm} = 2500\ \text{nm}$. From $d\sin\theta = n\lambda$, $\sin\theta = \dfrac{3\times500}{2500} = 0.60$, which is $37^\circ$. (b) For $n = 5$, $\sin\theta = \dfrac{5\times500}{2500} = 1$, so $\theta = 90^\circ$. That beam would run along the surface of the grating and never reach a screen in front of it. The highest order that can be seen is the fourth, at $\sin\theta = 0.80$. With four beams on each side and one straight on there are $9$ in all.
 
+== b0-7-4
+S: The source sets how often waves come, and the place they travel through sets how fast. When the speed changes, the wavelength has to change with it. That one fact carries you from ripples in a tray to a tsunami nearing the shore. Then ask where the wave's energy goes, and you know how its height changes. And if the source outruns its own waves, they pile up into a wedge whose angle tells you the speed.
+<<<
+## The wave that passes under the boat
+Out at sea, a fishing boat rises by half a metre and sinks again. It takes a quarter of an hour. Nobody on board notices. Later the same wave reaches the coast and floods the town.
+Nothing was added to the wave on the way. It only slowed down. This lesson shows why slowing down makes a wave short, steep and tall, how waves thin out as they spread, how to time an echo, and what happens when a source moves faster than its own waves. We use $g = 10\ \text{m s}^{-2}$.
+## One number survives a change of speed
+For any wave $v = f\lambda$. When it crosses into a place where it travels at another speed, each crest that arrives at the boundary must leave it. Crests cannot pile up there and cannot appear from nowhere. So the number passing each second, $f$, is the same on both sides, and
+$$\frac{\lambda_2}{\lambda_1} = \frac{v_2}{v_1}.$$
+!key Across a boundary the frequency and the period stay the same. The wavelength changes in the same ratio as the speed.
+### Worked example 1: a voice from under the water
+A whistle under water makes sound of wavelength $3.0\ \text{m}$. Sound travels at $1500\ \text{m s}^{-1}$ in water and $340\ \text{m s}^{-1}$ in air. What is the wavelength in the air above?
+The frequency is $1500/3.0 = 500\ \text{Hz}$, in both.
+In air $\lambda = 340/500 = 0.68\ \text{m}$.
+Slower means shorter. The two options longer than $3.0\ \text{m}$ could go without any sum.
+### Worked example 2: two slits under water
+Light goes through two narrow slits and makes fringes $4.0\ \text{mm}$ apart on a screen in air. Then the whole apparatus is filled with water, in which light travels at three quarters of its speed in air. What is the new spacing?
+The slit equation says that the spacing is $\lambda D/a$. Only $\lambda$ has changed, to $\tfrac34$ of its value.
+The spacing is $3.0\ \text{mm}$.
+The colour you would see is the same, because it follows the frequency. The pattern follows the wavelength where the waves overlap, so it shrinks.
+## How fast do water waves go?
+Water waves are unusual: their speed depends on the wave itself. You will be given the formula when you need it. There are two easy limits.
+- **Deep water**, deeper than about half a wavelength: $v = \sqrt{\dfrac{g\lambda}{2\pi}}$. The bottom is too far down to matter, so the depth is not in it.
+- **Shallow water**, less than about a twentieth of a wavelength deep: $v = \sqrt{gh}$, where $h$ is the depth. Here the wavelength is not in it.
+"Shallow" means shallow beside the wavelength. A tsunami can be $200\ \text{km}$ long, so for a tsunami the whole ocean is shallow.
+Both formulas pass a units check: $g$ times a length is a speed squared. If you forget one, that is how to build it again.
+### Worked example 3: waves from a far storm
+A storm makes deep-water waves of wavelength $40\ \text{m}$ and $160\ \text{m}$. Find their speeds and periods. Which reach a distant beach first?
+Use $2\pi \approx 6.3$. For $40\ \text{m}$: $v^2 = 400/6.3 \approx 64$, so $v \approx 8\ \text{m s}^{-1}$ and $T = 40/8 = 5\ \text{s}$.
+Four times the wavelength gives $\sqrt4 = 2$ times the speed: $16\ \text{m s}^{-1}$. The period is $160/16 = 10\ \text{s}$, also doubled.
+The long waves come first. A surfer who sees slow, widely spaced swell arrive on a calm day knows that a storm is a long way off and that shorter waves are on the way.
+!note In deep water a *group* of waves moves at only half the speed of its crests, so a storm's waves take twice as long to arrive as you would think from $v$. In shallow water the group and the crests go at the same speed. Round 0 would have to tell you this.
+### Why waves come in parallel to the beach
+!fig {"t":"draw","h":254,"e":["path 100 20 93 27 86 34 78 41 70 48 62 55 54 62 46 69 37 76 28 83 blue","path 160 20 154 27 147 34 141 41 134 48 128 55 121 62 114 69 107 76 100 83 93 90 85 97 78 104 70 111 62 118 54 125 45 132 37 139 28 146 blue","path 210 20 205 27 199 34 194 41 188 48 183 55 177 62 171 69 165 76 159 83 153 90 147 97 141 104 134 111 128 118 121 125 114 132 107 139 100 146 92 153 85 160 77 167 69 174 61 181 53 188 45 195 36 202 27 209 blue","path 253 20 249 27 244 34 239 41 235 48 230 55 225 62 220 69 215 76 210 83 204 90 199 97 194 104 188 111 183 118 177 125 171 132 165 139 159 146 153 153 147 160 140 167 134 174 127 181 120 188 114 195 107 202 99 209 blue","path 291 20 287 27 283 34 279 41 275 48 270 55 266 62 262 69 257 76 253 83 248 90 244 97 239 104 234 111 230 118 225 125 220 132 215 139 209 146 204 153 199 160 193 167 188 174 182 181 177 188 171 195 165 202 159 209 blue","path 323 20 320 27 316 34 313 41 309 48 306 55 302 62 298 69 294 76 290 83 287 90 283 97 278 104 274 111 270 118 266 125 262 132 257 139 253 146 248 153 244 160 239 167 234 174 229 181 224 188 219 195 214 202 209 209 blue","path 351 20 348 27 345 34 342 41 339 48 336 55 333 62 330 69 326 76 323 83 320 90 316 97 313 104 309 111 305 118 302 125 298 132 294 139 290 146 286 153 282 160 278 167 274 174 270 181 266 188 261 195 257 202 252 209 blue","path 375 20 373 27 370 34 368 41 365 48 362 55 360 62 357 69 354 76 351 83 348 90 345 97 342 104 339 111 336 118 333 125 329 132 326 139 323 146 319 153 316 160 312 167 309 174 305 181 302 188 298 195 294 202 290 209 blue","path 396 20 394 27 392 34 389 41 387 48 385 55 383 62 380 69 378 76 375 83 373 90 370 97 368 104 365 111 362 118 360 125 357 132 354 139 351 146 348 153 345 160 342 167 339 174 336 181 333 188 329 195 326 202 323 209 blue","path 413 20 411 27 410 34 408 41 406 48 404 55 402 62 400 69 398 76 396 83 394 90 392 97 389 104 387 111 385 118 382 125 380 132 378 139 375 146 373 153 370 160 368 167 365 174 362 181 359 188 357 195 354 202 351 209 blue","path 427 20 425 27 424 34 423 41 421 48 420 55 418 62 416 69 415 76 413 83 411 90 409 97 408 104 406 111 404 118 402 125 400 132 398 139 396 146 394 153 391 160 389 167 387 174 385 181 382 188 380 195 378 202 375 209 blue","path 438 20 437 27 435 34 434 41 433 48 432 55 431 62 429 69 428 76 427 83 425 90 424 97 423 104 421 111 419 118 418 125 416 132 415 139 413 146 411 153 409 160 408 167 406 174 404 181 402 188 400 195 398 202 396 209 blue","path 443 41 442 48 441 55 440 62 440 69 439 76 438 83 436 90 435 97 434 104 433 111 432 118 431 125 429 132 428 139 427 146 425 153 424 160 422 167 421 174 419 181 418 188 416 195 414 202 413 209 blue","path 443 104 442 111 441 118 440 125 439 132 439 139 437 146 436 153 435 160 434 167 433 174 432 181 431 188 429 195 428 202 427 209 blue","path 443 167 442 174 441 181 440 188 439 195 438 202 437 209 blue","box 448 14 26 208 gold","text 432 238 gold |beach","text 70 238 dim |deep water","text 290 238 dim |shallow water","line 448 14 448 222 gold"]} | Crests seen from above, coming in at a slant. The end of each crest that is nearer the beach is in shallower water and moves more slowly, so the crest swings round until it is nearly parallel to the shore.
+This is refraction, the same bending that light does on entering glass, with the depth in place of the glass.
+## A tsunami comes ashore
+In the open ocean, at a depth of $4000\ \text{m}$, $v = \sqrt{10\times4000} = 200\ \text{m s}^{-1}$, which is $720\ \text{km h}^{-1}$, close to the speed of an airliner. Now follow it into shallower water. Three things can be found in one line each.
+- **Speed** falls: $v \propto \sqrt h$.
+- **Wavelength** falls in the same ratio, because the period is fixed.
+- **Height** grows, and here we need energy.
+The energy in each square metre of sea surface goes as the amplitude squared, $A^2$. The power carried past each metre of crest is that energy times the speed it travels at, so it goes as $A^2v$. If no energy is lost and none is turned back, $A^2v$ stays the same:
+$$A^2\sqrt h = \text{constant} \quad\Rightarrow\quad A \propto \frac{1}{h^{1/4}}.$$
+!fig {"t":"draw","h":262,"e":["path 20 60.0 23 60.1 26 60.3 29 60.6 32 61.1 35 61.7 38 62.4 41 63.2 44 64.1 47 65.0 50 65.9 53 66.9 56 67.8 59 68.6 62 69.5 65 70.2 68 70.8 71 71.3 74 71.7 77 72.0 80 72.1 83 72.0 86 71.8 89 71.4 92 70.9 95 70.3 98 69.5 101 68.7 104 67.7 107 66.7 110 65.7 113 64.7 116 63.7 119 62.7 122 61.9 125 61.1 128 60.5 131 60.1 134 59.8 137 59.7 140 59.8 143 60.0 146 60.5 149 61.1 152 61.9 155 62.8 158 63.9 161 65.0 164 66.1 167 67.3 170 68.4 173 69.5 176 70.4 179 71.2 182 71.9 185 72.3 188 72.6 191 72.6 194 72.3 197 71.9 200 71.2 203 70.3 206 69.3 209 68.1 212 66.8 215 65.5 218 64.1 221 62.9 224 61.7 227 60.7 230 59.9 233 59.4 236 59.1 239 59.1 242 59.4 245 60.0 248 60.9 251 62.0 254 63.3 257 64.8 260 66.3 263 67.8 266 69.3 269 70.6 272 71.7 275 72.6 278 73.1 281 73.3 284 73.1 287 72.5 290 71.5 293 70.2 296 68.7 299 67.0 302 65.1 305 63.4 308 61.7 311 60.3 314 59.2 317 58.5 320 58.3 323 58.6 326 59.4 329 60.7 332 62.4 335 64.4 338 66.5 341 68.7 344 70.7 347 72.4 350 73.6 353 74.2 356 74.1 359 73.3 362 71.9 365 69.8 368 67.4 371 64.7 374 62.1 377 59.8 380 58.1 383 57.2 386 57.3 389 58.4 392 60.5 395 63.4 398 66.8 401 70.2 404 73.1 407 75.1 410 75.7 413 74.8 416 72.3 419 68.4 422 63.9 425 59.5 428 56.3 431 55.2 434 56.9 437 60.8 440 66.1 443 71.3 blue","dash 20 66 450 66 dim","poly 20 234 60 234 430 82 462 46 462 250 20 250 gold","arrow 60 30 150 30 blue","text 105 14 blue |fast","arrow 365 30 395 30 blue","text 380 14 blue |slow","text 120 160 dim |deep: long and low","text 400 226 ink |sea bed","text 258 100 dim |same period everywhere"]} | A tsunami running up a sloping sea bed, not to scale. The crests close up and grow as the water gets shallower.
+It is a traffic jam. Cars slow down and close up, yet the same number pass each minute. The energy closes up in the same way, and the only place for it to go is upwards.
+### Worked example 4: from deep to shallow
+A tsunami has amplitude $0.50\ \text{m}$ and wavelength $160\ \text{km}$ where the sea is $2560\ \text{m}$ deep. Find its period, and then its speed, wavelength and amplitude where the sea is $10\ \text{m}$ deep.
+Deep: $v = \sqrt{25\,600} = 160\ \text{m s}^{-1}$, so $T = \dfrac{160\,000}{160} = 1000\ \text{s}$, about $17$ minutes.
+At $10\ \text{m}$: $v = \sqrt{100} = 10\ \text{m s}^{-1}$.
+The speed fell $16$ times, so the wavelength does too: $10\ \text{km}$.
+The depth fell $256$ times, and $256^{1/4} = 4$. The amplitude is $2.0\ \text{m}$.
+Fourth roots look frightening. Take the square root twice: $256$, $16$, $4$.
+!warn Do not use this right up to the beach. It assumes a gently sloping bottom, no breaking and a height much smaller than the depth. Close in, the wave becomes a fast flood, and the land's shape decides how high it climbs.
+## Spreading out
+A wave also changes height just by spreading, even when its speed is steady. The same power has to cover a longer front.
+| Wave | The front grows as | Intensity | Amplitude |
+| Straight crests, or a beam | stays the same | steady | steady |
+| Rings on a pond (two dimensions) | $2\pi r$ | $\propto 1/r$ | $\propto 1/\sqrt r$ |
+| Sound in open air (three dimensions) | $4\pi r^2$ | $\propto 1/r^2$ | $\propto 1/r$ |
+The last column is the square root of the one before it, since intensity goes as amplitude squared.
+!fig {"t":"chart","h":280,"x":[0,10.8],"y":[0,1.2],"lx":"distance ÷ first distance","ly":"amplitude ÷ first amplitude","xt":[[1,"1"],[4,"4"],[9,"9"]],"yt":[[0.25,"¼"],[0.5,"½"],[1,"1"]],"c":[{"f":"1/sqrt(x)","col":"blue","from":1,"to":10,"lab":"rings on water","at":6.9,"dx":14,"dy":-26},{"f":"1/x","col":"red","from":1,"to":10,"lab":"sound in the open","at":6.9,"dx":22,"dy":-20}],"pts":[{"x":4,"y":0.5,"col":"blue"},{"x":4,"y":0.25,"col":"red"}]} | Four times as far away, a ring on water has half its amplitude. A sound in open air has a quarter.
+### Worked example 5: a stone in a pond
+$1.0\ \text{m}$ from where a stone fell in, the ripples are $8\ \text{mm}$ high. How high are they at $16\ \text{m}$, if no energy is lost?
+Two dimensions, so the amplitude goes as $1/\sqrt r$. Sixteen times as far means a quarter of the height: $2\ \text{mm}$.
+If you had used $1/r$ you would have got $0.5\ \text{mm}$. Before you write a power of $r$, ask whether the front is a ring or a sphere.
+## Echoes
+The sound goes there *and back*, so $2d = vt$. That factor of two is the whole trap. The rest is careful bookkeeping.
+### Worked example 6: the speed of sound with a cliff and a tape
+You clap while facing a cliff and hear the echo after $1.0\ \text{s}$. You walk $51\ \text{m}$ nearer and clap again. Now it takes $0.70\ \text{s}$. Find the speed of sound and your first distance from the cliff.
+Walking $51\ \text{m}$ nearer shortened the trip by $102\ \text{m}$ and by $0.30\ \text{s}$.
+$v = \dfrac{102}{0.30} = 340\ \text{m s}^{-1}$.
+First distance: $\tfrac12\times340\times1.0 = 170\ \text{m}$.
+You never measured the distance to the cliff. Taking a difference got rid of it.
+Three variations come up again and again.
+- **Two walls.** Stand between parallel cliffs at distances $a$ and $b$. You hear echoes at $2a/v$ and $2b/v$, and then one at $2(a + b)/v$, from sound that has bounced off both.
+- **A moving source.** You drive at speed $u$ towards a wall at distance $d$, sound the horn, and meet the echo on the way. Between you, you and the sound have covered $2d$, so $(v + u)t = 2d$.
+- **A pulse of finite length.** A bat or an echo sounder cannot hear while it is calling. If the call lasts $\tau$, the nearest thing it can detect is at $\tfrac12v\tau$.
+And a rule for storms: sound takes about three seconds for a kilometre, while the flash arrives at once. Count the seconds from flash to thunder and divide by three.
+## Faster than its own waves
+Let a source move along a line at speed $u$, sending out waves of speed $v$ as it goes. If $u < v$ the circles stay inside one another. The waves ahead are squeezed and the source never catches them.
+If $u > v$ the source is always in front of everything it has sent. In a time $t$ it has moved $ut$, and the circle it sent out at the start has grown to a radius of only $vt$. All the later circles are smaller, and all of them touch the same two straight lines.
+!fig {"t":"draw","h":345,"e":["ring 170 150 138 blue","ring 215 150 111 blue","ring 265 150 81 blue","line 400 150 226 19.5 red","line 400 150 226 280.5 red","disc 400 150 6 ink","dash 170 150 394 150 dim","line 170 150 252.8 39.6 gold","text 186 84 gold |vt","arc 400 150 34 143 180 ink","text 355 137 ink |μ","both 170 308 400 308 dim","dash 170 150 170 312 dim","dash 400 156 400 312 dim","text 285 328 dim |ut","arrow 412 150 458 150 ink","text 442 168 ink |u","text 330 46 red |the front"]} | The circles sent out by a source that outruns its own waves. Their edges all touch two straight lines, and there the crests arrive together.
+On those lines crest lies on crest, and the small waves add to one strong front. The radius meets the front at right angles, so in the right-angled triangle
+$$\sin\mu = \frac{vt}{ut} = \frac vu.$$
+!def Mach angle | The angle $\mu$ between the front and the direction of travel, $\sin\mu = v/u$. For sound, $u/v$ is called the **Mach number**. In three dimensions the front is a cone, and on water it is a V.
+Test the limits. At $u = v$ the angle is $90^\circ$: a flat wall just in front of the source. Faster means narrower. For $u < v$ the sine would have to be more than $1$, and the formula is telling you that there is no front.
+When an aircraft's cone sweeps over you, you hear a **sonic boom**. It is not made once, at the moment of passing the speed of sound. The cone travels along with the aircraft for the whole flight, and everyone under the path hears it, each at a different moment. The crack of a whip is a tiny boom too: its tip moves faster than sound.
+### Where is the aircraft when you hear it?
+You see an aircraft pass straight overhead, and there is silence. It is well past when the boom arrives.
+!fig {"t":"draw","h":285,"e":["line 15 240 465 240 ink","disc 170 240 6 ink","text 170 260 ink |you","disc 410 60 6 ink","text 410 30 ink |aircraft now","line 410 60 170 240 red","text 318 158 red |front","arrow 35 60 167 236 gold","text 66 158 gold |sound","disc 35 60 5 gold","text 62 30 gold |it was here","dash 170 60 170 234 dim","text 186 110 dim |h","dash 40 60 404 60 dim","arrow 420 60 462 60 ink","arc 410 60 42 180 217 ink","text 354 73 ink |μ","both 173 46 407 46 dim","text 290 30 dim |h ÷ tan μ","path 157.9 223.9 173.9 211.9 185.9 227.9 dim"]} | The moment the boom reaches you. The sound you hear was sent out before the aircraft was overhead, and it has travelled at right angles to the front.
+The line from you to the aircraft lies along the front, so you see it at an angle $\mu$ above the horizon. Then, from the triangle,
+$$\text{distance past you} = \frac{h}{\tan\mu}, \qquad \text{straight-line distance} = \frac{h}{\sin\mu} = \frac uv\,h.$$
+### Worked example 7: a 3, 4, 5 boom
+An aircraft flies level at $500\ \text{m s}^{-1}$, $9.0\ \text{km}$ up. Take the speed of sound as $300\ \text{m s}^{-1}$ all the way down. How far past you is it when you hear the boom, and how long ago was it overhead?
+$\sin\mu = \dfrac{300}{500} = \dfrac35$, so the triangle is $3, 4, 5$ and $\tan\mu = \tfrac34$.
+Distance past: $9.0\times\tfrac43 = 12\ \text{km}$.
+Time since it was overhead: $\dfrac{12\,000}{500} = 24\ \text{s}$.
+Look at that again. Sound from the point straight overhead would need $\dfrac{9000}{300} = 30\ \text{s}$. The boom beats it, because it was sent out earlier, from further back. It is the *first* sound to reach you, and there was none before it.
+### Worked example 8: a boat in a canal
+A boat on a canal $0.90\ \text{m}$ deep makes a V-shaped wave of long wavelength. The V reaches the bank, $3.0\ \text{m}$ to the side of the boat's path, at a point $4.0\ \text{m}$ behind the bow. How fast is the boat?
+Long waves in shallow water: $v = \sqrt{10\times0.90} = 3.0\ \text{m s}^{-1}$.
+$\tan\mu = \tfrac34$, so $\sin\mu = \tfrac35$.
+$u = \dfrac{v}{\sin\mu} = 5.0\ \text{m s}^{-1}$.
+!note This simple V needs waves that all have one speed. In deep water long waves are faster than short ones, and the pattern behind a ship is more complicated. A question that wants $\sin\mu = v/u$ will give you one wave speed.
+!exam Round 0 likes to ask a wave question in the form "by what factor". Write the chain first: depth to speed (square root), speed to wavelength (same ratio), speed to amplitude (inverse square root). Then put in the one number you were given. Options that change the frequency are dead on sight.
+### Olympiad corner
+**Why waves break.** In shallow water $v = \sqrt{gh}$. But how deep is the water under a *crest*? A little deeper than under a trough. So each crest travels slightly faster than the trough in front of it. Suppose the water is $2.5\ \text{m}$ deep under the crest and $1.6\ \text{m}$ deep under the trough. The crest moves at about $5\ \text{m s}^{-1}$ and the trough at about $4$. The crest gains on the trough, the front face gets steeper, and in the end it falls over. Loud sounds do the same in air. The squeezed parts are warmer and run faster, so a strong sound wave steepens into a shock.
+**A boom made of light.** Nothing travels faster than light *in empty space*. In water, light goes at only about three quarters of that speed, and a fast electron can beat it. It then drags a cone of light behind it, by the same geometry. This is the blue glow in the water round a nuclear reactor, called Cherenkov light. For an electron at almost the full speed of light, $\sin\mu \approx \tfrac34$. Slower than three quarters of the speed of light, and the glow goes out. So the glow tells you about the speed, and detectors use it in just that way.
+!exam For Round 1, draw the circles. A sketch with one circle, its radius $vt$, the path $ut$ and the right angle marked is most of the proof that $\sin\mu = v/u$, and it earns marks that a bare formula does not.
+>>>
+F: $\dfrac{\lambda_2}{\lambda_1} = \dfrac{v_2}{v_1}$ :: across a boundary, same frequency
+F: $v = \sqrt{gh}$ :: water waves, depth $h$ much less than $\lambda$
+F: $v = \sqrt{\dfrac{g\lambda}{2\pi}}$ :: water waves, depth more than about $\tfrac12\lambda$
+F: $A^2v = \text{constant}$ :: no energy lost; in shallow water $A \propto h^{-1/4}$
+F: $A \propto \dfrac{1}{\sqrt r},\quad A \propto \dfrac1r$ :: spreading as a ring, and as a sphere
+F: $2d = vt$ :: echo from a wall at distance $d$
+F: $\sin\mu = \dfrac vu$ :: front made by a source with $u > v$
+F: $\dfrac{h}{\tan\mu}$ :: how far past you a level aircraft at height $h$ is when you hear it
+W: Changing the frequency at a boundary. The source sets it, and it stays.
+W: Forgetting that an echo travels the distance twice.
+W: Using $1/r$ for the amplitude of rings on water. The front is a ring, so it is $1/\sqrt r$.
+W: Writing $\tan\mu = v/u$. The radius meets the front at right angles, so $ut$ is the longest side and it is the sine.
+W: Saying the boom happens once, when the aircraft passes the speed of sound. The cone follows it all the way.
+C: [1] Water waves pass from deep water into shallow water, where they travel more slowly. What stays the same? | their wavelength | their amplitude | the distance between crests | *their frequency | Every crest that reaches the boundary leaves it, so the number each second cannot change. The wavelength falls with the speed.
+C: [1] A sound has wavelength $1.5\ \text{m}$ in water, where it travels at $1500\ \text{m s}^{-1}$. It passes into air, where sound travels at $340\ \text{m s}^{-1}$. Its wavelength in air is | $6.6\ \text{m}$ | *$0.34\ \text{m}$ | $1.5\ \text{m}$ | $0.23\ \text{m}$ | The frequency is $1000\ \text{Hz}$ in both, so $\lambda = 340/1000$. The option $6.6$ has the ratio of the speeds upside down.
+C: [1] An echo sounder on a boat sends a pulse straight down and hears it $0.20\ \text{s}$ later. Sound travels at $1500\ \text{m s}^{-1}$ in water. The depth is | $300\ \text{m}$ | $75\ \text{m}$ | *$150\ \text{m}$ | $600\ \text{m}$ | The pulse travels $1500\times0.20 = 300\ \text{m}$, there and back, so the depth is half of that.
+C: [1] Long waves in water of depth $h$ travel at $\sqrt{gh}$. Take $g = 10\ \text{m s}^{-2}$. Where the water is $1.6\ \text{m}$ deep they travel at | *$4.0\ \text{m s}^{-1}$ | $16\ \text{m s}^{-1}$ | $1.3\ \text{m s}^{-1}$ | $8.0\ \text{m s}^{-1}$ | $\sqrt{10\times1.6} = \sqrt{16} = 4.0$. Forgetting the root gives $16$, and leaving out $g$ gives $1.3$.
+C: [1] Rings spread from a stone dropped in a pond, and no energy is lost. When a ring has twice the radius, the power crossing each metre of its crest is | the same | a quarter | *halved | doubled | The same power is shared along a front of length $2\pi r$, which has doubled. A quarter would be right for a sphere.
+C: [2] Long waves run from a region of the sea into one where the depth is nine times smaller. Their speed is $\sqrt{gh}$. Their wavelength is multiplied by | *$\tfrac13$ | $\tfrac19$ | $3$ | $\tfrac{1}{\sqrt3}$ | The speed goes as $\sqrt h$, so it falls to a third, and with a fixed frequency the wavelength does the same. The option $\tfrac{1}{\sqrt3}$ is a fourth root, which belongs to the amplitude.
+C: [2] Two slits give fringes $6.0\ \text{mm}$ apart in air. The apparatus is then filled with water, where light travels at $\tfrac34$ of its speed in air. The fringes are now | $8.0\ \text{mm}$ apart | *$4.5\ \text{mm}$ apart | $6.0\ \text{mm}$ apart | $3.4\ \text{mm}$ apart | The wavelength falls to $\tfrac34$ and the spacing is proportional to it. The option $3.4$ uses the factor twice.
+C: [2] In deep water the speed of a wave is $\sqrt{g\lambda/2\pi}$. Compared with a wave of wavelength $\lambda$, one of wavelength $4\lambda$ has | twice the speed and half the period | twice the speed and the same period | four times the speed and the same period | *twice the speed and twice the period | The speed goes as $\sqrt\lambda$, so it doubles. The period is $\lambda/v$, which goes up by $4/2 = 2$.
+C: [2] A tsunami runs without loss from water $1620\ \text{m}$ deep into water $20\ \text{m}$ deep. The power along each metre of crest goes as $A^2v$, and $v = \sqrt{gh}$. Its amplitude is multiplied by | *$3$ | $9$ | $81$ | $27$ | The depth falls by $81$, so the speed falls by $9$ and $A^2$ grows by $9$. The option $9$ forgets the last square root.
+C: [2] Rings on a pond are $6.0\ \text{mm}$ high at $0.50\ \text{m}$ from the centre. With no loss of energy, their height at $4.5\ \text{m}$ is | $0.67\ \text{mm}$ | $6.0\ \text{mm}$ | $1.5\ \text{mm}$ | *$2.0\ \text{mm}$ | Nine times as far in two dimensions gives $1/\sqrt9$ of the amplitude. The option $0.67$ is for sound spreading in three dimensions.
+C: [2] An aircraft flies at twice the speed of sound. The angle between its shock front and its path is | $60^\circ$ | *$30^\circ$ | $45^\circ$ | $27^\circ$ | $\sin\mu = v/u = \tfrac12$. Using the tangent gives about $27^\circ$, and the cosine gives $60^\circ$.
+C: [2] An aircraft already faster than sound speeds up. Its shock cone | becomes wider | keeps the same angle | *becomes narrower | disappears in front of it | $\sin\mu = v/u$ falls as $u$ grows, so the cone folds back closer to the path. It is widest just above the speed of sound.
+C: [2] An aircraft flies level, faster than sound, over a row of villages. The sonic boom is heard | *in every village, at different times | in every village, at the same time | only where it passed the speed of sound | only by the people on board | The cone travels with the aircraft and sweeps over each village in turn. The people on board move with the cone and never cross it.
+C: [2] A sonic boom reaches you at the moment when you see the aircraft at $30^\circ$ above the horizon, flying level and away from you. Its speed divided by the speed of sound is | $1.7$ | *$2.0$ | $1.2$ | $0.5$ | The line from you to the aircraft lies along the front, so $\mu = 30^\circ$ and $u/v = 1/\sin30^\circ = 2$. The option $1.7$ uses the tangent and $1.2$ uses the cosine.
+C: [2] An aircraft flies level at a height of $6.0\ \text{km}$, and the sine of its Mach angle is $0.60$. When the boom reaches a person on the ground, how far past them, measured along the ground, is the aircraft? | $10\ \text{km}$ | $4.5\ \text{km}$ | *$8.0\ \text{km}$ | $3.6\ \text{km}$ | $\tan\mu = \tfrac34$, so the distance is $6.0\times\tfrac43 = 8.0\ \text{km}$. The option $10$ is the straight-line distance, and $4.5$ has the tangent upside down.
+C: [2] Waves reach a beach with their crests almost parallel to the shore, though far out they came in at a slant. The reason is that | the wind near the shore always blows straight inland | waves have a lower frequency in the shallower water | the beach reflects the waves back out to sea | *the end of a crest in shallower water moves more slowly | The nearer end slows down first and the rest catches up, so the crest swings round. This is refraction.
+C: [2] A bat's call lasts $3.0\ \text{ms}$, and it cannot hear while it is calling. Sound travels at $340\ \text{m s}^{-1}$. The nearest insect whose whole echo it can hear is at a distance of about | $1.0\ \text{m}$ | $2.0\ \text{m}$ | $0.1\ \text{m}$ | *$0.5\ \text{m}$ | The echo must start to arrive after the call ends, so $2d = 340\times0.0030 = 1.02\ \text{m}$ and $d \approx 0.5\ \text{m}$.
+C: [2] An undersea earthquake is $3600\ \text{km}$ from a coast, across an ocean $4000\ \text{m}$ deep. Long waves travel at $\sqrt{gh}$ with $g = 10\ \text{m s}^{-2}$. The tsunami arrives after about | $30$ minutes | *$5$ hours | $18$ hours | $90$ minutes | $v = \sqrt{40\,000} = 200\ \text{m s}^{-1}$, and $3.6\times10^6/200 = 18\,000\ \text{s}$, which is $5$ hours.
+N: [2] A tsunami has wavelength $150\ \text{km}$ where the sea is $1000\ \text{m}$ deep. Long waves travel at $\sqrt{gh}$. Take $g = 10\ \text{m s}^{-2}$. Find its wavelength where the sea is $10\ \text{m}$ deep. Give your answer in km. = 15 ~ 0.1
+N: [2] You stand between two parallel cliffs, $85\ \text{m}$ from one and $170\ \text{m}$ from the other, and clap once. Sound travels at $340\ \text{m s}^{-1}$. After how many seconds do you hear the third echo, the one that has bounced once off each cliff? Give your answer in s. = 1.5 ~ 0.01
+X: [2] A tsunami has amplitude $A$ where the sea has depth $H$. No energy is lost or reflected, and the speed is $\sqrt{gh}$ at any depth $h$. Find the amplitude where the depth is $h$. (in A,H,h) = A*(H/h)^(1/4)
+N: [3] A car drives at $20\ \text{m s}^{-1}$ straight towards a tall wall and sounds its horn when it is $540\ \text{m}$ away. Sound travels at $340\ \text{m s}^{-1}$. How long after sounding the horn does the driver hear the echo? Give your answer in s. = 3 ~ 0.02
+C: [3] A boat on a canal $0.40\ \text{m}$ deep makes a V-shaped wave, each arm at $30^\circ$ to its path. Long waves travel at $\sqrt{gh}$ with $g = 10\ \text{m s}^{-2}$. The speed of the boat is | $1.0\ \text{m s}^{-1}$ | $2.3\ \text{m s}^{-1}$ | *$4.0\ \text{m s}^{-1}$ | $3.5\ \text{m s}^{-1}$ | The waves go at $2.0\ \text{m s}^{-1}$, and $u = v/\sin30^\circ = 4.0$. The cosine gives $2.3$, the tangent gives $3.5$, and $1.0$ would be slower than the waves, which makes no V.
+C: [3] Near a beach the water is $2.25\ \text{m}$ deep under the crests of a long wave and $1.0\ \text{m}$ deep under the troughs. Each part moves at about $\sqrt{gh}$ for its own depth. The speed of a crest divided by the speed of a trough is | *$1.5$, so the front of the wave gets steeper | $1.5$, so the back of the wave gets steeper | $2.25$, so the front of the wave gets steeper | $2.25$, so the back of the wave gets steeper | $\sqrt{2.25} = 1.5$. A crest gains on the trough in front of it, so the front face steepens until the wave breaks.
+N: [3] A rifle is fired at a target $680\ \text{m}$ away. The bullet travels at a steady $850\ \text{m s}^{-1}$ and sound at $340\ \text{m s}^{-1}$. A person standing beside the target hears the bullet strike. How much later do they hear the sound of the rifle itself? Give your answer in s. = 1.2 ~ 0.01
+X: [3] An aircraft flies level at height $h$ with speed $u$, greater than the speed of sound $v$. Find how far it is past you, measured along the ground, when its boom reaches you. (in h,u,v) = h*sqrt(u^2 - v^2)/v
+Q: [4] People on a boat in the deep ocean do not notice a tsunami that later floods a coast. Explain both facts, using the ideas of wavelength, speed and energy.
++ in deep water the amplitude is small and the wavelength and period are very long, so the boat rises very slowly :: small amplitude|amplitude is small|long wavelength|long period|slowly|many minutes
++ near the coast the water is shallower and the wave slows down :: slows|slower|speed falls|shallow
++ the power carried along each metre of crest stays the same, so the energy is packed closer together :: same power|power|energy
++ so the amplitude grows as the speed falls (and the wavelength shortens) :: amplitude grows|amplitude increases|taller|higher|height grows
+A: In the deep ocean a tsunami may be only half a metre high, but it is more than a hundred kilometres long and takes many minutes to pass. A boat is lifted so slowly and so little that nobody notices. Near the coast the depth $h$ falls, and so does the speed $\sqrt{gh}$. The period cannot change, so the wavelength shortens. The power carried past each metre of crest goes as $A^2v$. If little energy is lost, $A^2v$ stays the same, so as $v$ falls the amplitude $A$ must grow. The same energy is now packed into a short, slow, tall wave.
+Q: [5] An aircraft flies level at $400\ \text{m s}^{-1}$, $12\ \text{km}$ above the ground. Take the speed of sound as $320\ \text{m s}^{-1}$ everywhere. Find how long after it passes overhead a person on the ground hears the boom. Explain why this is less than the time sound needs to come straight down from overhead.
++ sin of the Mach angle = v/u = 320/400 = 0.80 :: 0.8|4/5
++ tan = 4/3, so the distance past is 12 x 3/4 = 9.0 km :: 9 km|9.0|9000
++ time = 9000/400 = 22.5 s :: 22.5|22|23
++ straight down would take 12000/320 = 37.5 s :: 37.5|37|38
++ the boom was sent out before the aircraft was overhead, from further back :: before|earlier|further back
+A: $\sin\mu = \dfrac{320}{400} = \dfrac45$, so the triangle is $3, 4, 5$ and $\tan\mu = \tfrac43$. When the front reaches the person the aircraft is $\dfrac{12}{\tan\mu} = 12\times\tfrac34 = 9.0\ \text{km}$ past. That takes $\dfrac{9000}{400} = 22.5\ \text{s}$. Sound coming straight down from overhead would need $\dfrac{12\,000}{320} = 37.5\ \text{s}$. The boom arrives sooner because it is not that sound. It left the aircraft before it was overhead, from a point further back along the path, and it travelled to the person at right angles to the front.
+
 == b0-8-1
 S: Light gives up its energy in packets, and one packet goes to one electron. That single rule explains why weak violet light can do what bright red light never will, why metals have a threshold frequency, and why each gas shines in its own set of colours. Then the surprise runs backwards: electrons, which we thought were particles, have a wavelength.
 <<<
@@ -1532,7 +2205,7 @@ C: [1] One electronvolt is | the charge of one electron | *the energy an electro
 N: [1] Photons of $5.0\ \text{eV}$ fall on a metal with work function $3.2\ \text{eV}$. Find the greatest kinetic energy of the electrons. Give your answer in eV. = 1.8 ~ 0.02
 C: [1] The brightness of ultraviolet light on a metal is doubled, with the same wavelength. Electrons were already coming out. Now there are | as many as before, twice as fast | twice as many, twice as fast | as many as before, just as fast | *twice as many, just as fast | Twice as many photons arrive, so twice as many electrons leave. Each photon is unchanged, so each electron's budget is too.
 C: [2] On a graph of $E_{\max}$ (upwards) against the frequency of the light, the gradient is | *the Planck constant | the work function | the threshold frequency | the charge of the electron | $E_{\max} = hf - \phi$, so the gradient is $h$ for every metal. The work function is the intercept, with a minus sign.
-C: [2] The same graph is drawn for a metal with a larger work function. The new line is | steeper, from the same threshold | less steep, from a higher threshold | parallel, with a lower threshold | *parallel, with a higher threshold | The gradient is $h$ in both cases. A larger $\phi$ needs a higher frequency before anything comes out.
+C: [2] The greatest kinetic energy of photoelectrons is plotted against frequency for one metal, then for a metal with a larger work function. The new line is | steeper, from the same threshold | less steep, from a higher threshold | parallel, with a lower threshold | *parallel, with a higher threshold | The gradient is $h$ in both cases. A larger $\phi$ needs a higher frequency before anything comes out.
 C: [2] Electrons leave a metal with a greatest kinetic energy of $2.4\times10^{-19}\ \text{J}$. What voltage just stops them all? ($e = 1.6\times10^{-19}\ \text{C}$) | $0.67\ \text{V}$ | $2.4\ \text{V}$ | *$1.5\ \text{V}$ | $3.8\ \text{V}$ | $V_s = E_{\max}/e = 2.4/1.6$. The option $3.8$ multiplies and $0.67$ is upside down.
 N: [2] What is the longest wavelength that frees electrons from a metal with work function $3.1\ \text{eV}$? Take $hc = 1240\ \text{eV nm}$. Give your answer in nm. = 400 ~ 2
 C: [2] A violet laser gives $3.1\ \text{mW}$ at $400\ \text{nm}$. About how many photons leave it each second? ($hc = 1240\ \text{eV nm}$, $1\ \text{eV} = 1.6\times10^{-19}\ \text{J}$) | $2\times10^{15}$ | *$6\times10^{15}$ | $2\times10^{16}$ | $6\times10^{18}$ | One photon has $3.1\ \text{eV}$, so the $3.1$ cancels: $\dfrac{10^{-3}}{1.6\times10^{-19}} = 6\times10^{15}$. The option $10^{18}$ forgets the milli.
@@ -1745,3 +2418,328 @@ Q: [5] A sample contains isotope A, of half-life 2 hours, and isotope B, of half
 + equal when A has lost a factor of 2 on B :: factor of 2|ratio|twice|equal when|200
 + which takes 4 hours :: 4 hours|4 h|four hours
 A: Call the starting activities $a$ and $b$, so $a + b = 1200$. In 4 hours A goes through two half-lives and B through one: $\dfrac a4 + \dfrac b2 = 400$, so $a + 2b = 1600$. Subtract: $b = 400\ \text{Bq}$ and $a = 800\ \text{Bq}$. A starts twice as active as B. In 4 hours A falls to a quarter and B to a half, so A loses exactly a factor of 2 on B. They are equal after 4 hours, at $200\ \text{Bq}$ each.
+
+== b0-8-3
+S: Radioactive nuclei, a dying swing, the air in a vessel being pumped out, γ-rays going through lead and the voltage on a leaking capacitor all obey one rule: equal steps take away equal *fractions*. Learn to count in halvings, and to handle part of a halving with a logarithm to base 2, and you can do every one of them without a calculator.
+<<<
+## When is the jar empty?
+A simple air pump takes a fifth of the air out of a jar with each stroke. How many strokes empty it?
+Five, you might say: five fifths make a whole. But the second stroke takes a fifth of what is *left*, and that is less than the first stroke took. So does the third. After five strokes about a third of the air is still there. After fifty there is still some. The jar is never empty. It just gets emptier by the same factor each time.
+!def Exponential change | A quantity changes by the same **factor** in every equal step. Falling, we call it decay; rising, growth. In a linear change it is the same **amount** that is added or taken away in every step.
+To test a row of readings, divide neighbours.
+| Readings at equal times | Differences | Ratios | Kind |
+| $80, 60, 40, 20$ | $20, 20, 20$ | $\tfrac34, \tfrac23, \tfrac12$ | linear |
+| $81, 54, 36, 24$ | $27, 18, 12$ | $\tfrac23, \tfrac23, \tfrac23$ | exponential |
+If the ratio is steady, there is a **halving step**: some fixed time, distance or number of strokes in which the quantity halves. It is the same wherever you start.
+!fig {"t":"chart","h":280,"x":[0,4.4],"y":[0,1.1],"lx":"number of halving steps","ly":"fraction left","xt":[[0.5,"½"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[0.25,"¼"],[0.5,"½"],[0.71,"0.71"],[1,"1"]],"c":[{"f":"exp(-0.693147*x)","col":"t"},{"p":[[0,1],[1.4427,0]],"col":"dim","dash":1}],"pts":[{"x":0.5,"y":0.7071,"lab":"half a step","dx":12,"dy":-8,"drop":1},{"x":1,"y":0.5,"lab":"one step","dx":12,"dy":-8,"drop":1},{"x":2,"y":0.25,"lab":"two steps","dx":10,"dy":-12,"drop":1}]} | Every exponential decay is this one curve, with a different length of step. The dashed line is the starting slope carried on: it reaches zero after about 1.4 steps.
+## Counting in halvings
+After $n$ halvings the fraction left is $\left(\tfrac12\right)^n$. Run it backwards. If a quantity has fallen by a factor $F$, how many halvings was that? The number is called the logarithm of $F$ to base 2:
+$$n = \log_2F\quad\text{means}\quad 2^n = F.$$
+So $\log_28 = 3$ and $\log_264 = 6$. Nothing more mysterious than counting. For other factors you need only two numbers, and you can find both in your head.
+- $2^{10} = 1024$ is about $1000 = 10^3$. So ten halvings are three factors of ten, and $\log_210\approx\tfrac{10}3 = 3.3$.
+- $3^5 = 243$ is about $256 = 2^8$. So $\log_23\approx\tfrac85 = 1.6$.
+Factors multiply and halvings add, so the rest follow.
+| factor | $2$ | $3$ | $4$ | $5$ | $6$ | $10$ | $100$ |
+| halvings | $1$ | $1.6$ | $2$ | $3.3 - 1 = 2.3$ | $1 + 1.6 = 2.6$ | $3.3$ | $6.6$ |
+### Worked example 1: a quarter gone
+How long does it take for a quarter of a radioactive sample to decay, if its half-life is $T$? (A) $\tfrac14T$ (B) $T\log_2\tfrac43$ (C) $\tfrac12T$ (D) $2T$
+A quarter gone means three quarters **left**. The factor is $F = \tfrac43$.
+So $t = T\log_2\tfrac43$, which is (B).
+Size: $\log_24 - \log_23 = 2 - 1.6 = 0.4$, so about $0.4T$. It is less than $\tfrac12T$ because decay is fastest at the start. And (D) is the time until a quarter is *left*. Read the word in the question twice.
+### Worked example 2: down to one per cent
+A tracer has a half-life of $6$ hours. About how long until $1\%$ is left?
+The factor is $100$, which is $2\times3.3 = 6.6$ halvings.
+$6.6\times6\approx40$ hours.
+Check with whole halvings: six leave $\tfrac1{64}$ and seven leave $\tfrac1{128}$, so it must be between $36$ and $42$ hours.
+### Two readings are enough
+You can find the step from any two readings, and they need not be a whole number of halvings apart. Suppose a count falls from $900$ to $300$ in $8$ hours, with the background already removed. The factor is $3$, so $1.6$ halvings took $8$ hours, and one takes $8/1.6 = 5$ hours. In general, divide the time by the number of halvings. Round 0 will often stop before the division and leave $\log_23$ in the answer. Then the half-life is $\dfrac{8}{\log_23}$ hours, and the usual wrong options are that fraction upside down, or $\tfrac83$.
+## Part of a step
+Half a halving is not a loss of a quarter. Two half-steps must multiply to a half, so each is $\tfrac1{\sqrt2} = 0.71$. In the same way a third of a step leaves $\tfrac1{\sqrt[3]2} = 0.79$.
+For a very small part of a step the curve is nearly its own starting slope. The fraction lost is then close to
+$$0.7\times\frac{t}{T},\qquad\text{more exactly } \ln2\times\frac tT\text{ with }\ln2 = 0.693.$$
+If the starting slope went on for ever, everything would be gone in $T/0.69\approx1.4T$. That is the dashed line in the picture.
+### Worked example 3: an hour in the life of a long-lived source
+A source has a half-life of $700$ hours. What percentage of it decays in the next $5$ hours?
+$\tfrac5{700}$ of a half-life, times $0.7$: $0.005$, which is $0.5\%$.
+You could not have done that with whole halvings. Use this line when the time is less than about a tenth of the half-life.
+## One rule, five machines
+Here are the systems of this lesson side by side. In each one, ask what the "step" is counted in and what makes it longer.
+| What falls | The step is | It gets longer with |
+| number of nuclei, activity | a time $T$ | nothing you can do |
+| pressure in a pumped vessel | a number of strokes, or a time | a larger vessel, a smaller pump |
+| amplitude of a swing | a number of swings | less drag, a heavier bob |
+| γ-rays in an absorber | a thickness | a lighter material |
+| voltage on a capacitor | a time $0.69RC$ | larger $R$, larger $C$ |
+Only the first one cannot be changed. Heat a radioactive sample, squeeze it or dissolve it, and its half-life stays as it was. That is why it makes such a good clock for old rocks.
+## The pump and the jar
+!fig {"t":"draw","h":205,"e":["box 40 50 130 110 t","text 105 92 ink |vessel","text 105 116 ink |volume V","line 170 96 262 96 ink","line 170 112 262 112 ink","box 262 64 120 80 dim","line 340 64 340 144 ink","line 340 104 440 104 ink","line 440 86 440 122 ink","text 300 92 ink |swept","text 300 114 ink |v","arrow 352 40 420 40 red","text 352 20 red |piston pulled out","text 216 78 dim |valve","text 105 184 dim |pressure p before","text 322 168 dim |then this air is","text 322 188 dim |thrown away"]} | One stroke: the air in V spreads into V + v, the valve closes, and the part in the cylinder is pushed out to the room.
+In one stroke the air in the vessel, volume $V$, spreads out to fill $V + v$. At constant temperature, $pV$ is constant for a fixed amount of gas, so the pressure drops by the factor
+$$f = \frac{V}{V+v}.$$
+Then the piston goes back and pushes the air from the cylinder out to the room. The next stroke does the same with the new pressure. After $n$ strokes $p = p_0f^n$.
+### Worked example 4: counting strokes
+A $4$ litre vessel is emptied with a pump that sweeps $1$ litre. How many strokes bring the pressure below $\tfrac18$ of its starting value?
+Each stroke: $\tfrac45 = 0.8$.
+Three strokes: $0.8^3 = 0.512$, almost exactly a half. So a halving takes a little over three strokes.
+$\tfrac18$ is three halvings: a little over nine strokes. Nine give $0.512^3 = 0.134$, just above $0.125$. So ten.
+Take a second vessel twice as big, with a pump that removes air at the same volume per second. At every moment the same litres go out, but that is half as large a fraction, so each halving takes twice as long. **Halving time is proportional to volume.** You will not need to solve anything to use that.
+!warn A bicycle pump blowing up a tyre is different. Each stroke *adds* the same amount of outside air. That is a linear change, and halvings have nothing to do with it.
+## A swing that dies away
+Push a swing once and leave it. If the drag grows in proportion to the speed, each swing takes the same fraction off the amplitude. The amplitude has a half-life, counted in swings.
+!fig {"t":"chart","h":270,"x":[0,10.4],"y":[-1.15,1.15],"lx":"swings","ly":"displacement","xt":[[4,"4"],[8,"8"]],"yt":[[1,"A"],[0.5,"½A"]],"c":[{"f":"exp(-0.1732868*x)*cos(6.2831853*x)","col":"t","to":8.5},{"f":"exp(-0.1732868*x)","col":"red","dash":1,"to":8.5},{"f":"-exp(-0.1732868*x)","col":"red","dash":1,"to":8.5}],"pts":[{"x":4,"y":0.5,"lab":"half the amplitude, a quarter of the energy","dx":-60,"dy":-26,"col":"red"}]} | A damped swing whose amplitude halves every 4 swings. The dashed curves are ordinary halving curves. The time for one swing hardly changes.
+The energy of a swing goes as the **square** of its amplitude. Halve the amplitude and a quarter of the energy is left: two halvings of energy for each halving of amplitude.
+!key The energy halves in half the time that the amplitude does. Capacitors are the same: energy goes as $V^2$, so it halves twice as fast as the voltage.
+### Worked example 5: a pendulum in a museum
+A pendulum's amplitude falls from $16\ \text{cm}$ to $8\ \text{cm}$ in $12$ swings. After how many swings is only $\tfrac1{16}$ of its energy left?
+$\tfrac1{16}$ of the energy means $\tfrac14$ of the amplitude, since $\left(\tfrac14\right)^2 = \tfrac1{16}$.
+$\tfrac14$ is two halvings of amplitude: $24$ swings.
+The other way: the energy halves every $6$ swings, and $\tfrac1{16}$ is four halvings. $4\times6 = 24$.
+## Through lead, through water
+In an absorber the "step" is a thickness. Each centimetre of lead stops the same fraction of the γ-rays that reach it, so there is a half-thickness $h$, and $\left(\tfrac12\right)^{x/h}$ get through a slab $x$ thick. Blue light going down into a clear sea fades in the same way. For slabs one behind another the factors multiply, so the halvings add, and their order does not matter.
+### Worked example 6: two materials
+For a certain γ-ray the half-thickness is $1\ \text{cm}$ of lead or $6\ \text{cm}$ of concrete. What fraction gets through $3\ \text{cm}$ of lead and then $12\ \text{cm}$ of concrete?
+Lead: three halvings. Concrete: two. Together five.
+$\tfrac1{32}$ gets through. You never add $\tfrac18$ and $\tfrac14$.
+For the capacitor of an earlier lesson the step is $0.69RC$. With base-2 counting you can now do awkward voltages too: to fall to a third takes $1.6\times0.69RC\approx1.1RC$.
+## Nuclei do not get old
+Why should decay follow this rule? Each nucleus has a fixed chance of decaying in the next second, whatever has happened so far. So the number that go is a fixed fraction of the number there are. That is all it takes.
+Throw $1000$ dice and take away every six. You lose about a sixth each time: $833$, $694$, $579$, $482$. About four throws halve them. No die knows how many throws it has lived through.
+!key A nucleus that has survived ten half-lives is exactly as likely to survive the next one as a fresh nucleus: a chance of $\tfrac12$.
+Because it is chance, real readings scatter about the curve. A count of $N$ typically wanders by about $\sqrt N$: $100$ counts might well be $90$ or $110$, while $10\,000$ counts are good to about $1\%$. So count for longer if you want a smoother curve.
+### Worked example 7: three nuclei
+Three nuclei have a half-life of one hour. What is the chance that at least one is still there after an hour?
+Each has a chance of $\tfrac12$ of having gone, and they act alone.
+All three gone: $\tfrac12\times\tfrac12\times\tfrac12 = \tfrac18$. So at least one is left with chance $\tfrac78$.
+## Straightening the curve
+Plot the **logarithm** of the quantity against time and each halving becomes the same step down. The curve turns into a straight line. The same thing happens on printed paper where the vertical scale goes $1, 2, 4, 8$ at equal spaces.
+!fig {"t":"chart","h":285,"x":[0,13],"y":[0,7.4],"lx":"time / h","ly":"activity / Bq (equal spaces, equal factors)","xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"],[10,"10"],[12,"12"]],"yt":[[0,"10"],[1,"20"],[2,"40"],[3,"80"],[4,"160"],[5,"320"],[6,"640"]],"c":[{"p":[[0,6],[12,0]],"col":"t"},{"p":[[0,3],[12,0]],"col":"red"},{"p":[[3.2,4.4],[3.201,4.4]],"lab":"P: halves every 2 h","at":3.2,"dx":74,"dy":-6},{"p":[[3,2.25],[3.001,2.25]],"col":"red","lab":"Q: halves every 4 h","at":3,"dx":8,"dy":30}],"pts":[{"x":12,"y":0,"lab":"equal","dx":-6,"dy":-18}]} | Two sources on a scale where each space is a factor of two. Both are straight, and the steeper one has the shorter half-life.
+Reading a half-life off such a line takes one glance: count the spaces down, and divide the time by them. A line that bends and becomes less steep means a mixture, with the long-lived part showing at the end. A line that levels out means you forgot the background.
+### Worked example 8: when are they equal?
+In the picture, P starts at $640\ \text{Bq}$ with a half-life of $2\ \text{h}$ and Q at $80\ \text{Bq}$ with $4\ \text{h}$. When are they equally active?
+Look at the gap between the lines. It begins at three spaces, a factor of $8$.
+In $4$ hours P drops two spaces and Q one. So the gap closes by one space every $4$ hours.
+Three spaces take $12$ hours. Both are then at $10\ \text{Bq}$.
+In symbols the *ratio* of the two halves in a time $t_r$ with $\dfrac1{t_r} = \dfrac1{T_1} - \dfrac1{T_2}$. Halvings per hour subtract.
+They add when one thing has two ways to go. A medical tracer decays and is also washed out by the body: $\dfrac1T = \dfrac1{T_{\text{decay}}} + \dfrac1{T_{\text{body}}}$. With $6$ hours and $3$ hours that is $\tfrac16 + \tfrac13 = \tfrac12$, so half is gone in $2$ hours. Two leaks are always faster than one.
+## The same thing upwards
+Growth by a steady factor has a doubling step. Weeds that double their area every day and cover a pond on day $30$ covered half of it on day $29$, and only a thousandth of it on day $20$.
+When growth is a small percentage for each step, the doubling takes about $\dfrac{70}{\text{percentage}}$ steps. This is the $0.7$ rule again: at $2\%$ a year, $35$ years.
+!exam Round 0: write the factor first, as "one over something", and then count halvings. In "what fraction has gone" questions, work with what is **left** and subtract at the end. Options that come from sharing the change equally ($\tfrac12T$ for a quarter gone) are always there.
+!exam If the answer choices are logarithms, test each with an easy case. A time must be positive, so $\log_2$ of a number below $1$ is dead unless it has a minus sign in front.
+### Olympiad corner
+#### The last nucleus
+A sample holds a million nuclei. When does the last one go? The smooth rule says the number left falls to about one after $\log_210^6 = 2\times10 = 20$ half-lives. Double the sample and you wait just one half-life more. But with one nucleus left the smooth rule has nothing to say. It may go in a second or sit there for five more half-lives, and nothing about it will tell you which. The exponential is a law about crowds.
+#### Halving on a guitar
+A guitar string sounds an octave higher, twice the frequency, when you press it at the twelfth fret, half way along. There are twelve equal musical steps to get there, and each must multiply the frequency by the same factor, since our ears hear equal factors as equal steps. So each fret shortens the string by the factor $2^{-1/12}$, which is about $0.944$.
+Look at a real guitar: the frets crowd together towards the body. Each gap is $5.6\%$ of a string that is getting shorter. That is an exponential decay in wood and wire.
+How much string is left at the seventh fret? $2^{-7/12}$. Use $\log_23\approx1.6$: $\log_2\tfrac32\approx0.6$, and $\tfrac7{12} = 0.58$. So the string is very nearly $\tfrac23$ of its length, and the note has $\tfrac32$ times the frequency. That near miss, $0.58$ against $\log_2\tfrac32 = 0.585$, is the reason twelve steps to the octave sound so good.
+>>>
+F: $\text{fraction left} = \left(\tfrac12\right)^{t/T}$ :: any quantity with halving step $T$
+F: $t = T\log_2F$ :: time to fall by a factor $F$
+F: $\log_23\approx1.6,\quad\log_210\approx3.3$ :: two values to remember
+F: $\text{fraction lost}\approx0.7\,\dfrac tT$ :: for a time much shorter than $T$
+F: $p = p_0\left(\dfrac{V}{V+v}\right)^n$ :: pressure after $n$ strokes at constant temperature
+F: $T_{\text{energy}} = \tfrac12T_{\text{amplitude}}$ :: damped swing, since energy goes as amplitude squared
+F: $\dfrac1T = \dfrac1{T_1} + \dfrac1{T_2}$ :: one quantity with two ways out
+F: $\text{doubling takes}\approx\dfrac{70}{\text{percentage}}$ steps :: small steady growth
+W: Sharing a halving out equally. Half of a half-life leaves $71\%$ and not $75\%$.
+W: Mixing up "a quarter has gone" with "a quarter is left". The first takes $0.4T$ and the second $2T$.
+W: Giving the energy of a swing the same half-life as its amplitude. It halves twice as fast.
+W: Adding the fractions for two absorbers. Multiply them, or add the numbers of halvings.
+W: Believing that an old nucleus is due to decay. Its chance in the next second has never changed.
+C: [1] Four sets of readings were taken at equal times. Which one shows exponential decay? | $80, 60, 40, 20$ | *$81, 54, 36, 24$ | $81, 64, 49, 36$ | $90, 45, 30, 22.5$ | Each number is $\tfrac23$ of the one before. The first set falls by equal amounts, the third is made of squares and the last is $90$ divided by $1, 2, 3, 4$.
+C: [1] A sheet of lead is six half-thicknesses thick. The fraction of the γ-rays that gets through is | $\tfrac1{12}$ | $\tfrac1{32}$ | $\tfrac1{36}$ | *$\tfrac1{64}$ | $\left(\tfrac12\right)^6 = \tfrac1{64}$. The option $\tfrac1{12}$ multiplies by two and $\tfrac1{36}$ squares the six.
+C: [1] A patch of weed doubles its area every day and covers a whole pond on day $30$. It covered a quarter of the pond on | *day $28$ | day $15$ | day $8$ | day $29$ | Go backwards: half on day $29$, a quarter on day $28$. Days $8$ and $15$ treat the growth as steady.
+C: [1] A nucleus has survived for five half-lives. The chance that it survives one more is | $\tfrac1{64}$ | $\tfrac1{32}$ | *$\tfrac12$ | almost zero | A nucleus does not age, so the chance is the same as for a new one. The option $\tfrac1{64}$ is the chance, at the very start, of lasting all six.
+C: [2] What fraction of a radioactive sample is left after half of one half-life? | $\tfrac14$ | $\tfrac12$ | *$\tfrac1{\sqrt2}$ | $\tfrac34$ | Two such times must multiply to $\tfrac12$. The option $\tfrac34$ shares the loss out equally, but more goes in the first half.
+C: [2] A source has half-life $T$. The time for one fifth of it to decay is | *$T\log_2\tfrac54$ | $T\log_25$ | $T\log_2\tfrac45$ | $\tfrac15T$ | Four fifths are left, so it has fallen by the factor $\tfrac54$. The option $T\log_25$ is the time until one fifth is left, and $\log_2\tfrac45$ is negative.
+C: [2] The amplitude of a pendulum halves every $10$ swings. Its energy is $\tfrac1{16}$ of the starting value after | $5$ swings | $10$ swings | $40$ swings | *$20$ swings | $\tfrac1{16}$ of the energy is $\tfrac14$ of the amplitude, which is two halvings. The option $40$ gives the energy the half-life of the amplitude.
+C: [2] A $3$ litre vessel is emptied by a pump that sweeps $1$ litre with each stroke, at constant temperature. After two strokes the pressure is what fraction of its first value? | $\tfrac19$ | *$\tfrac9{16}$ | $\tfrac49$ | $\tfrac13$ | Each stroke lets $3$ litres fill $4$, a factor $\tfrac34$, and $\left(\tfrac34\right)^2 = \tfrac9{16}$. Taking a third away each time gives $\tfrac49$.
+C: [2] A pump removes air at a fixed number of litres per second. It halves the pressure in a $20$ litre vessel in $5$ minutes. How long will it take to bring a $60$ litre vessel down to a quarter of its pressure? | *$30$ minutes | $15$ minutes | $10$ minutes | $45$ minutes | Three times the volume means $15$ minutes for each halving, and a quarter is two halvings. The option $10$ forgets the volume and $15$ stops after one halving.
+C: [2] For some γ-rays the half-thickness is $1.2\ \text{cm}$ of lead or $2.4\ \text{cm}$ of steel. What fraction passes through $3.6\ \text{cm}$ of lead followed by $4.8\ \text{cm}$ of steel? | $\tfrac15$ | *$\tfrac1{32}$ | $\tfrac1{12}$ | $\tfrac1{64}$ | Three halvings and two halvings make five. The option $\tfrac15$ counts the halvings but forgets to take the power.
+C: [2] The activity $A$ of a single isotope is measured over several half-lives $t$, with the background removed. Which graph is a straight line? | $A$ against $t$ | $1/A$ against $t$ | *$\log A$ against $t$ | $\log A$ against $\log t$ | Equal times take away equal factors, and equal factors are equal steps in the logarithm. A log-log graph straightens a power law.
+C: [2] A capacitor discharges through a resistor with $RC = 10\ \text{s}$. Its voltage falls from $12\ \text{V}$ to $3\ \text{V}$ in about | $7\ \text{s}$ | $30\ \text{s}$ | $20\ \text{s}$ | *$14\ \text{s}$ | Two halvings, each $0.69RC = 6.9\ \text{s}$. The option $20$ takes $RC$ itself as the halving time.
+C: [2] A source has a half-life of $10$ hours. Given $\log_25\approx2.3$, its activity falls to one fifth after about | $20\ \text{h}$ | $50\ \text{h}$ | $25\ \text{h}$ | *$23\ \text{h}$ | $10\times\log_25 = 23\ \text{h}$. It must be between two and three halvings. A straight line between $\tfrac14$ and $\tfrac18$ would give $24$.
+C: [2] Two nuclei each have half-life $T$. The chance that both have decayed after a time $T$ is | $\tfrac34$ | $\tfrac12$ | *$\tfrac14$ | $1$ | Each has a chance of $\tfrac12$ and they act alone, so multiply. The option $\tfrac34$ is the chance that at least one has gone.
+C: [2] If a source of half-life $T$ went on decaying at its starting rate, it would all be gone after about | $0.7T$ | *$1.4T$ | $T$ | $2T$ | The starting rate takes $0.69$ of the sample in a time $T$, so the whole would take $T/0.69$. The option $2T$ uses the average rate of the first half-life, which is smaller.
+C: [3] P has a half-life of $3$ hours and Q of $6$ hours. P is now $8$ times as active as Q. They will be equally active after | *$18\ \text{h}$ | $9\ \text{h}$ | $24\ \text{h}$ | $27\ \text{h}$ | In $6$ hours P falls by $4$ and Q by $2$, so the ratio halves every $6$ hours. A ratio of $8$ needs three of those.
+C: [3] A tracer decays with a half-life of $12$ hours. The body also washes it out, which alone would halve it every $4$ hours. The amount in the body halves every | $4\ \text{h}$ | *$3\ \text{h}$ | $8\ \text{h}$ | $16\ \text{h}$ | Halvings per hour add: $\tfrac1{12} + \tfrac14 = \tfrac13$. The answer must be shorter than the shorter one, so $8$ and $16$ die at once.
+C: [3] On a graph with a logarithmic activity scale, the points for a source lie on a straight line from $1600\ \text{Bq}$ at the start to $100\ \text{Bq}$ after $20$ minutes. The half-life is | $1.25\ \text{min}$ | $4\ \text{min}$ | $10\ \text{min}$ | *$5\ \text{min}$ | The factor is $16$, four halvings, and $20/4 = 5$. The option $1.25$ divides by $16$.
+C: [3] A quantity grows by $5\%$ every year. It doubles in about | *$14$ years | $7$ years | $20$ years | $40$ years | $70/5 = 14$. The option $20$ adds $5\%$ of the *first* value each time and forgets that the growth itself grows.
+C: [3] A ball always bounces back to $\tfrac34$ of the height it fell from. After which bounce does it first fail to reach a quarter of its first height? | the 3rd | the 4th | *the 5th | the 6th | The fractions are $0.75, 0.56, 0.42, 0.32, 0.24$. Taking a quarter of the *first* height off each time would leave it on the ground at the 4th.
+C: [3] The amplitude of a lightly damped spring falls from $8\ \text{cm}$ to $4\ \text{cm}$ in $6\ \text{s}$. When has it lost half of its energy? | $1.5\ \text{s}$ | $4.5\ \text{s}$ | *$3\ \text{s}$ | $6\ \text{s}$ | The energy halves in half the time of the amplitude. At $3\ \text{s}$ the amplitude is $8/\sqrt2 = 5.7\ \text{cm}$. At $6\ \text{s}$ three quarters of the energy has gone.
+C: [4] A beam has equal numbers of two kinds of γ-ray, with half-thicknesses $1\ \text{cm}$ and $2\ \text{cm}$ in lead. What fraction of all the γ-rays passes through $4\ \text{cm}$? | *$\tfrac5{32}$ | $\tfrac18$ | $\tfrac1{16}$ | $\tfrac5{16}$ | The first kind keeps $\tfrac1{16}$ and the second $\tfrac14$. Each is half of the beam: $\tfrac12\left(\tfrac1{16} + \tfrac4{16}\right) = \tfrac5{32}$. The option $\tfrac5{16}$ forgets the half.
+N: [2] A source has an activity of $960\ \text{Bq}$ and a half-life of $4$ hours. Find its activity after $20$ hours. Give your answer in Bq. = 30 ~ 0.1
+N: [2] The amplitude of a pendulum falls from $32\ \text{cm}$ to $2\ \text{cm}$ in $60$ swings, losing the same fraction in each. In how many swings does it halve? = 15 ~ 0.1
+N: [3] A source has a half-life of $5.0$ days. Use $\log_23 = 1.6$ to find how long it takes for two thirds of it to decay. Give your answer in days. = 8 ~ 0.1
+N: [3] With the background removed, a counter shows $3200$ counts per minute from a γ source, and $100$ when a lead sheet is put in the way. The half-thickness of lead is $1.1\ \text{cm}$. How thick is the sheet? Give your answer in cm. = 5.5 ~ 0.02
+X: [2] A quantity halves in every time $T$. Find the time in which it falls to $1/p$ of its value. (in T,p) = T*ln(p)/ln(2)
+X: [3] A vessel of volume $V$ holds air at pressure $P$. A pump sweeps a volume $v$ with each stroke, at constant temperature. Find the pressure after $n$ strokes. (in P,V,v,n) = P*(V/(V+v))^n
+Q: [4] A student says: "After one half-life, half of the nuclei have gone, so after two half-lives they have all gone. And a nucleus that has lasted that long must be just about to decay." Correct both statements, and explain the rule that lies behind your answer.
++ in the second half-life half of what is left decays, so a quarter remains :: quarter|half of what is left|half of the remaining|1/4
++ each nucleus has a fixed chance of decaying in each second :: fixed chance|same chance|constant probability|same probability|constant chance
++ the chance does not depend on its age, so an old nucleus is no more likely to decay :: age|no memory|does not remember|however long|as likely|how old|same chance as a new
++ so equal times take away equal fractions, not equal amounts :: equal fraction|same fraction|fraction|not equal amounts|proportional
+A: In the second half-life it is half of the *remaining* nuclei that decay, so a quarter of the first number is left, and after three half-lives an eighth. Each nucleus has the same fixed chance of decaying in the next second, and this chance does not depend on how old it is or on the other nuclei. So the number that decay in a given time is a fixed fraction of those present, and it shrinks as they do. A nucleus that has lasted two half-lives has the same chance as a new one: one half for the next half-life.
+Q: [5] A vessel of volume $4v$ is emptied by a pump that sweeps a volume $v$ with each stroke, at constant temperature. Find the factor by which the pressure falls with each stroke, show that about three strokes halve it, and find how many strokes bring it below a tenth of the starting pressure. Why does a pump never reach zero pressure, in this model?
++ air filling 4v spreads to 5v and pV is constant :: 5v|pV|4v/5v|4/5|Boyle
++ each stroke multiplies the pressure by 0.8 :: 0.8|4/5
++ 0.8^3 = 0.512, about a half :: 0.512|0.51|0.8^3|0.8³
++ a tenth is about 3.3 halvings, or 0.8^10 = 0.107 and 0.8^11 = 0.086, so 11 strokes :: 11|eleven
++ each stroke removes a fraction of what is left, so some is always left :: fraction of what|always left|some left|never zero|same fraction|does not reach|still there|never all
+A: The air in $4v$ spreads to fill $5v$. At constant temperature $pV$ is constant, so the pressure becomes $\tfrac45$ of what it was. Three strokes give $0.8^3 = 0.512$, close to a half. A tenth is $\log_210\approx3.3$ halvings, which is a little over ten strokes. Check: $0.8^{10} = 0.512^3\times0.8 = 0.107$, just above a tenth, and $0.8^{11} = 0.086$, below it. So it takes $11$ strokes. Each stroke takes a fifth of the air that is still there, never all of it, so the pressure gets closer and closer to zero and does not reach it.
+
+== b0-9-1
+S: The sky is a place where you cannot touch anything, so nearly everything we know about it came from angles and times. The Sun and the Moon each cover about half a degree. From that one number, similar triangles and a turning Earth you can work out why shadows have soft edges, when eclipses happen, how big the Earth is and how far away a star is. No gravity formulas are needed, only careful drawings.
+<<<
+## The round spots under a tree
+On a sunny day look at the ground under a leafy tree. It is covered in spots of light, and nearly all of them are round. The gaps between the leaves are not round. They are slits and triangles and ragged holes. So where do the circles come from?
+Each spot is a picture of the Sun. Light from the top of the Sun goes through a gap and lands low, light from the bottom lands high, and a small gap of any shape paints the same round image. During a partial eclipse the Sun is a crescent, and the ground under the tree fills with hundreds of little crescents.
+!def Angular size | The angle that an object fills at your eye. For a small angle it is $\theta = \dfrac{\text{width}}{\text{distance}}$ in radians. One degree is about $\tfrac1{57}$ of a radian.
+The Sun is $1.4$ million km wide and $150$ million km away. The Moon is $3500$ km wide and $384\,000$ km away. Divide each, and both come out at very nearly $\tfrac1{110}$, which is half a degree.
+!key The Sun and the Moon are each about $110$ of their own widths away from us. That is half a degree for both. The Sun is some $400$ times wider than the Moon, and some $400$ times further off.
+Your finger is about a degree wide at arm's length. So one finger covers the Moon twice over, even when it looks enormous on the horizon.
+### Worked example 1: a coin over the Moon
+A coin is $2.0\ \text{cm}$ wide. How far from your eye must it be to cover the Moon exactly? And how wide does the Earth look from the Moon, if the Earth is $3.7$ times as wide?
+Same angle means the same ratio: the coin must be $110$ of its own widths away, $2.2\ \text{m}$. Nobody's arm is long enough.
+From the Moon the distance is the same and the object $3.7$ times as wide: $3.7\times0.5^\circ$, a little under $2^\circ$.
+## A camera with no lens
+Make a small hole in a card and hold a white screen behind it. The triangles on the two sides of the hole are similar.
+!fig {"t":"draw","h":240,"e":["disc 46 110 34 gold","line 250 24 250 105 ink","line 250 115 250 196 ink","line 400 40 400 180 ink","line 46 76 400 133.1 gold","line 46 144 400 86.9 gold","line 401 86.9 401 133.1 red","line 403 86.9 403 133.1 red","text 440 110 red |image","text 46 166 ink |Sun","text 250 212 ink |card with hole","text 400 20 ink |screen","both 256 164 394 164 dim","text 325 180 dim |L","text 150 34 dim |not to scale"]} | A pinhole image of the Sun. It is upside down, and its width is the screen distance L divided by about 110.
+So a screen $1.1\ \text{m}$ behind the hole shows a Sun $1\ \text{cm}$ wide. The size of the hole does not matter as long as it is small. A bigger hole lets in more light and blurs the edge, since every point of the Sun then paints a spot as wide as the hole. When the hole is much bigger than the image you see the shape of the hole, like any window on the floor.
+!warn This is the safe way to look at the Sun. Turn your back to it and look at the image. Never look at the Sun itself, and least of all through a hole, binoculars or a telescope.
+## Time is an angle
+The sky seems to turn once in $24$ hours: $360^\circ$ in $24$ h is $15^\circ$ an hour, or $1^\circ$ in four minutes. So a clock measures angles. Near the equator the Sun goes straight down, and its half degree takes two minutes to vanish.
+### Worked example 2: sunset on another world
+A planet turns once in $10$ hours. At its equator its star sinks straight down, and takes $5$ minutes from first touching the horizon to disappearing. How wide does the star look?
+The sky turns $360/10 = 36^\circ$ an hour.
+Five minutes is $\tfrac1{12}$ of an hour: $3^\circ$.
+That is six times as wide as our Sun. Using our own $15^\circ$ an hour would give $1.25^\circ$: always use the planet's own day.
+## Soft shadows
+Because the Sun is not a point, a shadow has two parts.
+!fig {"t":"draw","h":245,"e":["disc 60 120 45 gold","line 60 75 250 104 dim","line 60 165 250 136 dim","dash 60 165 460 36.6 dim","dash 60 75 460 203.4 dim","poly 250 104 354.8 120 250 136 ink","line 250 104 354.8 120 ink","line 250 136 354.8 120 ink","disc 250 120 16 blue","text 60 186 ink |Sun","text 250 76 blue |ball","text 330 192 ink |A","arrow 325 180 292 125 ink","text 426 120 ink |B","text 412 84 ink |C","text 412 158 ink |C","text 240 226 dim |A: no Sun    B: a ring of Sun    C: part of the Sun"]} | The shadow of a ball. A is the umbra, C the penumbra. In B, beyond the tip, the ball is too small to cover the Sun and a bright ring is left.
+!def Umbra and penumbra | In the umbra the whole Sun is hidden. In the penumbra only part of it is hidden, so it is dim but not dark.
+The umbra ends where the ball looks exactly as wide as the Sun, which is $110$ of its own widths behind it. A pencil $7\ \text{mm}$ thick has an umbra about $77\ \text{cm}$ long. Hold it further than that from a wall and its dark centre is gone. A bird $20\ \text{cm}$ across has one $22\ \text{m}$ long, which is why you hardly ever notice the shadow of a bird flying high.
+## Eclipses
+Now let the ball be the Moon. Its umbra is $110\times3500\ \text{km} = 385\,000\ \text{km}$ long, and its distance is $384\,000$ km. What a coincidence. The tip of the shadow only just reaches us, so the patch of ground in full shadow is at most a few hundred kilometres wide. The Moon's distance varies by about $6\%$ each way. When it is near, we get a **total** eclipse. When it is far, the tip falls short, we stand in zone B, and a ring of Sun is left: an **annular** eclipse.
+- A solar eclipse is the Moon's shadow on the Earth. The Moon is between us and the Sun, so it is **new**.
+- A lunar eclipse is the Earth's shadow on the Moon. We are in between, so it is **full**. Everyone on the night side can see it at once.
+Why not every month? The Moon's path is tilted by about $5^\circ$ to the Earth's, ten times the width of the Sun. At most new Moons it passes above or below.
+### Worked example 3: the Earth's shadow on the Moon
+How wide is the Earth's umbra at the distance of the Moon, and how many Moons would fit across it? The Earth is $12\,800$ km wide.
+The umbra shrinks to nothing over $110$ Earth widths. In each kilometre it loses $\tfrac1{110}$ of a kilometre.
+Over $384\,000$ km it loses $384\,000/110 = 3500$ km, which is one Moon width.
+What is left is $12\,800 - 3500 = 9300$ km, or about $2.7$ Moons.
+The Moon goes round $360^\circ$ in $27$ days, which is about half a degree an hour, its own width. To go from just inside one edge to just touching the other it moves $1.7$ widths. So the longest total lunar eclipse lasts a bit over an hour and a half. A total solar eclipse lasts a few minutes at any one place.
+## Phases
+Half of the Moon is lit at all times, the half that faces the Sun. The phase is how much of that half we can see from here.
+!fig {"t":"draw","h":296,"e":["arrow 470 70 400 70 gold","arrow 470 110 400 110 gold","arrow 470 190 400 190 gold","arrow 470 230 400 230 gold","text 434 150 gold |sunlight","ring 190 150 92 dim","ring 190 150 20 blue","arc 190 150 19 90 270 ink","arc 190 150 17.2 90 270 ink","arc 190 150 15.4 90 270 ink","arc 190 150 13.6 90 270 ink","arc 190 150 11.8 90 270 ink","arc 190 150 10.0 90 270 ink","arc 190 150 8.2 90 270 ink","arc 190 150 6.4 90 270 ink","arc 190 150 4.6 90 270 ink","arc 190 150 2.8 90 270 ink","arc 190 150 1.0 90 270 ink","ring 282 150 13 ink","arc 282 150 12 90 270 ink","arc 282 150 10.2 90 270 ink","arc 282 150 8.4 90 270 ink","arc 282 150 6.6 90 270 ink","arc 282 150 4.8 90 270 ink","arc 282 150 3.0 90 270 ink","arc 282 150 1.2 90 270 ink","ring 190 58 13 ink","arc 190 58 12 90 270 ink","arc 190 58 10.2 90 270 ink","arc 190 58 8.4 90 270 ink","arc 190 58 6.6 90 270 ink","arc 190 58 4.8 90 270 ink","arc 190 58 3.0 90 270 ink","arc 190 58 1.2 90 270 ink","ring 98 150 13 ink","arc 98 150 12 90 270 ink","arc 98 150 10.2 90 270 ink","arc 98 150 8.4 90 270 ink","arc 98 150 6.6 90 270 ink","arc 98 150 4.8 90 270 ink","arc 98 150 3.0 90 270 ink","arc 98 150 1.2 90 270 ink","ring 190 242 13 ink","arc 190 242 12 90 270 ink","arc 190 242 10.2 90 270 ink","arc 190 242 8.4 90 270 ink","arc 190 242 6.6 90 270 ink","arc 190 242 4.8 90 270 ink","arc 190 242 3.0 90 270 ink","arc 190 242 1.2 90 270 ink","text 320 150 ink |new","text 190 28 ink |first quarter","text 54 150 ink |full","text 190 274 ink |last quarter","text 190 184 blue |Earth","curl 268 72 250 52 228 48 t"]} | The Earth and the Moon from above the north pole, with sunlight from the right. The Moon goes round anticlockwise. Seen from the Earth it is new, half, full and half again.
+The Moon follows the Sun across the sky. At first quarter it is $90^\circ$ behind, which is six hours: it rises at about noon and is highest at about sunset. At full Moon it is $180^\circ$ behind: it rises as the Sun sets and is highest at midnight.
+!key A full Moon is opposite the Sun. So it cannot be high at noon, and a crescent, which is always near the Sun in the sky, cannot be high at midnight. This kills options about the sky at a glance.
+Seen from the Moon, the Earth has phases too, always the opposite of the Moon's. When we see a thin crescent, someone up there sees a nearly full Earth.
+The Moon turns once on its own axis for each trip round us, so the same side always faces us. There is no side that is always dark. Every part gets about two weeks of day and two weeks of night.
+## The Earth measured with a stick
+More than two thousand years ago Eratosthenes, in Egypt, measured the whole Earth without leaving the country. The Sun is so far away that its rays arrive parallel. If it is straight overhead in one town, then a stick in another town casts a shadow only because the ground there is tilted.
+!fig {"t":"draw","h":325,"e":["arc 170 310 200 38 115 blue","arrow 170 14 170 104 gold","arrow 284.1 10 284.1 62 gold","arrow 350 14 350 84 gold","text 420 40 gold |sunlight","dash 284.1 66 284.1 144 gold","line 254.5 128.7 284.1 65.3 ink","line 254.5 130.4 284 147.2 red","line 254 132 283.5 148.8 red","dash 170 110 170 310 dim","dash 254.5 128.7 170 310 dim","disc 170 110 4 ink","disc 254.5 128.7 4 ink","arc 170 310 56 65 90 t |θ","arc 284.1 65.3 50 245 270 t","text 275.5 103 t 13 |θ","text 132 98 ink |town A","text 324 126 red |shadow","text 334 150 ink |town B","text 204 136 ink |s","text 156 200 dim |R","text 190 314 dim |centre"]} | The angle between the stick and the sunlight in town B is the same θ as the angle between the two towns at the centre of the Earth. Drawn far too large.
+The angle between the sunlight and the stick equals the angle at the centre of the Earth, because parallel lines make equal angles with the line that crosses them. The distance between the towns is an arc, so
+$$\frac{s}{\text{circumference}} = \frac{\theta}{360^\circ},\qquad\text{or } s = R\theta\text{ in radians}.$$
+### Worked example 4: two towns and a shadow
+Town B is $800$ km due north of town A. When the Sun is overhead at A, a $1.00\ \text{m}$ stick at B has a shadow of $0.126\ \text{m}$. How big is the Earth?
+$\tan\theta = 0.126$. The angle is small, so $\theta\approx0.126$ rad, near $0.125 = \tfrac18$.
+$R = s/\theta = 800\times8 = 6400$ km.
+Or in degrees: $57/8\approx7.2^\circ$, which is $\tfrac1{50}$ of a circle, so the circumference is $50\times800 = 40\,000$ km.
+Shadows do everyday work as well. At one moment every upright thing has the same ratio of shadow to height. If a $2\ \text{m}$ pole has a $3\ \text{m}$ shadow, a tree with a $12\ \text{m}$ shadow is $8\ \text{m}$ tall.
+## A turn takes less than a day
+From noon to noon is $24$ hours. In that time the Earth also moves about $1^\circ$ along its orbit, since $360^\circ$ takes $365$ days. So it has to turn through $361^\circ$ to bring the Sun back overhead. One turn relative to the stars is shorter by the time for that last degree: four minutes. The turn relative to the stars, called a sidereal day, is $23$ h $56$ min.
+A star is therefore in the same place four minutes earlier each night, and two hours earlier after a month. That is why the winter sky and the summer sky have different stars.
+## How far can Venus get from the Sun?
+A planet closer to the Sun than we are can never be seen opposite the Sun. It swings out on one side, then the other. Draw the line from the Earth that just touches the planet's orbit. That is the widest angle it can have.
+!fig {"t":"draw","h":290,"e":["ring 170 155 80 blue","arc 170 155 150 -52 90 dim","dash 170 155 320 155 dim","line 320 155 130 35.2 gold","line 170 155 212.6 87.3 ink","path 206.8 96.5 197.6 90.7 203.4 81.5 ink","disc 170 155 13 gold","disc 320 155 10 blue","disc 212.6 87.3 7 red","arc 320 155 42 147.8 180 t","text 266 141 t |θ","text 170 182 ink |Sun","text 352 155 ink |Earth","text 240 62 red |planet","text 176 112 ink |r","text 262 172 dim |R","text 390 250 dim |sin θ = r / R"]} | The widest angle between an inner planet and the Sun. The line of sight touches the orbit, so it meets the planet's radius at a right angle.
+A tangent meets the radius at $90^\circ$, so the right angle is **at the planet**, and the line from Earth to Sun is the longest side:
+$$\sin\theta_{\max} = \frac rR.$$
+For Venus $r/R = 0.72$ and the widest angle is $46^\circ$. At $15^\circ$ an hour, it sets at most about three hours after the Sun. Nobody in Malaysia or Britain has ever seen Venus high at midnight. At that widest angle we see exactly half of it lit, because the directions to us and to the Sun are at right angles there.
+### Worked example 5: a planet that stays close
+A planet circles a star inside the orbit of a second planet. Seen from the second, it never gets more than $30^\circ$ from the star. Compare the sizes of the orbits.
+$\sin30^\circ = \tfrac12 = r/R$. The inner orbit is half as wide.
+Options with $\tan30^\circ$ have put the right angle at the wrong place.
+## Stars that shift, and light that is late
+Hold up a thumb, close one eye and then the other. The thumb jumps against the wall. That is parallax. The nearer the thumb, the bigger the jump: $\text{distance} = \dfrac{\text{baseline}}{\text{angle in radians}}$. For stars the baseline is the Earth's orbit. Look in January and again in July and a near star has moved a tiny bit against the far ones.
+### Worked example 6: a near star
+Seen from two points $1.5\times10^{11}\ \text{m}$ apart, a star shifts by $5.0\times10^{-6}$ rad. How far away is it? A light year is about $9.5\times10^{15}\ \text{m}$.
+$\dfrac{1.5\times10^{11}}{5.0\times10^{-6}} = 3.0\times10^{16}\ \text{m}$.
+That is about $3$ light years, closer than any real star except the Sun. The nearest others are a little over $4$.
+Light is the other ruler. At $3.0\times10^8\ \text{m s}^{-1}$ it needs about $1.3\ \text{s}$ from the Moon and about $500\ \text{s}$ from the Sun. You see the Sun as it was eight minutes ago. Light from Jupiter takes $1000\ \text{s}$ longer when we are on the far side of our orbit than on the near side, since it must cross the whole width of the orbit. In the 1670s Ole Rømer noticed that the eclipses of one of Jupiter's moons ran late in just this way, and concluded that light takes time to travel.
+### Worked example 7: radar
+A radar pulse sent to a planet comes back after $10$ minutes. How far away is the planet?
+There and back takes $600\ \text{s}$, so one way is $300\ \text{s}$.
+$300\times3.0\times10^8 = 9.0\times10^{10}\ \text{m}$. The commonest wrong option is exactly twice this.
+## Lighter at the equator
+You stand on a thing that turns. At the equator you go round in a circle of radius $R$, so part of your weight is used to keep you on it. Scales show the push of the ground:
+$$mg - N = m\omega^2R\quad\Rightarrow\quad g_{\text{seen}} = g - \omega^2R.$$
+At the poles there is no circle and no loss. For the Earth $\omega^2R$ is only $0.03\ \text{m s}^{-2}$, about a third of one per cent.
+### Worked example 8: a planet you could fall off
+On a planet that turns once in $6$ hours, things at the equator weigh $\tfrac34$ of what they weigh at the poles. How long would its day have to be for things at the equator to weigh nothing?
+Now $\omega^2R = \tfrac14g$. Weightless means $\omega^2R = g$, four times as much.
+So $\omega$ must double, and the day must be half as long: $3$ hours.
+!exam In Round 0 a sky question is a drawing question. Spend fifteen seconds on a sketch with the Sun, the Earth and the third body, and mark the right angle. Then it is usually one sine, one ratio or one "degrees per hour".
+!exam Learn these few sizes, since an estimate can turn on one of them: the Sun and Moon $0.5^\circ$, the sky $15^\circ$ an hour, light $500\ \text{s}$ from the Sun, the Earth's circumference $40\,000$ km. With four options, powers of ten apart, they are enough.
+### Olympiad corner
+#### How far is the Sun? Look at a half Moon
+Aristarchus, in ancient Greece, saw that at the moment the Moon is exactly half lit, the angle at the Moon between the directions to us and to the Sun is $90^\circ$. So the Earth, the Moon and the Sun make a right-angled triangle with the long side from Earth to Sun. Measure the angle $\phi$ at the Earth between the Moon and the Sun. Then
+$$\cos\phi = \frac{\text{distance to Moon}}{\text{distance to Sun}}.$$
+He took $\phi = 87^\circ$, three degrees short of a right angle. Three degrees is $\tfrac3{57} = \tfrac1{19}$ of a radian, so the Sun came out about $19$ times as far as the Moon. The real number is about $390$, so the true gap is $\tfrac{57}{390} = 0.15^\circ$. The idea was perfect, and the measurement was hopeless, because a small error in an angle near $90^\circ$ makes a huge error in the answer. Still, he had shown that the Sun is much further than the Moon, and, since it looks the same size, much bigger.
+#### The shortest day a planet can have
+At the limit $\omega^2R = g$ and the day is $2\pi\sqrt{R/g}$. For the Earth $\sqrt{6.4\times10^6/10} = 800\ \text{s}$, and $2\pi\times800\approx5000\ \text{s}$, about $84$ minutes. Spin the Earth faster than that and loose stones at the equator would leave the ground. They would be in orbit, skimming the surface. It is the same $84$ minutes as the lowest possible satellite, and it has to be, since both are going round with nothing but gravity to hold them.
+>>>
+F: $\theta = \dfrac{\text{width}}{\text{distance}}$ :: small angle in radians, $1^\circ\approx\tfrac1{57}$ rad
+F: $\text{Sun or Moon}\approx0.5^\circ\approx\tfrac1{110}$ rad :: the number behind shadows and eclipses
+F: $\text{sky} = 15^\circ$ an hour $= 1^\circ$ in $4$ min :: for the Earth's own $24$ h day
+F: $s = R\theta$ :: distance between two towns whose verticals differ by $\theta$ radians
+F: $\sin\theta_{\max} = \dfrac rR$ :: widest angle of an inner planet from the Sun
+F: $d = \dfrac{\text{baseline}}{\theta}$ :: parallax, $\theta$ in radians
+F: $g_{\text{seen}} = g - \omega^2R$ :: at the equator of a turning planet
+W: Calling the phases of the Moon the Earth's shadow. Only a lunar eclipse is that.
+W: Putting the right angle at the Sun for the widest angle of an inner planet. It is at the planet, so use the sine.
+W: Forgetting that an echo goes there and back. Halve the time first.
+W: Using $15^\circ$ an hour on a planet with a different day.
+W: Thinking the shape of a tiny hole shows in the spot of light. Far behind a small hole you see the shape of the Sun.
+C: [1] Seen from the Earth, the angular width of the Sun is about | $0.05^\circ$ | *$0.5^\circ$ | $2^\circ$ | $5^\circ$ | It is $1.4$ million km wide and $150$ million km away: $\tfrac1{107}$ of a radian, and a radian is $57^\circ$. The option $2^\circ$ is about how wide the Earth looks from the Moon.
+C: [1] At which phase of the Moon can there be an eclipse of the Sun? | any of them | first quarter | full | *new | The Moon must be between us and the Sun, so its dark side is towards us. At full Moon the eclipse is of the Moon.
+C: [1] Sunlight passes through a tiny square hole in a shutter and falls on a wall several metres behind it. The bright spot is | *round | square | a cross | square, but turned through $45^\circ$ | Each point of the Sun paints a tiny square, and together they cover an image of the Sun, which is round. Close behind the hole you would see a square.
+C: [1] Light takes $500\ \text{s}$ to reach us from the Sun. With $c = 3.0\times10^8\ \text{m s}^{-1}$, the distance to the Sun is | $6.0\times10^5\ \text{m}$ | $7.5\times10^{10}\ \text{m}$ | *$1.5\times10^{11}\ \text{m}$ | $1.5\times10^{14}\ \text{m}$ | $500\times3.0\times10^8 = 1.5\times10^{11}\ \text{m}$. Halving it would be right for an echo.
+C: [1] A $1.0\ \text{m}$ stick has a shadow $0.75\ \text{m}$ long. At the same time a tower has a shadow $30\ \text{m}$ long. The tower's height is | $22.5\ \text{m}$ | $30.25\ \text{m}$ | *$40\ \text{m}$ | $37.5\ \text{m}$ | Height is $\tfrac43$ of the shadow, and $\tfrac43\times30 = 40\ \text{m}$. Turning the ratio over gives $22.5$.
+C: [2] The Sun is $110$ of its own widths away. A pinhole camera has its screen $55\ \text{cm}$ behind the hole. The Sun's image on the screen has a width of about | *$5\ \text{mm}$ | $2\ \text{mm}$ | $0.5\ \text{mm}$ | $5\ \text{cm}$ | Similar triangles: $55\ \text{cm}/110 = 0.5\ \text{cm}$, which is $5\ \text{mm}$.
+C: [2] The Earth is about four times as wide as the Moon. Seen from the Moon, the Earth's angular width is about | $\tfrac18^\circ$ | $\tfrac12^\circ$ | $8^\circ$ | *$2^\circ$ | The distance is the same and the object four times as wide, so four times the Moon's $\tfrac12^\circ$.
+C: [2] You see the Moon as a very thin crescent. At that moment someone on the side of the Moon that faces us sees the Earth as | a thin crescent | *nearly full | half lit | completely dark | The phases are opposite. At new Moon we are on the side away from the Sun as seen from the Moon, with our lit face turned towards it.
+C: [2] The Moon is at its highest in the sky just as the Sun sets. Its phase is | *half lit | a thin crescent | new | full | It is $90^\circ$ from the Sun, which is first quarter. A full Moon is opposite the Sun, so it is only rising at sunset.
+C: [2] Two towns lie $1000$ km apart, one due north of the other. When the Sun is overhead at one, it is $9.0^\circ$ from overhead at the other. This makes the distance round the planet | $9000$ km | *$40\,000$ km | $20\,000$ km | $111\,000$ km | $9^\circ$ is $\tfrac1{40}$ of a full circle, so the whole is $40\times1000$ km. The option $20\,000$ is half way round.
+C: [2] Seen from the outer of two planets, the inner one never gets more than $30^\circ$ from their star. The orbits are circles. The radius of the inner orbit divided by that of the outer is | $0.33$ | $0.58$ | *$0.50$ | $0.87$ | The line of sight touches the inner orbit, so the right angle is at the inner planet and $r/R = \sin30^\circ$. The options $0.58$ and $0.87$ are the tangent and the cosine.
+C: [2] The Sun is $110$ of its own widths away. How long is the region of complete shadow behind a ball $30\ \text{cm}$ wide in sunlight? | $30\ \text{cm}$ | $3.3\ \text{m}$ | $330\ \text{m}$ | *$33\ \text{m}$ | It ends where the ball looks as wide as the Sun, $110$ ball widths away: $110\times0.30 = 33\ \text{m}$.
+C: [2] In some solar eclipses a bright ring of Sun is left round the Moon. These happen when the Moon is | nearer to us than usual | moving faster than usual | at its first quarter | *further from us than usual | Further off it looks smaller and cannot cover the whole Sun: the tip of its full shadow does not reach the ground.
+C: [2] A star is at its highest at 10 pm tonight. In thirty days it will be at its highest at about | midnight | 11 pm | *8 pm | 6 pm | It is four minutes earlier each night, and $30\times4 = 120$ minutes. The option "midnight" goes the wrong way.
+C: [2] There is no lunar eclipse at most full Moons. The best reason is that | the Earth's shadow is smaller than the Moon | *the Moon's orbit is tilted to the Earth's | the Moon turns on its own axis | the Moon is too far away for the shadow to reach it | The Moon usually passes above or below the shadow. The shadow does reach it, and is nearly three Moons wide there.
+C: [2] We always see the same side of the Moon. This shows that the Moon | *turns once on its axis in each orbit | does not turn on its axis | turns once on its axis each day | has one side that the Sun never lights | To keep one face towards us it must turn once for every time round. The Sun lights every part of it in turn.
+C: [2] Seen from opposite sides of the Earth's orbit, star P shifts three times as much as star Q against the background. The distance of P is | nine times that of Q | *a third of that of Q | three times that of Q | a ninth of that of Q | Distance is baseline over angle, so three times the angle means a third of the distance.
+C: [2] A radar echo from an asteroid returns after $20\ \text{s}$. With $c = 3.0\times10^8\ \text{m s}^{-1}$, its distance is | $1.5\times10^9\ \text{m}$ | $1.2\times10^{10}\ \text{m}$ | $6.0\times10^9\ \text{m}$ | *$3.0\times10^9\ \text{m}$ | One way takes $10\ \text{s}$. Using the full $20\ \text{s}$ gives $6.0\times10^9\ \text{m}$.
+C: [3] A planet turns once in $8$ hours. At its equator its star sets straight down, taking $4$ minutes to go from touching the horizon to out of sight. The star's angular width there is | *$3^\circ$ | $1^\circ$ | $2^\circ$ | $0.5^\circ$ | $360/8 = 45^\circ$ an hour, and $4$ minutes is $\tfrac1{15}$ of an hour: $3^\circ$. The option $1^\circ$ uses the Earth's $15^\circ$ an hour.
+C: [3] An inner planet is seen exactly half lit from the Earth. At that moment it is | at its nearest to the Earth | on the far side of the Sun from us | *at its widest angle from the Sun | opposite the Sun in our sky | Half lit means $90^\circ$ at the planet between us and the Sun. So our line of sight is at right angles to its radius and touches the orbit, which is the widest angle.
+C: [3] At the equator of a planet that turns once in a time $T$, scales show $\tfrac89$ of the reading at the poles. They would show zero if the planet turned once in | $\tfrac19T$ | $\tfrac89T$ | *$\tfrac13T$ | $\tfrac98T$ | Now $\omega^2R = \tfrac19g$. It must become $g$, nine times as big, so $\omega$ is three times as big and the day a third as long.
+C: [4] The Earth is $12\,800$ km wide, and its full shadow gets narrower by $1$ km for every $110$ km. If the Moon were at $192\,000$ km, half its real distance, how wide would the shadow be there? | *about $11\,000$ km | $9300$ km | $4650$ km | about $18\,600$ km | It loses $192\,000/110\approx1750$ km, which leaves $11\,050$ km. The shadow at the real distance is $9300$ km, and halving or doubling that forgets that it starts at the full width.
+N: [2] The Moon is $3.84\times10^8\ \text{m}$ away. How long does a laser pulse take to go there and back? Take $c = 3.0\times10^8\ \text{m s}^{-1}$ and give your answer in s. = 2.56 ~ 0.03
+N: [2] A $1.5\ \text{m}$ pole has a shadow $2.0\ \text{m}$ long. At the same time a tree has a shadow $12\ \text{m}$ long. How tall is the tree? Give your answer in m. = 9 ~ 0.05
+N: [3] The Sun is $110$ of its own widths away. How far behind a pinhole must a screen be for the Sun's image to be $3.0\ \text{cm}$ wide? Give your answer in m. = 3.3 ~ 0.03
+N: [3] A planet has radius $4.0\times10^6\ \text{m}$ and $g = 10\ \text{m s}^{-2}$ at its poles. Scales at its equator read $10\%$ less than at the poles. Find its angular speed, in units of $10^{-4}\ \text{rad s}^{-1}$. = 5 ~ 0.05
+X: [3] The centre of a sphere of width $d$ is at a distance $L$ from the centre of the Sun, whose width is $D$. Find the length of the sphere's full shadow, measured from its centre, using similar triangles. (in d,L,D) = L*d/(D - d)
+X: [3] A planet of radius $R$ has a strength of gravity $g$ at its surface. Find the length of its day if things at the equator press on the ground with no force at all. (in R,g) = 2*pi*sqrt(R/g)
+Q: [4] Explain why the spots of sunlight under a tree are round although the gaps between the leaves are not, what happens to the spots during a partial eclipse of the Sun, and why a large gap gives a patch with its own shape.
++ light travels in straight lines, so a small gap acts as a pinhole :: pinhole|straight line
++ each spot is an image of the Sun, which is round :: image of the Sun|picture of the Sun|round Sun|Sun is round
++ in a partial eclipse the spots become crescents, upside down :: crescent
++ every point of the Sun paints a patch of the shape of the gap, and for a large gap this patch is bigger than the Sun's image, so the shape of the gap shows :: larger than the image|bigger than the image|shape of the gap|blur|overlap|wider than
+A: Light travels in straight lines, so a small gap in the leaves works like a pinhole camera. Light from the top of the Sun lands at the bottom of the spot and light from the left lands on the right, and together they make an upside-down image of the Sun, which is round. During a partial eclipse the bright part of the Sun is a crescent, so every spot turns into a small upside-down crescent. Each point of the Sun in fact paints a patch of the shape of the gap. When the gap is tiny, these patches are tiny and only the image shows. When the gap is wider than the Sun's image on the ground (about $\tfrac1{110}$ of the height of the leaves), the shape of the gap shows.
+Q: [5] Town B is $640$ km due north of town A. At noon on a certain day the Sun is overhead at A, and a stick at B has a shadow one tenth of its own height. Draw the situation in words, explain why this gives the radius of the Earth, find it, and name two things you have assumed.
++ the Sun's rays at the two towns are parallel because the Sun is very far away :: parallel
++ the angle between stick and ray at B equals the angle between the two radii at the Earth's centre :: angle at the centre|centre of the Earth|same angle|equal angle|radius through A|also θ|angle between ray and stick
++ tan θ = 0.1 so θ is about 0.1 rad :: 0.1
++ R = s/θ = 640/0.1 = 6400 km :: 6400|6.4
++ assumptions such as a spherical Earth, level ground with an upright stick, and B exactly north of A or noon at the same moment :: sphere|spherical|round Earth|vertical|upright|due north|flat ground|level|far away
+A: The Sun is so far away that its rays reach both towns parallel to each other. At A the ray goes straight down along the radius. At B the upright stick points along the radius through B, which makes an angle $\theta$ with the radius through A. The ray at B is parallel to the radius at A, so the angle between ray and stick is also $\theta$. The shadow gives $\tan\theta = 0.1$, so $\theta\approx0.1$ rad. The distance along the ground is an arc, $s = R\theta$, so $R = 640/0.1 = 6400$ km. This assumes that the Earth is a sphere, that the stick is upright on level ground, and that B is exactly north of A so that noon comes at the same moment.
