@@ -1,257 +1,108 @@
-// BPhO Round 0, 2.1 — Units, dimensions and estimates. Video lesson script (format: beyond/FORMAT.md §7).
-// Colours: length blue, mass gold, time violet, the answer lime, a dead option red.
+// BPhO Round 0, 2.1: Units, dimensions and estimates. Written by the pen (format: beyond/FORMAT.md section 7b).
+// Colours: units yellow, what we are given blue, estimates and percentages orange, the answer green, forces pink, a slip red, notes grey.
 (function () {
-  const R = String.raw, PI = Math.PI;
-  const range = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n));
-  // a throw from a cliff and the same throw four times as big (same shape): y = 0.0125 x^2 scaled
-  const small = range(0, 120, 30, x => [150 + x, 420 + 70 * (x / 120) * (x / 120)]), big = range(0, 480, 40, x => [380 + x, 210 + 280 * (x / 480) * (x / 480)]);
-  const pend = (px, r, col, at) => [
-    { t: 'line', x1: px, y1: 130, x2: `${px}+230*sin(0.4*cos(1.9*t))`, y2: '130+230*cos(0.4*cos(1.9*t))', col: 'dim', w: 2.4, at },
-    { t: 'mover', x: `${px}+230*sin(0.4*cos(1.9*t))`, y: '130+230*cos(0.4*cos(1.9*t))', r, trail: 0, col, at }];
+  const fire = (K, x, y, r) => { const p = []; for (let i = 0; i <= 36; i++) { const a = Math.PI * i / 36; p.push([x + r * Math.cos(a), y - r * Math.sin(a)]); } K.poly(p, 'orange', 4); for (let i = 1; i < 6; i++) { const a = Math.PI * i / 6; K.line(x + r * 0.55 * Math.cos(a), y - r * 0.55 * Math.sin(a), x + r * 0.8 * Math.cos(a), y - r * 0.8 * Math.sin(a), 'orange', 2.4); } };
+  const ARC = (x, y, a, b) => { const p = []; for (let i = 0; i <= 14; i++) { const q = Math.PI * i / 14; p.push([x + a * Math.sin(q), y - b * Math.cos(q)]); } return p; };
+  const MAN = (x, y, c, at) => [{ ci: [x, y - 84, 15], c, at }, { ln: [x, y - 68, x, y - 32], c }, { pl: [x - 14, y, x, y - 32, x + 14, y], c }, { pl: [x - 18, y - 46, x, y - 60, x + 18, y - 46], c }];
 
   BVL.add('b0-2-1', {
+    ink: 1, wps: 3,
     title: 'Units, dimensions and estimates',
-    intro: 'Units can strike out wrong options, rebuild a formula you have forgotten, and give you the speed of a tsunami before anyone has taught you waves. With estimates and percentage uncertainty, all without a calculator.',
+    intro: 'How a list of units gave away the energy of the first atomic bomb, and how the same trick builds formulas, makes estimates and tracks errors, by hand on the board.',
     chapters: [
-      { t: 'A wave nobody taught you', sub: 'The speed of a tsunami from two letters', s: [
-        { k: 'draw', h: 'How fast is this wave?',
-          n: "Out in the middle of an ocean, the sea floor jerks. A long, low wave sets off across water four thousand metres deep. How fast does it go? Nobody has taught you this one. You can still have the answer in fifteen seconds, and you won't need a calculator.",
-          items: [
-            { t: 'rect', x: 60, y: 230, w: 840, h: 220, col: 'rgba(0,0,0,0)', fill: 'rgba(110,170,230,.16)', at: 0 },
-            { t: 'line', x1: 60, y1: 230, x2: 900, y2: 230, col: 'blue', w: 2, at: 0 },
-            { t: 'line', x1: 60, y1: 452, x2: 900, y2: 452, col: 'gold2', w: 5, at: 0 },
-            { t: 'text', x: 480, y: 480, s: 'sea floor', col: 'gold2', al: 'c', px: 18, at: 0 },
-            { t: 'art', x: '240+46*(t-10*floor(t/10))', y: 230, paths: [{ d: 'M-170 0C-90 0 -70 -62 0 -62C70 -62 90 0 170 0Z', fill: 'rgba(110,170,230,.4)', col: 'blue', w: 3 }], at: 1 },
-            { t: 'text', x: 480, y: 130, s: R`$v = \;?$`, col: 'lime', al: 'c', px: 30, at: 2 },
-            { t: 'brace', x1: 150, y1: 234, x2: 150, y2: 448, at: 1 },
-            { t: 'text', x: 168, y: 345, s: R`$h = 4000\,\text{m}$`, col: 'blue', at: 1 } ] },
-        { k: 'draw', h: 'Make a speed out of what matters',
-          n: 'So what can matter? Gravity, which pulls the raised water back down: metres per second squared. And the depth, in metres, because a wave this long feels the bottom. We want metres per second. Multiply the two, and you have metres squared per second squared. Take the square root, and that is a speed. Ten times four thousand is forty thousand, and its root is two hundred metres per second. An airliner does about that.',
-          items: [
-            { t: 'rect', x: 80, y: 130, w: 200, h: 92, col: 'violet', at: 1 },
-            { t: 'text', x: 180, y: 158, s: '$g$', al: 'c', px: 26, at: 1 }, { t: 'text', x: 180, y: 196, s: R`$\text{m s}^{-2}$`, col: 'violet', al: 'c', at: 1 },
-            { t: 'rect', x: 80, y: 270, w: 200, h: 92, col: 'blue', at: 2 },
-            { t: 'text', x: 180, y: 298, s: '$h$', al: 'c', px: 26, at: 2 }, { t: 'text', x: 180, y: 336, s: R`$\text{m}$`, col: 'blue', al: 'c', at: 2 },
-            { t: 'arrow', x1: 290, y1: 178, x2: 385, y2: 226, col: 'dim', at: 4 }, { t: 'arrow', x1: 290, y1: 316, x2: 385, y2: 268, col: 'dim', at: 4 },
-            { t: 'rect', x: 395, y: 200, w: 190, h: 92, col: 'gold', at: 4 },
-            { t: 'text', x: 490, y: 228, s: '$gh$', al: 'c', px: 26, at: 4 }, { t: 'text', x: 490, y: 266, s: R`$\text{m}^2\,\text{s}^{-2}$`, col: 'gold', al: 'c', at: 4 },
-            { t: 'arrow', x1: 597, y1: 246, x2: 690, y2: 246, col: 'dim', at: 5 }, { t: 'text', x: 642, y: 220, s: 'root', col: 'dim', al: 'c', px: 18, at: 5 },
-            { t: 'rect', x: 700, y: 200, w: 190, h: 92, col: 'lime', at: 5 },
-            { t: 'text', x: 795, y: 228, s: R`$\sqrt{gh}$`, al: 'c', px: 26, at: 5 }, { t: 'text', x: 795, y: 266, s: R`$\text{m s}^{-1}$`, col: 'lime', al: 'c', at: 5 },
-            { t: 'tex', x: 480, y: 430, s: R`v = \sqrt{10\times4000} = \sqrt{40\,000} = 200\ \text{m s}^{-1}`, px: 28, at: 6 },
-            { t: 'text', x: 480, y: 485, s: '720 km per hour', col: 'dim', al: 'c', at: 7 } ] },
-        { k: 'pts', h: 'By the end of this lesson you can',
-          p: ['Rebuild any unit from the kilogram, metre, second and ampere', 'Kill wrong options by their units alone', 'Build a formula from a list of what matters', 'Estimate to the nearest power of ten', 'Add up percentage uncertainties in your head'],
-          n: "Units kill wrong answers, they rebuild formulas, and a few round numbers do the rest. Round zero gives you an hour for twenty five questions, so this is time in the bank." },
+      { t: 'A secret in a photograph', s: [
+        { n: 'July nineteen forty five. The first atomic bomb is tested in a desert, and its energy is top secret.', w: [{ ln: [40, 330, 500, 330], c: 'grey', at: 'atomic' }, { live(K, t) { fire(K, 260, 330, 190 * Math.pow(Math.min(1, t / 4.5), 0.4)); }, at: 'tested' }, { w: 'energy: SECRET', x: 560, y: 90, px: 40, c: 'white', id: 's', at: 'energy' }, { bx: 's', c: 'white' }] },
+        { n: 'But later the army lets magazines print the photographs. Each one shows a scale, and the time since the explosion.', w: [{ ar: [260, 360, 450, 360], both: 1, c: 'blue', at: 'scale' }, { w: '140 m', x: 314, y: 402, px: 34, c: 'blue' }, { w: 't = 0.025 s', x: 60, y: 402, px: 34, c: 'blue', at: 'time' }] },
+        { n: 'A physicist called Taylor looks at the picture, does a few lines of algebra, and writes down the energy. About right, too!', w: [{ w: 'Taylor: E = ?', x: 560, y: 200, px: 40, c: 'green', at: 'writes' }] },
+        { n: 'No secrets, no theory of bombs. Just metres, kilograms and seconds.', w: [{ w: 'm,  kg,  s', x: 600, y: 290, px: 46, c: 'yellow', id: 'u', at: 'metres' }, { un: 'u', c: 'yellow' }] },
+        { n: 'You\'ll do the same sum at the end, without a calculator. First, let\'s find out what units can really do.', w: [{ w: 'what can units do?', x: 300, y: 496, px: 42, c: 'white', at: 'what units' }] }
       ] },
-
-      { t: 'Where units come from', sub: 'Walk from the newton', s: [
-        { k: 'draw', h: 'One map, and you can walk it',
-          n: "You could memorise a table of units. Please don't. Start at the newton, mass times acceleration. Times a distance, and you have the joule. Joules per second: the watt. Go back to the newton and divide by an area, and there's the pascal. Joules per coulomb give the volt, and a coulomb is an amp second. Volts per amp: the ohm. Every step is an equation you already know.",
-          items: [
-            { t: 'boxes', px: 21, list: [
-              { x: 150, y: 165, w: 180, h: 56, s: 'newton', col: 'gold', at: 2 }, { x: 480, y: 165, w: 180, h: 56, s: 'joule', col: 'gold', at: 3 }, { x: 810, y: 165, w: 180, h: 56, s: 'watt', col: 'gold', at: 4 },
-              { x: 150, y: 375, w: 180, h: 56, s: 'pascal', col: 'blue', at: 5 }, { x: 480, y: 375, w: 180, h: 56, s: 'volt', col: 'rose', at: 6 }, { x: 810, y: 375, w: 180, h: 56, s: 'ohm', col: 'rose', at: 7 }],
-              links: [{ a: 0, b: 1, at: 3 }, { a: 1, b: 2, at: 4 }, { a: 4, b: 5, at: 7 }], at: 0 },
-            { t: 'text', x: 150, y: 214, s: R`$\text{kg m s}^{-2}$`, al: 'c', at: 2 }, { t: 'text', x: 480, y: 214, s: R`$\text{kg m}^2\,\text{s}^{-2}$`, al: 'c', at: 3 }, { t: 'text', x: 810, y: 214, s: R`$\text{kg m}^2\,\text{s}^{-3}$`, al: 'c', at: 4 },
-            { t: 'text', x: 150, y: 424, s: R`$\text{kg m}^{-1}\,\text{s}^{-2}$`, al: 'c', at: 5 }, { t: 'text', x: 480, y: 424, s: R`$\text{kg m}^2\,\text{s}^{-3}\,\text{A}^{-1}$`, al: 'c', at: 6 }, { t: 'text', x: 810, y: 424, s: R`$\text{kg m}^2\,\text{s}^{-3}\,\text{A}^{-2}$`, al: 'c', at: 7 },
-            { t: 'text', x: 315, y: 140, s: R`$\times\,\text{m}$`, col: 'lime', al: 'c', at: 3 }, { t: 'text', x: 645, y: 140, s: R`$\div\,\text{s}$`, col: 'lime', al: 'c', at: 4 },
-            { t: 'arrow', x1: 150, y1: 240, x2: 150, y2: 338, col: 'dim', w: 2.4, at: 5 }, { t: 'text', x: 168, y: 288, s: R`$\div\,\text{m}^2$`, col: 'lime', at: 5 },
-            { t: 'arrow', x1: 480, y1: 240, x2: 480, y2: 338, col: 'dim', w: 2.4, at: 6 }, { t: 'text', x: 498, y: 288, s: R`$\div\,\text{A s}$`, col: 'lime', at: 6 },
-            { t: 'text', x: 645, y: 350, s: R`$\div\,\text{A}$`, col: 'lime', al: 'c', at: 7 } ] },
-        { k: 'eq', h: 'Stay high when you can',
-          lines: [R`\Omega\times\text{F} = \frac{\text{V}}{\text{A}}\times\frac{\text{C}}{\text{V}}`, R`= \frac{\text{C}}{\text{A}} = \frac{\text{A s}}{\text{A}}`, R`= \text{s}`], box: 2,
-          note: R`So $RC$ is a time, and $e^{-t/RC}$ is the only sensible exponential for a capacitor.`,
-          n: "Often you never need the kilogram. Take resistance times capacitance. An ohm is a volt per amp. A farad is a coulomb per volt. The volts cancel, and coulombs per amp is just seconds. So R C is a time, and a capacitor must decay as e to the minus t over R C. Anything else in that exponent, cross it out." },
-        { k: 'q', q: R`The brightness of sunlight is measured in $\text{W m}^{-2}$. What is that in base units?`, qn: 'The intensity of sunlight is measured in watts per square metre. What is that in base units?',
-          o: [R`$\text{kg m s}^{-3}$`, R`$\text{kg m}^2\,\text{s}^{-3}$`, R`$\text{kg s}^{-3}$`, R`$\text{kg m}^{-2}\,\text{s}^{-3}$`], c: 2, a: R`$\text{kg s}^{-3}$`,
-          w: [R`$\text{W} = \text{J s}^{-1} = \text{kg m}^2\,\text{s}^{-3}$`, 'Divide by a square metre: every metre cancels', R`B is the watt itself; D divides by $\text{m}^2$ twice`],
-          an: "Kilograms per second cubed, which looks absurd and is right. A watt is kilogram metre squared per second cubed, and the square metre takes all the metres away. B is just the watt, and D has divided by a square metre twice over." },
+      { t: 'Every unit is hiding in a formula', s: [
+        { n: 'Most units are only nicknames. What\'s a newton? Force is mass times acceleration. So it\'s a kilogram metre per second squared.', w: [{ w: 'F = ma', x: 60, y: 90, px: 38, c: 'grey', at: 'Force' }, { w: 'N = kg \\frac{m}{s^2}', x: 320, y: 90, px: 42, c: 'yellow', at: 'kilogram' }] },
+        { n: 'A joule? Force times distance. So put one more metre on.', w: [{ w: 'W = Fd', x: 60, y: 180, px: 38, c: 'grey', at: 'Force' }, { w: 'J = kg \\frac{m^2}{s^2}', x: 320, y: 180, px: 42, c: 'yellow', at: 'one more' }] },
+        { n: 'A watt is a joule each second. So put one more second underneath.', w: [{ w: 'P = \\frac{W}{t}', x: 60, y: 270, px: 38, c: 'grey', at: 'each' }, { w: 'W = kg \\frac{m^2}{s^3}', x: 320, y: 270, px: 42, c: 'yellow', at: 'one more' }] },
+        { n: 'See? You never learn a list. You take the easiest formula you know, and build the unit from it.', w: [{ w: 'easy formula', x: 650, y: 150, px: 38, c: 'green', at: 'easiest' }, { w: 'then build', x: 650, y: 210, px: 38, c: 'green', at: 'build' }] },
+        { n: 'And often you can stop early. Ohms times farads. An ohm is a volt per amp, a farad is a coulomb per volt.', w: [{ w: '\\Omega \\times F = \\frac{V}{A} \\times \\frac{C}{V}', x: 60, y: 390, px: 42, c: 'yellow', at: 'An ohm' }] },
+        { n: 'The volts cancel. Coulombs per amp, and that\'s just seconds. So R times C is a time.', w: [{ live(K) { K.line(198, 378, 226, 348, 'white', 2.6); K.line(274, 412, 302, 382, 'white', 2.6); }, at: 'volts' }, { w: '= \\frac{C}{A} = s', x: 340, y: 390, px: 42, c: 'yellow', at: 'Coulombs' }, { w: 'RC is a time', x: 560, y: 390, px: 38, c: 'green', at: 'So R' }] },
+        { n: 'So if an option has e to the minus R t over C in it, it\'s dead. A power has to be a plain number.', w: [{ w: 'e^{-Rt/C}', x: 60, y: 496, px: 46, id: 'x', at: 'e to the' }, { st: 'x', at: 'dead' }, { w: 'e^{-t/RC}', x: 320, y: 496, px: 46, c: 'green', at: 'plain' }, { ck: [500, 478] }] },
+        { ask: { q: 'A small ball of radius $r$ sinks slowly through honey at speed $v$. The drag on it is $F = 6\\pi\\eta r v$. What is the unit of $\\eta$?', o: ['Pa', 'Pa/s', 'Pa s', 'N s'], c: 2, oy: 170, ow: 220, oh: 66 }, n: 'Your turn. A ball sinks through honey, and the drag is six pi eta r v. What\'s the unit of eta?', w: [{ re: [400, 150, 130, 190], c: 'orange', at: 'honey' }, { live(K, t) { const y = 205 + (t * 4.5) % 115; K.circ(465, y, 15, 'white'); K.arrow(465, y - 17, 465, y - 50, 'pink'); }, at: 'honey' }, { w: 'F = 6\\pi\\eta r v', x: 600, y: 200, px: 42, c: 'blue', at: 'six pi' }, { w: 'honey', x: 426, y: 380, px: 32, c: 'orange', at: 'unit' }] },
+        { n: 'Get eta by itself. It\'s force over r and v. The six pi has no units, so drop it.', w: [{ w: '\\eta: \\frac{F}{rv}', x: 600, y: 290, px: 42, c: 'white', at: 'force over' }] },
+        { n: 'Newtons, over a metre, and a metre per second. So it\'s newtons per square metre, times seconds.', w: [{ w: '\\frac{N}{m \\times m/s} = \\frac{N}{m^2} s', x: 560, y: 390, px: 40, c: 'yellow', at: 'over a metre' }] },
+        { n: 'And a newton per square metre is a pascal. Pascal seconds. C!', w: [{ w: '= Pa s', x: 560, y: 476, px: 44, c: 'green', at: 'is a pascal' }, { ro: 'C', c: 'green', m: 0, at: 'C!' }] }
       ] },
-
-      { t: 'Killing options', sub: 'Only like adds to like', s: [
-        { k: 'draw', h: 'Every term must match',
-          n: "Here's the rule. You can't add three metres to five seconds, so every term in an equation has the same units. Take v squared equals u squared plus two a s. Metres squared per second squared, in all three places. Now try v equals u plus a s. The first two are speeds. The last is a speed squared. That equation is dead, and you didn't need to know any mechanics to kill it.",
-          items: [
-            { t: 'tex', x: 250, y: 160, s: 'v^2', px: 34, at: 2 }, { t: 'tex', x: 350, y: 160, s: '=', px: 34, at: 2 }, { t: 'tex', x: 460, y: 160, s: 'u^2', px: 34, at: 2 }, { t: 'tex', x: 570, y: 160, s: '+', px: 34, at: 2 }, { t: 'tex', x: 690, y: 160, s: '2as', px: 34, at: 2 },
-            ...[250, 460, 690].map(x => ({ t: 'text', x, y: 226, s: R`$\text{m}^2\,\text{s}^{-2}$`, col: 'lime', al: 'c', px: 22, at: 3 })),
-            { t: 'line', x1: 120, y1: 285, x2: 840, y2: 285, col: 'dim', w: 1.4, dash: [6, 7], at: 4 },
-            { t: 'tex', x: 250, y: 350, s: 'v', px: 34, at: 4 }, { t: 'tex', x: 350, y: 350, s: '=', px: 34, at: 4 }, { t: 'tex', x: 460, y: 350, s: 'u', px: 34, at: 4 }, { t: 'tex', x: 570, y: 350, s: '+', px: 34, at: 4 }, { t: 'tex', x: 690, y: 350, s: 'as', px: 34, at: 4 },
-            { t: 'text', x: 250, y: 416, s: R`$\text{m s}^{-1}$`, col: 'lime', al: 'c', px: 22, at: 5 }, { t: 'text', x: 460, y: 416, s: R`$\text{m s}^{-1}$`, col: 'lime', al: 'c', px: 22, at: 5 }, { t: 'text', x: 690, y: 416, s: R`$\text{m}^2\,\text{s}^{-2}$`, col: 'red', al: 'c', px: 22, at: 6 },
-            { t: 'strike', x1: 190, y1: 385, x2: 760, y2: 318, at: 7 } ] },
-        { k: 'draw', h: 'Graphs obey the same rule',
-          n: "Graphs obey it too. Here's force against extension for a spring. The slope is newtons divided by metres, so it's a stiffness. Now slide along the line, and look at the area building up underneath. Its units are newtons times metres, and that's joules. So the area has to be an energy. Divide for the slope, multiply for the area.",
-          items: [
-            { t: 'graph', x: 130, y: 130, w: 430, h: 330, xr: [0, 0.5], yr: [0, 50], xt: [[0.1, '0.1'], [0.2, '0.2'], [0.3, '0.3'], [0.4, '0.4'], [0.5, '0.5']], yt: [[10, '10'], [20, '20'], [30, '30'], [40, '40'], [50, '50']], fns: [{ f: '100*x', col: 'gold' }], at: 1 },
-            { t: 'text', x: 150, y: 118, s: '$F$ in N', px: 18, at: 1 }, { t: 'text', x: 560, y: 498, s: 'extension in m', px: 18, al: 'r', at: 1 },
-            { t: 'text', x: 620, y: 170, s: R`slope: $\dfrac{\text{N}}{\text{m}}$, a stiffness`, col: 'gold', at: 2 },
-            ...Array.from({ length: 20 }, (_, i) => ({ t: 'rect', x: 131 + 21.5 * i, y: 460 - 16.5 * (i + .5), w: 20.5, h: 16.5 * (i + .5), col: 'rgba(0,0,0,0)', fill: 'rgba(200,230,120,.26)', dur: .3, at: 3 + i * .045 })),
-            { t: 'mover', x: '130+430*(1-exp(-0.45*t))', y: '460-330*(1-exp(-0.45*t))', r: 8, trail: 0, col: 'gold2', at: 3 },
-            { t: 'text', x: 620, y: 270, s: R`area: $\text{N}\times\text{m} = \text{J}$`, col: 'lime', at: 4 },
-            { t: 'text', x: 620, y: 312, s: 'an energy', col: 'lime', at: 5 },
-            { t: 'text', x: 620, y: 400, s: 'divide for the slope,', col: 'dim', px: 18, at: 6 }, { t: 'text', x: 620, y: 428, s: 'multiply for the area', col: 'dim', px: 18, at: 6 } ] },
-        { k: 'calc', h: 'A question that looks hard', q: R`An engine of constant power $P$ moves a cart of mass $m$ from rest. How far does it go in time $t$? $\text{A }\sqrt{\dfrac{8Pt}{9m}}\quad\text{B }\sqrt{\dfrac{8Pt^3}{9m}}$ $\text{C }\dfrac{8Pt^2}{9m}\qquad\text{D }\dfrac{Pt^2}{mg}$`,
-          qn: 'An engine of constant power drives a cart of mass m, starting from rest. How far does it go in a time t? Four horrible formulas to choose from.',
-          fig: [
-            { t: 'line', x1: 590, y1: 342, x2: 930, y2: 342, col: 'dim', w: 3 },
-            { t: 'art', x: '640+6*(t-6*floor(t/6))^2', y: 300, paths: [{ d: 'M-40 -30H40V18H-40Z', col: 'gold', fill: 'rgba(230,200,110,.18)', w: 3 }, { d: 'M-22 18a11 11 0 1 0 .1 0M22 18a11 11 0 1 0 .1 0', col: 'ink', w: 3 }] },
-            { t: 'text', x: 760, y: 200, s: 'constant power $P$', al: 'c', px: 19 }, { t: 'text', x: 760, y: 386, s: 'distance $=\\;?$', al: 'c', px: 19, col: 'blue' } ],
-          steps: [
-            { s: R`$\dfrac{P}{m}$: $\;\text{W kg}^{-1} = \text{m}^2\,\text{s}^{-3}$`, why: 'it is in every option, so do it once', n: 'P over m is in every option, so do it once. Watts per kilogram come out as metres squared per second cubed.' },
-            { s: R`A: $\times\,t \to \text{m}^2\,\text{s}^{-2}$, root $=$ a speed ✗`, why: 'a distance was asked for', n: "A: times one t leaves metres squared per second squared. Root it, and that's a speed. Dead." },
-            { s: R`C: $\times\,t^2 \to \text{m}^2\,\text{s}^{-1}$ ✗`, why: 'not a distance', n: "C: times t squared leaves metres squared per second. Whatever that is, it isn't a distance." },
-            { s: R`D: $\times\,t^2 \div g \to \text{m s}$ ✗`, why: 'a metre second is nothing useful', n: 'D: times t squared, divided by g, gives a metre second. Nobody has ever wanted one.' },
-            { s: R`B: $\times\,t^3 \to \text{m}^2$, root $= \text{m}$ ✓`, why: 'the only distance on offer', n: "B: times t cubed leaves metres squared, and the root is metres. It's B. The eight ninths needs real mechanics, but nobody asked you to prove it." } ] },
-        { k: 'tip', warn: true, h: 'What units cannot see', wrong: 'The units work, so the formula is right.', strikeAt: 1,
-          p: R`$s = at^2$ has perfect units and is wrong: the $\tfrac12$ is a pure number, so units never miss it. They can only kill. They cannot prove.`,
-          n: "Now the trap. The units work, so the formula must be right? No. S equals a t squared has perfect units, and it's wrong, because the half is missing and a half has no units. Units can kill a formula. They can't prove one." },
-        { k: 'q', q: R`A skydiver's speed grows as $v = U\left(1 - e^{-bt/m}\right)$, where $m$ is a mass and $t$ a time. What is the unit of $b$?`, qn: "A skydiver's speed grows as capital U, times one minus e to the minus b t over m. What is the unit of b?",
-          o: [R`$\text{kg s}^{-1}$`, R`$\text{s}^{-1}$`, R`$\text{kg s}$`, R`$\text{N s}$`], c: 0, a: R`$\text{kg s}^{-1}$`,
-          w: ['An exponent has no unit', R`So $b$ has the unit of $\dfrac{m}{t}$: $\text{kg s}^{-1}$`, R`B forgets the mass; C multiplies where it should divide; D is $\text{kg m s}^{-1}$, a momentum`],
-          an: "Kilograms per second. The whole exponent must be a pure number, so b has to undo t over m. B forgets that there's a mass in there. C puts the seconds on the wrong side. And a newton second is a momentum." },
+      { t: 'You can\'t add apples to hours', s: [
+        { n: 'Here\'s the one law under all of this. You can only add things with the same units. Three metres plus two seconds means nothing.', w: [{ w: '3 m + 2 s', x: 90, y: 90, px: 48, id: 'a', at: 'Three' }, { st: 'a', at: 'nothing' }] },
+        { n: 'So in a true equation, every single term has the same units. Look at s equals u t plus half a t squared.', w: [{ w: 's = ut + \\frac{1}{2} at^2', x: 90, y: 200, px: 48, at: 's equals' }] },
+        { n: 'Metres. Metres per second times seconds, metres. Metres per second squared, times seconds squared. Metres again!', w: [{ w: 'm', x: 96, y: 276, px: 36, c: 'yellow', at: 'Metres.' }, { w: 'm', x: 196, y: 276, px: 36, c: 'yellow', at: 'seconds, metres' }, { w: 'm', x: 330, y: 276, px: 36, c: 'yellow', at: 'Metres again' }, { ck: [440, 264] }] },
+        { n: 'But what if I forget the half? It still passes. Units can\'t see plain numbers. They can prove you wrong, and never prove you right.', w: [{ w: 'forget the \\frac{1}{2}: still passes!', x: 90, y: 370, px: 38, c: 'red', at: 'It still' }, { w: 'units can kill, never prove', x: 90, y: 460, px: 42, c: 'yellow', id: 'k', at: 'They can' }, { un: 'k', c: 'yellow' }] },
+        { ask: { q: 'A particle moves so that $x = pt^3 + \\dfrac{q}{t}$, where $x$ is in metres and $t$ in seconds. What is the unit of $p/q$?', o: ['s⁻⁴', 's⁴', 'm² s⁻²', 'it has no unit'], c: 0, oy: 180, ow: 240, oh: 66 }, n: 'Your turn. x is p t cubed, plus q over t. What\'s the unit of p over q?', w: [{ w: 'x = pt^3 + \\frac{q}{t}', x: 420, y: 220, px: 46, c: 'blue', at: 'x is' }] },
+        { n: 'Both terms are metres. So p is metres over seconds cubed. And q is metres times seconds.', w: [{ w: 'p: \\frac{m}{s^3}', x: 420, y: 330, px: 40, c: 'yellow', at: 'p is' }, { w: 'q: m s', x: 620, y: 330, px: 40, c: 'yellow', at: 'q is' }] },
+        { n: 'Divide, and the metres go. One over s cubed, over another s. That\'s one over s to the four. So A.', w: [{ w: '\\frac{p}{q}: \\frac{1}{s^3 \\times s} = s^{-4}', x: 420, y: 440, px: 42, c: 'green', at: 'One over' }, { ro: 'A', c: 'green', m: 0, at: 'A' }] },
+        { n: 'There\'s a quicker way. The two terms match, so p t to the four over q is a plain number. Same answer, in five seconds.', w: [{ w: '\\frac{pt^4}{q}: no units', x: 690, y: 440, px: 32, c: 'grey', at: 'p t to' }] }
       ] },
-
-      { t: 'Building a formula', sub: 'List what matters, then match', s: [
-        { k: 'draw', h: 'Heavy and light, side by side',
-          n: "Killing is good. Building is better. Here are two pendulums of the same length. One bob is far heavier than the other. Let them go together, and they stay together. Could you have known? The period might depend on mass, length and gravity. But only the mass has kilograms in it, and a period has none. So the mass is out.",
-          items: [
-            { t: 'line', x1: 180, y1: 128, x2: 640, y2: 128, col: 'ink', w: 5, at: 2 },
-            ...pend(270, 13, 'blue', 2), ...pend(550, 32, 'gold', 2),
-            { t: 'text', x: 270, y: 470, s: 'light', col: 'blue', al: 'c', at: 2 }, { t: 'text', x: 550, y: 470, s: 'heavy', col: 'gold', al: 'c', at: 2 },
-            { t: 'text', x: 745, y: 190, s: R`$m$: $\text{kg}$`, col: 'gold', px: 22, at: 6 }, { t: 'text', x: 745, y: 250, s: R`$L$: $\text{m}$`, col: 'blue', px: 22, at: 6 }, { t: 'text', x: 745, y: 310, s: R`$g$: $\text{m s}^{-2}$`, col: 'violet', px: 22, at: 6 },
-            { t: 'text', x: 745, y: 385, s: R`$T$: $\text{s}$`, col: 'lime', px: 22, at: 7 },
-            { t: 'strike', x1: 735, y1: 200, x2: 835, y2: 180, at: 8 } ] },
-        { k: 'eq', h: 'What is left must be this',
-          lines: [R`\frac{L}{g}:\quad \frac{\text{m}}{\text{m s}^{-2}} = \text{s}^2`, R`T = C\sqrt{\frac{L}{g}}`, R`C = 2\pi\ \text{ for small swings}`], box: 1,
-          note: '$C$ comes from a full calculation or from one measurement. Units stay silent about it.',
-          n: "That leaves L and g. L over g is metres divided by metres per second squared, so seconds squared. Root it, and there's your period. The number in front has to come from somewhere else. Here it's two pi." },
-        { k: 'calc', h: 'A helicopter', q: R`The least power $P$ for hovering depends on the lift $F$, the density of air $\rho$ and the area $A$ swept by the rotor. Find the formula, and estimate $P$ for $1000\,\text{kg}$ and $A = 80\,\text{m}^2$.`,
-          qn: 'A helicopter hovers by throwing air downwards. The power it needs depends on the lift, the density of the air and the area its rotor sweeps. Find the formula, then the power for one tonne and eighty square metres.',
-          fig: [
-            { t: 'art', x: 750, y: '255+5*sin(1.3*t)', paths: [{ d: 'M-62 0C-62 -40 20 -44 44 -14L142 -22V-8L44 14C20 34 -62 34 -62 0Z', col: 'gold', fill: 'rgba(230,200,110,.16)', w: 3 }, { d: 'M0 -34V-56M-54 44H40M-30 30V44M16 28V44', col: 'gold', w: 3 }] },
-            { t: 'line', x1: '750-150*cos(11*t)', y1: '199+5*sin(1.3*t)', x2: '750+150*cos(11*t)', y2: '199+5*sin(1.3*t)', col: 'ink', w: 4 },
-            { t: 'arrow', x1: 750, y1: 180, x2: 750, y2: 118, col: 'lime', step: 0 }, { t: 'text', x: 766, y: 130, s: '$F$', col: 'lime', step: 0 },
-            ...[620, 685, 815, 880].map(x => ({ t: 'flow', pts: [[x, 320], [x, 440]], speed: 60, n: 5, col: 'blue' })), { t: 'text', x: 750, y: 466, s: 'air thrown down', col: 'blue', px: 18, al: 'c' } ],
-          steps: [
-            { s: R`$P = C\,F^x\rho^yA^z$`, why: R`$\text{kg m}^2\text{s}^{-3}$ from $\text{kg m s}^{-2}$, $\text{kg m}^{-3}$, $\text{m}^2$`, n: 'Write P as a number times powers of the three. Then match the units, one base unit at a time.' },
-            { s: R`Seconds: $-3 = -2x$, so $x = \tfrac32$`, why: R`only $F$ contains seconds`, n: 'Look for the loner. Only the force has seconds in it: minus three equals minus two x. So x is three halves, straight away.' },
-            { s: R`Kilograms: $1 = x + y$, so $y = -\tfrac12$`, why: 'force and density both carry one', n: 'Kilograms: one equals x plus y. So y is minus a half.' },
-            { s: R`Metres: $2 = x - 3y + 2z$, so $z = -\tfrac12$`, why: R`$\tfrac32 + \tfrac32 + 2z = 2$`, n: 'Metres: two equals x, minus three y, plus two z. That gives z as minus a half too.' },
-            { s: R`$P \approx \sqrt{\dfrac{F^3}{\rho A}} = \sqrt{\dfrac{10^{12}}{100}} = 10^5\,\text{W}$`, why: R`$F = 10^4\,\text{N}$, $\rho A \approx 1.2\times80 \approx 100$`, n: "So P goes as the root of F cubed over rho A. The lift is ten to the four newtons, and rho A is about a hundred. That's a hundred kilowatts: one family car. The true number in front is about nought point seven, so that's near enough." } ] },
-        { k: 'q', q: 'The same helicopter hovers high in the mountains, where the air has half the density. The least power it needs is multiplied by', qn: 'The same helicopter hovers high in the mountains, where the air is half as dense. By what factor does the power it needs change?',
-          o: [R`$\tfrac12$`, R`$\tfrac{1}{\sqrt2}$`, '$2$', R`$\sqrt2$`], c: 3, a: R`$\sqrt2$`,
-          w: [R`$P \propto \rho^{-1/2}$ with $F$ and $A$ unchanged`, R`Halve $\rho$: $P$ is multiplied by $2^{1/2} = \sqrt2 \approx 1.4$`, 'A and B say thin air is easier to stand on: dead at once', 'C forgets the root'],
-          an: "Root two, so about forty percent more. Density has the power minus a half. Notice that A and B say it gets easier in thin air. Kill those with common sense before you start." },
+      { t: 'Making a formula from nothing', s: [
+        { n: 'Now the magic. Here\'s a guitar string. What note does it play? Nobody\'s given you a formula.', w: [{ dot: [70, 130, 8], c: 'white', at: 'guitar' }, { dot: [450, 130, 8], c: 'white' }, { live(K, t) { const p = [], a = 34 * Math.cos(t * 9); for (let i = 0; i <= 40; i++) p.push([70 + 380 * i / 40, 130 - a * Math.sin(Math.PI * i / 40)]); K.poly(p, 'white', 3.6); } }, { w: 'frequency f = ?', x: 540, y: 90, px: 40, c: 'green', at: 'What note' }] },
+        { n: 'Ask what could matter. The length, L. How hard it\'s pulled, the tension T. And how heavy it is, mu, the mass of each metre.', w: [{ w: 'L: m', x: 70, y: 250, px: 38, c: 'blue', at: 'The length' }, { w: 'T: kg \\frac{m}{s^2}', x: 220, y: 250, px: 38, c: 'blue', at: 'the tension' }, { w: '\\mu: \\frac{kg}{m}', x: 480, y: 250, px: 38, c: 'blue', at: 'mu' }] },
+        { n: 'A frequency is one over seconds. So there are no kilograms in it. They have to cancel, and that means T over mu.', w: [{ w: 'want: \\frac{1}{s}', x: 700, y: 250, px: 38, c: 'yellow', at: 'one over' }, { w: '\\frac{T}{\\mu} = \\frac{m^2}{s^2}', x: 70, y: 360, px: 42, c: 'yellow', at: 'T over mu' }] },
+        { n: 'Metres squared over seconds squared. That\'s a speed, squared. Root it, and you\'ve got metres per second.', w: [{ w: '\\sqrt{\\frac{T}{\\mu}} = \\frac{m}{s}', x: 320, y: 360, px: 42, c: 'yellow', at: 'Root' }] },
+        { n: 'One metre too many. So divide by L. And there\'s your formula!', w: [{ w: 'f = C \\frac{1}{L} \\sqrt{\\frac{T}{\\mu}}', x: 590, y: 360, px: 42, c: 'green', id: 'f', at: 'divide' }, { bx: 'f', c: 'green', m: 9 }] },
+        { n: 'The number C has to come from an experiment, or from real theory. Here it\'s a half. But look what you already know.', w: [{ w: 'C = \\frac{1}{2} (units can\'t tell you)', x: 70, y: 450, px: 34, c: 'grey', at: 'Here' }] },
+        { n: 'Halve the string, and it goes up an octave. To get that by pulling harder, you\'d need four times the tension. That\'s why strings snap!', w: [{ w: 'half the L = 4 times the T', x: 480, y: 510, px: 36, c: 'orange', at: 'Halve' }] },
+        { ask: { q: 'A bubble of radius $r$ under water hums as it pulses in and out. The pressure is $p$ and the density of water is $\\rho$. Apart from a number, what is the time for one pulse?', o: ['$r\\sqrt{p/\\rho}$', '$\\sqrt{r\\rho/p}$', '$rp/\\rho$', '$r\\sqrt{\\rho/p}$'], c: 3, oy: 190, ow: 240, oh: 66 }, n: 'Your turn. That gurgling sound in a river is bubbles, pulsing in and out. How long is one pulse? You\'ve got r, the pressure p, and the density rho.', w: [{ live(K, t) { const R = 62 + 9 * Math.sin(t * 5); K.circ(440, 280, R, 'blue', 3.6); K.arrow(440, 280, 440 + R, 280, 'blue'); K.circ(440, 280, 84 + 9 * Math.sin(t * 5 - 1), 'grey', 1.6); }, at: 'bubbles' }, { w: 'r', x: 456, y: 266, px: 30, c: 'blue', at: 'got r' }] },
+        { n: 'Pressure is newtons over square metres. That\'s kilograms, over metres, over seconds squared.', w: [{ w: 'p: \\frac{kg}{m s^2}', x: 590, y: 220, px: 38, c: 'yellow', at: 'kilograms' }, { w: '\\rho: \\frac{kg}{m^3}', x: 790, y: 220, px: 38, c: 'yellow' }] },
+        { n: 'Kilograms have to cancel again. So p over rho. Metres squared, over seconds squared. It\'s a speed squared, just like before!', w: [{ w: '\\frac{p}{\\rho} = \\frac{m^2}{s^2}', x: 590, y: 330, px: 40, c: 'yellow', at: 'p over' }] },
+        { n: 'And a time is a distance over a speed. So r, divided by root p over rho. That\'s D.', w: [{ w: 'time = r \\div \\sqrt{\\frac{p}{\\rho}}', x: 590, y: 440, px: 38, c: 'green', at: 'distance over' }, { ro: 'D', c: 'green', m: 0, at: 'D' }] },
+        { n: 'A is the upside down one. It gives metres squared per second, and that isn\'t a time.', w: [{ w: 'A: m^2/s', x: 590, y: 510, px: 34, c: 'red', at: 'metres squared' }] }
       ] },
-
-      { t: 'Estimating', sub: 'The nearest power of ten is enough', s: [
-        { k: 'draw', h: 'Ten tonnes over every square metre',
-          n: "Some questions give you no numbers at all. Then you need anchors: a few round values you carry about. Here's the best one. Air pressure is ten to the five newtons on every square metre. That push is simply the weight of the air above. Divide by g, and ten thousand kilograms of air stand over each square metre. That's a couple of elephants. You don't notice, because the air inside you pushes back just as hard.",
-          items: [
-            { t: 'line', x1: 120, y1: 455, x2: 560, y2: 455, col: 'ink', w: 3, at: 3 },
-            { t: 'rect', x: 270, y: 115, w: 130, h: 338, col: 'blue', fill: 'rgba(110,170,230,.16)', at: 4 },
-            ...[295, 335, 375].map((x, i) => ({ t: 'flow', pts: [[x, 125], [x, 448]], speed: 26 + 5 * i, n: 9, col: 'blue', at: 4 })),
-            { t: 'arrow', x1: 335, y1: 457, x2: 335, y2: 520, col: 'rose', at: 4 }, { t: 'text', x: 352, y: 500, s: 'weight of the air', col: 'rose', px: 18, at: 4 },
-            { t: 'text', x: 250, y: 436, s: R`$1\,\text{m}^2$`, al: 'r', at: 3 },
-            { t: 'tex', x: 750, y: 180, s: R`p = 10^5\ \text{N m}^{-2}`, px: 24, at: 3 },
-            { t: 'tex', x: 750, y: 270, s: R`\frac{m}{A} = \frac{p}{g} = \frac{10^5}{10}`, px: 24, at: 5 },
-            { t: 'tex', x: 750, y: 360, s: R`= 10^4\ \text{kg m}^{-2}`, px: 24, col: 'lime', at: 5 } ] },
-        { k: 'draw', h: 'No idea? Trap it',
-          n: "What if you've no idea of a number? Trap it. What's the mass of a cat? One kilogram is surely too small. Sixteen is surely too big. Now take the middle in powers, not the ordinary average. Multiply them and take the root: four kilograms. The ordinary average, eight and a half, is a very alarming cat.",
-          items: [
-            { t: 'line', x1: 140, y1: 300, x2: 820, y2: 300, col: 'dim', w: 3, at: 2 },
-            ...[1, 2, 4, 8, 16].map((v, i) => ({ t: 'line', x1: 180 + 150 * i, y1: 290, x2: 180 + 150 * i, y2: 310, col: 'dim', at: 2 })),
-            ...[1, 2, 4, 8, 16].map((v, i) => ({ t: 'text', x: 180 + 150 * i, y: 334, s: v + ' kg', al: 'c', px: 19, col: 'dim', at: 2 })),
-            { t: 'arrow', x1: 180, y1: 210, x2: 180, y2: 284, col: 'red', at: 3 }, { t: 'text', x: 180, y: 188, s: 'too small', col: 'red', al: 'c', at: 3 },
-            { t: 'arrow', x1: 780, y1: 210, x2: 780, y2: 284, col: 'red', at: 4 }, { t: 'text', x: 780, y: 188, s: 'too big', col: 'red', al: 'c', at: 4 },
-            { t: 'arrow', x1: 480, y1: 210, x2: 480, y2: 284, col: 'lime', w: 4, at: 6 }, { t: 'tex', x: 480, y: 172, s: R`\sqrt{1\times16} = 4`, px: 26, col: 'lime', at: 6 },
-            { t: 'circle', x: 643, y: 300, r: 7, fill: 'rose', col: 'rose', at: 7 }, { t: 'text', x: 643, y: 264, s: 'average 8.5', col: 'rose', al: 'c', px: 18, at: 7 },
-            { t: 'art', x: 480, y: 440, s: 0.9, paths: [{ d: 'M-70 40C-80 -10 -40 -20 0 -16C20 -14 34 -20 40 -34L34 -58L50 -48H66L80 -58L76 -28C80 -12 66 -2 60 2C62 20 60 40 60 40ZM-70 34C-110 30 -112 -10 -96 -26', col: 'gold', fill: 'rgba(230,200,110,.2)', w: 3 }, { d: 'M50 -32v1M66 -32v1', col: 'ink', w: 5 }], at: 1 } ] },
-        { k: 'calc', h: 'How high could a phone lift itself?', q: R`A phone has a mass of $0.2\,\text{kg}$ and a battery of $15\,\text{W h}$. If all that energy went into lifting the phone, how high would it go? (Take $g = 10\,\text{m s}^{-2}$.)`,
-          qn: 'A phone has a mass of nought point two kilograms and a battery of fifteen watt hours. If every joule went into lifting the phone, how high would it get? Guess first.',
-          fig: [
-            { t: 'line', x1: 640, y1: 480, x2: 640, y2: 105, col: 'dim', w: 2.4 },
-            ...[[0, 'ground'], [9, 'Everest, 9 km'], [11.6, 'airliner, 11 km']].map(([v, s]) => ({ t: 'line', x1: 630, y1: 480 - 12.5 * v, x2: 650, y2: 480 - 12.5 * v, col: 'dim', w: 2.4 })),
-            { t: 'text', x: 664, y: 480, s: 'ground', px: 18, col: 'dim' }, { t: 'text', x: 664, y: 372, s: 'Everest, 9 km', px: 18, col: 'dim' }, { t: 'text', x: 664, y: 332, s: 'airliner, 11 km', px: 18, col: 'dim' },
-            { t: 'art', x: 905, y: '450-155*(1-cos(0.35*t))', paths: [{ d: 'M-17 -32H17V32H-17Z', col: 'lime', fill: 'rgba(200,230,120,.18)', w: 3 }, { d: 'M-5 25H5', col: 'lime', w: 2.4 }], step: 0 },
-            { t: 'line', x1: 630, y1: 142, x2: 875, y2: 142, col: 'lime', w: 2.4, dash: [6, 6], step: 2 }, { t: 'text', x: 664, y: 120, s: '27 km', col: 'lime', step: 2 } ],
-          steps: [
-            { s: R`$E = 15\times3600 = 54\,000\,\text{J}$`, why: 'a watt hour is a joule per second for 3600 seconds', n: 'A watt hour is one joule a second, for three thousand six hundred seconds. So fifteen of them is fifty four thousand joules.' },
-            { s: R`$mg = 0.2\times10 = 2\,\text{N}$`, why: 'two joules for every metre climbed', n: 'The phone weighs two newtons, so each metre costs two joules.' },
-            { s: R`$h = \dfrac{54\,000}{2} = 27\,000\,\text{m}$`, why: R`from $E = mgh$`, n: "Divide, and you get twenty seven thousand metres. Twenty seven kilometres. It would sail past Everest, and past the airliners, on one charge." } ] },
-        { k: 'q', q: R`One centimetre of rain falls on a town of area $1\,\text{km}^2$. The mass of the water is about`, qn: 'One centimetre of rain falls on a town of one square kilometre. About what is the mass of that water?',
-          fig: [
-            ...range(600, 900, 10, x => ({ t: 'flow', pts: [[x, 130], [x, 395]], speed: 150 + 17 * ((x / 30) % 4), n: 5, r: 2.4, col: 'blue' })),
-            { t: 'path', pts: [[590, 440], [590, 400], [615, 375], [640, 400], [640, 440], [680, 440], [680, 360], [730, 360], [730, 440], [765, 440], [765, 405], [795, 380], [825, 405], [825, 440], [850, 440], [850, 385], [905, 385], [905, 440]], col: 'gold', w: 3 },
-            { t: 'line', x1: 580, y1: 440, x2: 925, y2: 440, col: 'blue', w: 6 }, { t: 'text', x: 752, y: 470, s: R`$1\,\text{cm}$ deep`, al: 'c', col: 'blue' } ],
-          o: [R`$10^4\,\text{kg}$`, R`$10^7\,\text{kg}$`, R`$10^5\,\text{kg}$`, R`$10^9\,\text{kg}$`], c: 1, a: R`$10^7\,\text{kg}$`,
-          w: [R`Area: $1\,\text{km}^2 = (10^3\,\text{m})^2 = 10^6\,\text{m}^2$`, R`Volume: $10^6\times10^{-2} = 10^4\,\text{m}^3$; mass: $\times\,10^3 = 10^7\,\text{kg}$`, 'A is the volume, not the mass', R`C comes from $1\,\text{m}^3 = 10\,\text{kg}$, D from forgetting the centimetre`],
-          an: "Ten to the seven: ten thousand tonnes of water. A square kilometre is a million square metres, because you square the thousand too. A hundredth of a metre deep makes ten to the four cubic metres, and each of those is a tonne. A stops at the volume." },
+      { t: 'Good guesses', s: [
+        { n: 'Sometimes you get no numbers at all. So how do you guess well? Trap it. How many litres in a bath?', w: [{ pl: [60, 90, 80, 170, 240, 170, 260, 90], c: 'white', at: 'bath' }, { ln: [68, 112, 252, 112], c: 'blue' }, { w: 'litres?', x: 300, y: 140, px: 38, c: 'yellow' }] },
+        { n: 'Ten? No, that\'s a bucket. A thousand? That\'s a tonne of water. Too much.', w: [{ w: '10: too small', x: 480, y: 100, px: 34, c: 'grey', at: 'Ten' }, { w: '1000: too big', x: 480, y: 160, px: 34, c: 'grey', at: 'A thousand' }] },
+        { n: 'Don\'t take the middle, five hundred. Multiply them and take the root. A hundred. And that\'s about right.', w: [{ w: '\\sqrt{10 \\times 1000} = 100', x: 480, y: 232, px: 38, c: 'green', at: 'Multiply' }] },
+        { n: 'Then build a chain. You jump off a wall one metre high, and land with your legs locked straight. How big is the force, on average?', w: [...MAN(110, 400, 'white', 'jump'), { ln: [60, 404, 180, 404], c: 'grey' }, { ar: [200, 300, 200, 396], c: 'blue', at: 'one metre' }, { w: 'h = 1 m', x: 220, y: 340, px: 34, c: 'blue' }] },
+        { n: 'Your weight does work, m g h. The ground takes all of it back, over the tiny distance you squash.', w: [{ w: 'F \\times d = mgh', x: 480, y: 320, px: 42, c: 'pink', at: 'takes' }] },
+        { n: 'Say sixty kilograms, so six hundred joules. And your bones and heels give about one centimetre.', w: [{ w: 'mgh = 60 \\times 10 \\times 1 = 600 J', x: 480, y: 384, px: 34, c: 'orange', at: 'sixty' }, { w: 'd = 0.01 m', x: 220, y: 384, px: 34, c: 'blue', at: 'one centimetre' }] },
+        { n: 'Six hundred over nought point nought one. Sixty thousand newtons. That\'s a hundred times your weight, and things break.', w: [{ w: 'F = \\frac{600}{0.01} = 60 000 N', x: 480, y: 460, px: 36, c: 'pink', at: 'Six hundred over' }, { w: '100 times your weight!', x: 60, y: 470, px: 34, c: 'pink', at: 'hundred times' }] },
+        { n: 'Bend your knees, half a metre, and it\'s only about twelve hundred. Same energy, fifty times the distance.', w: [{ w: 'bend your knees: 1200 N', x: 480, y: 518, px: 34, c: 'green', at: 'only about' }] },
+        { ask: { q: 'Imagine squashing all 8 billion people on Earth into one solid cube with no gaps. Roughly how long is each side?', o: ['8 m', '80 m', '800 m', '80 km'], c: 2, oy: 170, ow: 220, oh: 66 }, n: 'Your turn, and it\'s a strange one. Squash all eight billion of us into one solid cube, with no gaps. How long is each side?', w: [{ pl: [420, 220, 540, 220, 540, 340, 420, 340], close: 1, c: 'white', at: 'cube' }, { pl: [420, 220, 460, 180, 580, 180, 580, 300, 540, 340], c: 'white' }, { ln: [540, 220, 580, 180], c: 'white' }, ...MAN(480, 334, 'blue'), { w: '?', x: 470, y: 384, px: 40, c: 'yellow', at: 'How long' }] },
+        { n: 'You float, only just. So people are about as dense as water. Seventy kilograms is seventy litres, nought point nought seven cubic metres.', w: [{ w: 'one: 0.07 m^3', x: 640, y: 210, px: 36, c: 'blue', at: 'seventy litres' }] },
+        { n: 'Times eight billion. Seven eights are fifty six. So five point six times ten to the eight.', w: [{ w: '\\times 8 \\times 10^9', x: 640, y: 280, px: 36, c: 'orange', at: 'Times' }, { w: '= 560 \\times 10^6 m^3', x: 640, y: 344, px: 36, c: 'orange', at: 'five point' }] },
+        { n: 'I wrote it as five hundred and sixty million, so the cube root is easy. Eight cubed is five hundred and twelve. Eight hundred metres! C.', w: [{ w: '8^3 = 512 \\so 800 m', x: 560, y: 430, px: 40, c: 'green', at: 'Eight cubed' }, { ro: 'C', c: 'green', m: 0, at: 'C.' }] },
+        { n: 'All of humanity, in a box you could walk round in under an hour.', w: [{ w: 'a short walk round us all', x: 420, y: 504, px: 34, c: 'yellow', at: 'walk' }] }
       ] },
-
-      { t: 'Percentage uncertainty', sub: 'Add them up, squares count twice', s: [
-        { k: 'draw', h: 'Why a square counts twice',
-          n: "Last tool: uncertainty. You measure the side of a square, and you might be one percent out. How far out is the area? Let the side grow a little. The area gains a strip down the right, and another along the bottom. Each strip is one percent of the square, so that's two percent. The corner is one percent of one percent. Forget it. So a square doubles the percentage, a cube triples it, and a square root halves it.",
-          items: [
-            { t: 'rect', x: 170, y: 130, w: 280, h: 280, col: 'blue', fill: 'rgba(110,170,230,.16)', at: 1 },
-            { t: 'text', x: 310, y: 270, s: '$x^2$', col: 'blue', al: 'c', px: 30, at: 1 },
-            { t: 'brace', x1: 170, y1: 466, x2: 450, y2: 466, at: 1 }, { t: 'text', x: 310, y: 490, s: '$x$', al: 'c', at: 1 },
-            { t: 'line', x1: '452+15*(1-cos(1.4*t))', y1: 130, x2: '452+15*(1-cos(1.4*t))', y2: '412+15*(1-cos(1.4*t))', col: 'ink', w: 2, dash: [6, 5], at: 3, until: 4 },
-            { t: 'line', x1: 170, y1: '412+15*(1-cos(1.4*t))', x2: '452+15*(1-cos(1.4*t))', y2: '412+15*(1-cos(1.4*t))', col: 'ink', w: 2, dash: [6, 5], at: 3, until: 4 },
-            { t: 'rect', x: 452, y: 130, w: 28, h: 280, col: 'gold', fill: 'rgba(230,200,110,.3)', at: 4 },
-            { t: 'text', x: 494, y: 240, s: R`strip: $x\,\Delta x$`, col: 'gold', at: 4 },
-            { t: 'rect', x: 170, y: 412, w: 280, h: 28, col: 'gold', fill: 'rgba(230,200,110,.3)', at: 4.4 },
-            { t: 'rect', x: 452, y: 412, w: 28, h: 28, col: 'rose', fill: 'rgba(230,130,140,.4)', at: 6 },
-            { t: 'text', x: 494, y: 426, s: R`$(\Delta x)^2$: a speck`, col: 'rose', at: 6 },
-            { t: 'text', x: 672, y: 150, s: '$x^2$: double the %', col: 'lime', px: 18, at: 8 }, { t: 'text', x: 672, y: 190, s: '$x^3$: triple it', col: 'lime', px: 19, at: 8.4 }, { t: 'text', x: 672, y: 230, s: R`$\sqrt{x}$: halve it`, col: 'lime', px: 19, at: 8.8 } ] },
-        { k: 'tbl', h: 'Three rules', rows: [['What you do', 'What you add'], [R`$a + b$ or $a - b$`, 'the absolute uncertainties'], [R`$ab$ or $\dfrac{a}{b}$`, 'the percentages'], ['$a^n$', R`$n$ times the percentage`]],
-          n: "So, three rules. Adding or subtracting: add the absolute uncertainties. Multiplying or dividing: add the percentages. Powers multiply the percentage. Notice that nothing is ever subtracted. And beware of small differences. Fifty two minus forty eight, each give or take one, is four, give or take two. Two good readings, and an answer that's fifty percent out." },
-        { k: 'q', q: R`A steel ball's mass is known to $2\%$ and its diameter to $1\%$. The percentage uncertainty in its density is`, qn: "A steel ball's mass is known to two percent, and its diameter to one percent. What is the percentage uncertainty in its density?",
-          o: [R`$1\%$`, R`$3\%$`, R`$8\%$`, R`$5\%$`], c: 3, a: R`$5\%$`,
-          fig: [{ t: 'circle', x: 750, y: 280, r: 90, col: 'gold', fill: 'rgba(230,200,110,.14)', w: 3 }, { t: 'brace', x1: 660, y1: 400, x2: 840, y2: 400 }, { t: 'text', x: 750, y: 428, s: R`$d \pm 1\%$`, al: 'c', col: 'blue' }, { t: 'text', x: 750, y: 280, s: R`$m \pm 2\%$`, al: 'c', col: 'gold' }],
-          w: [R`$\rho = \dfrac{6m}{\pi d^3}$: the diameter is cubed`, R`$2\% + 3\times1\% = 5\%$`, 'B forgets the cube; A subtracts; C cubes the wrong percentage'],
-          an: "Five percent. Density is mass over volume, and volume has the diameter cubed. So that's two, plus three times one. B forgets the cube. A subtracts, which never happens." },
+      { t: 'How wrong could I be?', s: [
+        { n: 'Every measurement is a bit wrong. So how wrong is the answer? Two rules, and both are about the worst that could happen.', w: [{ w: 'think of the worst case', x: 60, y: 80, px: 42, c: 'yellow', at: 'worst' }] },
+        { n: 'Multiply or divide, and you add the percentages. If there\'s a power, the percentage counts that many times.', w: [{ w: '\\times or \\div :  add the %', x: 60, y: 170, px: 38, c: 'orange', at: 'Multiply' }, { w: 'x^n :  n times the %', x: 520, y: 170, px: 38, c: 'orange', at: 'power' }] },
+        { n: 'Dividing adds too! If the top is too big and the bottom is too small, both of them push the answer up.', w: [{ w: 'dividing: still add!', x: 60, y: 240, px: 36, c: 'orange', at: 'Dividing' }] },
+        { n: 'Here\'s a metal rod, and I want its density. Mass to one per cent. Length to one per cent. Diameter to two.', w: [{ ci: [110, 350, 18, 44], c: 'white', at: 'rod' }, { ln: [110, 306, 360, 306] }, { ln: [110, 394, 360, 394] }, { pl: ARC(360, 350, 18, 44), c: 'white' }, { w: 'm: 1%', x: 60, y: 460, px: 34, c: 'blue', at: 'Mass' }, { w: 'L: 1%', x: 200, y: 460, px: 34, c: 'blue', at: 'Length' }, { w: 'd: 2%', x: 330, y: 460, px: 34, c: 'blue', at: 'Diameter' }] },
+        { n: 'Density is mass over volume, so four m over pi d squared L. The four and the pi are exact. Ignore them.', w: [{ w: '\\rho = \\frac{4m}{\\pi d^2 L}', x: 520, y: 320, px: 42, at: 'four m' }] },
+        { n: 'One for the mass. One for the length. And d is squared, so two counts twice. Six per cent.', w: [{ w: '1 + 1 + 2 \\times 2 = 6%', x: 520, y: 420, px: 42, c: 'green', id: 'p', at: 'One for the mass' }, { bx: 'p', c: 'green' }] },
+        { n: 'So which tool do you upgrade? The one for the diameter. It\'s doing four of the six.', w: [{ w: 'fix d first!', x: 620, y: 496, px: 38, c: 'yellow', at: 'diameter' }] },
+        { ask: { q: 'A spring is $84 \\pm 1$ mm long. With a load on it, it is $104 \\pm 1$ mm long. What is the percentage uncertainty in the stretch?', o: ['10%', '5%', '2%', '1%'], c: 0, oy: 170, ow: 220, oh: 66 }, n: 'Your turn. A spring is eighty four millimetres long, give or take one. Loaded, it\'s a hundred and four, give or take one. How well do you know the stretch?', w: [{ pl: [400, 160, 420, 145, 440, 175, 460, 145, 480, 175, 500, 145, 520, 175, 540, 160, 568, 160], c: 'white', at: 'spring' }, { w: '84 \\pm 1', x: 690, y: 172, px: 36, c: 'blue', at: 'eighty' }, { pl: [400, 230, 425, 215, 450, 245, 475, 215, 500, 245, 525, 215, 550, 245, 575, 230, 608, 230], c: 'white', at: 'Loaded' }, { w: '104 \\pm 1', x: 690, y: 242, px: 36, c: 'blue' }] },
+        { n: 'The stretch is twenty. And when you subtract, the millimetres add. One short, one long, so it could be two out.', w: [{ w: '104 - 84 = 20', x: 420, y: 330, px: 40, at: 'twenty' }, { w: '\\pm (1 + 1) = \\pm 2', x: 420, y: 396, px: 40, c: 'orange', at: 'add' }] },
+        { n: 'Two in twenty. Ten per cent! A. Each reading was good to about one per cent, and taking them away ruined it.', w: [{ w: '\\frac{2}{20} = 10%', x: 420, y: 480, px: 42, c: 'green', at: 'Two in' }, { ro: 'A', c: 'green', m: 0, at: 'A.' }, { w: 'small gap, big error', x: 612, y: 480, px: 32, c: 'orange', at: 'ruined' }] }
       ] },
-
-      { t: 'In the exam, and past it', sub: 'A plan, a scaling trick and a tank with a hole', s: [
-        { k: 'tip', h: 'Round 0: kill two options first',
-          p: R`Formulas in the options? Check units before anything else. Numbers in the options a factor of ten apart? Round hard and go. Two left that differ by a factor of $2$? Units are blind here: try an easy special case.`,
-          n: "So, in round zero. If the options are formulas, check units first. If they're numbers far apart, round hard and go. If two survivors differ only by a factor of two, units are blind, so test a simple special case. Nothing is taken off for a wrong answer, so never leave a blank." },
-        { k: 'draw', h: 'Same shape, four times the size',
-          n: "Now one for later rounds. Throw a stone off a small cliff, and it lands here. Double the speed, and make the cliff four times as high. Where does it land? Look at g h over u squared. It has no units, and it hasn't changed, because four over two squared is one. So the two flights have exactly the same shape. Everything is four times bigger, the range too, and we never wrote down a trajectory.",
-          items: [
-            { t: 'line', x1: 50, y1: 492, x2: 920, y2: 492, col: 'dim', w: 3, at: 1 },
-            { t: 'path', pts: [[100, 492], [100, 420], [150, 420], [150, 492]], col: 'gold2', w: 3, at: 1 },
-            { t: 'path', pts: small, col: 'blue', w: 2, dash: [5, 6], at: 1 },
-            { t: 'mover', x: '150+60*(t-2*floor(t/2))', y: '420+17.5*(t-2*floor(t/2))^2', r: 7, trail: 0, col: 'blue', at: 1 },
-            { t: 'text', x: 212, y: 515, s: '$R$', al: 'c', col: 'blue', at: 1 }, { t: 'text', x: 164, y: 396, s: '$u$', col: 'blue', at: 1 },
-            { t: 'path', pts: [[310, 492], [310, 210], [380, 210], [380, 492]], col: 'gold2', w: 3, at: 2 },
-            { t: 'path', pts: big, col: 'lime', w: 2, dash: [5, 6], at: 2 },
-            { t: 'mover', x: '380+120*(t-4*floor(t/4))', y: '210+17.5*(t-4*floor(t/4))^2', r: 9, trail: 0, col: 'lime', at: 2 },
-            { t: 'text', x: 394, y: 184, s: '$2u$', col: 'lime', at: 2 }, { t: 'text', x: 345, y: 360, s: '$4h$', al: 'c', at: 2 }, { t: 'text', x: 125, y: 456, s: '$h$', al: 'c', at: 2 },
-            { t: 'text', x: 620, y: 515, s: '$4R$', al: 'c', col: 'lime', at: 7 },
-            { t: 'tex', x: 720, y: 165, s: R`\frac{gh}{u^2} \;\to\; \frac{g(4h)}{(2u)^2} = \frac{gh}{u^2}`, px: 24, at: 5 } ] },
-        { k: 'tip', oly: true, h: 'Count what units can do',
-          p: R`Ingredients minus base units $=$ free groups. Tsunami: $v, g, h$ is $3$, minus metre and second is $1$: $\dfrac{v^2}{gh}$ must be a fixed number. Throw: $R, u, g, h$ leaves $2$: $\dfrac{Rg}{u^2} = f\!\left(\dfrac{gh}{u^2}\right)$.`,
-          n: "Here's the idea behind it. Count your ingredients, and subtract the number of base units they use. The tsunami had three ingredients and two base units, so one group is left, and it can only be a constant. The stone had four, so two groups are left, and one is some function of the other. You can't find the function from units. You can still use it." },
-        { k: 'xq', ctx: R`In the style of Round 0, one mark each. A wide tank of water has a small hole of area $1.0\,\text{cm}^2$ at a depth $h = 0.80\,\text{m}$ below the surface. Water leaves at speed $v$. ($g = 10\,\text{m s}^{-2}$)`,
-          ctxn: 'Four quick ones in the style of round zero, one mark each. A wide tank of water has a small hole, one square centimetre in area, nought point eight metres below the surface.',
-          fig: [
-            { t: 'rect', x: 645, y: 180, w: 150, h: 240, col: 'rgba(0,0,0,0)', fill: 'rgba(110,170,230,.2)' },
-            { t: 'path', pts: [[645, 140], [645, 420], [795, 420], [795, 378]], col: 'ink', w: 4 }, { t: 'path', pts: [[795, 360], [795, 140]], col: 'ink', w: 4 },
-            { t: 'line', x1: 645, y1: 180, x2: 795, y2: 180, col: 'blue' }, { t: 'line', x1: 645, y1: 420, x2: 645, y2: 480, col: 'dim' }, { t: 'line', x1: 795, y1: 420, x2: 795, y2: 480, col: 'dim' }, { t: 'line', x1: 620, y1: 480, x2: 955, y2: 480, col: 'dim', w: 3 },
-            { t: 'flow', pts: range(0, 150, 20, x => [795 + x, 369 + 108 * (x / 150) * (x / 150)]), speed: 90, n: 14, col: 'blue' },
-            { t: 'brace', x1: 720, y1: 184, x2: 720, y2: 366 }, { t: 'text', x: 733, y: 275, s: '$h$' }, { t: 'text', x: 835, y: 345, s: '$v$', col: 'blue' } ],
-          parts: [
-            { q: R`Is $v$ equal to $2gh$, $\sqrt{2gh}$ or $\sqrt{2h/g}$?`, qn: 'Which of three formulas gives the speed of the jet?', m: 1, a: [R`B1 $\sqrt{2gh}$: $gh$ is in $\text{m}^2\,\text{s}^{-2}$, so only its root is a speed`],
-              an: 'Root two g h. g h is a speed squared, so only its root will do. Root of two h over g is a time.' },
-            { q: 'Find that speed.', m: 1, a: [R`B1 $\sqrt{2\times10\times0.80} = \sqrt{16} = 4.0\,\text{m s}^{-1}$`], an: 'Two times ten times nought point eight is sixteen, so four metres per second.' },
-            { q: 'How many litres leave each second?', m: 1, a: [R`B1 $1.0\times10^{-4}\times4.0 = 4.0\times10^{-4}\,\text{m}^3 = 0.40$ litres`], w: R`$1\,\text{cm}^2$ is $10^{-4}\,\text{m}^2$, not $10^{-2}$.`,
-              an: 'Area times speed. A square centimetre is ten to the minus four square metres, so four times ten to the minus four cubic metres, which is nought point four litres.' },
-            { q: R`$h$ is known to $3\%$. How well is $v$ known?`, qn: 'The depth is known to three percent. How well is the speed known?', m: 1, a: [R`B1 $1.5\%$: a square root halves the percentage`], an: 'One and a half percent, because the square root halves it.' } ] },
-        { k: 'sum', p: ['Every term has the same units, and an exponent has none', 'Units kill options. They never prove one', R`Build: list what matters, then match kg, m and s. $v = \sqrt{gh}$`, 'Estimate with anchors, and trap what you do not know', R`Percentages add, and a power multiplies: $\%(d^3) = 3\times\%d$`],
-          n: "Let's put it together. Every term in an equation has the same units, and an exponent has none. Units kill options, but they never prove one. To build a formula, list what matters and match the kilograms, metres and seconds. Carry a few anchors for estimates. Percentages add, and powers multiply them. Next time you see four ugly formulas, smile. Three of them may already be dead." },
+      { t: 'The bomb, in four lines', s: [
+        { n: 'Right, you\'re Taylor now. A ball of fire pushes air out of its way. What can its size depend on?', w: [{ ln: [40, 260, 400, 260], c: 'grey', at: 'ball' }, { live(K, t) { fire(K, 220, 260, 165 * Math.pow(Math.min(1, (t % 7) / 5), 0.4)); } }] },
+        { n: 'The energy, E. The time, t. And the density of the air it has to shove, rho. Nothing else is big enough to matter.', w: [{ w: 'E: kg \\frac{m^2}{s^2}', x: 480, y: 80, px: 38, c: 'yellow', at: 'The energy' }, { w: 't: s', x: 720, y: 80, px: 38, c: 'yellow', at: 'The time' }, { w: '\\rho: \\frac{kg}{m^3}', x: 480, y: 170, px: 38, c: 'yellow', at: 'rho' }, { w: 'R: m', x: 720, y: 170, px: 38, c: 'yellow' }] },
+        { n: 'Find E. It has one kilogram, and only rho brings kilograms. So one rho.', w: [{ w: 'E = \\rho', x: 480, y: 280, px: 46, c: 'green', at: 'one rho' }] },
+        { n: 'It has seconds squared underneath, and only t brings seconds. So over t squared.', w: [{ w: '\\times \\frac{1}{t^2}', x: 620, y: 280, px: 46, c: 'green', at: 'over t' }] },
+        { n: 'Metres. We need plus two, and rho has given us minus three. So R has to bring five. R to the five!', w: [{ w: '\\times R^5', x: 740, y: 280, px: 46, c: 'green', at: 'R to the' }, { w: '-3 + 5 = 2', x: 740, y: 340, px: 32, c: 'grey' }] },
+        { n: 'E is rho R to the five, over t squared. There\'s a number in front, and for air it turns out to be about one.', w: [{ w: 'E = \\frac{\\rho R^5}{t^2}', x: 60, y: 380, px: 46, c: 'green', id: 'e', at: 'E is' }, { bx: 'e', c: 'green' }, { w: '(number in front: about 1)', x: 300, y: 380, px: 30, c: 'grey', at: 'about one' }] },
+        { clear: 1, n: 'Now the photograph. R is a hundred and forty metres. That\'s one point four times ten squared, and we want it to the five.', w: [{ w: 'E = \\frac{\\rho R^5}{t^2}', x: 60, y: 90, px: 46, c: 'green' }, { w: '\\rho = 1.2', x: 340, y: 90, px: 36, c: 'blue' }, { w: 'R = 1.4 \\times 10^2', x: 500, y: 90, px: 36, c: 'blue', at: 'hundred and' }, { w: 't = 0.025', x: 770, y: 90, px: 36, c: 'blue' }] },
+        { n: 'One point four squared is two. So to the five, it\'s two, times two, times one point four. Five and a half or so. And the tens make ten to the ten.', w: [{ w: 'R^5 \\approx 2 \\times 2 \\times 1.4 \\times 10^{10} \\approx 5.5 \\times 10^{10}', x: 60, y: 210, px: 38, c: 'orange', at: 'two, times' }] },
+        { n: 'And the time squared. Twenty five thousandths, squared, is about six times ten to the minus four.', w: [{ w: 't^2 \\approx 6 \\times 10^{-4}', x: 60, y: 290, px: 38, c: 'orange', at: 'about six' }] },
+        { n: 'Put it together, with one point two for the air. One point two times five and a half, over six. About one. Tens, ten plus four. Ten to the fourteen joules.', w: [{ w: 'E \\approx \\frac{1.2 \\times 5.5 \\times 10^{10}}{6 \\times 10^{-4}} \\approx 10^{14} J', x: 60, y: 390, px: 40, c: 'green', at: 'one point' }] },
+        { n: 'A thousand tonnes of TNT is four times ten to the twelve. So that\'s twenty five thousand tonnes. The accepted figure is a little over twenty.', w: [{ w: '\\approx 25 000 tonnes of TNT', x: 60, y: 490, px: 40, c: 'yellow', at: 'twenty five' }, { w: 'secret: gone!', x: 640, y: 490, px: 40, c: 'white', at: 'accepted' }] },
+        { ask: { q: 'In the same explosion, $E = \\rho R^5/t^2$ with $E$ and $\\rho$ fixed. The fireball has radius $R$ at time $t$. At what time is its radius $2R$?', o: ['$32t$', '$5.7t$', '$4t$', '$2t$'], c: 1, oy: 170, ow: 220, oh: 66 }, n: 'Last one. The energy doesn\'t change, and neither does the air. The fireball has radius R at time t. When is it twice as big?', w: [{ ln: [380, 340, 900, 340], c: 'grey', at: 'fireball' }, { ac: [500, 340, 70, 0, 180], c: 'orange' }, { w: 'R,  t', x: 470, y: 384, px: 34, c: 'blue' }, { ac: [730, 340, 140, 0, 180], c: 'orange', at: 'twice' }, { w: '2R,  ?', x: 690, y: 384, px: 34, c: 'blue' }] },
+        { n: 'If E is fixed, then R to the five over t squared is fixed. So t squared goes as R to the five.', w: [{ w: 't^2 \\propto R^5', x: 330, y: 470, px: 42, at: 'So t' }] },
+        { n: 'Two to the five is thirty two. Root thirty two is five point seven. B. If you said thirty two, you forgot the root.', w: [{ w: '\\sqrt{2^5} = \\sqrt{32} \\approx 5.7', x: 560, y: 470, px: 42, c: 'green', at: 'Root thirty' }, { ro: 'B', c: 'green', m: 0, at: 'B.' }] }
       ] },
-    ],
+      { t: 'One page', s: [
+        { n: 'So what can\'t units do? They can\'t find the number in front. And if you forget an ingredient, they\'ll happily build you the wrong formula.', w: [{ w: 'units can\'t see:', x: 60, y: 80, px: 40, c: 'red', at: 'what can' }, { w: 'the number in front', x: 380, y: 80, px: 36, at: 'number' }, { w: 'something you left out', x: 380, y: 136, px: 36, at: 'forget' }] },
+        { n: 'But everything else is yours. Build each unit from an easy formula. Check that every term matches.', w: [{ w: '1. unit: from an easy formula', x: 60, y: 226, px: 38, c: 'yellow', at: 'Build' }, { w: '2. every term must match', x: 60, y: 290, px: 38, c: 'yellow', at: 'Check' }] },
+        { n: 'To make a formula, start with the unit that only one thing has. To guess a number, trap it, then take the root.', w: [{ w: '3. formula: start with the lonely unit', x: 60, y: 354, px: 38, c: 'green', at: 'start' }, { w: '4. guess: trap it, root the product', x: 60, y: 418, px: 38, c: 'orange', at: 'trap' }] },
+        { n: 'And errors add, even when you divide. Now find a formula you don\'t trust, and check its units. It takes five seconds.', w: [{ w: '5. errors add, even when you divide', x: 60, y: 482, px: 38, c: 'orange', at: 'errors add' }] }
+      ] }
+    ]
   });
 })();
